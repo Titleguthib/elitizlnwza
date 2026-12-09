@@ -409,6 +409,10 @@ button.omi{cursor:pointer}button.omi:hover{background:rgba(255,255,255,.1)}
 @keyframes embglow{0%,100%{filter:drop-shadow(0 0 5px rgba(170,130,255,.5))}50%{filter:drop-shadow(0 0 12px rgba(190,150,255,.95))}}
 @media(prefers-reduced-motion:no-preference){ .emb.e-sec.on{animation:embglow 2.8s ease-in-out infinite}}
 .ttoast .tthow{display:block;font-size:11px;opacity:.8}
+.ttj{font:600 12px/1.35 'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;color:var(--mut);opacity:.85}
+.lad .ttth{font-size:17px;line-height:1.35;margin-top:2px}
+.lad.lk .ttth{color:var(--mut)}
+.lad .ttm{font-size:12.5px}
 .ldr{display:flex;gap:1px;margin:8px 0 6px;flex-wrap:nowrap}
 .ldr .emb{width:28px;height:28px}
 @media(max-width:480px){.ttgrid .ttt.lad{grid-column:1/-1}.ldr{gap:6px}.ldr .emb{width:32px;height:32px}}
@@ -1373,15 +1377,15 @@ function vTitles(full) {
   const lad = lec => {
     const ts = TT.filter(t => t.lec === lec).sort((a, b) => a.tier - b.tier), best = [...ts].reverse().find(t => got[t.id]), nx = ts.find(t => !got[t.id]);
     const L = ttLec(ts[0]), s = L ? lecStats(L.lecture_id) : { done: 0, total: 0, acc: null }, on = best && worn && worn.id === best.id;
-    return `<div class="ttt lad ${best ? "" : "lk"}"><div class="tthd">${emb(best || ts[0], 50, best ? "on" : "lk")}<span class="ttk">${(best || ts[0]).k}</span></div>
-      <b>${best ? best.r : "ยังไม่มีขั้น"}</b><i class="ttm">${lec} · ${best ? best.m : (L ? L.display_name || "" : "")}</i>
-      ${best ? `<small>ได้จาก: ${ttReq(best, s)}${ttWhen(best) ? ` · ${ttWhen(best)}` : ""}</small>` : ""}<small>${nx ? `ขั้นต่อไป <b>${nx.k}</b>: ${ttReq(nx, s)} · ตอนนี้ ${s.done}/${s.total}${s.acc != null ? ` ถูก ${s.acc}%` : ""}` : "ถึงขั้นสูงสุดแล้ว 極"}</small>
-      <div class="ldr" role="group" aria-label="ขั้นฉายา ${lec}">${ts.map(t => got[t.id] ? `<button class="ldp${worn && worn.id === t.id ? " on" : ""}" data-title="${t.id}" aria-pressed="${!!(worn && worn.id === t.id)}" title="${t.k} · ${t.r} · ได้จาก: ${ttReq(t, s)}" aria-label="สวม ${t.k} ${t.r} ได้จาก ${ttReq(t, s)}">${emb(t, 30)}</button>` : `<span class="ldp" title="ขั้น ${t.tier}: ${ttReq(t, s)}">${emb(t, 30, "lk")}</span>`).join("")}</div>
+    return `<div class="ttt lad ${best ? "" : "lk"}"><div class="tthd">${emb(best || ts[0], 50, best ? "on" : "lk")}<span class="ttj">${(best || ts[0]).k}<br>${(best || ts[0]).r}</span></div>
+      <b class="ttth">${best ? best.m : "ยังไม่มีขั้น"}</b><i class="ttm">${L ? L.display_name || lec : lec}</i>
+      ${best ? `<small>ได้จาก: ${ttReq(best, s)}${ttWhen(best) ? ` · ${ttWhen(best)}` : ""}</small>` : ""}<small>${nx ? `ขั้นต่อไป <b>${nx.m}</b>: ${ttReq(nx, s)} · ตอนนี้ ${s.done}/${s.total}${s.acc != null ? ` ถูก ${s.acc}%` : ""}` : "ถึงขั้นสูงสุดแล้ว"}</small>
+      <div class="ldr" role="group" aria-label="ขั้นฉายา ${lec}">${ts.map(t => got[t.id] ? `<button class="ldp${worn && worn.id === t.id ? " on" : ""}" data-title="${t.id}" aria-pressed="${!!(worn && worn.id === t.id)}" title="${t.m} (${t.k}) · ได้จาก: ${ttReq(t, s)}" aria-label="สวม ${t.m} ได้จาก ${ttReq(t, s)}">${emb(t, 30)}</button>` : `<span class="ldp" title="ขั้น ${t.tier} ${t.m}: ${ttReq(t, s)}">${emb(t, 30, "lk")}</span>`).join("")}</div>
       ${best ? `<button class="btn sm ${on ? "pri" : ""}" data-title="${best.id}" aria-pressed="${!!on}">${on ? "สวมอยู่ · ถอด" : "สวมขั้นสูงสุด"}</button>` : ""}</div>`; };
   const grp = (g, h) => `<div class="rwh">${h}</div><div class="rwgrid ttgrid">${TT.filter(t => t.g === g).map(tile).join("")}</div>`;
   return `<section class="card hanko ttcard" id="titles"><div class="row"><h2 style="font-size:19px">ฉายา</h2><span class="sp"></span><span class="small">ได้แล้ว <b>${nGot}</b>/${TT.length}${worn ? ` · สวม <b>${worn.k}</b> (${worn.r})` : ""}</span></div>
     <p class="mut small" style="margin:4px 0 0">แต่ละบทมี 5 ขั้น ไล่จากผู้ฝึกหัดจนถึงขั้นสุดยอด แตะตราที่ได้แล้วเพื่อสวม ฉายาที่สวมจะขึ้นในม้วนแขวนหน้าแรกและข้างชื่อเว็บ ฉายาที่ได้แล้วอยู่ถาวร แม้จะรีเซ็ตความคืบหน้า</p>
-    <div class="rwh">เส้นทางรายบท · 見習い → 修行者 → 達人 → ผู้เชี่ยวชาญ → 極み</div><div class="rwgrid ttgrid">${Object.keys(TTOP).filter(l => B.lectures.some(x => short(x.lecture_id) === l)).map(lad).join("")}</div>${grp("top", "ผู้พิชิตคลัง")}${grp("sec", conq ? "ฉายาลับ · เควสยากสำหรับผู้พิชิตคลังเท่านั้น" : "ฉายาลับ · ??? ")}</section>`;
+    <div class="rwh">เส้นทางรายบท · ผู้ฝึกหัด → ผู้ฝึกตน → ผู้ชำนาญ → ผู้เชี่ยวชาญ → ขั้นสุดยอด</div><div class="rwgrid ttgrid">${Object.keys(TTOP).filter(l => B.lectures.some(x => short(x.lecture_id) === l)).map(lad).join("")}</div>${grp("top", "ผู้พิชิตคลัง")}${grp("sec", conq ? "ฉายาลับ · เควสยากสำหรับผู้พิชิตคลังเท่านั้น" : "ฉายาลับ · ??? ")}</section>`;
 }
 /* daily omikuji: one draw a day → a fortune + a small quest; finishing it earns an omamori charm */
 const OMF = [ // [kanji, reading, Thai, line, weight, charm colour, charm name]
