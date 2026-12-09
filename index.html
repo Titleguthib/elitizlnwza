@@ -377,6 +377,8 @@ a.brand{color:inherit;text-decoration:none}
 .rvstats div{background:rgba(255,255,255,.07);border:1px solid rgba(243,210,122,.3);border-radius:12px;padding:8px 2px;display:flex;flex-direction:column}
 .rvstats b{font-size:21px}.rvstats span{font-size:11px;opacity:.7}
 .ttbar{display:block;height:6px;border-radius:9px;background:var(--sub);margin:6px 0 3px;overflow:hidden}.ttbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#F4AFC6,#EDD47A)}
+.idea textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;resize:vertical}
+.idea .dopts{display:flex;flex-wrap:wrap;gap:6px}.ideaok{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .rvart{position:relative;display:inline-block}.rvbadge{position:absolute;right:-26px;bottom:-4px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
 .rvpick{display:flex;flex-direction:column;gap:6px}.rvpick .dopts{display:flex;flex-wrap:wrap;gap:6px}
 .rvig{margin:0;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;background:linear-gradient(120deg,color-mix(in srgb,#E1306C 14%,transparent),color-mix(in srgb,#F7B32B 14%,transparent));border:1px solid color-mix(in srgb,#E1306C 35%,transparent)}.rvig svg{flex:none;margin-top:2px;color:#D6336C}.rvig b{color:var(--ink)}
@@ -1124,7 +1126,7 @@ function route() {
   if (ui.S && h !== "quiz" && !ui.S.done) { /* leaving a session keeps it until finished */ }
   if (h.startsWith("lec-") && B.lectures.some(l => l.lecture_id === h.slice(4))) { ui.route = "lec"; if (ui.lec !== h.slice(4)) { ui.lec = h.slice(4); ui.sel = new Set(); } }
   else if (h === "quiz" && ui.S) ui.route = "quiz";
-  else if (["review", "stats", "settings", "dress", "titles", "rival"].includes(h) || (h === "map" && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
+  else if (["review", "stats", "settings", "dress", "titles", "rival"].includes(h) || (h === "idea" && LOCAL) || (h === "map" && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
   else ui.route = "home";
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.r === (["lec", "quiz"].includes(ui.route) ? "home" : ui.route === "cards" ? "web" : ui.route)));
   render(); window.scrollTo(0, 0);
@@ -1133,7 +1135,7 @@ function render() {
   if (!U.catalog) return;
   viewTick(); checkTitles(); omiCheck(); applyRw();
   const app = $("#app");
-  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "map" ? vMap() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
+  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "map" ? vMap() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "idea" ? vIdea() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
   document.body.dataset.route = ui.route;
   if (ui.route === "home" && ui.edit) wireDnD();
   if (ui.route === "web") wireWeb();
@@ -1164,7 +1166,7 @@ function vHome() {
       ${vKake()}<div class="side"><button class="dressgo" data-go="dress" aria-label="แต่งตัวเนโกะเซนเซ">${pal(neko(due || nextL || !done ? "happy" : "wow"), due ? "ทวนก่อนนะ เหมียว" : !done ? "เริ่มกันเลย!" : nextL ? "อีกนิดเดียว!" : "เก่งมาก!")}<span class="dtag">${ic("pen")} แต่งตัว</span></button><div class="count" aria-label="อีก ${days} วันถึงวันสอบ"><b>${days >= 0 ? days : 0}</b><span>วันถึงสอบ<br>25 ธ.ค.</span></div></div></div>
     ${done ? `<div class="prog"><span><b>${done}</b> จาก ${all} ข้อ</span><span>ตอบถูก <b>${Math.round(100 * ok / done)}%</b></span><span class="meter"><i style="width:${(100 * done / all).toFixed(1)}%"></i></span></div>` : ""}
     <div class="karyo">${lecs.map(chrom).join("")}</div>
-    <div class="karyo-key"><span><i style="background:#5CC48A"></i>ถูก</span><span><i style="background:#F0606B"></i>ผิด</span><span><i style="background:rgba(255,255,255,.25)"></i>ยังไม่ทำ</span><span class="sp"></span><span>แตะโครโมโซมเพื่อเปิดบท</span></div>${LOCAL ? `<p class="pvnote"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ประวัติการทำข้อสอบบันทึกไว้ในเครื่องของคุณเท่านั้น ไม่ถูกส่งหรือบันทึกให้เจ้าของเว็บ <a href="#settings">อ่านเพิ่ม</a></p>` : ""}
+    <div class="karyo-key"><span><i style="background:#5CC48A"></i>ถูก</span><span><i style="background:#F0606B"></i>ผิด</span><span><i style="background:rgba(255,255,255,.25)"></i>ยังไม่ทำ</span><span class="sp"></span><span>แตะโครโมโซมเพื่อเปิดบท</span></div>${LOCAL ? `<p class="pvnote"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ประวัติการทำข้อสอบบันทึกไว้ในเครื่องของคุณเท่านั้น ไม่ถูกส่งหรือบันทึกให้เจ้าของเว็บ <a href="#settings">อ่านเพิ่ม</a></p><p class="pvnote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg> มีไอเดียอยากให้เว็บดีขึ้น? <a href="#idea">ส่งแบบไม่ระบุชื่อ</a></p>` : ""}
     </div></section>`;
   h += vHanko() + vRewards() + vTitles();
   const nKf = Object.values(B.q).filter(q => q.format === "kf").length;
@@ -1463,6 +1465,29 @@ function vTitles(full) {
     <p class="mut small" style="margin:4px 0 0">แต่ละบทมี 5 ขั้น ไล่จากผู้ฝึกหัดจนถึงขั้นสุดยอด แตะตราที่ได้แล้วเพื่อสวม ฉายาที่สวมจะขึ้นในม้วนแขวนหน้าแรกและข้างชื่อเว็บ ฉายาที่ได้แล้วอยู่ถาวร แม้จะรีเซ็ตความคืบหน้า</p>
     <div class="rwh">เส้นทางรายบท · ผู้ฝึกหัด → ผู้ฝึกตน → ผู้ชำนาญ → ผู้เชี่ยวชาญ → ขั้นสุดยอด</div><div class="rwgrid ttgrid">${Object.keys(TTOP).filter(l => B.lectures.some(x => short(x.lecture_id) === l)).map(lad).join("")}</div>${grp("cute", `ฉายาน่ารัก · เควสพิเศษ <span class="mut">${nCute}/${TT.filter(t => t.g === "cute").length}</span>`)}${grp("top", "ผู้พิชิตคลัง")}${grp("sec", conq ? "ฉายาลับ · เควสยากสำหรับผู้พิชิตคลังเท่านั้น" : "ฉายาลับ · ??? ")}</section>`;
 }
+/* anonymous ideas box (friends' copy only): posts the typed text to the owner's Google Form; nothing else is attached */
+const IDEA_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSePhfzraW_-XU_-YT4aJe4g-yg13QmTJCcUjyCzgAdvEnyUtA/";
+const IDEA_KIND = ["ไอเดียฟีเจอร์ใหม่", "แจ้งบั๊ก / เว็บใช้งานไม่ได้", "ข้อสอบผิด / ไม่ชัด", "คำชม / อื่นๆ"];
+const ideaQS = (k, t) => new URLSearchParams({ "entry.72268981": k, "entry.91127889": t });
+function vIdea() {
+  const k = ui.ideaK ?? 0, sent = ui.ideaSent;
+  return `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>
+  <div class="sec-h"><h2>ส่งไอเดียพัฒนาเว็บ</h2></div>
+  <section class="card idea">${sent ? `<div class="ideaok">${neko("wow", 92)}<div><b>ส่งถึงเนโกะเซนเซแล้ว ขอบคุณมาก!</b><p class="mut small" style="margin:4px 0 0">ไอเดียของคุณช่วยให้เว็บดีขึ้นสำหรับทุกคน</p><button class="btn sm" data-a="ideanew">ส่งอีกเรื่อง</button></div></div>` : `
+    <p class="mut small" style="margin:0 0 10px">ไม่ระบุชื่อ ไม่ต้องล็อกอิน ส่งแค่ข้อความในช่องนี้ ไม่แนบประวัติการทำข้อสอบหรือข้อมูลอื่น</p>
+    <div class="dopts" role="group" aria-label="เรื่องที่อยากบอก">${IDEA_KIND.map((x, i) => `<button class="chip${i === k ? " on" : ""}" data-ideak="${i}" aria-pressed="${i === k}">${x}</button>`).join("")}</div>
+    <form data-form="idea"><label class="mut small" for="ideatx" style="display:block;margin:12px 0 4px">${k === 2 ? "บอกบทกับเลขข้อด้วย เช่น L05 ข้อ 12 แล้วเล่าว่าผิดหรือไม่ชัดตรงไหน" : k === 1 ? "เกิดอะไรขึ้น ทำอะไรอยู่ตอนนั้น ใช้มือถือหรือคอม" : "เล่าให้ฟังหน่อย"}</label>
+      <textarea id="ideatx" rows="5" maxlength="2000" required placeholder="พิมพ์ได้เลย…">${esc(ui.ideaTx || "")}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn pri" ${ui.ideaBusy ? "disabled" : ""}>${ui.ideaBusy ? "กำลังส่ง…" : "ส่งแบบไม่ระบุชื่อ"}</button><span class="sp"></span><a class="small" href="${IDEA_FORM}viewform" target="_blank" rel="noopener">เปิดใน Google Forms</a></div>
+      ${ui.ideaErr ? `<p class="small" style="color:#C8402F;margin:8px 0 0">ส่งไม่สำเร็จ ลองอีกครั้ง หรือกด <a href="${IDEA_FORM}viewform?usp=pp_url&${ideaQS(IDEA_KIND[k], ui.ideaTx || "")}" target="_blank" rel="noopener">เปิดฟอร์มพร้อมข้อความนี้</a></p>` : ""}</form>`}
+  </section>`;
+}
+async function ideaSend(text) {
+  ui.ideaBusy = true; ui.ideaErr = false; ui.ideaTx = text; render();
+  try { await fetch(IDEA_FORM + "formResponse", { method: "POST", mode: "no-cors", body: ideaQS(IDEA_KIND[ui.ideaK ?? 0], text) }); ui.ideaSent = true; ui.ideaTx = ""; sfx("combo"); }
+  catch (e) { ui.ideaErr = true; }
+  ui.ideaBusy = false; render();
+}
 /* rival card: a share image + a short code friends paste into their own copy → a just-for-fun ranking kept on each device */
 const RVK = [["s", "ไฟต่อเนื่อง", "วัน"], ["g", "ฉายามากสุด", "ฉายา"], ["c", "เครื่องรางมากสุด", "ชิ้น"]];
 function rvMine() {
@@ -1737,7 +1762,9 @@ function vSettings() {
    </section>`;
   if (LOCAL) h += `<div class="sec-h"><h2>ความเป็นส่วนตัว</h2></div><section class="card pvcard">
       <p style="margin:0"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ประวัติการทำข้อสอบไม่ถูกบันทึกให้เจ้าของเว็บ</b></p>
-      <p class="mut small" style="margin:6px 0 0">คำตอบ สถิติ ข้อผิด ข้อติดธง ตราประทับ ฉายา และเซียมซี บันทึกไว้ในเบราว์เซอร์ของเครื่องที่คุณใช้เท่านั้น ไม่ถูกส่งไปที่ไหน เจ้าของเว็บและคนอื่นมองไม่เห็นข้อมูลของคุณ เว็บนี้ไม่มีระบบล็อกอิน และไม่เก็บชื่อหรืออีเมล</p></section>
+      <p class="mut small" style="margin:6px 0 0">คำตอบ สถิติ ข้อผิด ข้อติดธง ตราประทับ ฉายา และเซียมซี บันทึกไว้ในเบราว์เซอร์ของเครื่องที่คุณใช้เท่านั้น ไม่ถูกส่งไปที่ไหน เจ้าของเว็บและคนอื่นมองไม่เห็นข้อมูลของคุณ เว็บนี้ไม่มีระบบล็อกอิน และไม่เก็บชื่อหรืออีเมล</p>
+      <p class="mut small" style="margin:6px 0 0">สิ่งเดียวที่ถึงเจ้าของเว็บคือข้อความที่คุณพิมพ์แล้วกดส่งเองใน <a href="#idea">ส่งไอเดียพัฒนาเว็บ</a> ซึ่งส่งผ่าน Google Forms แบบไม่ระบุชื่อ ไม่แนบประวัติหรือข้อมูลอื่นไปด้วย</p></section>
+    <div class="sec-h"><h2>ส่งไอเดียพัฒนาเว็บ</h2></div><section class="card"><div class="srow"><div class="lt"><b>มีอะไรอยากให้เพิ่มหรือแก้ไหม</b><small>ไม่ระบุชื่อ ไม่ต้องล็อกอิน</small></div><button class="btn sm" data-go="idea">เขียนไอเดีย</button></div></section>
     <div class="sec-h"><h2>สำรองความคืบหน้า</h2></div><section class="card">
       <p class="mut small" style="margin:0 0 12px">ความคืบหน้า ตราประทับ และของรางวัลที่ใส่ไว้ เก็บในเบราว์เซอร์เครื่องนี้ ถ้าล้างข้อมูลหรือสลับไปใช้อีกเครื่องจะไม่ตามไป คัดลอกรหัสจากเครื่องนี้ แล้ววางในอีกเครื่อง ข้อมูลสองเครื่องจะรวมกัน ไม่ทับของเดิม</p>
       <div class="row"><button class="btn sm" data-a="bkcopy">คัดลอกรหัสสำรอง</button><button class="btn sm" data-a="bkopen">วางรหัสจากเครื่องอื่น</button></div>
@@ -2709,6 +2736,7 @@ document.addEventListener("click", e => {
     if (r.id === "crane" && m[r.id]) crane();
     return render(); }
   if (t.dataset.omi === "draw") { const el = t; el.classList.add("omi-shake"); el.disabled = true; sfx("tap"); setTimeout(() => { omiDraw(); sfx("combo"); render(); const o = document.querySelector(".omi"); if (o) o.classList.add("omi-reveal"); }, 950); return; }
+  if (t.dataset.ideak) { ui.ideaTx = ($("#ideatx") || {}).value || ui.ideaTx; ui.ideaK = +t.dataset.ideak; return render(); }
   if (t.dataset.rch) { lsPut("prefs", { ...(lsGetJ("prefs") || {}), rch: t.dataset.rch }); sfx("tap"); return render(); }
   if (t.dataset.rvk) { ui.rvk = t.dataset.rvk; sfx("tap"); return render(); }
   if (t.dataset.rvdel) { const r = rvAll(); delete r[t.dataset.rvdel]; lsPut("rivals", r); ui.rvMsg = ""; return render(); }
@@ -2790,6 +2818,7 @@ document.addEventListener("click", e => {
     case "rspick": ui.resetPick = t.dataset.id; return render();
     case "rscancel": ui.reset = null; ui.resetPick = null; return render();
     case "rsgo": resetProgress(t.dataset.id); return render();
+    case "ideanew": ui.ideaSent = false; ui.ideaErr = false; return render();
     case "rvcopy": {
       const code = rvCode(rvMine());
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(() => { setSync("คัดลอกรหัสประลองแล้ว"); ui.rvShow = false; ui.rvMsg = "คัดลอกรหัสประลองแล้ว วางส่งในกลุ่มได้เลย"; render(); }, () => { ui.rvShow = true; render(); });
@@ -2811,6 +2840,7 @@ document.addEventListener("submit", e => {
   if (k === "nf") { const n = $("#nf-name").value.trim(); if (!n) return; const max = Math.max(0, ...U.catalog.folders.map(x => x.sort_order)); U.catalog.folders.push({ folder_id: "fld-" + Date.now().toString(36), name: n, sort_order: max + 1 }); ui.newFolder = false; saveCat(); }
   if (k === "rf") { const n = $(`#rf-${CSS.escape(id)}`).value.trim(); const x = U.catalog.folders.find(y => y.folder_id === id); if (n && x) { x.name = n; saveCat(); } ui.renaming = null; }
   if (k === "rl") { const n = $(`#rl-${CSS.escape(id)}`).value.trim(); if (n) { (U.catalog.lectures[id] = U.catalog.lectures[id] || {}).display_name = n; saveCat(); } ui.renaming = null; }
+  if (k === "idea") { const tx = $("#ideatx").value.trim(); if (tx && !ui.ideaBusy) ideaSend(tx); return; }
   if (k === "nick") { const p = lsGetJ("prefs") || {}; lsPut("prefs", { ...p, nick: $("#rvnick").value.trim().slice(0, 16) }); setSync("บันทึกชื่อเล่นแล้ว"); }
   if (k === "rvadd") {
     const me = rvMine(), r = rvAll(), codes = ($("#rvin").value.match(RVRE) || []); let n = 0, bad = 0, self = 0;
