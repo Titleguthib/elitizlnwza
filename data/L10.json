@@ -522,7 +522,8 @@
     },
     "citation": "[P27] [P38] [D3]",
     "relies_on_outside_knowledge": true,
-    "outside_knowledge_note": "อาการ hypotonia/เลี้ยงไม่โตที่ทำให้สงสัย UPD เป็นบริบททางคลินิกที่ตั้งขึ้น slide ไม่ได้สอนอาการของโรค UPD; คำตอบยึด P27 เท่านั้น"
+    "outside_knowledge_note": "อาการ hypotonia/เลี้ยงไม่โตที่ทำให้สงสัย UPD เป็นบริบททางคลินิกที่ตั้งขึ้น slide ไม่ได้สอนอาการของโรค UPD; คำตอบยึด P27 เท่านั้น",
+    "basis_note": "ยึดตามสไลด์ [P27]: NGS ตรวจ UPD ไม่ได้ ให้ใช้ MS-PCR หรือ SNP microarray · ตำรามาตรฐาน: ในทางปฏิบัติ trio WES/WGS ตรวจพบ UPD บางแบบได้ (โดยเฉพาะ isodisomy) แต่ไม่ใช่วิธีมาตรฐาน วิธีที่เจาะจงยังเป็น MS-PCR หรือ SNP array · ตอบตามสไลด์ได้"
    },
    "dup_check": {
     "result": "kept"

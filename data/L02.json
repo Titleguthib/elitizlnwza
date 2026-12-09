@@ -309,7 +309,7 @@
    ],
    "correct_answer": "a",
    "explanation": {
-    "correct_rationale": "Splice site ของ intron คือ 5'GU ที่ต้น intron และ 3'AG ที่ปลาย (มี A เป็น branch point) โดย snRNPs 4 โมเลกุลมาจับเป็น spliceosome และ RNA ทำหน้าที่เป็น ribozyme ตัด intron; เมื่อ GU เปลี่ยน การจดจำ splice site และการตัด intron จึงผิดปกติ",
+    "correct_rationale": "Splice site ของ intron คือ 5'GU ที่ต้น intron และ 3'AG ที่ปลาย (มี A เป็น branch point) โดย snRNPs มาจับเป็น spliceosome และ RNA ทำหน้าที่เป็น ribozyme ตัด intron; เมื่อ GU เปลี่ยน การจดจำ splice site และการตัด intron จึงผิดปกติ",
     "distractor_rationales": {
      "b": "Capping เกิดที่ปลาย 5' ของ RNA ไม่เกี่ยวกับลำดับภายใน intron",
      "c": "Polyadenylation เกิดที่ปลาย 3' หลัง polyadenylation signal ไม่ใช่ที่ต้น intron",
@@ -318,7 +318,8 @@
     },
     "citation": "[H9, S20]",
     "relies_on_outside_knowledge": false,
-    "outside_knowledge_note": null
+    "outside_knowledge_note": null,
+    "basis_note": "ยึดตามเอกสารประกอบ [H9] ซึ่งระบุว่า snRNPs 4 โมเลกุลมาจับเป็น spliceosome · ตำรามาตรฐาน: spliceosome หลักมี snRNP 5 ชนิด (U1, U2, U4, U5, U6) ถ้าข้อสอบถามจำนวน ให้ยึดตามเอกสารอาจารย์ · เฉลยไม่ขึ้นกับตัวเลขนี้"
    },
    "dup_check": {
     "result": "kept"

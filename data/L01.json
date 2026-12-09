@@ -267,7 +267,8 @@
     },
     "citation": "[S36], [S34], [H5–H7]",
     "relies_on_outside_knowledge": false,
-    "outside_knowledge_note": null
+    "outside_knowledge_note": null,
+    "basis_note": "ยึดตามสไลด์ [S36]: Bloom's syndrome เกิดจาก defective helicase · ตำรามาตรฐาน: BLM เป็น RecQ helicase ที่ดูแลความเสถียรของจีโนม (เช่น ช่วยแก้ไขโครงสร้าง DNA ระหว่าง recombination) ไม่ใช่ helicase หลักที่คลายเกลียวที่ replication fork · ตอบตามสไลด์ได้"
    },
    "dup_check": {
     "result": "flagged-revised"
@@ -318,7 +319,8 @@
     },
     "citation": "[S36]",
     "relies_on_outside_knowledge": false,
-    "outside_knowledge_note": null
+    "outside_knowledge_note": null,
+    "basis_note": "ยึดตามสไลด์ [S36] ที่เรียก AZT ว่า nucleotide analogue · ตำรามาตรฐาน: AZT (zidovudine) เป็น nucleoside analogue ของ thymidine (NRTI) ที่ถูก phosphorylate ในเซลล์ แล้วยับยั้ง reverse transcriptase · กลไกและเฉลยเหมือนกัน"
    },
    "dup_check": {
     "result": "kept"
@@ -390,19 +392,19 @@
    "options": [
     {
      "id": "a",
-     "text": "AP endonuclease → N-glycosylase → DNA polymerase I → DNA ligase"
+     "text": "AP endonuclease → N-glycosylase → DNA polymerase → DNA ligase"
     },
     {
      "id": "b",
-     "text": "N-glycosylase → DNA ligase → AP endonuclease → DNA polymerase I"
+     "text": "N-glycosylase → DNA ligase → AP endonuclease → DNA polymerase"
     },
     {
      "id": "c",
-     "text": "Uvr-A/B/C nuclease → DNA helicase → DNA polymerase I → DNA ligase"
+     "text": "Uvr-A/B/C nuclease → DNA helicase → DNA polymerase → DNA ligase"
     },
     {
      "id": "d",
-     "text": "N-glycosylase → AP endonuclease → DNA polymerase I → DNA ligase"
+     "text": "N-glycosylase → AP endonuclease → DNA polymerase → DNA ligase"
     },
     {
      "id": "e",
@@ -411,7 +413,7 @@
    ],
    "correct_answer": "d",
    "explanation": {
-    "correct_rationale": "Base excision repair ของ deaminated base: (1) N-glycosylase จดจำเบสผิดปกติ (U) และตัดพันธะระหว่างเบสกับน้ำตาล → AP site; (2) AP endonuclease จดจำตำแหน่งที่ไม่มีเบสและตัด backbone ด้าน 5' → nick; (3) DNA polymerase (I) ใช้ 5'→3' exonuclease ตัดส่วนเสียและเติมเบสถูกต้อง; (4) DNA ligase ปิดรอยต่อ",
+    "correct_rationale": "Base excision repair ของ deaminated base: (1) N-glycosylase จดจำเบสผิดปกติ (U) และตัดพันธะระหว่างเบสกับน้ำตาล → AP site; (2) AP endonuclease จดจำตำแหน่งที่ไม่มีเบสและตัด backbone ด้าน 5' → nick; (3) DNA polymerase ใช้ 5'→3' exonuclease ตัดส่วนเสียและเติมเบสถูกต้อง; (4) DNA ligase ปิดรอยต่อ",
     "distractor_rationales": {
      "a": "AP endonuclease ต้องรอให้ N-glycosylase เอาเบสออกก่อนจึงจะมี AP site ให้จดจำ",
      "b": "DNA ligase เป็นขั้นตอนสุดท้ายหลัง DNA polymerase เติมช่องว่างแล้ว",
@@ -420,7 +422,8 @@
     },
     "citation": "[S42], [S40], [H9]",
     "relies_on_outside_knowledge": false,
-    "outside_knowledge_note": null
+    "outside_knowledge_note": null,
+    "basis_note": "ลำดับขั้นยึดตามสไลด์ [S42] และเอกสารประกอบ [H9] ซึ่งใช้ตัวอย่างจากแบคทีเรีย (DNA polymerase I) · ตำรามาตรฐาน: ในเซลล์มนุษย์ ขั้นเติมเบสของ BER ใช้ DNA polymerase β จึงเปลี่ยนตัวเลือกเป็น \"DNA polymerase\" เฉยๆ · ลำดับขั้นและเฉลยเหมือนเดิม"
    },
    "dup_check": {
     "result": "flagged-revised"
@@ -641,7 +644,7 @@
     "Structure of Human Genome",
     "Gene structure, genetic code & mutation"
    ],
-   "stem": "ครอบครัวหนึ่งที่สงสัยโรคทางพันธุกรรม พี่น้อง 3 คน (A, B, C) ได้รับการตรวจลำดับเบสของยีน X ซึ่งเป็น eukaryotic protein-coding gene ลำดับปกติของ coding strand ช่วงต้นของ exon 1 คือ 5'-ATG AAG CAA TGG GTC-3' (codon 1–5 แปลเป็น Met-Lys-Gln-Trp-Val) ผลการตรวจพบ variant ต่างกันในแต่ละคน ดังนี้ — A: เบสเปลี่ยนภายในลำดับ TATAAA ที่ตำแหน่งประมาณ −25 จาก transcription start site (+1); B: codon 3 เปลี่ยนจาก CAA เป็น TAA; C: codon 2 เปลี่ยนจาก AAG เป็น AGG",
+   "stem": "ครอบครัวหนึ่งที่สงสัยโรคทางพันธุกรรม พี่น้อง 3 คน (A, B, C) ได้รับการตรวจลำดับเบสของยีน X ซึ่งเป็น eukaryotic protein-coding gene ลำดับปกติของ coding strand เริ่มจาก start codon ใน exon 1 คือ 5'-ATG AAG CAA TGG GTC-3' (codon 1–5 แปลเป็น Met-Lys-Gln-Trp-Val) ผลการตรวจพบ variant ต่างกันในแต่ละคน ดังนี้ — A: เบสเปลี่ยนภายในลำดับ TATAAA ที่ตำแหน่งประมาณ −25 จาก transcription start site (+1); B: codon 3 เปลี่ยนจาก CAA เป็น TAA; C: codon 2 เปลี่ยนจาก AAG เป็น AGG",
    "parts": [
     {
      "part_id": "1",
@@ -679,7 +682,8 @@
       },
       "citation": "[S19], [H5]",
       "relies_on_outside_knowledge": false,
-      "outside_knowledge_note": null
+      "outside_knowledge_note": null,
+      "basis_note": "แก้โจทย์ให้ตรงกับสไลด์ [S19]: exon 1 เริ่มด้วย 5'UTR ก่อน แล้วจึงถึง start codon ATG โจทย์เดิมเขียนว่า ATG อยู่ \"ช่วงต้นของ exon 1\" ซึ่งขัดกับสไลด์ · เฉลยไม่เปลี่ยน"
      }
     },
     {

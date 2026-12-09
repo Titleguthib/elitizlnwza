@@ -271,7 +271,8 @@
     },
     "citation": "[P20] [P21]",
     "relies_on_outside_knowledge": false,
-    "outside_knowledge_note": null
+    "outside_knowledge_note": null,
+    "basis_note": "ยึดตามสไลด์ [P21] ที่เขียนว่า ATL1 อยู่บนโครโมโซม X และเป็น internal control · ตำรามาตรฐาน: ยีน ATL1 อยู่บนโครโมโซม 14 (14q22) ไม่ว่าจะอยู่โครโมโซมไหน การแปลผลก็เหมือนเดิม คือแถบ control ขึ้นแปลว่า PCR ทำงาน และไม่มีแถบ 254 bp แปลว่าไม่พบ SRY · เฉลยไม่เปลี่ยน"
    },
    "dup_check": {
     "result": "kept"

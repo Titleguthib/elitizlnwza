@@ -212,14 +212,15 @@
    "explanation": {
     "correct_rationale": "ตัวเลขใน [ ] คือจำนวนเซลล์ที่นับ: 6/(6+24) = 6/30 = 20% · ค่านี้มาจากการสุ่มเซลล์เลือดจำนวนน้อย จึงอาจไม่ใช่สัดส่วนจริง และอวัยวะต่างๆ มีสัดส่วนเซลล์ผิดปกติต่างกันได้ ('ตรวจเลือดปกติ ไม่ได้แปลว่าทุกอวัยวะปกติ')",
     "distractor_rationales": {
-     "a": "6/24 = 25% ใช้ตัวหารผิด (ต้องหารด้วยเซลล์ทั้งหมด 30) และ mosaicism เกิดจาก post-zygotic error ไม่ใช่ NDJ ใน meiosis",
+     "a": "6/24 = 25% ใช้ตัวหารผิด (ต้องหารด้วยเซลล์ทั้งหมด 30 = 20%) และ NDJ ใน meiosis อย่างเดียวจะให้ trisomy ทุกเซลล์ การเป็น mosaic ต้องมีเหตุการณ์หลังปฏิสนธิร่วมด้วย (mitotic error หรือ trisomy rescue) จึงสรุปว่าเกิดจาก NDJ ใน meiosis ของแม่ไม่ได้",
      "c": "24/30 = 80% คือสัดส่วนเซลล์ปกติ ไม่ใช่เซลล์ trisomy",
      "d": "ระดับ mosaic ในแต่ละอวัยวะต่างกันได้ ขึ้นกับว่า error เกิดเร็วหรือช้าในการแบ่งตัว",
      "e": "เซลล์ 2 สายจาก 2 zygote คือ chimerism; mosaicism มาจาก zygote เดียวกัน"
     },
     "citation": "[P11] [P20] [P21]",
     "relies_on_outside_knowledge": false,
-    "outside_knowledge_note": null
+    "outside_knowledge_note": null,
+    "basis_note": "แก้คำอธิบายตัวเลือก a ตามสไลด์ [P20] (mosaicism เกิดจาก post-zygotic error) และ [P27] (trisomy rescue → UPD ± mosaicism) คำอธิบายเดิมบอกว่า mosaicism \"ไม่ได้มาจาก NDJ ใน meiosis\" ซึ่งไม่ครบ เพราะ trisomy จาก meiosis ที่ถูก rescue บางส่วนก็ให้ mosaic ได้ · เฉลยไม่เปลี่ยน"
    },
    "dup_check": {
     "result": "kept"

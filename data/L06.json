@@ -131,7 +131,7 @@
     "Complex & Non-Mendelian Inheritance",
     "Genomic imprinting & UPD"
    ],
-   "stem": "เด็กชาย 2 ปี มีลักษณะเข้าได้กับ Prader-Willi syndrome ผล methylation test ที่ 15q11-q13 ผิดปกติ ไม่พบ deletion และ SNP array พบว่าโครโมโซม 15 ทั้งสองแท่งมาจากแม่และเหมือนกันทุกประการตลอดทั้งแท่ง (maternal isodisomy) ข้อใดเป็นกลไกการเกิดที่สอดคล้องที่สุด",
+   "stem": "เด็กชาย 2 ปี มีลักษณะเข้าได้กับ Prader-Willi syndrome ผล methylation test ที่ 15q11-q13 ผิดปกติ ไม่พบ deletion และ SNP array พบว่าโครโมโซม 15 ทั้งสองแท่งมาจากแม่และเป็นแบบ maternal isodisomy (สองแท่งเหมือนกัน) ข้อใดเป็นกลไกการเกิดที่สอดคล้องที่สุด",
    "options": [
     {
      "id": "a",
@@ -165,7 +165,8 @@
     },
     "citation": "[P20] [P23] [P24] [P25]",
     "relies_on_outside_knowledge": false,
-    "outside_knowledge_note": null
+    "outside_knowledge_note": null,
+    "basis_note": "ยึดตามสไลด์ [P23]: isodisomy เกิดจาก meiosis II (หรือ whole chromosome duplication) และ [P24] trisomy rescue · ตำรามาตรฐาน: เพราะมี crossover ใน meiosis I UPD จาก meiosis II จึงมักเป็น isodisomy แค่บางช่วง ส่วน isodisomy ตลอดทั้งแท่งมักมาจาก monosomy rescue ไม่ใช่ trisomy rescue จึงตัดคำว่า \"ตลอดทั้งแท่ง\" ออกจากโจทย์ · เฉลยไม่เปลี่ยน"
    },
    "dup_check": {
     "result": "flagged-revised"
@@ -1001,12 +1002,13 @@
     "distractor_rationales": {
      "b": "พ่อป่วย → ลูกสาวป่วยทุกคน ลูกชายปกติ คือรูปแบบของ X-linked dominant ไม่ใช่ mitochondrial",
      "c": "แม่ป่วยมีลูกป่วยครึ่งหนึ่งเข้ากับ XLD หรือ AD; ใน mitochondrial แม่ส่ง mtDNA ให้ลูกทุกคน",
-     "d": "ผู้หญิงป่วยมากกว่าเป็นลักษณะของ XLD ส่วนโรคไมโทคอนเดรียทั้งสองเพศเป็นได้เท่ากัน",
+     "d": "ผู้หญิงป่วยมากกว่าผู้ชายราวสองเท่าเป็นลักษณะที่ชี้ไปทาง XLD ไม่ใช่ลักษณะของการถ่ายทอดทางไมโทคอนเดรีย ซึ่งตามสไลด์ทั้งสองเพศเป็นโรคได้ [P30]",
      "e": "anticipation เป็นเบาะแสของโรคขยายซ้ำของเบส ไม่ได้ช่วยแยก mitochondrial กับ XLD"
     },
     "citation": "[P27] [P30] [P31] [P58]",
     "relies_on_outside_knowledge": true,
-    "outside_knowledge_note": "รูปแบบของ X-linked dominant (พ่อป่วย → ลูกสาวป่วยทุกคน ลูกชายปกติ; แม่ป่วย → ลูกป่วยครึ่งหนึ่ง) มาจากบทการถ่ายทอดแบบเมนเดล ไม่ได้อยู่ใน lecture 06"
+    "outside_knowledge_note": "รูปแบบของ X-linked dominant (พ่อป่วย → ลูกสาวป่วยทุกคน ลูกชายปกติ; แม่ป่วย → ลูกป่วยครึ่งหนึ่ง) มาจากบทการถ่ายทอดแบบเมนเดล ไม่ได้อยู่ใน lecture 06",
+    "basis_note": "ยึดตามสไลด์ [P30]: โรคจากไมโทคอนเดรียเป็นได้ทั้งสองเพศ · ตำรามาตรฐาน: ใน LHON จริงผู้ชายป่วยมากกว่าผู้หญิงหลายเท่า (ราว 4:1) จึงแก้คำอธิบายตัวเลือก d ไม่ให้บอกว่า \"เท่ากัน\" · เฉลยไม่เปลี่ยน"
    },
    "dup_check": {
     "result": "kept"

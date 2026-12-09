@@ -287,7 +287,7 @@
    "options": [
     {
      "id": "a",
-     "text": "Dominant negative effect: normal collagen ลดลง 75% และมี procollagen ผิดปกติ 25%"
+     "text": "Dominant negative effect: normal collagen ลดลง 75% และคุณภาพผิดปกติรุนแรง"
     },
     {
      "id": "b",
@@ -308,7 +308,7 @@
    ],
    "correct_answer": "a",
    "explanation": {
-    "correct_rationale": "Missense ของ COL1A1 → OI type II (severe) ผ่าน dominant negative effect: mutant proα1 เข้าไปรวมกับ chain ปกติ ทำให้ normal type I collagen ลดลง 75% และมี abnormal procollagen 25%; quality ผิดปกติรุนแรง",
+    "correct_rationale": "Missense ของ COL1A1 → OI type II (severe) ผ่าน dominant negative effect: mutant proα1 เข้าไปรวมกับ chain ปกติ ทำให้ normal type I collagen ลดลง 75% และคุณภาพ collagen ผิดปกติรุนแรง",
     "distractor_rationales": {
      "b": "เป็นคำอธิบายของ OI type I (mild) จาก nonsense → loss of function: collagen ลดลง 50% คุณภาพปกติ ไม่ใช่ type II จาก missense",
      "c": "ตัวเลข 50% และคุณภาพปกติเป็นของ type I; dominant negative ทำให้ลดลง 75% และคุณภาพผิดปกติ",
@@ -317,7 +317,8 @@
     },
     "citation": "[P26] [P25]",
     "relies_on_outside_knowledge": false,
-    "outside_knowledge_note": null
+    "outside_knowledge_note": null,
+    "basis_note": "ยึดตามสไลด์ [P26]: OI type II = normal type I collagen ลดลง 75% (สไลด์เขียนต่อว่า \"25% abnormal procollagen\") · ตำรามาตรฐาน: ใน dominant negative ของ COL1A1 ราว 3/4 ของโมเลกุล collagen ผิดปกติ เหลือปกติราว 1/4 ตัวเลข \"ผิดปกติ 25%\" จึงขัดกับ \"ปกติลดลง 75%\" เลยตัดตัวเลขนี้ออกจากตัวเลือก · จำตัวเลข \"ลดลง 75%\" ตามสไลด์ · เฉลยไม่เปลี่ยน"
    },
    "dup_check": {
     "result": "flagged-revised"
@@ -368,7 +369,8 @@
     },
     "citation": "[P33] [P22]",
     "relies_on_outside_knowledge": false,
-    "outside_knowledge_note": null
+    "outside_knowledge_note": null,
+    "basis_note": "ยึดตามสไลด์ [P22] ที่ใช้คำว่า compound heterozygous (cis) กับ 2 variants บน copy เดียวกัน และ [P33] สัญลักษณ์ c.[ ; ] · ตำรามาตรฐาน: ส่วนใหญ่ใช้ \"compound heterozygous\" กับ variant แบบ trans (คนละ copy) เท่านั้น แบบนี้มักเรียกว่า \"two variants in cis\" · ตอบตามสไลด์ได้"
    },
    "dup_check": {
     "result": "kept"
