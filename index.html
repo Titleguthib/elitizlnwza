@@ -379,6 +379,10 @@ a.brand{color:inherit;text-decoration:none}
 .ttbar{display:block;height:6px;border-radius:9px;background:var(--sub);margin:6px 0 3px;overflow:hidden}.ttbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#F4AFC6,#EDD47A)}
 .idea textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;resize:vertical}
 .idea .dopts{display:flex;flex-wrap:wrap;gap:6px}.ideaok{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ttsec{width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px 2px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--mut);text-align:left}
+.ttsec:hover,.ttsec:focus-visible{color:var(--ink)}.rwtl{font-size:12px;font-weight:600}
+.ttsec .chev,.ttall .chev{transition:transform .2s;flex:none}.ttsec[aria-expanded="false"] .chev,.ttall[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.ttall{display:inline-flex;align-items:center;gap:4px;margin-left:8px}
 .rvart{position:relative;display:inline-block}.rvbadge{position:absolute;right:-26px;bottom:-4px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
 .rvpick{display:flex;flex-direction:column;gap:6px}.rvpick .dopts{display:flex;flex-wrap:wrap;gap:6px}
 .rvig{margin:0;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;background:linear-gradient(120deg,color-mix(in srgb,#E1306C 14%,transparent),color-mix(in srgb,#F7B32B 14%,transparent));border:1px solid color-mix(in srgb,#E1306C 35%,transparent)}.rvig svg{flex:none;margin-top:2px;color:#D6336C}.rvig b{color:var(--ink)}
@@ -1460,10 +1464,14 @@ function vTitles(full) {
       ${best ? `<small>ได้จาก: ${ttReq(best, s)}${ttWhen(best) ? ` · ${ttWhen(best)}` : ""}</small>` : ""}<small>${nx ? `ขั้นต่อไป <b>${nx.m}</b>: ${ttReq(nx, s)} · ตอนนี้ ${s.done}/${s.total}${s.acc != null ? ` ถูก ${s.acc}%` : ""}` : "ถึงขั้นสูงสุดแล้ว"}</small>
       <div class="ldr" role="group" aria-label="ขั้นฉายา ${lec}">${ts.map(t => got[t.id] ? `<button class="ldp${worn && worn.id === t.id ? " on" : ""}" data-title="${t.id}" aria-pressed="${!!(worn && worn.id === t.id)}" title="${t.m} (${t.k}) · ได้จาก: ${ttReq(t, s)}" aria-label="สวม ${t.m} ได้จาก ${ttReq(t, s)}">${emb(t, 30)}</button>` : `<span class="ldp" title="ขั้น ${t.tier} ${t.m}: ${ttReq(t, s)}">${emb(t, 30, "lk")}</span>`).join("")}</div>
       ${best ? `<button class="btn sm ${on ? "pri" : ""}" data-title="${best.id}" aria-pressed="${!!on}">${on ? "สวมอยู่ · ถอด" : "สวมขั้นสูงสุด"}</button>` : ""}</div>`; };
-  const grp = (g, h) => `<div class="rwh">${h}</div><div class="rwgrid ttgrid">${TT.filter(t => t.g === g).map(tile).join("")}</div>`;
-  return `<section class="card hanko ttcard" id="titles"><div class="row"><h2 style="font-size:19px">ฉายา</h2><span class="sp"></span><span class="small">ได้แล้ว <b>${nGot}</b>/${TT.length}${worn ? ` · สวม <b>${worn.k}</b> (${worn.r})` : ""}</span></div>
+  const fd = (lsGetJ("prefs") || {}).ttfold || {}, CHEV = '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const sect = (key, h, body) => `<button class="rwh ttsec" data-ttfold="${key}" aria-expanded="${!fd[key]}">${h}<span class="sp"></span><span class="rwtl">${fd[key] ? "ขยาย" : "ย่อ"}</span>${CHEV}</button>${fd[key] ? "" : body}`;
+  const grp = (g, h) => sect(g, h, `<div class="rwgrid ttgrid">${TT.filter(t => t.g === g).map(tile).join("")}</div>`);
+  const head = `<div class="row"><h2 style="font-size:19px">ฉายา</h2><span class="sp"></span><span class="small">ได้แล้ว <b>${nGot}</b>/${TT.length}${worn ? ` · สวม <b>${worn.k}</b> (${worn.r})` : ""}</span><button class="btn sm ghost ttall" data-ttfold="all" aria-expanded="${!fd.all}">${fd.all ? "ขยาย" : "ย่อ"}${CHEV}</button></div>`;
+  if (fd.all) return `<section class="card hanko ttcard folded" id="titles">${head}<p class="mut small" style="margin:6px 0 0">ย่อไว้อยู่ แตะ “ขยาย” เพื่อดูฉายาทั้งหมดและเควสที่ยังไม่ปลด</p></section>`;
+  return `<section class="card hanko ttcard" id="titles">${head}
     <p class="mut small" style="margin:4px 0 0">แต่ละบทมี 5 ขั้น ไล่จากผู้ฝึกหัดจนถึงขั้นสุดยอด แตะตราที่ได้แล้วเพื่อสวม ฉายาที่สวมจะขึ้นในม้วนแขวนหน้าแรกและข้างชื่อเว็บ ฉายาที่ได้แล้วอยู่ถาวร แม้จะรีเซ็ตความคืบหน้า</p>
-    <div class="rwh">เส้นทางรายบท · ผู้ฝึกหัด → ผู้ฝึกตน → ผู้ชำนาญ → ผู้เชี่ยวชาญ → ขั้นสุดยอด</div><div class="rwgrid ttgrid">${Object.keys(TTOP).filter(l => B.lectures.some(x => short(x.lecture_id) === l)).map(lad).join("")}</div>${grp("cute", `ฉายาน่ารัก · เควสพิเศษ <span class="mut">${nCute}/${TT.filter(t => t.g === "cute").length}</span>`)}${grp("top", "ผู้พิชิตคลัง")}${grp("sec", conq ? "ฉายาลับ · เควสยากสำหรับผู้พิชิตคลังเท่านั้น" : "ฉายาลับ · ??? ")}</section>`;
+    ${sect("lad", "เส้นทางรายบท · ผู้ฝึกหัด → ผู้ฝึกตน → ผู้ชำนาญ → ผู้เชี่ยวชาญ → ขั้นสุดยอด", `<div class="rwgrid ttgrid">${Object.keys(TTOP).filter(l => B.lectures.some(x => short(x.lecture_id) === l)).map(lad).join("")}</div>`)}${grp("cute", `ฉายาน่ารัก · เควสพิเศษ <span class="mut">${nCute}/${TT.filter(t => t.g === "cute").length}</span>`)}${grp("top", "ผู้พิชิตคลัง")}${grp("sec", conq ? "ฉายาลับ · เควสยากสำหรับผู้พิชิตคลังเท่านั้น" : "ฉายาลับ · ??? ")}</section>`;
 }
 /* anonymous ideas box (friends' copy only): posts the typed text to the owner's Google Form; nothing else is attached */
 const IDEA_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSePhfzraW_-XU_-YT4aJe4g-yg13QmTJCcUjyCzgAdvEnyUtA/";
@@ -2737,6 +2745,7 @@ document.addEventListener("click", e => {
     return render(); }
   if (t.dataset.omi === "draw") { const el = t; el.classList.add("omi-shake"); el.disabled = true; sfx("tap"); setTimeout(() => { omiDraw(); sfx("combo"); render(); const o = document.querySelector(".omi"); if (o) o.classList.add("omi-reveal"); }, 950); return; }
   if (t.dataset.ideak) { ui.ideaTx = ($("#ideatx") || {}).value || ui.ideaTx; ui.ideaK = +t.dataset.ideak; return render(); }
+  if (t.dataset.ttfold) { const p = lsGetJ("prefs") || {}, f = { ...(p.ttfold || {}) }, k = t.dataset.ttfold; f[k] = !f[k]; lsPut("prefs", { ...p, ttfold: f }); sfx("tap"); render(); const b = document.querySelector(`[data-ttfold="${k}"]`); if (b) b.focus({ preventScroll: true }); return; }
   if (t.dataset.rch) { lsPut("prefs", { ...(lsGetJ("prefs") || {}), rch: t.dataset.rch }); sfx("tap"); return render(); }
   if (t.dataset.rvk) { ui.rvk = t.dataset.rvk; sfx("tap"); return render(); }
   if (t.dataset.rvdel) { const r = rvAll(); delete r[t.dataset.rvdel]; lsPut("rivals", r); ui.rvMsg = ""; return render(); }
