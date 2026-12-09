@@ -373,6 +373,7 @@ a.brand{color:inherit;text-decoration:none}
 .btn.lg{min-height:52px;padding:12px 28px;font-size:17px;border-radius:14px}
 .hero{padding-block:28px 22px}
 .today{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:end}
+.pwanote{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:12.5px;line-height:1.6;color:var(--mut)}.pwanote>div{display:flex;gap:8px}.pwanote b{color:var(--ink)}.pwaios{margin-top:12px;font-size:13px}.pwaios summary{cursor:pointer;font-weight:600;padding:4px 0}.pwaios ol{margin-top:6px!important}
 .pvnote{margin:10px 0 0;font-size:12.5px;color:var(--band-mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pvnote a{color:inherit;text-decoration:underline}
 .pvcard svg{vertical-align:-1px}
 .rvgo{cursor:pointer;font:inherit;font-size:13px;font-weight:600}.rvgo:hover{background:rgba(255,255,255,.12)}
@@ -2920,12 +2921,22 @@ if (PWA_OK) {
   addEventListener("appinstalled", () => { BIP = null; setSync("ติดตั้งแล้ว เปิดจากไอคอนเนโกะเซนเซได้เลย"); render(); });
 }
 function pwaCard() {
-  const lead = `<p class="mut small" style="margin:0 0 10px">มีไอคอนเนโกะเซนเซบนหน้าจอ เปิดเต็มจอเหมือนแอป และทำข้อสอบได้แม้ไม่มีเน็ต ความคืบหน้ายังเก็บในเครื่องเหมือนเดิม ลบแอปเมื่อไหร่ก็ได้ ไม่ต้องสมัครอะไร</p>`;
-  if (pwaInstalled()) return `<div class="srow"><div class="lt"><b>ติดตั้งแล้ว ✓</b><small>ตอนนี้เปิดจากแอปอยู่ ใช้ได้แม้ไม่มีเน็ต</small></div></div>`;
+  const sv = (d) => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px">${d}</svg>`;
+  const SHARE = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg>`;
+  const lead = `<p class="mut small" style="margin:0 0 10px">มีไอคอนเนโกะเซนเซบนหน้าจอ เปิดเต็มจอเหมือนแอป และทำข้อสอบได้แม้ไม่มีเน็ต ไม่ต้องสมัครอะไร</p>`;
+  const ios = `<ol class="mut small" style="margin:0;padding-left:20px;line-height:1.8"><li>เปิดเว็บนี้ด้วย <b>Safari</b> (ถ้าเปิดจากในไลน์หรือไอจี ให้กด ⋯ หรือ <b>เปิดในเบราว์เซอร์</b> แล้วเลือก Safari ก่อน)</li><li>แตะปุ่ม <b>แชร์</b> ${SHARE} แถบล่างของจอ (บน iPad อยู่มุมขวาบน)</li><li>เลื่อนลงแล้วเลือก <b>“เพิ่มไปยังหน้าจอโฮม”</b> (Add to Home Screen) ถ้าไม่เห็น ให้กด <b>แก้ไขการทำงาน</b> ท้ายรายการแล้วเพิ่มเข้ามา</li><li>เปิดสวิตช์ <b>เปิดเป็นเว็บแอป</b> ถ้ามีให้เลือก แล้วกด <b>เพิ่ม</b> มุมขวาบน</li><li>เปิดเนโกะเซนเซจากไอคอนบนหน้าจอโฮม</li></ol>
+    <p class="mut small" style="margin:6px 0 0">ถ้าเคยทำข้อสอบใน Safari มาก่อน แอปบน iPhone จะเริ่มจากศูนย์ ให้คัดลอกรหัสสำรองจาก Safari ด้านล่างนี้ แล้วไปวางในแอป ความคืบหน้าจะตามมาครบ</p>`;
+  const andr = `<ol class="mut small" style="margin:0;padding-left:20px;line-height:1.8"><li>เปิดเว็บนี้ด้วย <b>Chrome</b> (ถ้าเปิดจากในไลน์หรือไอจี ให้กด ⋮ แล้วเลือกเปิดในเบราว์เซอร์ก่อน)</li><li>แตะเมนู <b>⋮</b> มุมขวาบน</li><li>เลือก <b>“ติดตั้งแอป”</b> หรือ <b>“เพิ่มไปที่หน้าจอหลัก”</b></li></ol><p class="mut small" style="margin:6px 0 0">บนคอม กดไอคอนติดตั้ง <b>⊕</b> ท้ายช่องที่อยู่เว็บใน Chrome หรือ Edge</p>`;
+  const sub = t => `<p style="margin:14px 0 6px;font-weight:600;font-size:13.5px">${t}</p>`;
+  const notes = `<div class="pwanote">
+      <div>${sv('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}<span><b>ปลอดภัย</b> เป็นเว็บเดิมที่มีไอคอนบนหน้าจอ ไม่ใช่ไฟล์ติดตั้ง ไม่ขอสิทธิ์เข้าถึงกล้อง รูป รายชื่อ ไฟล์ หรือตำแหน่ง อ่านข้อมูลแอปอื่นไม่ได้ ไม่มีโฆษณาหรือตัวติดตาม ความคืบหน้าเก็บในเครื่องคุณเท่านั้น ติดตั้งจาก <b>titleguthib.github.io/elitizlnwza</b> เท่านั้น อย่าติดตั้งจากลิงก์อื่นที่หน้าตาคล้ายกัน</span></div>
+      <div>${sv('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>')}<span><b>อัพเดตให้อัตโนมัติ</b> ไม่ต้องโหลดใหม่ เปิดแอปตอนมีเน็ตจะได้ข้อสอบและฟีเจอร์ล่าสุดทันที ถ้าแอปค้างอยู่เบื้องหลัง ให้ปิดแล้วเปิดใหม่ ความคืบหน้าไม่หายเวลาอัพเดต</span></div>
+      <div>${sv('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')}<span><b>ลบเมื่อไหร่ก็ได้</b> กดค้างที่ไอคอนแล้วลบ แต่ความคืบหน้าในแอปจะหายไปด้วย คัดลอกรหัสสำรองเก็บไว้ก่อน</span></div></div>`;
+  if (pwaInstalled()) return `<div class="srow"><div class="lt"><b>ติดตั้งแล้ว ✓</b><small>ตอนนี้เปิดจากแอปอยู่ ใช้ได้แม้ไม่มีเน็ต</small></div></div>` + notes;
   if (!PWA_OK) return lead + `<p class="mut small" style="margin:0">ติดตั้งได้จากเว็บ titleguthib.github.io/elitizlnwza</p>`;
-  if (BIP) return lead + `<div class="row"><button class="btn pri sm" data-a="pwainst">ติดตั้งแอปเนโกะเซนเซ</button></div>`;
-  if (isIOS()) return lead + `<ol class="mut small" style="margin:0;padding-left:20px;line-height:1.8"><li>เปิดเว็บนี้ด้วย <b>Safari</b> (ถ้าเปิดจากในไลน์หรือไอจี ให้กด ⋯ แล้วเลือกเปิดใน Safari ก่อน)</li><li>แตะปุ่ม <b>แชร์</b> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg> ด้านล่างจอ</li><li>เลื่อนลงแล้วเลือก <b>“เพิ่มไปยังหน้าจอโฮม”</b> แล้วกด <b>เพิ่ม</b></li></ol>`;
-  return lead + `<ol class="mut small" style="margin:0;padding-left:20px;line-height:1.8"><li>เปิดเว็บนี้ด้วย <b>Chrome</b> (ถ้าเปิดจากในไลน์หรือไอจี ให้กด ⋮ แล้วเลือกเปิดในเบราว์เซอร์ก่อน)</li><li>แตะเมนู <b>⋮</b> มุมขวาบน</li><li>เลือก <b>“ติดตั้งแอป”</b> หรือ <b>“เพิ่มไปที่หน้าจอหลัก”</b></li></ol><p class="mut small" style="margin:8px 0 0">บนคอม กดไอคอนติดตั้ง <b>⊕</b> ท้ายช่องที่อยู่เว็บใน Chrome หรือ Edge</p>`;
+  if (isIOS()) return lead + sub("วิธีติดตั้งบน iPhone / iPad") + ios + notes;
+  const main = BIP ? `<div class="row"><button class="btn pri sm" data-a="pwainst">ติดตั้งแอปเนโกะเซนเซ</button></div>` : sub("วิธีติดตั้งบน Android / คอม") + andr;
+  return lead + main + `<details class="pwaios"><summary>ใช้ iPhone / iPad? ดูวิธีติดตั้ง</summary>${ios}</details>` + notes;
 }
 
 /* ---------- boot ---------- */
