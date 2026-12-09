@@ -733,6 +733,18 @@ body[data-route=quiz] .koi{display:none}
 @keyframes cflap{from{transform:scaleY(1)}to{transform:scaleY(.72)}}
 :root.rw-gstamp .hanko .days .st.full{border-color:#C9961A;color:#C9961A;background:rgba(217,165,32,.12);box-shadow:inset 0 0 0 2px rgba(217,165,32,.2),0 0 8px rgba(233,185,73,.45)}
 .meijin{margin-left:6px;font:900 12px/1 'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP','Yu Gothic',serif;color:#3A2A08;background:linear-gradient(135deg,#F7D774,#D9A520);padding:4px 6px;border-radius:5px;box-shadow:0 0 8px rgba(245,200,80,.6)}
+/* first-visit tour: a small card that walks through the main features */
+#tour{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;width:min(440px,calc(100vw - 20px));animation:tourin .35s cubic-bezier(.2,.9,.3,1.2)}
+.tour-c{display:flex;gap:12px;align-items:flex-start;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px 12px;box-shadow:0 14px 44px rgba(0,0,0,.28)}
+.tour-n{flex:none;margin-top:4px}.tour-b{flex:1;min-width:0}
+.tour-b h3{margin:6px 0 4px;font-size:16.5px}.tour-b p{margin:0 0 12px;font-size:13.5px;line-height:1.6;color:var(--mut)}
+.tour-dots{display:flex;gap:5px;align-items:center}.tour-dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s}.tour-dots i.on{width:18px;background:#C8402F}
+.tour-dots small{margin-left:auto;font-size:11.5px;color:var(--mut)}
+.tour-hl{outline:2.5px solid #E9A24B!important;outline-offset:3px;border-radius:12px;animation:tourpulse 1.4s ease-in-out infinite}
+@keyframes tourpulse{50%{outline-color:rgba(233,162,75,.2)}}
+@keyframes tourin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){#tour,.tour-hl{animation:none}}
+@media(max-width:720px){#tour{bottom:calc(84px + env(safe-area-inset-bottom))}}
 /* phones: bottom tab bar like a native app */
 @media(max-width:720px){
  .top .in{min-height:54px;padding-block:8px}
@@ -1860,6 +1872,7 @@ function vSettings() {
     <div class="srow"><div class="lt"><b>เสียงประกอบ</b><small>กระดิ่งลมเมื่อตอบถูก เสียงไม้เบาๆ เมื่อผิด</small></div><button class="switch" data-a="sound" role="switch" aria-checked="${!!(lsGetJ("prefs") || {}).sound}"><i></i></button></div>
     <div class="srow"><div class="lt"><b>แต่งตัวละคร</b><small>สีขน หมวก แว่น ปลอกคอ ของเนโกะ ดารุมะ คิตสึเนะ</small></div><button class="btn sm" data-go="dress">แต่งตัว</button></div>
     <div class="srow"><div class="lt"><b>จัดโฟลเดอร์และชื่อบท</b><small>สร้าง ย้าย เปลี่ยนชื่อ</small></div><button class="btn sm" data-a="editgo">แก้ไข</button></div>
+    <div class="srow"><div class="lt"><b>แนะนำการใช้เว็บ</b><small>ดูทางลัดฟีเจอร์หลัก 6 ข้อ ใช้เวลาไม่ถึงนาที</small></div><button class="btn sm" data-a="tour">ดูอีกครั้ง</button></div>
    </section>`;
   if (LOCAL) h += `<div class="sec-h"><h2>ความเป็นส่วนตัว</h2></div><section class="card pvcard">
       <p style="margin:0"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ประวัติการทำข้อสอบไม่ถูกบันทึกให้เจ้าของเว็บ</b></p>
@@ -2853,6 +2866,7 @@ document.addEventListener("click", e => {
   if (t.dataset.omi === "draw") { const el = t; el.classList.add("omi-shake"); el.disabled = true; sfx("tap"); setTimeout(() => { omiDraw(); sfx("combo"); render(); const o = document.querySelector(".omi"); if (o) o.classList.add("omi-reveal"); }, 950); return; }
   if (t.dataset.ideak) { ui.ideaTx = ($("#ideatx") || {}).value || ui.ideaTx; ui.ideaK = +t.dataset.ideak; return render(); }
   if (t.dataset.a === "pwainst" && BIP) { const e = BIP; BIP = null; e.prompt(); e.userChoice.then(c => { if (c.outcome !== "accepted") BIP = e; render(); }).catch(() => render()); return; }
+  if (t.dataset.a === "tour") { tourShow(0); return; }
   if (t.dataset.ttfold) { const p = lsGetJ("prefs") || {}, f = { ...(p.ttfold || {}) }, k = t.dataset.ttfold; f[k] = !f[k]; lsPut("prefs", { ...p, ttfold: f }); sfx("tap"); render(); const b = document.querySelector(`[data-ttfold="${k}"]`); if (b) b.focus({ preventScroll: true }); return; }
   if (t.dataset.rch) { lsPut("prefs", { ...(lsGetJ("prefs") || {}), rch: t.dataset.rch }); sfx("tap"); return render(); }
   if (t.dataset.rvk) { ui.rvk = t.dataset.rvk; sfx("tap"); return render(); }
@@ -3033,6 +3047,45 @@ function pwaCard() {
   return lead + main + `<details class="pwaios"><summary>ใช้ iPhone / iPad? ดูวิธีติดตั้ง</summary>${ios}</details>` + notes;
 }
 
+/* ---------- first-visit tour: six short cards, each pointing at the place it talks about ---------- */
+const TOUR = () => [
+  { r: "home", h: "ยินดีต้อนรับสู่เนโกะเซนเซ", p: "ฝึกข้อสอบ Human Genetics 388-131 ข้อสอบเขียนใหม่จากสไลด์อาจารย์ ขอพาดูทางลัดสั้นๆ 6 ข้อก่อนนะ" },
+  { r: "home", tab: "home", h: "ทำข้อสอบ", p: "แตะบทเรียนเพื่อเริ่ม เลือกโหมดติว (เฉลยทันทีพร้อมคำอธิบาย) หรือโหมดสอบ (เฉลยตอนจบ) หรือลองสอบเสมือนจริง 80 ข้อ" },
+  { r: "review", tab: "review", h: "ทวนข้อผิด", p: "ข้อที่ตอบผิดหรือเดาถูกจะถูกเก็บไว้ให้ ระบบนัดทวนตามรอบเอง ทวนวันละนิดจนจำแม่น" },
+  { r: "stats", tab: "stats", h: "สถิติ", p: "ดูความแม่นยำรายบท คะแนนคาดการณ์ถ้าสอบวันนี้ และบอนไซความรู้ที่โตขึ้นตามข้อที่ทำ" },
+  { r: "home", sel: ".omi", h: "ของสนุกระหว่างติว", p: "เขย่าเซียมซีรับภารกิจประจำวัน สะสมตราประทับ ปลดฉายา แต่งตัวเนโกะ แล้วท้าเพื่อนด้วยการ์ดประลอง" },
+  { r: "settings", tab: "settings", h: "ตั้งค่า", p: LOCAL ? "ความคืบหน้าเก็บในเครื่องนี้ ไม่ต้องล็อกอิน ย้ายเครื่องใช้รหัสสำรอง และติดตั้งเป็นแอปได้ที่หน้านี้" : "ความคืบหน้าซิงก์กับบัญชี Claude อยู่แล้ว ปรับธีม แต่งตัวละคร และจัดบทเรียนได้ที่หน้านี้" }
+];
+function tourShow(i) {
+  const S = TOUR();
+  document.querySelectorAll(".tour-hl").forEach(e => e.classList.remove("tour-hl"));
+  if (i < 0 || i >= S.length) { lsPut("prefs", { ...(lsGetJ("prefs") || {}), tour: 1 }); const o = document.getElementById("tour"); if (o) o.remove(); return; }
+  const s = S[i], last = i === S.length - 1;
+  if (s.r && location.hash.slice(1) !== s.r) location.hash = "#" + s.r;
+  let el = document.getElementById("tour");
+  if (!el) { el = document.createElement("div"); el.id = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-labelledby", "tourh"); document.body.appendChild(el); }
+  el.dataset.i = i;
+  el.innerHTML = `<div class="tour-c"><div class="tour-n">${neko(i === 0 || last ? "happy" : "wow", 52)}</div><div class="tour-b">
+    <div class="tour-dots">${S.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}<small>${i + 1}/${S.length}</small></div>
+    <h3 id="tourh">${s.h}</h3><p>${s.p}</p>
+    <div class="row"><button class="btn sm" data-tour="skip">${last ? "ปิด" : "ข้าม"}</button><span class="sp"></span>${i ? `<button class="btn sm" data-tour="prev">ย้อน</button>` : ""}<button class="btn pri sm" data-tour="next">${last ? "เริ่มเลย!" : "ถัดไป"}</button></div></div></div>`;
+  setTimeout(() => {
+    if (s.tab) { const t = document.querySelector(`.tab[data-r="${s.tab}"]`); if (t) t.classList.add("tour-hl"); }
+    if (s.sel) { const x = document.querySelector(s.sel); if (x) { x.classList.add("tour-hl"); x.scrollIntoView({ block: "center", behavior: FX.reduce ? "auto" : "smooth" }); } }
+    else if (s.r !== "home" || i === 0) scrollTo(0, 0);
+  }, 260);
+  const nb = el.querySelector('[data-tour="next"]'); if (nb) nb.focus({ preventScroll: true });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tour]"); if (!b) return;
+  e.stopPropagation(); const el = document.getElementById("tour"), i = el ? +el.dataset.i : 0, a = b.dataset.tour;
+  tourShow(a === "next" ? i + 1 : a === "prev" ? i - 1 : 99);
+}, true);
+document.addEventListener("keydown", e => {
+  const el = document.getElementById("tour"); if (!el) return;
+  if (e.key === "Escape") tourShow(99);
+});
+
 /* ---------- boot ---------- */
 async function loadBank() {
   const idx = await (await fetch("data/index.json")).json();
@@ -3078,6 +3131,7 @@ async function loadBank() {
     setSync("บันทึกในเครื่องนี้");
   }
   route();
+  if (!(lsGetJ("prefs") || {}).tour && !Object.values(U.att).flat().length) setTimeout(() => tourShow(0), 900);
 })();
 }
 </script>
