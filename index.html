@@ -376,6 +376,7 @@ a.brand{color:inherit;text-decoration:none}
 .rvstats{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:100%;margin-top:8px}.rvstats div{flex:0 0 calc((100% - 14px)/3)}
 .rvstats div{background:rgba(255,255,255,.07);border:1px solid rgba(243,210,122,.3);border-radius:12px;padding:8px 2px;display:flex;flex-direction:column}
 .rvstats b{font-size:21px}.rvstats span{font-size:11px;opacity:.7}
+.ttbar{display:block;height:6px;border-radius:9px;background:var(--sub);margin:6px 0 3px;overflow:hidden}.ttbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#F4AFC6,#EDD47A)}
 .rvart{position:relative;display:inline-block}.rvbadge{position:absolute;right:-26px;bottom:-4px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
 .rvpick{display:flex;flex-direction:column;gap:6px}.rvpick .dopts{display:flex;flex-wrap:wrap;gap:6px}
 .rvig{margin:0;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;background:linear-gradient(120deg,color-mix(in srgb,#E1306C 14%,transparent),color-mix(in srgb,#F7B32B 14%,transparent));border:1px solid color-mix(in srgb,#E1306C 35%,transparent)}.rvig svg{flex:none;margin-top:2px;color:#D6336C}.rvig b{color:var(--ink)}
@@ -1294,6 +1295,35 @@ const TTOP = { L01: ["螺旋", "ราเซน", "เกลียวคู่"]
 const TRANK = [[1, "見習い", "มิไนไร", "ผู้ฝึกหัด", "r1"], [2, "修行者", "ชูเงียวชะ", "ผู้ฝึกตนแห่ง", "r2"], [3, "達人", "ทัตสึจิน", "ผู้ชำนาญ", "r3"], [5, "極み", "คิวามิ", "ผู้ถึงขั้นสุดยอดแห่ง", "r5"]];
 TT.forEach(t => { if (t.g === "ex") t.tier = 4; });
 Object.entries(TTOP).forEach(([lec, [k, r, m]]) => TRANK.forEach(([n, rk, rr, rm, c]) => TT.push({ id: `r${n}-${lec}`, g: "rk", c, tier: n, lec, k: `${k}の${rk}`, r: `${r} โนะ ${rr}`, m: rm + m })));
+/* cute quest titles (appended last so rival codes keep their title numbers) */
+TT.push(
+  { id: "c-hiyoko", g: "cute", c: "le", k: "ひよこ", r: "ฮิโยโกะ", m: "ลูกเจี๊ยบหัดบิน", how: "ตอบข้อแรกในเว็บ", q: f => [f.total, 1] },
+  { id: "c-dango", g: "cute", c: "pk", k: "三色だんご", r: "ซันโชคุดังโงะ", m: "ดังโงะสามลูก", how: "ไฟต่อเนื่องครบ 3 วัน", q: f => [f.bestRun, 3] },
+  { id: "c-kame", g: "cute", c: "mi", k: "コツコツ亀", r: "โคทสึโคทสึ คาเมะ", m: "เต่าค่อยเป็นค่อยไป", how: "ไฟต่อเนื่องครบ 7 วัน", q: f => [f.bestRun, 7] },
+  { id: "c-onigiri", g: "cute", c: "pe", k: "おにぎり", r: "โอนิกิริ", m: "โอนิกิริอิ่มพุง", how: "ตอบรวมครบ 100 ข้อ", q: f => [f.total, 100] },
+  { id: "c-suzume", g: "cute", c: "le", k: "朝すずめ", r: "อาสะ สุซุเมะ", m: "นกกระจอกยามเช้า", how: "ตอบ 10 ข้อก่อน 8 โมงเช้า", q: f => [f.morn, 10] },
+  { id: "c-fukurou", g: "cute", c: "la", k: "夜ふくろう", r: "โยรุ ฟุกุโร", m: "นกฮูกเฝ้าตำรา", how: "ตอบ 10 ข้อหลัง 4 ทุ่ม", q: f => [f.night, 10] },
+  { id: "c-sakura", g: "cute", c: "pk", k: "休日さくら", r: "คิวจิตสึ ซากุระ", m: "ซากุระวันหยุด", how: "ทำข้อสอบวันเสาร์หรืออาทิตย์ 3 วัน", q: f => [f.wkend, 3] },
+  { id: "c-daruma", g: "cute", c: "pe", k: "七転び八起き", r: "นานะโคโรบิ ยาโอกิ", m: "ดารุมะล้มแล้วลุก", how: "แก้ข้อที่เคยผิดให้ถูก 10 ข้อ", q: f => [f.fixed, 10] },
+  { id: "c-koneko", g: "cute", c: "sk", k: "子猫コンボ", r: "โคเนโกะ คมโบ", m: "ลูกแมวคอมโบ", how: "ตอบถูกติดกัน 10 ข้อในชุดเดียว", q: f => [f.combo, 10] },
+  { id: "c-chou", g: "cute", c: "mi", k: "ちょうちょ", r: "โจโจ", m: "ผีเสื้อนักสำรวจ", how: "ลองทำครบทุกบท บทละอย่างน้อย 1 ข้อ", q: f => [f.lecTried, f.lecAll] },
+  { id: "c-daikichi", g: "cute", c: "le", k: "大吉さん", r: "ไดคิจิซัง", m: "คนดวงดีแห่งศาลเจ้า", how: "เขย่าเซียมซีได้ 大吉", q: f => [f.daikichi, 1] },
+  { id: "c-omamori", g: "cute", c: "la", k: "お守り集め", r: "โอมาโมริ อัตสึเมะ", m: "นักสะสมเครื่องราง", how: "ทำภารกิจเซียมซีสำเร็จ 5 วัน", q: f => [f.charms, 5] },
+  { id: "c-oshare", g: "cute", c: "sk", k: "おしゃれ猫", r: "โอชาเระ เนโกะ", m: "เนโกะแฟชั่นนิสต้า", how: "แต่งตัวในห้องแต่งตัวต่างจากชุดเริ่มต้น 3 ชิ้น", q: f => [f.dress, 3] },
+  { id: "c-nakama", g: "cute", c: "pk", k: "仲間", r: "นาคามะ", m: "เพื่อนร่วมสำนัก", how: "เพิ่มเพื่อนในตารางประลองครบ 3 คน", q: f => [f.rivals, 3] }
+);
+function cuteFacts() {
+  const all = Object.values(U.att).flat().filter(a => a && B.q[a.q]).sort((x, y) => x.at - y.at), hr = a => new Date(a.at).getHours();
+  const days = [...new Set(all.map(a => dKey(new Date(a.at))))].map(k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); });
+  const dn = days.map(d => Math.round(d / DAY)).sort((a, b) => a - b); let bestRun = 0, run = 0; dn.forEach((d, i) => { run = i && d === dn[i - 1] + 1 ? run + 1 : 1; if (run > bestRun) bestRun = run; });
+  const bad = new Set(), fixed = new Set(); all.forEach(a => { if (!a.ok) bad.add(a.q); else if (bad.has(a.q)) fixed.add(a.q); });
+  const tried = new Set(all.map(a => a.q)), om = Object.values(omiAll()), A = av();
+  return { bestRun, morn: all.filter(a => hr(a) >= 4 && hr(a) < 8).length, night: all.filter(a => hr(a) >= 22 || hr(a) < 4).length,
+    wkend: days.filter(d => d.getDay() % 6 === 0).length, fixed: fixed.size, lecAll: B.lectures.length, lecTried: B.lectures.filter(l => l.qids.some(q => tried.has(q))).length,
+    daikichi: om.some(o => o && o.f === 0) ? 1 : 0, charms: om.filter(o => o && o.done).length,
+    dress: Object.keys(AVDEF).filter(k => A[k] && A[k][0] !== AVDEF[k]).length, rivals: Object.keys(rvAll()).length };
+}
+const ttProg = (t, f) => { const [a, b] = t.q(f); return [Math.min(a, b), b]; };
 function ttNeed(t, s) { return t.tier === 1 ? Math.max(1, Math.ceil(s.total / 4)) : t.tier === 2 ? Math.ceil(s.total / 2) : s.total; }
 function ttReq(t, s) { return t.tier === 5 ? "คำตอบล่าสุดถูกทุกข้อของบท" : `ทำ${t.tier >= 3 ? "ครบ" : " " + ttNeed(t, s) + " ข้อ"}${t.tier >= 2 ? ` ถูก ${[0, 0, 60, 70, 80][t.tier]}% ขึ้นไป` : ""}`; }
 function ttGot() { return lsGetJ("titles") || {}; }
@@ -1314,7 +1344,7 @@ function ttFacts() {
   const ids = B.lectures.flatMap(l => l.qids), wrong = new Set(all.filter(a => !a.ok).map(a => a.q));
   const st = stampDays(), qd = st.qD.map(k => { const [y, m, d] = k.split("-").map(Number); return Math.round(new Date(y, m - 1, d) / DAY); }).sort((a, b) => a - b);
   let fudo = 0, run = 0; qd.forEach((d, i) => { run = i && d === qd[i - 1] + 1 ? run + 1 : 1; if (run > fudo) fudo = run; });
-  return { combo, mocks, ids, wrong, fudo, total: all.length, due: Object.values(U.mistakes).filter(m => m.next_due_at <= Date.now()).length };
+  return { ...cuteFacts(), combo, mocks, ids, wrong, fudo, total: all.length, due: Object.values(U.mistakes).filter(m => m.next_due_at <= Date.now()).length };
 }
 function ttEarned(t, f, got) {
   if (t.g === "ex" || t.g === "rk") {
@@ -1322,6 +1352,7 @@ function ttEarned(t, f, got) {
     if (t.tier === 5) return L.qids.every(q => latest(q) && latest(q).ok);
     return s.done >= ttNeed(t, s) && (t.tier === 1 || (s.acc || 0) >= [0, 0, 60, 70, 80][t.tier]);
   }
+  if (t.g === "cute") { const [a, b] = t.q(f); return b > 0 && a >= b; }
   if (t.id === "meijin") return f.ids.length > 0 && f.ids.every(q => latest(q));
   if (!got.meijin) return false; // secret quests open only to the bank conqueror
   switch (t.id) {
@@ -1371,9 +1402,24 @@ const TTI = {
   "s-fudo": '<path d="M8 50 25 20l8 12 6-8 17 26Z"/><path d="M25 20l-5 9h3.6l2 2.6 2.6-3.6Z" fill="currentColor"/><circle cx="46" cy="15" r="5" fill="currentColor" stroke="none"/><path d="M8 54h48" stroke-width="2"/>',
   "s-senren": '<path d="M15 33h30l7-4v8c-5 1-8 4-8 7h-6v6H22v-6h-7Z"/><path d="m24 6 9 9-6 6-9-9Z" fill="currentColor"/><path d="m30 18 14 14" stroke-width="3.4"/><path d="M47 16l5-3M50 23h6M45 10l2-5" stroke-width="2"/>',
   "s-zenchi": '<path d="M32 11 53 48H11Z"/><path d="M20 37q12-11 24 0-12 11-24 0Z"/><circle cx="32" cy="37" r="3.6" fill="currentColor"/><path d="M32 3v4M55 23l4-2M9 23l-4-2M51 9l-3 3M13 9l3 3" stroke-width="2"/>',
+  "c-hiyoko": '<path d="M19 33a13 13 0 0 1 26 0"/><circle cx="32" cy="27" r="11"/><circle cx="28" cy="25" r="1.8" fill="currentColor"/><circle cx="36" cy="25" r="1.8" fill="currentColor"/><path d="M30 29.5h4l-2 2.6Z" fill="currentColor"/><path d="M14 36l4 5 5-5 5 5 4-5 4 5 5-5 5 5 4-5v8c0 7-8 12-18 12s-18-5-18-12Z"/>',
+  "c-dango": '<path d="M32 4v5M32 55v6"/><circle cx="32" cy="17" r="8"/><circle cx="32" cy="32" r="8"/><circle cx="32" cy="47" r="8"/><path d="M29 16h.01M35 16h.01" stroke-width="3"/><path d="M29.5 19.5q2.5 2 5 0" stroke-width="1.8"/>',
+  "c-kame": '<path d="M12 42a19 15 0 0 1 38 0Z"/><path d="M21 42l3-10h14l3 10M24 32l7-6 7 6" stroke-width="2"/><circle cx="54" cy="38" r="5"/><circle cx="55.5" cy="37" r="1.2" fill="currentColor"/><path d="M17 42v6M28 42v6M36 42v6M45 42v6"/>',
+  "c-onigiri": '<path d="M32 9c5 0 22 28 22 35 0 6-5 9-11 9H21c-6 0-11-3-11-9 0-7 17-35 22-35Z"/><rect x="24" y="39" width="16" height="14" rx="1.5" fill="currentColor"/><circle cx="27" cy="30" r="1.8" fill="currentColor"/><circle cx="37" cy="30" r="1.8" fill="currentColor"/><path d="M29.5 33.5q2.5 2 5 0" stroke-width="1.8"/>',
+  "c-suzume": '<path d="M8 50h48"/><path d="M18 50a14 14 0 0 1 28 0"/><path d="M32 30v-6M20 35l-4-4M44 35l4-4M14 44H9M50 44h5" stroke-width="2"/><path d="M38 20c3-5 9-6 12-3-2 1-3 2-3 4 0 4-4 6-8 5" /><circle cx="46" cy="18" r="1" fill="currentColor"/>',
+  "c-fukurou": '<path d="M18 16l5 7h18l5-7v28c0 8-6 13-14 13s-14-5-14-13Z"/><circle cx="26" cy="32" r="5.4"/><circle cx="38" cy="32" r="5.4"/><circle cx="26" cy="32" r="1.8" fill="currentColor"/><circle cx="38" cy="32" r="1.8" fill="currentColor"/><path d="M30 39l2 3 2-3"/><path d="M53 6a7 7 0 1 0 5 11 6 6 0 0 1-5-11Z" fill="currentColor" stroke="none"/>',
+  "c-sakura": '<path transform="rotate(0 32 32)" d="M32 31c-7-5-8-13-3-18 1 2 2 3 3 3s2-1 3-3c5 5 4 13-3 18Z"/><path transform="rotate(72 32 32)" d="M32 31c-7-5-8-13-3-18 1 2 2 3 3 3s2-1 3-3c5 5 4 13-3 18Z"/><path transform="rotate(144 32 32)" d="M32 31c-7-5-8-13-3-18 1 2 2 3 3 3s2-1 3-3c5 5 4 13-3 18Z"/><path transform="rotate(216 32 32)" d="M32 31c-7-5-8-13-3-18 1 2 2 3 3 3s2-1 3-3c5 5 4 13-3 18Z"/><path transform="rotate(288 32 32)" d="M32 31c-7-5-8-13-3-18 1 2 2 3 3 3s2-1 3-3c5 5 4 13-3 18Z"/><circle cx="32" cy="32" r="2.6" fill="currentColor"/>',
+  "c-daruma": '<path d="M32 13c11 0 17 10 17 21 0 11-8 18-17 18s-17-7-17-18c0-11 6-21 17-21Z"/><circle cx="32" cy="30" r="7"/><circle cx="29.5" cy="29.5" r="1.4" fill="currentColor"/><circle cx="34.5" cy="29.5" r="1.4" fill="currentColor"/><path d="M26 43h12" stroke-width="2"/><path d="M9 26A24 24 0 0 1 19 9" stroke-width="2.2"/><path d="M14 8l5 1-1 5" stroke-width="2.2"/>',
+  "c-koneko": '<path d="M16 24l2-13 9 7h10l9-7 2 13v13c0 10-8 16-16 16s-16-6-16-16Z"/><circle cx="26" cy="33" r="1.9" fill="currentColor"/><circle cx="38" cy="33" r="1.9" fill="currentColor"/><path d="M29 39q3 3 6 0"/><path d="M8 33h5M51 33h5M8 39l5-1M56 39l-5-1" stroke-width="1.8"/><path d="M52 8l1.5 3.5L57 13l-3.5 1.5L52 18l-1.5-3.5L47 13l3.5-1.5Z" fill="currentColor" stroke="none"/>',
+  "c-chou": '<path d="M32 20v28"/><path d="M32 27C25 13 11 15 13 27c1 6 10 8 19 3M32 27c7-14 21-12 19 0-1 6-10 8-19 3M32 35c-8 0-16 4-13 12 2 5 9 1 13-8M32 35c8 0 16 4 13 12-2 5-9 1-13-8"/><path d="M32 20l-4-7M32 20l4-7" stroke-width="2"/>',
+  "c-daikichi": '<rect x="19" y="8" width="26" height="48" rx="3"/><path d="M19 15h26M19 49h26" stroke-width="1.8"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor" stroke="none" font-family="serif">大吉</text>',
+  "c-omamori": '<path d="M20 22h24v28a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4Z"/><path d="M20 22l12-10 12 10"/><circle cx="32" cy="12" r="2.4" fill="currentColor"/><path d="M26 32h12M26 39h12M26 46h8" stroke-width="2"/>',
+  "c-oshare": '<path d="M32 33 12 21v24Z"/><path d="M32 33 52 21v24Z"/><rect x="27" y="28" width="10" height="10" rx="3" fill="currentColor"/><path d="M14 10l1.4 3L18 14l-2.6 1.2L14 18l-1.4-2.8L10 14l2.6-1Z M50 48l1.4 3 2.6 1-2.6 1.2L50 56l-1.4-2.8L46 52l2.6-1Z" fill="currentColor" stroke="none"/>',
+  "c-nakama": '<circle cx="22" cy="21" r="7"/><circle cx="42" cy="21" r="7"/><path d="M9 52c0-11 6-17 13-17s13 6 13 17M29 52c0-11 6-17 13-17s13 6 13 17"/><path d="M28 42h8" stroke-width="3"/>',
   "s-kaiden": '<path d="M18 24h28v16H18Z"/><circle cx="18" cy="32" r="8"/><circle cx="46" cy="32" r="8"/><path d="M24 29h14M24 35h10" stroke-width="2"/><circle cx="43" cy="44" r="5.4" fill="#F0606B" stroke="none"/><path d="M32 6v6M32 52v6M8 32H4M60 32h-4M14 14l4 4M50 14l-4 4M14 50l4-4M50 50l-4-4" stroke-width="2"/>'
 };
-const EMBC = { r1: ["#5A3320", "#1F0E06", "#E9A67A"], r2: ["#3C4450", "#11151B", "#DCE3EC"], r3: ["#1F4A40", "#081A15", "#9FE3CC"], r5: ["#5C0E1A", "#140205", "#FFD98A"], ex: ["#4A3A10", "#1C1506", "#F3D27A"], top: ["#8E2A1A", "#350B05", "#FFE3A0"], sec: ["#3B2A6E", "#100A22", "#EADCFF"] };
+const EMBC = { r1: ["#5A3320", "#1F0E06", "#E9A67A"], r2: ["#3C4450", "#11151B", "#DCE3EC"], r3: ["#1F4A40", "#081A15", "#9FE3CC"], r5: ["#5C0E1A", "#140205", "#FFD98A"], ex: ["#4A3A10", "#1C1506", "#F3D27A"], top: ["#8E2A1A", "#350B05", "#FFE3A0"], sec: ["#3B2A6E", "#100A22", "#EADCFF"],
+  pk: ["#FFE7EF", "#F4AFC6", "#8A2F52"], pe: ["#FFEEDD", "#F3BF93", "#86420F"], mi: ["#E2F7EC", "#9BD8BB", "#1E5A42"], sk: ["#E2F0FF", "#9EC5EE", "#1E4670"], la: ["#EFE7FF", "#C4AFF1", "#47307E"], le: ["#FFF7D2", "#EDD47A", "#6A5206"] };
 let embN = 0;
 function emb(t, size = 52, state = "on") { // state: on | lk (earned-not-yet, greyed) | hid (secret, unknown)
   const c = EMBC[t.c || t.g] || EMBC.ex, id = "eg" + (++embN);
@@ -1392,12 +1438,13 @@ function vKake() {
     <span class="kk-cap"><b>${t ? t.r : n ? "ยังไม่ได้สวมฉายา" : "ยังไม่มีฉายา"}</b>${t ? `<small>${t.m}</small><small class="kk-how">ได้จาก: ${ttHow(t)}${ttWhen(t) ? ` · ${ttWhen(t)}` : ""}</small>` : ""}<small>${t ? "" : n ? `มี ${n} ฉายา แตะเพื่อเลือก` : "แตะเพื่อดูวิธีปลดล็อก"}</small></span></button>`;
 }
 function vTitles(full) {
-  const got = ttGot(), worn = ttWorn(), conq = !!got.meijin, nGot = TT.filter(t => got[t.id]).length;
+  const got = ttGot(), worn = ttWorn(), conq = !!got.meijin, nGot = TT.filter(t => got[t.id]).length, F = ttFacts(), nCute = TT.filter(t => t.g === "cute" && got[t.id]).length;
   const tile = t => {
     const has = !!got[t.id], sec = t.g === "sec", hide = sec && !has, on = worn && worn.id === t.id;
     let sub;
     if (has) sub = t.m;
     else if (t.g === "ex") { const L = ttLec(t), s = L ? lecStats(L.lecture_id) : { done: 0, total: 0, acc: null }; sub = `ทำครบทุกข้อของ ${t.lec} ถูก 80% ขึ้นไป · ตอนนี้ ${s.done}/${s.total}${s.acc != null ? ` ถูก ${s.acc}%` : ""}`; }
+    else if (t.g === "cute") { const [a, b] = ttProg(t, F); sub = `${t.how}<span class="ttbar" aria-label="ความคืบหน้า ${a} จาก ${b}"><i style="width:${Math.round(100 * a / b)}%"></i></span>ตอนนี้ ${a}/${b}`; }
     else if (!sec) sub = t.how;
     else sub = conq ? t.hint : "ปลดล็อกเมื่อได้ฉายา 名人";
     return `<div class="ttt ${sec ? "sec" : t.g === "top" ? "tconq" : ""} ${has ? "" : "lk"}"><div class="tthd">${emb(t, 50, has ? "on" : hide ? "hid" : "lk")}${hide ? "" : `<span class="ttk">${t.k}</span>`}</div>
@@ -1414,7 +1461,7 @@ function vTitles(full) {
   const grp = (g, h) => `<div class="rwh">${h}</div><div class="rwgrid ttgrid">${TT.filter(t => t.g === g).map(tile).join("")}</div>`;
   return `<section class="card hanko ttcard" id="titles"><div class="row"><h2 style="font-size:19px">ฉายา</h2><span class="sp"></span><span class="small">ได้แล้ว <b>${nGot}</b>/${TT.length}${worn ? ` · สวม <b>${worn.k}</b> (${worn.r})` : ""}</span></div>
     <p class="mut small" style="margin:4px 0 0">แต่ละบทมี 5 ขั้น ไล่จากผู้ฝึกหัดจนถึงขั้นสุดยอด แตะตราที่ได้แล้วเพื่อสวม ฉายาที่สวมจะขึ้นในม้วนแขวนหน้าแรกและข้างชื่อเว็บ ฉายาที่ได้แล้วอยู่ถาวร แม้จะรีเซ็ตความคืบหน้า</p>
-    <div class="rwh">เส้นทางรายบท · ผู้ฝึกหัด → ผู้ฝึกตน → ผู้ชำนาญ → ผู้เชี่ยวชาญ → ขั้นสุดยอด</div><div class="rwgrid ttgrid">${Object.keys(TTOP).filter(l => B.lectures.some(x => short(x.lecture_id) === l)).map(lad).join("")}</div>${grp("top", "ผู้พิชิตคลัง")}${grp("sec", conq ? "ฉายาลับ · เควสยากสำหรับผู้พิชิตคลังเท่านั้น" : "ฉายาลับ · ??? ")}</section>`;
+    <div class="rwh">เส้นทางรายบท · ผู้ฝึกหัด → ผู้ฝึกตน → ผู้ชำนาญ → ผู้เชี่ยวชาญ → ขั้นสุดยอด</div><div class="rwgrid ttgrid">${Object.keys(TTOP).filter(l => B.lectures.some(x => short(x.lecture_id) === l)).map(lad).join("")}</div>${grp("cute", `ฉายาน่ารัก · เควสพิเศษ <span class="mut">${nCute}/${TT.filter(t => t.g === "cute").length}</span>`)}${grp("top", "ผู้พิชิตคลัง")}${grp("sec", conq ? "ฉายาลับ · เควสยากสำหรับผู้พิชิตคลังเท่านั้น" : "ฉายาลับ · ??? ")}</section>`;
 }
 /* rival card: a share image + a short code friends paste into their own copy → a just-for-fun ranking kept on each device */
 const RVK = [["s", "ไฟต่อเนื่อง", "วัน"], ["g", "ฉายามากสุด", "ฉายา"], ["c", "เครื่องรางมากสุด", "ชิ้น"]];
