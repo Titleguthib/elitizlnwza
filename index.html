@@ -365,6 +365,8 @@ a.brand{color:inherit;text-decoration:none}
 .btn.lg{min-height:52px;padding:12px 28px;font-size:17px;border-radius:14px}
 .hero{padding-block:28px 22px}
 .today{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:end}
+.pvnote{margin:10px 0 0;font-size:12.5px;color:var(--band-mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pvnote a{color:inherit;text-decoration:underline}
+.pvcard svg{vertical-align:-1px}
 .omirow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px}.omirow .omi{margin:0}
 .fire{display:inline-flex;align-items:center;gap:4px;padding:6px 10px 6px 8px;border-radius:999px;border:1px solid var(--band-line);background:rgba(255,255,255,.06);color:var(--band-ink);font-size:14px;cursor:default}
 .fire svg{transform:scale(var(--fs));transform-origin:50% 90%}.fire .fo{fill:#F08A2E}.fire .fi{fill:#FFD66B}
@@ -713,7 +715,7 @@ body[data-route=quiz] .koi{display:none}
   <button class="tab" data-r="map" id="tabmap" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span>ข้อสอบเก่า</span></button>
   <button class="tab" data-r="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>ตั้งค่า</span></button>
   </nav>
-  <span id="sync" class="sync">กำลังโหลด…</span>
+  <span id="sync" class="sync" title="ข้อมูลการทำข้อสอบเก็บในเครื่องนี้เท่านั้น">กำลังโหลด…</span>
 </div></header>
 <main id="app"><div class="msg">กำลังโหลดคลังข้อสอบ…</div></main>
 <script>
@@ -1134,7 +1136,7 @@ function vHome() {
       ${vKake()}<div class="side"><button class="dressgo" data-go="dress" aria-label="แต่งตัวเนโกะเซนเซ">${pal(neko(due || nextL || !done ? "happy" : "wow"), due ? "ทวนก่อนนะ เหมียว" : !done ? "เริ่มกันเลย!" : nextL ? "อีกนิดเดียว!" : "เก่งมาก!")}<span class="dtag">${ic("pen")} แต่งตัว</span></button><div class="count" aria-label="อีก ${days} วันถึงวันสอบ"><b>${days >= 0 ? days : 0}</b><span>วันถึงสอบ<br>25 ธ.ค.</span></div></div></div>
     ${done ? `<div class="prog"><span><b>${done}</b> จาก ${all} ข้อ</span><span>ตอบถูก <b>${Math.round(100 * ok / done)}%</b></span><span class="meter"><i style="width:${(100 * done / all).toFixed(1)}%"></i></span></div>` : ""}
     <div class="karyo">${lecs.map(chrom).join("")}</div>
-    <div class="karyo-key"><span><i style="background:#5CC48A"></i>ถูก</span><span><i style="background:#F0606B"></i>ผิด</span><span><i style="background:rgba(255,255,255,.25)"></i>ยังไม่ทำ</span><span class="sp"></span><span>แตะโครโมโซมเพื่อเปิดบท</span></div>
+    <div class="karyo-key"><span><i style="background:#5CC48A"></i>ถูก</span><span><i style="background:#F0606B"></i>ผิด</span><span><i style="background:rgba(255,255,255,.25)"></i>ยังไม่ทำ</span><span class="sp"></span><span>แตะโครโมโซมเพื่อเปิดบท</span></div>${LOCAL ? `<p class="pvnote"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ประวัติการทำข้อสอบบันทึกไว้ในเครื่องของคุณเท่านั้น ไม่ถูกส่งหรือบันทึกให้เจ้าของเว็บ <a href="#settings">อ่านเพิ่ม</a></p>` : ""}
     </div></section>`;
   h += vHanko() + vRewards() + vTitles();
   const nKf = Object.values(B.q).filter(q => q.format === "kf").length;
@@ -1551,7 +1553,10 @@ function vSettings() {
     <div class="srow"><div class="lt"><b>แต่งตัวละคร</b><small>สีขน หมวก แว่น ปลอกคอ ของเนโกะ ดารุมะ คิตสึเนะ</small></div><button class="btn sm" data-go="dress">แต่งตัว</button></div>
     <div class="srow"><div class="lt"><b>จัดโฟลเดอร์และชื่อบท</b><small>สร้าง ย้าย เปลี่ยนชื่อ</small></div><button class="btn sm" data-a="editgo">แก้ไข</button></div>
    </section>`;
-  if (LOCAL) h += `<div class="sec-h"><h2>สำรองความคืบหน้า</h2></div><section class="card">
+  if (LOCAL) h += `<div class="sec-h"><h2>ความเป็นส่วนตัว</h2></div><section class="card pvcard">
+      <p style="margin:0"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ประวัติการทำข้อสอบไม่ถูกบันทึกให้เจ้าของเว็บ</b></p>
+      <p class="mut small" style="margin:6px 0 0">คำตอบ สถิติ ข้อผิด ข้อติดธง ตราประทับ ฉายา และเซียมซี บันทึกไว้ในเบราว์เซอร์ของเครื่องที่คุณใช้เท่านั้น ไม่ถูกส่งไปที่ไหน เจ้าของเว็บและคนอื่นมองไม่เห็นข้อมูลของคุณ เว็บนี้ไม่มีระบบล็อกอิน และไม่เก็บชื่อหรืออีเมล</p></section>
+    <div class="sec-h"><h2>สำรองความคืบหน้า</h2></div><section class="card">
       <p class="mut small" style="margin:0 0 12px">ความคืบหน้า ตราประทับ และของรางวัลที่ใส่ไว้ เก็บในเบราว์เซอร์เครื่องนี้ ถ้าล้างข้อมูลหรือสลับไปใช้อีกเครื่องจะไม่ตามไป คัดลอกรหัสจากเครื่องนี้ แล้ววางในอีกเครื่อง ข้อมูลสองเครื่องจะรวมกัน ไม่ทับของเดิม</p>
       <div class="row"><button class="btn sm" data-a="bkcopy">คัดลอกรหัสสำรอง</button><button class="btn sm" data-a="bkopen">วางรหัสจากเครื่องอื่น</button></div>
       ${ui.bk === "show" ? `<textarea id="bkout" class="txt" style="width:100%;margin-top:10px;min-height:90px" readonly>${esc(backupCode())}</textarea><div class="mut small">กดค้างที่ข้อความแล้วคัดลอก</div>` : ""}
