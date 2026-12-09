@@ -747,6 +747,12 @@ body[data-route=quiz] .koi{display:none}
 @keyframes tourin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){#tour,.tour-hl{animation:none}}
 @media(max-width:720px){#tour{bottom:calc(84px + env(safe-area-inset-bottom))}}
+#askbox{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(10,16,12,.45);animation:askin .18s ease-out}
+.ask-c{width:min(420px,100%);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.ask-c h3{margin:0 0 6px;font-size:17px}.ask-c p{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--mut)}
+.ask-b{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@keyframes askin{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#askbox{animation:none}}
 /* phones: bottom tab bar like a native app */
 @media(max-width:720px){
  .top .in{min-height:54px;padding-block:8px}
@@ -2036,6 +2042,7 @@ function vLecture() {
 function startSession(ids, lid, opt = {}) {
   if (!ids.length) return;
   const mode = opt.mode || ui.mode;
+  if (mode === "exam" && !opt.ok) return confirmExam(ids, lid, opt);
   const n = ids.reduce((t, id) => t + parts(B.q[id]).length, 0);
   ui.S = { id: "s" + Date.now().toString(36), lecture_id: lid || null, mode, kind: opt.kind || "practice", items: ids, idx: 0, ans: {}, rev: {}, graded: {}, started_at: Date.now(),
     deadline: mode === "exam" ? Date.now() + n * 90e3 : null, done: false,
@@ -2068,11 +2075,50 @@ function reveal(qid) {
   const S = ui.S; if (S.mode !== "tutor" || S.graded[qid]) return;
   S.rev[qid] = true; S.combo = 0; mistake(qid, "revealed", Date.now()); saveMist(); render();
 }
+const touched = a => Object.values(a || {}).some(v => v != null);
+/* leaving or starting by accident: a small yes/no card */
+function askBox(title, body, btns) {
+  const old = document.getElementById("askbox"); if (old) old.remove();
+  const el = document.createElement("div"); el.id = "askbox"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "askh");
+  el.innerHTML = `<div class="ask-c"><h3 id="askh">${title}</h3><p>${body}</p><div class="ask-b">${btns.map((b, i) => `<button class="btn ${b.cls || ""}" data-ask="${i}">${b.label}</button>`).join("")}</div></div>`;
+  const close = () => { el.remove(); document.removeEventListener("keydown", key, true); };
+  const key = e => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+  el.addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (b) { e.stopPropagation(); close(); const f = btns[+b.dataset.ask].fn; if (f) f(); } else if (e.target === el) close(); });
+  document.addEventListener("keydown", key, true);
+  document.body.appendChild(el); const pri = el.querySelector(".pri") || el.querySelector("button"); if (pri) pri.focus();
+}
+function dropSession() {
+  const S = ui.S; if (!S) return; clearInterval(ui.tick);
+  U.sessions = U.sessions.filter(x => x.session_id !== S.id); saveSessions();
+  const back = S.lecture_id ? "lec-" + S.lecture_id : "home"; ui.S = null; go(back);
+}
+function leaveExam() {
+  const S = ui.S, n = S.items.filter(id => touched(S.ans[id])).length;
+  if (!n) return dropSession();
+  askBox("ออกจากการสอบ?", `ตอบไปแล้ว ${n} จาก ${S.items.length} ข้อ ถ้าส่ง ระบบจะตรวจและบันทึกเฉพาะข้อที่ตอบแล้ว ข้อที่ยังไม่ได้ตอบจะไม่ถูกนับว่าผิด`,
+    [{ label: "ทำต่อ" }, { label: "ออกโดยไม่บันทึก", fn: dropSession }, { label: `ส่ง ${n} ข้อ`, cls: "pri", fn: submitExam }]);
+}
+function confirmExam(ids, lid, opt) {
+  if (!ids.length) return;
+  const n = ids.reduce((t, id) => t + parts(B.q[id]).length, 0), min = Math.round(n * 1.5);
+  askBox(opt && opt.kind === "mock" ? "เริ่มสอบเสมือนจริง?" : "เริ่มโหมดสอบ?", `${ids.length} ข้อ · จับเวลา ${min >= 60 ? Math.floor(min / 60) + " ชม. " + (min % 60 ? (min % 60) + " นาที" : "") : min + " นาที"} · เฉลยตอนส่ง<br>ข้อที่ไม่ได้ตอบจะไม่ถูกนับว่าผิด และออกกลางคันโดยไม่บันทึกได้`,
+    [{ label: "ยกเลิก" }, { label: "เริ่มสอบ", cls: "pri", fn: () => startSession(ids, lid, { ...(opt || {}), mode: "exam", ok: 1 }) }]);
+}
+function cleanBlankExam() {
+  const blank = a => a.mode === "exam" && !a.ok && (a.sel == null || (typeof a.sel === "object" && !touched(a.sel)));
+  const hit = new Set();
+  Object.keys(U.att).forEach(lid => { const L = U.att[lid] || [], k = L.filter(a => !blank(a)); if (k.length !== L.length) { hit.add(lid); U.att[lid] = k; } });
+  if (!hit.size) return;
+  /* a review card made only by those blanks goes too */
+  Object.keys(U.mistakes).forEach(q => { const m = U.mistakes[q]; if (m.reason === "incorrect" && !(U.att[qLec(q)] || []).some(a => a.q === q && !a.ok)) delete U.mistakes[q]; });
+  hit.forEach(saveAtt); saveMist();
+}
 function submitExam() {
   const S = ui.S; if (!S || S.done) return;
   clearInterval(ui.tick); viewTick();
   const lids = new Set();
-  S.items.forEach(qid => { const a = S.ans[qid] || {}; const q = B.q[qid]; record(qid, q.format === "kf" ? { ...a } : (a[""] ?? null), isRight(qid, a), "exam"); S.graded[qid] = true; lids.add(qLec(qid)); });
+  /* a question left blank is not saved as an attempt: it stays "not done", not "wrong" */
+  S.items.forEach(qid => { const a = S.ans[qid] || {}; const q = B.q[qid]; if (!touched(a)) return; record(qid, q.format === "kf" ? { ...a } : (a[""] ?? null), isRight(qid, a), "exam"); S.graded[qid] = true; lids.add(qLec(qid)); });
   lids.forEach(saveAtt); saveMist(); endSession();
   if (S.items.filter(id => isRight(id, S.ans[id])).length / S.items.length >= .6) { lanterns(); if (rw("hanabi")) hanabi(); }
 }
@@ -2933,9 +2979,11 @@ document.addEventListener("click", e => {
     case "reveal": return reveal(ui.S.items[ui.S.idx]);
     case "next": ui.S.idx++; ui.S.seenSummary = true; return render();
     case "prev": ui.S.idx--; return render();
-    case "submit": return submitExam();
+    case "submit": { const S = ui.S, n = S.items.filter(id => touched(S.ans[id])).length;
+      if (n < S.items.length) return askBox("ส่งข้อสอบ?", `ยังไม่ได้ตอบ ${S.items.length - n} ข้อ ข้อที่ไม่ได้ตอบจะไม่ถูกบันทึก (ไม่นับว่าผิด)`, [{ label: "กลับไปทำต่อ" }, { label: n ? `ส่ง ${n} ข้อ` : "ออกโดยไม่บันทึก", cls: "pri", fn: n ? submitExam : dropSession }]);
+      return submitExam(); }
     case "finish": return endSession();
-    case "leave": { const back = ui.S && ui.S.lecture_id ? "lec-" + ui.S.lecture_id : "home"; if (ui.S && !ui.S.done && ui.S.mode === "exam") return submitExam(); clearInterval(ui.tick); ui.S = null; return go(back); }
+    case "leave": { const back = ui.S && ui.S.lecture_id ? "lec-" + ui.S.lecture_id : "home"; if (ui.S && !ui.S.done && ui.S.mode === "exam") return leaveExam(); clearInterval(ui.tick); ui.S = null; return go(back); }
     case "renf": case "renl": ui.renaming = id; render(); setTimeout(() => { const i = $(`#${a === "renf" ? "rf" : "rl"}-${CSS.escape(id)}`); if (i) i.focus(); }, 0); return;
     case "delf": ui.delFolder = id; return render();
     case "delfok": {
@@ -3132,6 +3180,7 @@ async function loadBank() {
     B.lectures.forEach(l => { U.att[l.lecture_id] = (lsGetJ("att-" + l.lecture_id) || {}).items || []; });
     setSync("บันทึกในเครื่องนี้");
   }
+  cleanBlankExam();
   route();
   if (!(lsGetJ("prefs") || {}).tour && !Object.values(U.att).flat().length) setTimeout(() => tourShow(0), 900);
 })();
