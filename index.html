@@ -382,6 +382,11 @@ a.brand{color:inherit;text-decoration:none}
 .rvwrap{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
 .rvcard{flex:0 1 330px;min-width:260px;border-radius:20px;padding:18px 16px 20px;text-align:center;color:#F6F1E6;background:radial-gradient(circle at 50% 20%,#2E5446,#0E1C17 75%);box-shadow:0 10px 28px rgba(0,0,0,.28);border-top:5px solid #C8402F;display:flex;flex-direction:column;align-items:center;gap:6px}
 .rvtop{font-size:11.5px;opacity:.65;letter-spacing:.02em}
+.rvcard.scene{text-shadow:0 1px 6px rgba(0,0,0,.55)}.rvcard.scene .rvtop{opacity:.85}.rvcard.scene .rvstats div{background:rgba(10,17,14,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.rbgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin:2px 0 6px}
+.rbg{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border:2px solid transparent;border-radius:12px;background:none;color:inherit;cursor:pointer;font:inherit}
+.rbg small{font-size:11px;line-height:1.25;text-align:center}.rbg.on{border-color:#C8402F;background:var(--sub)}
+.rbsw{width:100%;aspect-ratio:4/5;border-radius:8px;background:radial-gradient(circle at 50% 20%,#2E5446,#0E1C17 75%) center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .rvname{font-size:26px;font-weight:800;line-height:1.2;word-break:break-word}
 .rvtt{font-size:15px;font-weight:700;color:#F3D27A;display:flex;flex-direction:column;gap:2px}.rvtt small{font:500 12px 'Yu Mincho','Noto Serif JP',serif;color:rgba(246,241,230,.62)}
 .rvstats{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:100%;margin-top:8px}.rvstats div{flex:0 0 calc((100% - 14px)/3)}
@@ -1578,6 +1583,12 @@ function rvChar(c, size) { // the viewer's own dressed mascot
 }
 const rvName = c => c.n ? esc(c.n) : "ไม่ระบุชื่อ";
 const TROPHY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9.5 18h5"/></svg>';
+/* rival card backgrounds: painted Japanese places (bg/<id>.jpg, small preview bg/<id>-s.jpg) */
+const RBG = [["classic", "คลื่นเขียว"], ["fuji", "ฟูจิยามเช้า"], ["sakura", "ซากุระริมคลอง"], ["momiji", "ใบไม้แดงเกียวโต"], ["senbon", "อุโมงค์โทริอิ"], ["umi", "โทริอิกลางทะเล"], ["yuki", "หมู่บ้านหิมะ"], ["take", "ป่าไผ่"], ["tokyo", "โตเกียวยามค่ำ"]];
+const rvBg = () => { const c = (lsGetJ("prefs") || {}).rbg; return RBG.some(x => x[0] === c) ? c : "classic"; };
+/* the same soft dark veil on screen and in the saved image keeps the name and numbers readable */
+const RVVEIL = [[0, .18], [.3, .04], [.48, .42], [.7, .72], [1, .86]];
+const rvBgCss = id => `linear-gradient(${RVVEIL.map(([o, a]) => `rgba(8,14,11,${a}) ${o * 100}%`).join(",")}),url(bg/${id}.jpg)`;
 function vRival() {
   const me = rvMine(), w = TT.find(t => t.id === me.t), fr = Object.values(rvAll()).filter(c => c.i !== me.i);
   const k = ui.rvk || "s", K = RVK.find(x => x[0] === k), rows = [{ ...me, me: true }, ...fr].sort((x, y) => y[k] - x[k] || y.s - x.s || y.g - x.g);
@@ -1585,7 +1596,7 @@ function vRival() {
   return `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>
   <div class="sec-h"><h2>การ์ดประลอง</h2></div>
   <section class="card rvwrap">
-    <div class="rvcard ${w ? "k-" + (w.c || w.g) : ""}">
+    <div class="rvcard ${w ? "k-" + (w.c || w.g) : ""}${rvBg() !== "classic" ? " scene" : ""}"${rvBg() !== "classic" ? ` style="background:${rvBgCss(rvBg())} center/cover #0E1C17"` : ""}>
       <div class="rvtop">เนโกะเซนเซ · Genome 388-131</div>
       ${(() => { const ch = rvCh(); return ch === "none" ? (w ? emb(w, 88) : neko("happy", 96)) : `<div class="rvart">${rvChar(ch, 104)}${w ? `<span class="rvbadge">${emb(w, 42)}</span>` : ""}</div>`; })()}
       <div class="rvname">${rvName(me)}</div>
@@ -1595,6 +1606,7 @@ function vRival() {
     <div class="rvside">
       <form data-form="nick" class="row"><label class="mut small" for="rvnick" style="width:100%">ชื่อเล่นบนการ์ด</label><input id="rvnick" maxlength="16" value="${esc(me.n)}" placeholder="เช่น หมอเอิร์ธ" autocomplete="off"><button class="btn sm">บันทึก</button></form>
       <div class="rvpick"><span class="mut small">ตัวละครบนการ์ด</span><div class="dopts" role="group" aria-label="ตัวละครบนการ์ด">${RCH.map(([k, l]) => `<button class="chip${rvCh() === k ? " on" : ""}" data-rch="${k}" aria-pressed="${rvCh() === k}">${l}</button>`).join("")}</div>
+        <span class="mut small">พื้นหลังการ์ด</span><div class="rbgs" role="group" aria-label="พื้นหลังการ์ด">${RBG.map(([k, l]) => `<button class="rbg${rvBg() === k ? " on" : ""}" data-rbg="${k}" aria-pressed="${rvBg() === k}"><span class="rbsw"${k !== "classic" ? ` style="background-image:url(bg/${k}-s.jpg)"` : ""}></span><small>${l}</small></button>`).join("")}</div>
         <span class="mut small">อยากเปลี่ยนชุด สีขน หรือหมวก ไปที่ <a href="#dress">ห้องแต่งตัว</a> การ์ดจะใช้ชุดเดียวกัน</span></div>
       <p class="rvig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span><b>อวดการ์ดในไอจี แล้วท้าเพื่อนมาประลองกัน!</b> บันทึกภาพไปลงสตอรี่หรือโพสต์ แท็กเพื่อนที่อ่านเล่มเดียวกัน มาดูกันว่าไฟใครจะติดนานกว่า 🔥</span></p>
       <div class="row"><button class="btn sm pri" data-a="rvimg">บันทึกภาพการ์ด</button><button class="btn sm" data-a="rvcopy">คัดลอกรหัสประลอง</button></div>
@@ -1619,8 +1631,11 @@ async function rvImage() {
   const g = cv.getContext("2d"), F = "Anuphan, 'Leelawadee UI', Tahoma, sans-serif";
   try { await Promise.all(["800 80px Anuphan", "600 40px Anuphan"].map(f => document.fonts.load(f))); } catch (e) { }
   const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#24443A"); bg.addColorStop(1, "#0E1C17"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  g.strokeStyle = "rgba(255,255,255,.05)"; g.lineWidth = 3;
-  for (let y = 0; y < H + 60; y += 60) for (let x = (y / 60) % 2 ? 60 : 0; x < W + 120; x += 120) for (const r of [54, 38, 22]) { g.beginPath(); g.arc(x, y, r, Math.PI, 2 * Math.PI); g.stroke(); }
+  const bgId = rvBg(); let scene = false;
+  if (bgId !== "classic") await new Promise(r => { const im = new Image(); im.onload = () => { g.drawImage(im, 0, 0, W, H); const v = g.createLinearGradient(0, 0, 0, H); RVVEIL.forEach(([o, a]) => v.addColorStop(o, `rgba(8,14,11,${a})`)); g.fillStyle = v; g.fillRect(0, 0, W, H); scene = true; r(); }; im.onerror = r; im.src = `bg/${bgId}.jpg`; });
+  else { g.strokeStyle = "rgba(255,255,255,.05)"; g.lineWidth = 3;
+  for (let y = 0; y < H + 60; y += 60) for (let x = (y / 60) % 2 ? 60 : 0; x < W + 120; x += 120) for (const r of [54, 38, 22]) { g.beginPath(); g.arc(x, y, r, Math.PI, 2 * Math.PI); g.stroke(); } }
+  if (scene) { g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 14; }
   const gold = "#F3D27A", ink = "#F6F1E6", mut = "rgba(246,241,230,.62)";
   g.fillStyle = "#C8402F"; g.fillRect(0, 0, W, 14);
   g.textAlign = "center"; g.fillStyle = mut; g.font = `600 34px ${F}`; g.fillText("การ์ดประลอง · เนโกะเซนเซ Genome 388-131", W / 2, 92);
@@ -2916,6 +2931,7 @@ document.addEventListener("click", e => {
   if (t.dataset.a === "pwainst" && BIP) { const e = BIP; BIP = null; e.prompt(); e.userChoice.then(c => { if (c.outcome !== "accepted") BIP = e; render(); }).catch(() => render()); return; }
   if (t.dataset.a === "tour") { tourShow(0); return; }
   if (t.dataset.ttfold) { const p = lsGetJ("prefs") || {}, f = { ...(p.ttfold || {}) }, k = t.dataset.ttfold; f[k] = !f[k]; lsPut("prefs", { ...p, ttfold: f }); sfx("tap"); render(); const b = document.querySelector(`[data-ttfold="${k}"]`); if (b) b.focus({ preventScroll: true }); return; }
+  if (t.dataset.rbg) { lsPut("prefs", { ...(lsGetJ("prefs") || {}), rbg: t.dataset.rbg }); sfx("tap"); return render(); }
   if (t.dataset.rch) { lsPut("prefs", { ...(lsGetJ("prefs") || {}), rch: t.dataset.rch }); sfx("tap"); return render(); }
   if (t.dataset.rvk) { ui.rvk = t.dataset.rvk; sfx("tap"); return render(); }
   if (t.dataset.rvdel) { const r = rvAll(); delete r[t.dataset.rvdel]; lsPut("rivals", r); ui.rvMsg = ""; return render(); }
