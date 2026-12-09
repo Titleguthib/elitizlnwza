@@ -1415,28 +1415,34 @@ function vTitles(full) {
     <div class="rwh">เส้นทางรายบท · ผู้ฝึกหัด → ผู้ฝึกตน → ผู้ชำนาญ → ผู้เชี่ยวชาญ → ขั้นสุดยอด</div><div class="rwgrid ttgrid">${Object.keys(TTOP).filter(l => B.lectures.some(x => short(x.lecture_id) === l)).map(lad).join("")}</div>${grp("top", "ผู้พิชิตคลัง")}${grp("sec", conq ? "ฉายาลับ · เควสยากสำหรับผู้พิชิตคลังเท่านั้น" : "ฉายาลับ · ??? ")}</section>`;
 }
 /* rival card: a share image + a short code friends paste into their own copy → a just-for-fun ranking kept on each device */
-const RVK = [["s", "ไฟต่อเนื่อง", "วัน"], ["d", "ทำมากสุด", "ข้อ"], ["a", "แม่นสุด", "%"], ["g", "ฉายามากสุด", "ฉายา"], ["c", "เครื่องรางมากสุด", "ชิ้น"]];
+const RVK = [["s", "ไฟต่อเนื่อง", "วัน"], ["g", "ฉายามากสุด", "ฉายา"], ["c", "เครื่องรางมากสุด", "ชิ้น"]];
 function rvMine() {
   const p = lsGetJ("prefs") || {}; let rid = p.rid;
-  if (!rid) { rid = Math.random().toString(36).slice(2, 10); lsPut("prefs", { ...p, rid }); }
-  const ids = [...new Set(Object.values(U.att).flat().filter(a => a && B.q[a.q]).map(a => a.q))], ok = ids.filter(q => latest(q) && latest(q).ok).length;
+  if (!rid) { rid = Math.random().toString(36).slice(2, 8); lsPut("prefs", { ...p, rid }); }
   const got = ttGot(), w = ttWorn();
-  return { v: 1, i: rid, n: (p.nick || "").slice(0, 16), t: w ? w.id : "", s: fireN().n, d: ids.length, a: ids.length ? Math.round(100 * ok / ids.length) : 0, g: TT.filter(t => got[t.id]).length, c: Object.values(omiAll()).filter(x => x && x.done).length, at: Date.now() };
+  return { v: 1, i: rid.slice(0, 6), n: (p.nick || "").slice(0, 16), t: w ? w.id : "", s: fireN().n, g: TT.filter(t => got[t.id]).length, c: Object.values(omiAll()).filter(x => x && x.done).length, at: Date.now() };
 }
-const rvCode = c => "R388-" + btoa(unescape(encodeURIComponent(JSON.stringify(c))));
+/* short code: R.<id>.<title#>.<streak>.<titles>.<charms>.<hour>.<nick>  (numbers in base 36, nick last, spaces as _) */
+const rvCode = c => ["R", c.i.slice(0, 6), (TT.findIndex(t => t.id === c.t) + 1).toString(36), c.s.toString(36), c.g.toString(36), c.c.toString(36), Math.floor(c.at / 36e5).toString(36), c.n.replace(/\s+/g, "_")].join(".");
+const RVRE = /R\.[a-z0-9]{4,12}(?:\.[a-z0-9]{1,9}){5}\.\S{0,16}|R388-[A-Za-z0-9+/=]+/g;
 function rvParse(code) {
-  const d = JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/^R388-/, "")))));
+  code = code.trim(); let d;
+  if (code.startsWith("R.")) {
+    const [, i, t, s, g, c, h, ...nk] = code.split("."), n36 = x => /^[a-z0-9]{1,9}$/.test(x || "") ? parseInt(x, 36) : NaN, ti = n36(t);
+    if (!(ti >= 0 && ti <= TT.length)) throw 0;
+    d = { v: 1, i, n: nk.join(".").replace(/_/g, " "), t: ti ? TT[ti - 1].id : "", s: n36(s), g: n36(g), c: n36(c), at: n36(h) * 36e5 };
+  } else d = JSON.parse(decodeURIComponent(escape(atob(code.replace(/^R388-/, "")))));
   const int = (x, hi) => Number.isInteger(x) && x >= 0 && x <= hi;
   if (!d || d.v !== 1 || typeof d.i !== "string" || !/^[a-z0-9]{4,12}$/.test(d.i) || typeof d.n !== "string" || d.n.length > 16 || (d.t && !TT.some(t => t.id === d.t))
-    || !int(d.s, 9999) || !int(d.d, 99999) || !int(d.a, 100) || !int(d.g, 999) || !int(d.c, 9999) || typeof d.at !== "number") throw 0;
-  return { v: 1, i: d.i, n: d.n, t: d.t || "", s: d.s, d: d.d, a: d.a, g: d.g, c: d.c, at: d.at };
+    || !int(d.s, 9999) || !int(d.g, 999) || !int(d.c, 9999) || typeof d.at !== "number") throw 0;
+  return { v: 1, i: d.i, n: d.n, t: d.t || "", s: d.s, g: d.g, c: d.c, at: d.at };
 }
 const rvAll = () => lsGetJ("rivals") || {};
 const rvName = c => c.n ? esc(c.n) : "ไม่ระบุชื่อ";
 const TROPHY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9.5 18h5"/></svg>';
 function vRival() {
   const me = rvMine(), w = TT.find(t => t.id === me.t), fr = Object.values(rvAll()).filter(c => c.i !== me.i);
-  const k = ui.rvk || "s", K = RVK.find(x => x[0] === k), rows = [{ ...me, me: true }, ...fr].sort((x, y) => y[k] - x[k] || y.d - x.d);
+  const k = ui.rvk || "s", K = RVK.find(x => x[0] === k), rows = [{ ...me, me: true }, ...fr].sort((x, y) => y[k] - x[k] || y.s - x.s || y.g - x.g);
   const stat = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
   return `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>
   <div class="sec-h"><h2>การ์ดประลอง</h2></div>
@@ -1446,19 +1452,19 @@ function vRival() {
       ${w ? emb(w, 88) : neko("happy", 96)}
       <div class="rvname">${rvName(me)}</div>
       <div class="rvtt">${w ? `${w.m}<small>${w.k} · ${w.r}</small>` : `ยังไม่ได้สวมฉายา`}</div>
-      <div class="rvstats">${stat(me.s, "วันไฟต่อเนื่อง")}${stat(me.d, "ข้อที่ทำ")}${stat(me.a + "%", "ตอบถูก")}${stat(me.g, "ฉายา")}${stat(me.c, "เครื่องราง")}</div>
+      <div class="rvstats">${stat(me.s, "วันไฟต่อเนื่อง")}${stat(me.g, "ฉายา")}${stat(me.c, "เครื่องราง")}</div>
     </div>
     <div class="rvside">
       <form data-form="nick" class="row"><label class="mut small" for="rvnick" style="width:100%">ชื่อเล่นบนการ์ด</label><input id="rvnick" maxlength="16" value="${esc(me.n)}" placeholder="เช่น หมอเอิร์ธ" autocomplete="off"><button class="btn sm">บันทึก</button></form>
-      <p class="rvig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span><b>เอาไปแชร์ลงไอจีกันเลย!</b> กดบันทึกภาพการ์ด แล้วโพสต์หรือลงสตอรี่ได้ทันที ภาพขนาดพอดีโพสต์ไอจี</span></p>
+      <p class="rvig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span><b>อวดการ์ดในไอจี แล้วท้าเพื่อนมาประลองกัน!</b> บันทึกภาพไปลงสตอรี่หรือโพสต์ แท็กเพื่อนที่อ่านเล่มเดียวกัน มาดูกันว่าไฟใครจะติดนานกว่า 🔥</span></p>
       <div class="row"><button class="btn sm pri" data-a="rvimg">บันทึกภาพการ์ด</button><button class="btn sm" data-a="rvcopy">คัดลอกรหัสประลอง</button></div>
-      ${ui.rvShow ? `<textarea class="rvcode" readonly onfocus="this.select()">${rvCode(me)}</textarea>` : ""}
-      <p class="mut small" style="margin:0">ส่งภาพไปอวด หรือส่งรหัสให้เพื่อนวางในเว็บของเขา รหัสมีแค่ชื่อเล่น ฉายาที่สวม และตัวเลขบนการ์ด ไม่มีคำตอบรายข้อ</p>
+      <input class="rvcode" readonly value="${esc(rvCode(me))}" onfocus="this.select()" aria-label="รหัสประลองของคุณ">
+      <p class="mut small" style="margin:0">ส่งภาพไปอวด หรือส่งรหัสให้เพื่อนวางในเว็บของเขา รหัสมีแค่ชื่อเล่น ฉายาที่สวม และตัวเลขบนการ์ด ไม่มีคะแนนหรือคำตอบรายข้อ</p>
     </div>
   </section>
   <div class="sec-h"><h2>ตารางประลอง</h2><span class="sp"></span><span class="small mut">${fr.length} เพื่อน</span></div>
   <section class="card">
-    <form data-form="rvadd" class="rvadd"><textarea id="rvin" rows="2" placeholder="วางรหัสประลองของเพื่อน (R388-…) วางหลายรหัสพร้อมกันได้"></textarea><button class="btn sm">เพิ่ม</button></form>
+    <form data-form="rvadd" class="rvadd"><textarea id="rvin" rows="2" placeholder="วางรหัสประลองของเพื่อน (R.…) วางหลายรหัสพร้อมกันได้"></textarea><button class="btn sm">เพิ่ม</button></form>
     ${ui.rvMsg ? `<p class="small" style="margin:6px 0 0">${ui.rvMsg}</p>` : ""}
     <div class="rvtabs" role="tablist">${RVK.map(x => `<button class="btn sm ${x[0] === k ? "pri" : "ghost"}" data-rvk="${x[0]}" role="tab" aria-selected="${x[0] === k}">${x[1]}</button>`).join("")}</div>
     <ol class="rvlist">${rows.map((c, i) => { const t = TT.find(x => x.id === c.t); return `<li class="${c.me ? "me" : ""}"><span class="rvno n${i + 1}">${i + 1}</span>${t ? emb(t, 34) : `<span class="rvdot"></span>`}
@@ -1484,19 +1490,24 @@ async function rvImage() {
   g.fillStyle = ink; fit(me.n || "ไม่ระบุชื่อ", 800, 92, 50); g.fillText(me.n || "ไม่ระบุชื่อ", W / 2, 548);
   g.fillStyle = gold; fit(w ? w.m : "ยังไม่ได้สวมฉายา", 700, 50, 30); g.fillText(w ? w.m : "ยังไม่ได้สวมฉายา", W / 2, 622);
   if (w) { g.fillStyle = mut; g.font = `500 34px 'Yu Mincho', 'Noto Serif JP', ${F}`; g.fillText(`${w.k} · ${w.r}`, W / 2, 676); }
-  const st = [[me.s, "วันไฟต่อเนื่อง"], [me.d, "ข้อที่ทำ"], [me.a + "%", "ตอบถูก"], [me.g, "ฉายา"], [me.c, "เครื่องราง"]];
-  const box = (x, y, bw, bh, v, l) => { g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.roundRect(x, y, bw, bh, 28); g.fill(); g.strokeStyle = "rgba(243,210,122,.35)"; g.lineWidth = 2; g.stroke(); g.fillStyle = ink; g.font = `800 76px ${F}`; g.fillText(String(v), x + bw / 2, y + 102); g.fillStyle = mut; g.font = `600 32px ${F}`; g.fillText(l, x + bw / 2, y + 150); };
-  st.slice(0, 3).forEach((x, i) => box(60 + i * 330, 730, 300, 190, x[0], x[1]));
-  st.slice(3).forEach((x, i) => box(225 + i * 330, 950, 300, 190, x[0], x[1]));
+  const st = [[me.s, "วันไฟต่อเนื่อง"], [me.g, "ฉายา"], [me.c, "เครื่องราง"]];
+  const box = (x, y, bw, bh, v, l) => { g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.roundRect(x, y, bw, bh, 28); g.fill(); g.strokeStyle = "rgba(243,210,122,.35)"; g.lineWidth = 2; g.stroke(); g.fillStyle = ink; g.font = `800 92px ${F}`; g.fillText(String(v), x + bw / 2, y + 128); g.fillStyle = mut; g.font = `600 34px ${F}`; g.fillText(l, x + bw / 2, y + 184); };
+  st.forEach((x, i) => box(60 + i * 330, 860, 300, 230, x[0], x[1]));
   g.fillStyle = mut; g.font = `500 30px ${F}`;
   g.fillText(new Date().toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" }) + (LOCAL ? " · " + location.host + location.pathname.replace(/\/$/, "") : ""), W / 2, 1222);
-  g.fillStyle = gold; g.font = `700 32px ${F}`; g.fillText("มาประลองกัน! ขอรหัสประลองจากเจ้าของการ์ดได้เลย", W / 2, 1274);
+  g.fillStyle = gold; g.font = `700 32px ${F}`; g.fillText("กล้ารับคำท้าไหม? ขอรหัสประลองจากเจ้าของการ์ดแล้วมาแข่งกัน!", W / 2, 1274);
   g.fillStyle = mut; g.font = `600 28px ${F}`; g.fillText("#ElitizLnwza #Genome388", W / 2, 1328);
   const blob = await new Promise(r => cv.toBlob(r, "image/png")); if (!blob) throw 0;
+  if (!LOCAL && window.claude && claude.use) { // owner app: files go out only through the downloads capability
+    const dl = await claude.use("downloads");
+    if (!dl) throw 0;
+    try { await dl.save({ filename: "elitizlnwza-card.png", data: blob }); return "บันทึกแล้ว ไปท้าเพื่อนในไอจีเลย!"; }
+    catch (e) { const c = e && e.code; if (c === "declined") return ""; if (c === "rate_limited") return "รอสักครู่แล้วกดใหม่"; if (c === "host_unavailable") return "แอปนี้บันทึกไฟล์ไม่ได้ ลองเปิดในเบราว์เซอร์"; throw 0; }
+  }
   const file = new File([blob], "elitizlnwza-card.png", { type: "image/png" });
   if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "การ์ดประลอง ElitizLnwza" }); return "แชร์แล้ว!"; } catch (e) { if (e && e.name === "AbortError") return ""; } }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "elitizlnwza-card.png"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  return "บันทึกภาพแล้ว แชร์ไอจีเลย!";
+  return "บันทึกแล้ว ไปท้าเพื่อนในไอจีเลย!";
 }
 /* daily omikuji: one draw a day → a fortune + a small quest; finishing it earns an omamori charm */
 const OMF = [ // [kanji, reading, Thai, line, weight, charm colour, charm name]
@@ -2743,10 +2754,10 @@ document.addEventListener("submit", e => {
   if (k === "rl") { const n = $(`#rl-${CSS.escape(id)}`).value.trim(); if (n) { (U.catalog.lectures[id] = U.catalog.lectures[id] || {}).display_name = n; saveCat(); } ui.renaming = null; }
   if (k === "nick") { const p = lsGetJ("prefs") || {}; lsPut("prefs", { ...p, nick: $("#rvnick").value.trim().slice(0, 16) }); setSync("บันทึกชื่อเล่นแล้ว"); }
   if (k === "rvadd") {
-    const me = rvMine(), r = rvAll(), codes = ($("#rvin").value.match(/R388-[A-Za-z0-9+/=]+/g) || []); let n = 0, bad = 0, self = 0;
+    const me = rvMine(), r = rvAll(), codes = ($("#rvin").value.match(RVRE) || []); let n = 0, bad = 0, self = 0;
     codes.forEach(c => { try { const d = rvParse(c); if (d.i === me.i) { self++; return; } if (!r[d.i] || r[d.i].at <= d.at) r[d.i] = d; n++; } catch (e) { bad++; } });
     const keep = Object.values(r).sort((a, b) => b.at - a.at).slice(0, 60); lsPut("rivals", Object.fromEntries(keep.map(x => [x.i, x])));
-    ui.rvMsg = !codes.length ? "ไม่พบรหัส ต้องขึ้นต้นด้วย R388-" : `เพิ่มหรืออัพเดต ${n} เพื่อน${bad ? ` · รหัสเสีย ${bad}` : ""}${self ? " · ข้ามรหัสของตัวเอง" : ""}`;
+    ui.rvMsg = !codes.length ? "ไม่พบรหัส รหัสประลองขึ้นต้นด้วย R." : `เพิ่มหรืออัพเดต ${n} เพื่อน${bad ? ` · รหัสเสีย ${bad}` : ""}${self ? " · ข้ามรหัสของตัวเอง" : ""}`;
     if (n) sfx("combo");
   }
   if (k === "bkin") {
