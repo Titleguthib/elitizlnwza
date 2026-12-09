@@ -1089,10 +1089,24 @@ function mistake(qid, kind, now) {
   m.last_seen_at = now; m.next_due_at = now + m.interval * DAY;
   U.mistakes[qid] = m;
 }
+/* anti-cheat helpers. Without a server nothing is airtight, but codes can no longer be hand-made or edited and shared around */
+const SIGK = "neko-sensei|388-131|nikukyu", T0 = +new Date(2026, 0, 1), LEGACY_UNTIL = +new Date(2026, 11, 17);
+function h53(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
+/* clock guard: the latest time this device has seen; a clock set back by over an hour doesn't make new days */
+function clockOk() { const now = Date.now(), mx = lsGetJ("clk") || 0; if (now < mx - 36e5) return false; if (now > mx + 6e4) lsPut("clk", now); return true; }
+const dayNo = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return Math.round(d / DAY); };
+const keyPast = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d) <= new Date(); };
+/* answers that count toward stamps, titles and quests: not from a turned-back clock, not in the future */
+function attValid() { const lim = Date.now() + 6e5; return Object.values(U.att).flat().filter(a => a && B.q[a.q] && !a.sk && a.at <= lim).sort((x, y) => x.at - y.at); }
+/* the same question counts once a day (practising it again is still saved, it just doesn't pump the counters) */
+function attOnce(list) { const seen = new Set(); return list.filter(a => { const k = a.q + "@" + dKey(new Date(a.at)); if (seen.has(k)) return false; seen.add(k); return true; }); }
+function dayCounts() { const c = {}; attOnce(attValid()).forEach(a => { const k = dKey(new Date(a.at)); c[k] = (c[k] || 0) + 1; }); return c; }
 function record(qid, sel, ok, mode) {
   const now = Date.now(), lid = qLec(qid);
   const S = ui.S, conf = (S && S.conf[qid]) || null;
-  (U.att[lid] = U.att[lid] || []).push({ q: qid, sel, ok, at: now, mode, sid: S && S.id, conf, ms: S ? Math.round(S.tm[qid] || 0) : null });
+  (U.att[lid] = U.att[lid] || []).push({ q: qid, sel, ok, at: now, mode, sid: S && S.id, conf, ms: S ? Math.round(S.tm[qid] || 0) : null, ...(clockOk() ? {} : { sk: 1 }) });
   mistake(qid, ok ? (conf === "guess" ? "guessed" : "correct") : "incorrect", now);
 }
 /* time on each question: counted while it is on screen, capped at 10 min per stretch */
@@ -1261,9 +1275,9 @@ function hanabi() {
 }
 /* stamp history: check-in days (opened the app or answered) and quest days (20+ answers; today only once pressed) */
 function stampDays() {
-  const c = {}; Object.values(U.att).flat().forEach(a => { if (B.q[a.q]) { const k = dKey(new Date(a.at)); c[k] = (c[k] || 0) + 1; } });
+  const c = dayCounts();
   const ci = lsGetJ("checkin") || {}, pressed = lsGetJ("stamp20") || {}, tk = dKey(new Date());
-  const inD = new Set([...Object.keys(ci), ...Object.keys(c)]);
+  const inD = new Set([...Object.keys(ci).filter(keyPast), ...Object.keys(c)]);
   const qD = Object.keys(c).filter(k => c[k] >= GOAL && (k !== tk || pressed[k]));
   return { c, nIn: inD.size, nQ: qD.length, qD };
 }
@@ -1301,7 +1315,7 @@ const TT = [
   { id: "s-meikyo", g: "sec", k: "明鏡止水", r: "เมเคียวชิซุย", m: "จิตใสดั่งน้ำนิ่ง", hint: "สนามสอบเต็ม ใจนิ่ง ไม่หลงมั่นใจผิดแม้แต่ข้อเดียว", how: "สอบเสมือนจริง 80 ข้อ ได้ 85% ขึ้นไป ไม่มีข้อมั่นใจแต่ผิด" },
   { id: "s-fushicho", g: "sec", k: "不死鳥", r: "ฟุชิโจ", m: "นกฟีนิกซ์", hint: "ทุกสิ่งที่เคยล้ม ต้องลุกขึ้นใหม่ให้หมด", how: "ข้อที่เคยผิด 30 ข้อขึ้นไปกลับมาถูกทั้งหมด และไม่เหลือข้อค้างทวน" },
   { id: "s-fudo", g: "sec", k: "不動", r: "ฟุโด", m: "มั่นคงไม่หวั่นไหว", hint: "ตราแดงเรียงกันเจ็ดดวง ไม่ขาดสักวัน", how: "ได้ตรา 済 ติดกัน 7 วัน" },
-  { id: "s-senren", g: "sec", k: "千錬", r: "เซนเร็น", m: "ผู้ผ่านการขัดเกลาพันครั้ง", hint: "ฝึกซ้ำจนนับไม่ถ้วน", how: "ตอบรวม 1,000 ครั้ง" },
+  { id: "s-senren", g: "sec", k: "千錬", r: "เซนเร็น", m: "ผู้ผ่านการขัดเกลาพันครั้ง", hint: "ฝึกซ้ำจนนับไม่ถ้วน", how: "ตอบรวม 1,000 ครั้ง (ข้อเดิมนับวันละครั้ง)" },
   { id: "s-zenchi", g: "sec", k: "全知", r: "เซนจิ", m: "ผู้รู้แจ้ง", hint: "ทุกบทต้องเป็นของเรา และไม่ผิดแม้แต่ข้อเดียว", how: "ได้ฉายาผู้เชี่ยวชาญครบทุกบท และคำตอบล่าสุดถูกทุกข้อในคลัง" },
   { id: "s-kaiden", g: "sec", k: "皆伝", r: "ไคเด็น", m: "สำเร็จวิชาทั้งสำนัก", hint: "ผู้ที่รวบรวมความลับทั้งหมดได้ครบ", how: "ได้ฉายาลับครบทุกอัน" }
 ];
@@ -1315,11 +1329,11 @@ TT.push(
   { id: "c-hiyoko", g: "cute", c: "le", k: "ひよこ", r: "ฮิโยโกะ", m: "ลูกเจี๊ยบหัดบิน", how: "ตอบข้อแรกในเว็บ", q: f => [f.total, 1] },
   { id: "c-dango", g: "cute", c: "pk", k: "三色だんご", r: "ซันโชคุดังโงะ", m: "ดังโงะสามลูก", how: "ไฟต่อเนื่องครบ 3 วัน", q: f => [f.bestRun, 3] },
   { id: "c-kame", g: "cute", c: "mi", k: "コツコツ亀", r: "โคทสึโคทสึ คาเมะ", m: "เต่าค่อยเป็นค่อยไป", how: "ไฟต่อเนื่องครบ 7 วัน", q: f => [f.bestRun, 7] },
-  { id: "c-onigiri", g: "cute", c: "pe", k: "おにぎり", r: "โอนิกิริ", m: "โอนิกิริอิ่มพุง", how: "ตอบรวมครบ 100 ข้อ", q: f => [f.total, 100] },
+  { id: "c-onigiri", g: "cute", c: "pe", k: "おにぎり", r: "โอนิกิริ", m: "โอนิกิริอิ่มพุง", how: "ตอบรวมครบ 100 ครั้ง (ข้อเดิมนับวันละครั้ง)", q: f => [f.total, 100] },
   { id: "c-suzume", g: "cute", c: "le", k: "朝すずめ", r: "อาสะ สุซุเมะ", m: "นกกระจอกยามเช้า", how: "ตอบ 10 ข้อก่อน 8 โมงเช้า", q: f => [f.morn, 10] },
   { id: "c-fukurou", g: "cute", c: "la", k: "夜ふくろう", r: "โยรุ ฟุกุโร", m: "นกฮูกเฝ้าตำรา", how: "ตอบ 10 ข้อหลัง 4 ทุ่ม", q: f => [f.night, 10] },
   { id: "c-sakura", g: "cute", c: "pk", k: "休日さくら", r: "คิวจิตสึ ซากุระ", m: "ซากุระวันหยุด", how: "ทำข้อสอบวันเสาร์หรืออาทิตย์ 3 วัน", q: f => [f.wkend, 3] },
-  { id: "c-daruma", g: "cute", c: "pe", k: "七転び八起き", r: "นานะโคโรบิ ยาโอกิ", m: "ดารุมะล้มแล้วลุก", how: "แก้ข้อที่เคยผิดให้ถูก 10 ข้อ", q: f => [f.fixed, 10] },
+  { id: "c-daruma", g: "cute", c: "pe", k: "七転び八起き", r: "นานะโคโรบิ ยาโอกิ", m: "ดารุมะล้มแล้วลุก", how: "ข้อที่เคยผิด กลับมาตอบถูกในวันถัดไป 10 ข้อ", q: f => [f.fixed, 10] },
   { id: "c-koneko", g: "cute", c: "sk", k: "子猫コンボ", r: "โคเนโกะ คมโบ", m: "ลูกแมวคอมโบ", how: "ตอบถูกติดกัน 10 ข้อในชุดเดียว", q: f => [f.combo, 10] },
   { id: "c-chou", g: "cute", c: "mi", k: "ちょうちょ", r: "โจโจ", m: "ผีเสื้อนักสำรวจ", how: "ลองทำครบทุกบท บทละอย่างน้อย 1 ข้อ", q: f => [f.lecTried, f.lecAll] },
   { id: "c-daikichi", g: "cute", c: "le", k: "大吉さん", r: "ไดคิจิซัง", m: "คนดวงดีแห่งศาลเจ้า", how: "เขย่าเซียมซีได้ 大吉", q: f => [f.daikichi, 1] },
@@ -1328,10 +1342,10 @@ TT.push(
   { id: "c-nakama", g: "cute", c: "pk", k: "仲間", r: "นาคามะ", m: "เพื่อนร่วมสำนัก", how: "เพิ่มเพื่อนในตารางประลองครบ 3 คน", q: f => [f.rivals, 3] }
 );
 function cuteFacts() {
-  const all = Object.values(U.att).flat().filter(a => a && B.q[a.q]).sort((x, y) => x.at - y.at), hr = a => new Date(a.at).getHours();
+  const all = attOnce(attValid()), hr = a => new Date(a.at).getHours();
   const days = [...new Set(all.map(a => dKey(new Date(a.at))))].map(k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); });
   const dn = days.map(d => Math.round(d / DAY)).sort((a, b) => a - b); let bestRun = 0, run = 0; dn.forEach((d, i) => { run = i && d === dn[i - 1] + 1 ? run + 1 : 1; if (run > bestRun) bestRun = run; });
-  const bad = new Set(), fixed = new Set(); all.forEach(a => { if (!a.ok) bad.add(a.q); else if (bad.has(a.q)) fixed.add(a.q); });
+  const bad = {}, fixed = new Set(); all.forEach(a => { if (!a.ok) { if (bad[a.q] == null) bad[a.q] = dayNo(a.at); } else if (bad[a.q] != null && dayNo(a.at) > bad[a.q]) fixed.add(a.q); }); // fixed on a later day, not straight after a wrong try
   const tried = new Set(all.map(a => a.q)), om = Object.values(omiAll()), A = av();
   return { bestRun, morn: all.filter(a => hr(a) >= 4 && hr(a) < 8).length, night: all.filter(a => hr(a) >= 22 || hr(a) < 4).length,
     wkend: days.filter(d => d.getDay() % 6 === 0).length, fixed: fixed.size, lecAll: B.lectures.length, lecTried: B.lectures.filter(l => l.qids.some(q => tried.has(q))).length,
@@ -1348,7 +1362,7 @@ function ttWhen(t) { const d = ttGot()[t.id]; return d > 1e9 ? new Date(d).toLoc
 function ttLec(t) { return B.lectures.find(l => short(l.lecture_id) === t.lec); }
 /* what each quest needs, read from the attempt history */
 function ttFacts() {
-  const all = Object.values(U.att).flat().filter(a => a && B.q[a.q]), by = {};
+  const all = attValid(), by = {};
   all.forEach(a => { if (a.sid) (by[a.sid] = by[a.sid] || []).push(a); });
   let combo = 0;
   Object.values(by).forEach(list => { let run = 0; list.slice().sort((x, y) => x.at - y.at).forEach(a => { run = a.ok ? run + 1 : 0; if (run > combo) combo = run; }); });
@@ -1359,7 +1373,7 @@ function ttFacts() {
   const ids = B.lectures.flatMap(l => l.qids), wrong = new Set(all.filter(a => !a.ok).map(a => a.q));
   const st = stampDays(), qd = st.qD.map(k => { const [y, m, d] = k.split("-").map(Number); return Math.round(new Date(y, m - 1, d) / DAY); }).sort((a, b) => a - b);
   let fudo = 0, run = 0; qd.forEach((d, i) => { run = i && d === qd[i - 1] + 1 ? run + 1 : 1; if (run > fudo) fudo = run; });
-  return { ...cuteFacts(), combo, mocks, ids, wrong, fudo, total: all.length, due: Object.values(U.mistakes).filter(m => m.next_due_at <= Date.now()).length };
+  return { ...cuteFacts(), combo, mocks, ids, wrong, fudo, total: attOnce(all).length, due: Object.values(U.mistakes).filter(m => m.next_due_at <= Date.now()).length };
 }
 function ttEarned(t, f, got) {
   if (t.g === "ex" || t.g === "rk") {
@@ -1511,21 +1525,25 @@ function rvMine() {
   const p = lsGetJ("prefs") || {}; let rid = p.rid;
   if (!rid) { rid = Math.random().toString(36).slice(2, 8); lsPut("prefs", { ...p, rid }); }
   const got = ttGot(), w = ttWorn();
-  return { v: 1, i: rid.slice(0, 6), n: (p.nick || "").slice(0, 16), t: w ? w.id : "", s: fireN().n, g: TT.filter(t => got[t.id]).length, c: Object.values(omiAll()).filter(x => x && x.done).length, at: Date.now() };
+  return { v: 1, i: rid.slice(0, 6).padEnd(6, "0"), n: (p.nick || "").slice(0, 16), t: w ? w.id : "", s: fireN().n, g: TT.filter(t => got[t.id]).length, c: Object.values(omiAll()).filter(x => x && x.done).length, at: Date.now() };
 }
 /* short code: R.<id>.<title#>.<streak>.<titles>.<charms>.<hour>.<nick>  (numbers in base 36, nick last, spaces as _) */
-const rvCode = c => ["R", c.i.slice(0, 6), (TT.findIndex(t => t.id === c.t) + 1).toString(36), c.s.toString(36), c.g.toString(36), c.c.toString(36), Math.floor(c.at / 36e5).toString(36), c.n.replace(/\s+/g, "_")].join(".");
+const rvSig = (i, rest) => h53("R|" + SIGK + "|" + i + "." + rest).slice(-3);
+const rvCode = c => { const i = c.i.slice(0, 6), rest = [(TT.findIndex(t => t.id === c.t) + 1).toString(36), c.s.toString(36), c.g.toString(36), c.c.toString(36), Math.floor(c.at / 36e5).toString(36), c.n.replace(/\s+/g, "_")].join("."); return "R." + i + rvSig(i, rest) + "." + rest; };
 const RVRE = /R\.[a-z0-9]{4,12}(?:\.[a-z0-9]{1,9}){5}\.\S{0,16}|R388-[A-Za-z0-9+/=]+/g;
 function rvParse(code) {
   code = code.trim(); let d;
   if (code.startsWith("R.")) {
-    const [, i, t, s, g, c, h, ...nk] = code.split("."), n36 = x => /^[a-z0-9]{1,9}$/.test(x || "") ? parseInt(x, 36) : NaN, ti = n36(t);
+    const [, iw, t, s, g, c, h, ...nk] = code.split("."), n36 = x => /^[a-z0-9]{1,9}$/.test(x || "") ? parseInt(x, 36) : NaN, ti = n36(t);
     if (!(ti >= 0 && ti <= TT.length)) throw 0;
+    let i = iw || "";
+    if (i.length >= 7) { const ck = i.slice(-3); i = i.slice(0, -3); if (ck !== rvSig(i, [t, s, g, c, h, ...nk].join("."))) throw 0; } // edited numbers fail the check
+    else if (Date.now() > LEGACY_UNTIL) throw 0;
     d = { v: 1, i, n: nk.join(".").replace(/_/g, " "), t: ti ? TT[ti - 1].id : "", s: n36(s), g: n36(g), c: n36(c), at: n36(h) * 36e5 };
-  } else d = JSON.parse(decodeURIComponent(escape(atob(code.replace(/^R388-/, "")))));
+  } else { if (Date.now() > LEGACY_UNTIL) throw 0; d = JSON.parse(decodeURIComponent(escape(atob(code.replace(/^R388-/, ""))))); }
   const int = (x, hi) => Number.isInteger(x) && x >= 0 && x <= hi;
   if (!d || d.v !== 1 || typeof d.i !== "string" || !/^[a-z0-9]{4,12}$/.test(d.i) || typeof d.n !== "string" || d.n.length > 16 || (d.t && !TT.some(t => t.id === d.t))
-    || !int(d.s, 9999) || !int(d.g, 999) || !int(d.c, 9999) || typeof d.at !== "number") throw 0;
+    || !int(d.s, 400) || !int(d.g, TT.length) || !int(d.c, 400) || typeof d.at !== "number" || d.at > Date.now() + 864e5) throw 0;
   return { v: 1, i: d.i, n: d.n, t: d.t || "", s: d.s, g: d.g, c: d.c, at: d.at };
 }
 const rvAll = () => lsGetJ("rivals") || {};
@@ -1618,7 +1636,7 @@ const OMF = [ // [kanji, reading, Thai, line, weight, charm colour, charm name]
   ["末吉", "ซุเอะคิจิ", "ดวงจะดีขึ้นเรื่อยๆ", "เริ่มช้าไม่เป็นไร ขอแค่เริ่ม", 2, "#8A5CC8", "開運守 เครื่องรางเปิดดวง"]
 ];
 function fireN() { // streak: days in a row with at least one answer
-  const days = new Set(Object.values(U.att).flat().filter(a => a && B.q[a.q]).map(a => dKey(new Date(a.at)))), d = new Date(), lit = days.has(dKey(d));
+  const days = new Set(attValid().map(a => dKey(new Date(a.at)))), d = new Date(), lit = days.has(dKey(d));
   if (!lit) d.setDate(d.getDate() - 1);
   let n = 0; while (days.has(dKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return { n, lit };
@@ -1632,7 +1650,7 @@ function vFire() {
 function omiAll() { return lsGetJ("omikuji") || {}; }
 function omiToday() {
   const t0 = new Date(); t0.setHours(0, 0, 0, 0); const s0 = +t0;
-  const all = Object.values(U.att).flat().filter(a => a && B.q[a.q]).sort((x, y) => x.at - y.at), td = all.filter(a => a.at >= s0);
+  const all = attValid(), td = all.filter(a => a.at >= s0);
   return { s0, all, td };
 }
 function omiQuests() { // quests that make sense for this user today
@@ -1646,9 +1664,9 @@ function omiQuests() { // quests that make sense for this user today
 function omiProg(o) {
   const { s0, all, td } = omiToday();
   switch (o.t) {
-    case "ans": return td.length;
+    case "ans": return new Set(td.map(a => a.q)).size;
     case "combo": { let r = 0, m = 0; td.forEach(a => { r = a.ok ? r + 1 : 0; if (r > m) m = r; }); return m; }
-    case "lec": { const L = B.lectures.find(l => l.lecture_id === o.lec); return L ? td.filter(a => L.qids.includes(a.q)).length : 0; }
+    case "lec": { const L = B.lectures.find(l => l.lecture_id === o.lec); return L ? new Set(td.filter(a => L.qids.includes(a.q)).map(a => a.q)).size : 0; }
     case "fix": { const w = new Set(all.filter(a => a.at < s0 && !a.ok).map(a => a.q)); return new Set(td.filter(a => a.ok && w.has(a.q)).map(a => a.q)).size; }
     case "new": { const seen = new Set(all.filter(a => a.at < s0).map(a => a.q)); return new Set(td.filter(a => !seen.has(a.q)).map(a => a.q)).size; }
   }
@@ -1659,7 +1677,7 @@ function omiText(o) {
   return { ans: `ตอบ ${o.n} ข้อวันนี้`, combo: `ตอบถูกติดกัน ${o.n} ข้อ`, lec: `ทำ ${L ? short(L.lecture_id) : "บทที่ทำน้อย"} อีก ${o.n} ข้อ`, fix: `แก้ข้อที่เคยผิดให้ถูก ${o.n} ข้อ`, new: `ลองข้อที่ไม่เคยทำ ${o.n} ข้อ` }[o.t];
 }
 function omiDraw() {
-  const all = omiAll(), k = dKey(new Date()); if (all[k]) return;
+  const all = omiAll(), k = dKey(new Date()); if (all[k] || !clockOk()) return;
   const tot = OMF.reduce((t, f) => t + f[4], 0); let r = Math.random() * tot, f = 0; while (r >= OMF[f][4]) r -= OMF[f++][4];
   const Q = omiQuests(); all[k] = { f, ...Q[Math.floor(Math.random() * Q.length)], at: Date.now() }; lsPut("omikuji", all);
 }
@@ -1685,13 +1703,13 @@ function vOmi() {
 const GOAL = 20;
 const dKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 function vHanko() {
-  const c = {}; Object.values(U.att).flat().forEach(a => { if (B.q[a.q]) { const k = dKey(new Date(a.at)); c[k] = (c[k] || 0) + 1; } });
+  const c = dayCounts();
   const t = new Date(), y = t.getFullYear(), m = t.getMonth(), d0 = t.getDate(), exam = new Date(2026, 11, 25);
   const cells = [];
   for (let i = -6; ; i++) { const d = new Date(y, m, d0 + i); if (d > exam || i > 40) break; cells.push([d, i]); }
   /* check-in stamp: given automatically the first time the app is opened each day (a day with any answers also counts) */
   const ci = lsGetJ("checkin") || {}, tk = dKey(t);
-  let fresh = null; if (!ci[tk]) { ci[tk] = Date.now(); lsPut("checkin", ci); fresh = tk; }
+  let fresh = null; if (!ci[tk] && clockOk()) { ci[tk] = Date.now(); lsPut("checkin", ci); fresh = tk; }
   const inn = k => !!ci[k] || (c[k] || 0) > 0, done = k => (c[k] || 0) >= GOAL, pressed = lsGetJ("stamp20") || {};
   const run = (f, from) => { let n = 0; for (let i = from; ; i++) { if (f(dKey(new Date(y, m, d0 - i)))) n++; else break; } return n; };
   const sIn = run(inn, 0), sDone = run(done, done(tk) ? 0 : 1);
@@ -1822,37 +1840,47 @@ function resetBox(fixed) {
 }
 /* backup / restore code for progress kept in the browser */
 function backupCode() {
-  const data = { v: 2, flags: U.flags, mistakes: U.mistakes, att: U.att, checkin: lsGetJ("checkin") || {}, stamp20: lsGetJ("stamp20") || {}, rw: (lsGetJ("prefs") || {}).rw || {}, av: (lsGetJ("prefs") || {}).av || {}, titles: ttGot(), omikuji: omiAll() };
-  return "G388-" + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  const data = { v: 3, flags: U.flags, mistakes: U.mistakes, att: U.att, checkin: lsGetJ("checkin") || {}, stamp20: lsGetJ("stamp20") || {}, rw: (lsGetJ("prefs") || {}).rw || {}, av: (lsGetJ("prefs") || {}).av || {}, titles: ttGot(), omikuji: omiAll() };
+  const b = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  return "G388-" + b + "~" + h53(SIGK + b);
 }
 function restoreCode(code) {
-  const d = JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/^G388-/, "")))));
-  if (!d || (d.v !== 1 && d.v !== 2)) throw 0;
-  /* stamps and switched-on rewards travel too (v2): merged, so neither device loses a day */
-  const day = k => /^\d{4}-\d{1,2}-\d{1,2}$/.test(k);
-  [["checkin", d.checkin], ["stamp20", d.stamp20]].forEach(([n, src]) => {
-    if (!src || typeof src !== "object") return;
-    const cur = lsGetJ(n) || {};
-    Object.entries(src).forEach(([k, v]) => { if (day(k) && typeof v === "number") cur[k] = cur[k] ? Math.min(cur[k], v) : v; });
-    lsPut(n, cur);
-  });
-  if (d.omikuji && typeof d.omikuji === "object") { const cur = omiAll(); Object.entries(d.omikuji).forEach(([k, v]) => { if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(k) && v && typeof v.f === "number" && OMF[v.f] && (!cur[k] || (v.done && !cur[k].done))) cur[k] = v; }); lsPut("omikuji", cur); }
-  if (d.titles && typeof d.titles === "object") { const cur = ttGot(); TT.forEach(t => { const v = d.titles[t.id]; if (typeof v === "number") cur[t.id] = cur[t.id] ? Math.min(cur[t.id], v) : v; }); lsPut("titles", cur); }
-  if (d.av && typeof d.av === "object" && !(lsGetJ("prefs") || {}).av) { const a = {}; Object.keys(AVO).forEach(k => { if (typeof d.av[k] === "string" && AVO[k].some(o => o[0] === d.av[k])) a[k] = d.av[k]; }); lsPut("prefs", { ...(lsGetJ("prefs") || {}), av: a }); applyRw(); }
-  if (d.rw && typeof d.rw === "object") {
-    const p = lsGetJ("prefs") || {}, m = { ...(p.rw || {}) };
-    RW.forEach(r => { if (d.rw[r.id] === true) m[r.id] = true; });
-    lsPut("prefs", { ...p, rw: m }); applyRw();
-  }
+  const [b, sig] = code.replace(/\s+/g, "").replace(/^G388-/, "").split("~");
+  const signed = !!sig && sig === h53(SIGK + b);
+  if (sig && !signed) throw "sig";                      // edited by hand, or not copied whole
+  if (!signed && Date.now() > LEGACY_UNTIL) throw "old"; // unsigned codes from before 17 Dec 2026
+  const d = JSON.parse(decodeURIComponent(escape(atob(b))));
+  if (!d || ![1, 2, 3].includes(d.v) || (d.v === 3 && !signed)) throw "sig";
+  const lim = Date.now() + 6e5, day = k => /^\d{4}-\d{1,2}-\d{1,2}$/.test(k) && keyPast(k) && +k.split("-")[0] >= 2026;
+  /* answers: real questions, real times, right/wrong taken from the answer key rather than from the code */
+  const newDays = new Set();
   Object.entries(d.att || {}).forEach(([lid, items]) => {
-    if (!B.lectures.some(l => l.lecture_id === lid) || !Array.isArray(items)) return;
-    const have = new Set((U.att[lid] || []).map(a => a.q + "@" + a.at));
-    U.att[lid] = [...(U.att[lid] || []), ...items.filter(a => a && B.q[a.q] && !have.has(a.q + "@" + a.at))].sort((a, b) => a.at - b.at);
-    saveAtt(lid);
+    const L = B.lectures.find(l => l.lecture_id === lid); if (!L || !Array.isArray(items)) return;
+    const have = new Set((U.att[lid] || []).map(a => a.q + "@" + a.at)), add = [];
+    items.forEach(a => {
+      if (!a || !L.qids.includes(a.q) || typeof a.at !== "number" || a.at < T0 || a.at > lim || have.has(a.q + "@" + a.at)) return;
+      const q = B.q[a.q], ok = isRight(a.q, q.format === "kf" ? (a.sel && typeof a.sel === "object" ? a.sel : {}) : { "": a.sel });
+      const x = { q: a.q, sel: a.sel ?? null, ok, at: a.at, mode: a.mode === "exam" ? "exam" : "tutor", sid: typeof a.sid === "string" ? a.sid.slice(0, 40) : null,
+        conf: CONF[a.conf] ? a.conf : null, ms: Number.isFinite(a.ms) ? Math.max(0, Math.min(a.ms, 6e5)) : null, ...(a.sk ? { sk: 1 } : {}) };
+      add.push(x); have.add(a.q + "@" + a.at); if (!x.sk) newDays.add(dKey(new Date(x.at)));
+    });
+    if (add.length) { U.att[lid] = [...(U.att[lid] || []), ...add].sort((x, y) => x.at - y.at); saveAtt(lid); }
   });
   Object.keys(d.flags || {}).forEach(q => { if (B.q[q]) U.flags[q] = true; });
-  Object.entries(d.mistakes || {}).forEach(([q, m]) => { if (B.q[q] && (!U.mistakes[q] || (m.last_seen_at || 0) > (U.mistakes[q].last_seen_at || 0))) U.mistakes[q] = m; });
+  Object.entries(d.mistakes || {}).forEach(([q, m]) => { if (B.q[q] && m && typeof m === "object" && (!U.mistakes[q] || (m.last_seen_at || 0) > (U.mistakes[q].last_seen_at || 0)) && !((m.last_seen_at || 0) > lim)) U.mistakes[q] = m; });
   saveFlags(); saveMist();
+  /* check-in days: kept from a signed code; from an old unsigned code only days that have answers in it */
+  const mergeDays = (n, src) => { if (!src || typeof src !== "object") return; const cur = lsGetJ(n) || {};
+    Object.entries(src).forEach(([k, v]) => { if (day(k) && typeof v === "number" && v <= lim) cur[k] = cur[k] ? Math.min(cur[k], v) : v; }); lsPut(n, cur); };
+  if (signed) { mergeDays("checkin", d.checkin); mergeDays("stamp20", d.stamp20); }
+  else mergeDays("checkin", Object.fromEntries([...newDays].map(k => [k, T0])));
+  if (signed && d.omikuji && typeof d.omikuji === "object") { const cur = omiAll(); Object.entries(d.omikuji).forEach(([k, v]) => { if (day(k) && v && typeof v.f === "number" && OMF[v.f] && (!cur[k] || (v.done && !cur[k].done))) cur[k] = v; }); lsPut("omikuji", cur); }
+  /* titles travel only in a signed code; everything is then re-checked against the answers */
+  if (signed && d.titles && typeof d.titles === "object") { const cur = ttGot(); TT.forEach(t => { const v = d.titles[t.id]; if (typeof v === "number" && v <= lim) cur[t.id] = cur[t.id] ? Math.min(cur[t.id], v) : v; }); lsPut("titles", cur); }
+  if (d.av && typeof d.av === "object" && !(lsGetJ("prefs") || {}).av) { const a = {}; Object.keys(AVO).forEach(k => { if (typeof d.av[k] === "string" && AVO[k].some(o => o[0] === d.av[k])) a[k] = d.av[k]; }); lsPut("prefs", { ...(lsGetJ("prefs") || {}), av: a }); }
+  /* rewards switch on only if this device has really unlocked them */
+  if (d.rw && typeof d.rw === "object") { const p = lsGetJ("prefs") || {}, m = { ...(p.rw || {}) }, st = stampDays(); RW.forEach(r => { if (d.rw[r.id] === true && rwHave(r.t, st) >= r.need) m[r.id] = true; }); lsPut("prefs", { ...p, rw: m }); }
+  applyRw(); checkTitles();
 }
 const modeSeg = () => `<button data-mode="tutor" class="${ui.mode === "tutor" ? "on" : ""}">ติว</button><button data-mode="exam" class="${ui.mode === "exam" ? "on" : ""}">สอบ</button>`;
 
@@ -2874,7 +2902,7 @@ document.addEventListener("submit", e => {
   }
   if (k === "bkin") {
     try { restoreCode($("#bkin").value); ui.bk = null; setSync("นำเข้าความคืบหน้าแล้ว"); }
-    catch (err) { setSync("รหัสไม่ถูกต้อง ลองคัดลอกใหม่ทั้งหมด", true); return; }
+    catch (err) { setSync(err === "old" ? "รหัสแบบเก่าหมดอายุแล้ว คัดลอกรหัสใหม่จากเครื่องเดิมอีกครั้ง" : err === "sig" ? "รหัสถูกแก้ไขหรือคัดลอกมาไม่ครบ ลองคัดลอกใหม่ทั้งหมด" : "รหัสไม่ถูกต้อง ลองคัดลอกใหม่ทั้งหมด", true); return; }
   }
   if (k === "range") {
     const L = B.lectures.find(l => l.lecture_id === ui.lec), m = $("#rg").value.match(/^\s*(\d+)\s*[-–]\s*(\d+)\s*$/);
