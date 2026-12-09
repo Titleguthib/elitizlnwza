@@ -367,6 +367,31 @@ a.brand{color:inherit;text-decoration:none}
 .today{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:end}
 .pvnote{margin:10px 0 0;font-size:12.5px;color:var(--band-mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pvnote a{color:inherit;text-decoration:underline}
 .pvcard svg{vertical-align:-1px}
+.rvgo{cursor:pointer;font:inherit;font-size:13px;font-weight:600}.rvgo:hover{background:rgba(255,255,255,.12)}
+.rvwrap{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.rvcard{flex:0 1 330px;min-width:260px;border-radius:20px;padding:18px 16px 20px;text-align:center;color:#F6F1E6;background:radial-gradient(circle at 50% 20%,#2E5446,#0E1C17 75%);box-shadow:0 10px 28px rgba(0,0,0,.28);border-top:5px solid #C8402F;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rvtop{font-size:11.5px;opacity:.65;letter-spacing:.02em}
+.rvname{font-size:26px;font-weight:800;line-height:1.2;word-break:break-word}
+.rvtt{font-size:15px;font-weight:700;color:#F3D27A;display:flex;flex-direction:column;gap:2px}.rvtt small{font:500 12px 'Yu Mincho','Noto Serif JP',serif;color:rgba(246,241,230,.62)}
+.rvstats{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;width:100%;margin-top:8px}.rvstats div{flex:0 0 calc((100% - 14px)/3)}
+.rvstats div{background:rgba(255,255,255,.07);border:1px solid rgba(243,210,122,.3);border-radius:12px;padding:8px 2px;display:flex;flex-direction:column}
+.rvstats b{font-size:21px}.rvstats span{font-size:11px;opacity:.7}
+.rvig{margin:0;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;background:linear-gradient(120deg,color-mix(in srgb,#E1306C 14%,transparent),color-mix(in srgb,#F7B32B 14%,transparent));border:1px solid color-mix(in srgb,#E1306C 35%,transparent)}.rvig svg{flex:none;margin-top:2px;color:#D6336C}.rvig b{color:var(--ink)}
+.rvside{flex:1 1 260px;display:flex;flex-direction:column;gap:12px}
+.rvside input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
+.rvcode,.rvadd textarea{width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,Consolas,monospace;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+.rvadd{display:flex;gap:8px;align-items:flex-start}.rvadd textarea{flex:1}
+.rvtabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
+.rvlist{list-style:none;margin:0;padding:0}
+.rvlist li{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line)}
+.rvlist li.me{background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:10px}
+.rvno{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--sub);flex:none}
+.rvno.n1{background:#E8B430;color:#3A2A08}.rvno.n2{background:#C9CED6;color:#2B2622}.rvno.n3{background:#C98A5A;color:#2B1A0E}
+.rvdot{width:34px;height:34px;border-radius:50%;background:var(--sub);flex:none}
+.rvwho{flex:1;min-width:0;display:flex;flex-direction:column}.rvwho b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rvwho small{font-size:12px;color:var(--mut)}
+.rvval{white-space:nowrap;font-size:13px;color:var(--mut)}.rvval b{font-size:18px;color:var(--ink)}
+.rvdel{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
+@media(max-width:600px){.rvcard{flex-basis:100%}.rvgo b{display:none}}
 .omirow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px}.omirow .omi{margin:0}
 .fire{display:inline-flex;align-items:center;gap:4px;padding:6px 10px 6px 8px;border-radius:999px;border:1px solid var(--band-line);background:rgba(255,255,255,.06);color:var(--band-ink);font-size:14px;cursor:default}
 .fire svg{transform:scale(var(--fs));transform-origin:50% 90%}.fire .fo{fill:#F08A2E}.fire .fi{fill:#FFD66B}
@@ -715,7 +740,7 @@ body[data-route=quiz] .koi{display:none}
   <button class="tab" data-r="map" id="tabmap" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span>ข้อสอบเก่า</span></button>
   <button class="tab" data-r="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>ตั้งค่า</span></button>
   </nav>
-  <span id="sync" class="sync" title="ข้อมูลการทำข้อสอบเก็บในเครื่องนี้เท่านั้น">กำลังโหลด…</span>
+  <span id="sync" class="sync">กำลังโหลด…</span>
 </div></header>
 <main id="app"><div class="msg">กำลังโหลดคลังข้อสอบ…</div></main>
 <script>
@@ -1096,7 +1121,7 @@ function route() {
   if (ui.S && h !== "quiz" && !ui.S.done) { /* leaving a session keeps it until finished */ }
   if (h.startsWith("lec-") && B.lectures.some(l => l.lecture_id === h.slice(4))) { ui.route = "lec"; if (ui.lec !== h.slice(4)) { ui.lec = h.slice(4); ui.sel = new Set(); } }
   else if (h === "quiz" && ui.S) ui.route = "quiz";
-  else if (["review", "stats", "settings", "dress", "titles"].includes(h) || (h === "map" && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
+  else if (["review", "stats", "settings", "dress", "titles", "rival"].includes(h) || (h === "map" && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
   else ui.route = "home";
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.r === (["lec", "quiz"].includes(ui.route) ? "home" : ui.route === "cards" ? "web" : ui.route)));
   render(); window.scrollTo(0, 0);
@@ -1105,7 +1130,7 @@ function render() {
   if (!U.catalog) return;
   viewTick(); checkTitles(); omiCheck(); applyRw();
   const app = $("#app");
-  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "map" ? vMap() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
+  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "map" ? vMap() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
   document.body.dataset.route = ui.route;
   if (ui.route === "home" && ui.edit) wireDnD();
   if (ui.route === "web") wireWeb();
@@ -1132,7 +1157,7 @@ function vHome() {
   else if (nextL) { const left = nextL.qids.filter(q => status(q) === "new").length; eyebrow = "ทำต่อ"; title = esc(lecMeta(nextL.lecture_id).display_name); sub = `เหลืออีก ${left} ข้อในบทนี้`; cta = `<button class="btn pri lg" data-a="next-lec" data-id="${esc(nextL.lecture_id)}">ทำต่อ</button>`; }
   else { eyebrow = "ครบทุกข้อแล้ว"; title = "ลองสอบเสมือนจริง"; sub = "80 ข้อ 2 ชั่วโมง สุ่มตามสัดส่วนข้อสอบจริง"; cta = `<button class="btn pri lg" data-a="mock" data-n="80">เริ่มสอบ</button>`; }
   let h = `<section class="hero">${rw("fuji") ? FUJI : ""}${rw("torii") ? TORII : ""}<div class="in">
-    <div class="today"><div class="tl"><div class="omirow">${vOmi()}${vFire()}</div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1><p class="lede">${sub}</p><div class="cta">${cta}</div></div>
+    <div class="today"><div class="tl"><div class="omirow">${vOmi()}${vFire()}<button class="fire rvgo" data-go="rival" aria-label="การ์ดประลองกับเพื่อน">${TROPHY}<b>ประลอง</b></button></div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1><p class="lede">${sub}</p><div class="cta">${cta}</div></div>
       ${vKake()}<div class="side"><button class="dressgo" data-go="dress" aria-label="แต่งตัวเนโกะเซนเซ">${pal(neko(due || nextL || !done ? "happy" : "wow"), due ? "ทวนก่อนนะ เหมียว" : !done ? "เริ่มกันเลย!" : nextL ? "อีกนิดเดียว!" : "เก่งมาก!")}<span class="dtag">${ic("pen")} แต่งตัว</span></button><div class="count" aria-label="อีก ${days} วันถึงวันสอบ"><b>${days >= 0 ? days : 0}</b><span>วันถึงสอบ<br>25 ธ.ค.</span></div></div></div>
     ${done ? `<div class="prog"><span><b>${done}</b> จาก ${all} ข้อ</span><span>ตอบถูก <b>${Math.round(100 * ok / done)}%</b></span><span class="meter"><i style="width:${(100 * done / all).toFixed(1)}%"></i></span></div>` : ""}
     <div class="karyo">${lecs.map(chrom).join("")}</div>
@@ -1389,6 +1414,90 @@ function vTitles(full) {
     <p class="mut small" style="margin:4px 0 0">แต่ละบทมี 5 ขั้น ไล่จากผู้ฝึกหัดจนถึงขั้นสุดยอด แตะตราที่ได้แล้วเพื่อสวม ฉายาที่สวมจะขึ้นในม้วนแขวนหน้าแรกและข้างชื่อเว็บ ฉายาที่ได้แล้วอยู่ถาวร แม้จะรีเซ็ตความคืบหน้า</p>
     <div class="rwh">เส้นทางรายบท · ผู้ฝึกหัด → ผู้ฝึกตน → ผู้ชำนาญ → ผู้เชี่ยวชาญ → ขั้นสุดยอด</div><div class="rwgrid ttgrid">${Object.keys(TTOP).filter(l => B.lectures.some(x => short(x.lecture_id) === l)).map(lad).join("")}</div>${grp("top", "ผู้พิชิตคลัง")}${grp("sec", conq ? "ฉายาลับ · เควสยากสำหรับผู้พิชิตคลังเท่านั้น" : "ฉายาลับ · ??? ")}</section>`;
 }
+/* rival card: a share image + a short code friends paste into their own copy → a just-for-fun ranking kept on each device */
+const RVK = [["s", "ไฟต่อเนื่อง", "วัน"], ["d", "ทำมากสุด", "ข้อ"], ["a", "แม่นสุด", "%"], ["g", "ฉายามากสุด", "ฉายา"], ["c", "เครื่องรางมากสุด", "ชิ้น"]];
+function rvMine() {
+  const p = lsGetJ("prefs") || {}; let rid = p.rid;
+  if (!rid) { rid = Math.random().toString(36).slice(2, 10); lsPut("prefs", { ...p, rid }); }
+  const ids = [...new Set(Object.values(U.att).flat().filter(a => a && B.q[a.q]).map(a => a.q))], ok = ids.filter(q => latest(q) && latest(q).ok).length;
+  const got = ttGot(), w = ttWorn();
+  return { v: 1, i: rid, n: (p.nick || "").slice(0, 16), t: w ? w.id : "", s: fireN().n, d: ids.length, a: ids.length ? Math.round(100 * ok / ids.length) : 0, g: TT.filter(t => got[t.id]).length, c: Object.values(omiAll()).filter(x => x && x.done).length, at: Date.now() };
+}
+const rvCode = c => "R388-" + btoa(unescape(encodeURIComponent(JSON.stringify(c))));
+function rvParse(code) {
+  const d = JSON.parse(decodeURIComponent(escape(atob(code.trim().replace(/^R388-/, "")))));
+  const int = (x, hi) => Number.isInteger(x) && x >= 0 && x <= hi;
+  if (!d || d.v !== 1 || typeof d.i !== "string" || !/^[a-z0-9]{4,12}$/.test(d.i) || typeof d.n !== "string" || d.n.length > 16 || (d.t && !TT.some(t => t.id === d.t))
+    || !int(d.s, 9999) || !int(d.d, 99999) || !int(d.a, 100) || !int(d.g, 999) || !int(d.c, 9999) || typeof d.at !== "number") throw 0;
+  return { v: 1, i: d.i, n: d.n, t: d.t || "", s: d.s, d: d.d, a: d.a, g: d.g, c: d.c, at: d.at };
+}
+const rvAll = () => lsGetJ("rivals") || {};
+const rvName = c => c.n ? esc(c.n) : "ไม่ระบุชื่อ";
+const TROPHY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9.5 18h5"/></svg>';
+function vRival() {
+  const me = rvMine(), w = TT.find(t => t.id === me.t), fr = Object.values(rvAll()).filter(c => c.i !== me.i);
+  const k = ui.rvk || "s", K = RVK.find(x => x[0] === k), rows = [{ ...me, me: true }, ...fr].sort((x, y) => y[k] - x[k] || y.d - x.d);
+  const stat = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  return `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>
+  <div class="sec-h"><h2>การ์ดประลอง</h2></div>
+  <section class="card rvwrap">
+    <div class="rvcard ${w ? "k-" + (w.c || w.g) : ""}">
+      <div class="rvtop">ElitizLnwza · Genome 388-131</div>
+      ${w ? emb(w, 88) : neko("happy", 96)}
+      <div class="rvname">${rvName(me)}</div>
+      <div class="rvtt">${w ? `${w.m}<small>${w.k} · ${w.r}</small>` : `ยังไม่ได้สวมฉายา`}</div>
+      <div class="rvstats">${stat(me.s, "วันไฟต่อเนื่อง")}${stat(me.d, "ข้อที่ทำ")}${stat(me.a + "%", "ตอบถูก")}${stat(me.g, "ฉายา")}${stat(me.c, "เครื่องราง")}</div>
+    </div>
+    <div class="rvside">
+      <form data-form="nick" class="row"><label class="mut small" for="rvnick" style="width:100%">ชื่อเล่นบนการ์ด</label><input id="rvnick" maxlength="16" value="${esc(me.n)}" placeholder="เช่น หมอเอิร์ธ" autocomplete="off"><button class="btn sm">บันทึก</button></form>
+      <p class="rvig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span><b>เอาไปแชร์ลงไอจีกันเลย!</b> กดบันทึกภาพการ์ด แล้วโพสต์หรือลงสตอรี่ได้ทันที ภาพขนาดพอดีโพสต์ไอจี</span></p>
+      <div class="row"><button class="btn sm pri" data-a="rvimg">บันทึกภาพการ์ด</button><button class="btn sm" data-a="rvcopy">คัดลอกรหัสประลอง</button></div>
+      ${ui.rvShow ? `<textarea class="rvcode" readonly onfocus="this.select()">${rvCode(me)}</textarea>` : ""}
+      <p class="mut small" style="margin:0">ส่งภาพไปอวด หรือส่งรหัสให้เพื่อนวางในเว็บของเขา รหัสมีแค่ชื่อเล่น ฉายาที่สวม และตัวเลขบนการ์ด ไม่มีคำตอบรายข้อ</p>
+    </div>
+  </section>
+  <div class="sec-h"><h2>ตารางประลอง</h2><span class="sp"></span><span class="small mut">${fr.length} เพื่อน</span></div>
+  <section class="card">
+    <form data-form="rvadd" class="rvadd"><textarea id="rvin" rows="2" placeholder="วางรหัสประลองของเพื่อน (R388-…) วางหลายรหัสพร้อมกันได้"></textarea><button class="btn sm">เพิ่ม</button></form>
+    ${ui.rvMsg ? `<p class="small" style="margin:6px 0 0">${ui.rvMsg}</p>` : ""}
+    <div class="rvtabs" role="tablist">${RVK.map(x => `<button class="btn sm ${x[0] === k ? "pri" : "ghost"}" data-rvk="${x[0]}" role="tab" aria-selected="${x[0] === k}">${x[1]}</button>`).join("")}</div>
+    <ol class="rvlist">${rows.map((c, i) => { const t = TT.find(x => x.id === c.t); return `<li class="${c.me ? "me" : ""}"><span class="rvno n${i + 1}">${i + 1}</span>${t ? emb(t, 34) : `<span class="rvdot"></span>`}
+      <span class="rvwho"><b>${rvName(c)}${c.me ? " (คุณ)" : ""}</b><small>${t ? t.m : "ยังไม่ได้สวมฉายา"}${c.me ? "" : ` · อัพเดต ${new Date(c.at).toLocaleDateString("th-TH", { day: "numeric", month: "short" })}`}</small></span>
+      <span class="rvval"><b>${c[k]}</b> ${K[2]}</span>${c.me ? "" : `<button class="rvdel" data-rvdel="${c.i}" aria-label="ลบ ${rvName(c)} ออกจากตาราง" title="ลบออก">×</button>`}</li>`; }).join("")}</ol>
+    ${fr.length ? "" : `<p class="mut small" style="margin:8px 0 0">ยังไม่มีเพื่อนในตาราง ส่งรหัสประลองของคุณในกลุ่ม แล้วขอรหัสเพื่อนมาวางด้านบน</p>`}
+    <p class="mut small" style="margin:10px 0 0">ตารางนี้อยู่ในเครื่องคุณเท่านั้น เพื่อนจะเห็นตัวเลขใหม่ของคุณเมื่อคุณส่งรหัสใหม่ให้</p>
+  </section>`;
+}
+async function rvImage() {
+  const me = rvMine(), w = TT.find(t => t.id === me.t), W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), F = "Anuphan, 'Leelawadee UI', Tahoma, sans-serif";
+  try { await Promise.all(["800 80px Anuphan", "600 40px Anuphan"].map(f => document.fonts.load(f))); } catch (e) { }
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#24443A"); bg.addColorStop(1, "#0E1C17"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(255,255,255,.05)"; g.lineWidth = 3;
+  for (let y = 0; y < H + 60; y += 60) for (let x = (y / 60) % 2 ? 60 : 0; x < W + 120; x += 120) for (const r of [54, 38, 22]) { g.beginPath(); g.arc(x, y, r, Math.PI, 2 * Math.PI); g.stroke(); }
+  const gold = "#F3D27A", ink = "#F6F1E6", mut = "rgba(246,241,230,.62)";
+  g.fillStyle = "#C8402F"; g.fillRect(0, 0, W, 14);
+  g.textAlign = "center"; g.fillStyle = mut; g.font = `600 34px ${F}`; g.fillText("การ์ดประลอง · ElitizLnwza Genome 388-131", W / 2, 92);
+  const svg = (w ? emb(w, 300) : neko("happy", 300)).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
+  await new Promise(r => { const im = new Image(); im.onload = () => { g.drawImage(im, W / 2 - 150, 140, 300, w ? 300 : 300 * im.height / im.width || 300); r(); }; im.onerror = r; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+  const fit = (txt, wt, max, min) => { let z = max; do { g.font = `${wt} ${z}px ${F}`; z -= 2; } while (g.measureText(txt).width > 960 && z > min); };
+  g.fillStyle = ink; fit(me.n || "ไม่ระบุชื่อ", 800, 92, 50); g.fillText(me.n || "ไม่ระบุชื่อ", W / 2, 548);
+  g.fillStyle = gold; fit(w ? w.m : "ยังไม่ได้สวมฉายา", 700, 50, 30); g.fillText(w ? w.m : "ยังไม่ได้สวมฉายา", W / 2, 622);
+  if (w) { g.fillStyle = mut; g.font = `500 34px 'Yu Mincho', 'Noto Serif JP', ${F}`; g.fillText(`${w.k} · ${w.r}`, W / 2, 676); }
+  const st = [[me.s, "วันไฟต่อเนื่อง"], [me.d, "ข้อที่ทำ"], [me.a + "%", "ตอบถูก"], [me.g, "ฉายา"], [me.c, "เครื่องราง"]];
+  const box = (x, y, bw, bh, v, l) => { g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.roundRect(x, y, bw, bh, 28); g.fill(); g.strokeStyle = "rgba(243,210,122,.35)"; g.lineWidth = 2; g.stroke(); g.fillStyle = ink; g.font = `800 76px ${F}`; g.fillText(String(v), x + bw / 2, y + 102); g.fillStyle = mut; g.font = `600 32px ${F}`; g.fillText(l, x + bw / 2, y + 150); };
+  st.slice(0, 3).forEach((x, i) => box(60 + i * 330, 730, 300, 190, x[0], x[1]));
+  st.slice(3).forEach((x, i) => box(225 + i * 330, 950, 300, 190, x[0], x[1]));
+  g.fillStyle = mut; g.font = `500 30px ${F}`;
+  g.fillText(new Date().toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" }) + (LOCAL ? " · " + location.host + location.pathname.replace(/\/$/, "") : ""), W / 2, 1222);
+  g.fillStyle = gold; g.font = `700 32px ${F}`; g.fillText("มาประลองกัน! ขอรหัสประลองจากเจ้าของการ์ดได้เลย", W / 2, 1274);
+  g.fillStyle = mut; g.font = `600 28px ${F}`; g.fillText("#ElitizLnwza #Genome388", W / 2, 1328);
+  const blob = await new Promise(r => cv.toBlob(r, "image/png")); if (!blob) throw 0;
+  const file = new File([blob], "elitizlnwza-card.png", { type: "image/png" });
+  if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "การ์ดประลอง ElitizLnwza" }); return "แชร์แล้ว!"; } catch (e) { if (e && e.name === "AbortError") return ""; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "elitizlnwza-card.png"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  return "บันทึกภาพแล้ว แชร์ไอจีเลย!";
+}
 /* daily omikuji: one draw a day → a fortune + a small quest; finishing it earns an omamori charm */
 const OMF = [ // [kanji, reading, Thai, line, weight, charm colour, charm name]
   ["大吉", "ไดคิจิ", "โชคดีที่สุด", "อ่านอะไรวันนี้ติดหัวไปถึงห้องสอบ", 1, "#E8B430", "合格守 เครื่องรางสอบผ่าน"],
@@ -1397,10 +1506,14 @@ const OMF = [ // [kanji, reading, Thai, line, weight, charm colour, charm name]
   ["吉", "คิจิ", "ดวงดี", "ทวนของเก่าวันนี้ คุ้มกว่าที่คิด", 3, "#3E9C6E", "健康守 เครื่องรางสุขภาพ"],
   ["末吉", "ซุเอะคิจิ", "ดวงจะดีขึ้นเรื่อยๆ", "เริ่มช้าไม่เป็นไร ขอแค่เริ่ม", 2, "#8A5CC8", "開運守 เครื่องรางเปิดดวง"]
 ];
-function vFire() { // streak: days in a row with at least one answer
+function fireN() { // streak: days in a row with at least one answer
   const days = new Set(Object.values(U.att).flat().filter(a => a && B.q[a.q]).map(a => dKey(new Date(a.at)))), d = new Date(), lit = days.has(dKey(d));
   if (!lit) d.setDate(d.getDate() - 1);
   let n = 0; while (days.has(dKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return { n, lit };
+}
+function vFire() {
+  const { n, lit } = fireN();
   const hot = n >= 14 ? "f-3" : n >= 7 ? "f-2" : "f-1", sc = (1 + Math.min(n, 21) / 21 * .45).toFixed(2);
   const tip = !n ? "ตอบสักข้อเพื่อจุดไฟวันแรก" : lit ? `ไฟติดต่อกัน ${n} วัน` : `ไฟติดต่อกัน ${n} วัน · วันนี้ตอบสักข้อก่อนไฟดับ`;
   return `<span class="fire ${hot} ${lit ? "" : "dim"}" title="${tip}" aria-label="${tip}"><svg width="16" height="20" viewBox="0 0 16 20" style="--fs:${sc}" aria-hidden="true"><path class="fo" d="M8 1c1 3.6 6 6 6 11.2A6 6 0 0 1 2 12.2C2 9.4 3.6 7.6 4.6 6.2c.2 2 1 3 2 3.4C6.4 6.4 7 3.4 8 1Z"/><path class="fi" d="M8 9.5c.6 1.8 3 3 3 5.2a3 3 0 0 1-6 0c0-1.6 1.2-2.4 1.6-3.4.4.9.8 1.2 1.4 1.4-.2-1.2-.2-2.2 0-3.2Z"/></svg><b>${n}</b>${!lit && n ? "<small>!</small>" : ""}</span>`;
@@ -2527,6 +2640,8 @@ document.addEventListener("click", e => {
     if (r.id === "crane" && m[r.id]) crane();
     return render(); }
   if (t.dataset.omi === "draw") { const el = t; el.classList.add("omi-shake"); el.disabled = true; sfx("tap"); setTimeout(() => { omiDraw(); sfx("combo"); render(); const o = document.querySelector(".omi"); if (o) o.classList.add("omi-reveal"); }, 950); return; }
+  if (t.dataset.rvk) { ui.rvk = t.dataset.rvk; sfx("tap"); return render(); }
+  if (t.dataset.rvdel) { const r = rvAll(); delete r[t.dataset.rvdel]; lsPut("rivals", r); ui.rvMsg = ""; return render(); }
   if (t.dataset.title) { const p = lsGetJ("prefs") || {}, id = t.dataset.title; if (!ttGot()[id]) return; lsPut("prefs", { ...p, title: p.title === id ? null : id }); applyRw(); sfx("tap"); return render(); }
   if (t.dataset.av) { avSet(t.dataset.av, t.dataset.v); applyRw(); sfx("tap"); return render(); }
   if (t.dataset.dch) { ui.dch = t.dataset.dch; return render(); }
@@ -2605,6 +2720,13 @@ document.addEventListener("click", e => {
     case "rspick": ui.resetPick = t.dataset.id; return render();
     case "rscancel": ui.reset = null; ui.resetPick = null; return render();
     case "rsgo": resetProgress(t.dataset.id); return render();
+    case "rvcopy": {
+      const code = rvCode(rvMine());
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(() => { setSync("คัดลอกรหัสประลองแล้ว"); ui.rvShow = false; ui.rvMsg = "คัดลอกรหัสประลองแล้ว วางส่งในกลุ่มได้เลย"; render(); }, () => { ui.rvShow = true; render(); });
+      else { ui.rvShow = true; render(); }
+      return;
+    }
+    case "rvimg": { const lb = t.textContent; t.disabled = true; t.textContent = "กำลังสร้างภาพ…"; const end = () => { t.disabled = false; t.textContent = lb; }; rvImage().then(m => { if (m) setSync(m); end(); }, () => { setSync("สร้างภาพไม่สำเร็จ", true); end(); }); return; }
     case "bkcopy": {
       const code = backupCode();
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(() => setSync("คัดลอกรหัสสำรองแล้ว"), () => { ui.bk = "show"; render(); });
@@ -2619,6 +2741,14 @@ document.addEventListener("submit", e => {
   if (k === "nf") { const n = $("#nf-name").value.trim(); if (!n) return; const max = Math.max(0, ...U.catalog.folders.map(x => x.sort_order)); U.catalog.folders.push({ folder_id: "fld-" + Date.now().toString(36), name: n, sort_order: max + 1 }); ui.newFolder = false; saveCat(); }
   if (k === "rf") { const n = $(`#rf-${CSS.escape(id)}`).value.trim(); const x = U.catalog.folders.find(y => y.folder_id === id); if (n && x) { x.name = n; saveCat(); } ui.renaming = null; }
   if (k === "rl") { const n = $(`#rl-${CSS.escape(id)}`).value.trim(); if (n) { (U.catalog.lectures[id] = U.catalog.lectures[id] || {}).display_name = n; saveCat(); } ui.renaming = null; }
+  if (k === "nick") { const p = lsGetJ("prefs") || {}; lsPut("prefs", { ...p, nick: $("#rvnick").value.trim().slice(0, 16) }); setSync("บันทึกชื่อเล่นแล้ว"); }
+  if (k === "rvadd") {
+    const me = rvMine(), r = rvAll(), codes = ($("#rvin").value.match(/R388-[A-Za-z0-9+/=]+/g) || []); let n = 0, bad = 0, self = 0;
+    codes.forEach(c => { try { const d = rvParse(c); if (d.i === me.i) { self++; return; } if (!r[d.i] || r[d.i].at <= d.at) r[d.i] = d; n++; } catch (e) { bad++; } });
+    const keep = Object.values(r).sort((a, b) => b.at - a.at).slice(0, 60); lsPut("rivals", Object.fromEntries(keep.map(x => [x.i, x])));
+    ui.rvMsg = !codes.length ? "ไม่พบรหัส ต้องขึ้นต้นด้วย R388-" : `เพิ่มหรืออัพเดต ${n} เพื่อน${bad ? ` · รหัสเสีย ${bad}` : ""}${self ? " · ข้ามรหัสของตัวเอง" : ""}`;
+    if (n) sfx("combo");
+  }
   if (k === "bkin") {
     try { restoreCode($("#bkin").value); ui.bk = null; setSync("นำเข้าความคืบหน้าแล้ว"); }
     catch (err) { setSync("รหัสไม่ถูกต้อง ลองคัดลอกใหม่ทั้งหมด", true); return; }
