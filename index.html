@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#1B342B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="เนโกะเซนเซ">
 <title>เนโกะเซนเซ · ฝึกข้อสอบ Genome 388-131</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2026%2026%22%3E%3Crect%20width=%2226%22%20height=%2226%22%20rx=%227%22%20fill=%22%23FBF6EC%22/%3E%3Cpath%20d=%22M5.2%2011.5%204.6%203.6%2010.6%207.4Z%22%20fill=%22%23E9A24B%22%20stroke=%22%232B2622%22%20stroke-width=%221.1%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M20.8%2011.5%2021.4%203.6%2015.4%207.4Z%22%20fill=%22%233A3330%22%20stroke=%22%232B2622%22%20stroke-width=%221.1%22%20stroke-linejoin=%22round%22/%3E%3Cellipse%20cx=%2213%22%20cy=%2214%22%20rx=%228.6%22%20ry=%227.8%22%20fill=%22%23FFFDF8%22%20stroke=%22%232B2622%22%20stroke-width=%221.2%22/%3E%3Cpath%20d=%22M6.3%2010.3C7.6%207.4%2010%206.4%2012%206.5%2011.2%208.6%209.2%2010%206.3%2011.4Z%22%20fill=%22%23E9A24B%22/%3E%3Cpath%20d=%22M8.4%2013.6q1.4-1.6%202.8%200M14.8%2013.6q1.4-1.6%202.8%200%22%20fill=%22none%22%20stroke=%22%232B2622%22%20stroke-width=%221.1%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M12.2%2015.6h1.6l-.8.8Z%22%20fill=%22%23E07A86%22/%3E%3Cpath%20d=%22M11.2%2017q.9%201%201.8%200%20.9%201%201.8%200%22%20fill=%22none%22%20stroke=%22%232B2622%22%20stroke-width=%22.8%22%20stroke-linecap=%22round%22/%3E%3Cellipse%20cx=%228.3%22%20cy=%2216.4%22%20rx=%221.4%22%20ry=%22.8%22%20fill=%22%23F4A7B1%22/%3E%3Cellipse%20cx=%2217.7%22%20cy=%2216.4%22%20rx=%221.4%22%20ry=%22.8%22%20fill=%22%23F4A7B1%22/%3E%3Cpath%20d=%22M7%2020.6q6%202.6%2012%200%22%20fill=%22none%22%20stroke=%22%23C8402F%22%20stroke-width=%221.9%22%20stroke-linecap=%22round%22/%3E%3Ccircle%20cx=%2213%22%20cy=%2222.3%22%20r=%221.7%22%20fill=%22%23E9B949%22%20stroke=%22%232B2622%22%20stroke-width=%22.8%22/%3E%3C/svg%3E">
 <meta name="claude:search" content="A practice question bank for a human genetics and genomics course. Students pick lecture questions from a grid grouped by subtopic, answer them in tutor mode with instant explanations or in a timed exam mode, review missed questions on a spaced schedule, and explore a draggable web of linked concepts. Named เนโกะเซนเซ, it looks like a national-scale study app: a navy header band with a karyogram where each lecture is a chromosome banded by question, a single "today" card telling the student what to do next, cool-grey ground with white sheets, Anuphan and Inter type, and a UWorld-style runner with fixed top and bottom bars.">
@@ -1170,7 +1178,7 @@ function vHome() {
       ${vKake()}<div class="side"><button class="dressgo" data-go="dress" aria-label="แต่งตัวเนโกะเซนเซ">${pal(neko(due || nextL || !done ? "happy" : "wow"), due ? "ทวนก่อนนะ เหมียว" : !done ? "เริ่มกันเลย!" : nextL ? "อีกนิดเดียว!" : "เก่งมาก!")}<span class="dtag">${ic("pen")} แต่งตัว</span></button><div class="count" aria-label="อีก ${days} วันถึงวันสอบ"><b>${days >= 0 ? days : 0}</b><span>วันถึงสอบ<br>25 ธ.ค.</span></div></div></div>
     ${done ? `<div class="prog"><span><b>${done}</b> จาก ${all} ข้อ</span><span>ตอบถูก <b>${Math.round(100 * ok / done)}%</b></span><span class="meter"><i style="width:${(100 * done / all).toFixed(1)}%"></i></span></div>` : ""}
     <div class="karyo">${lecs.map(chrom).join("")}</div>
-    <div class="karyo-key"><span><i style="background:#5CC48A"></i>ถูก</span><span><i style="background:#F0606B"></i>ผิด</span><span><i style="background:rgba(255,255,255,.25)"></i>ยังไม่ทำ</span><span class="sp"></span><span>แตะโครโมโซมเพื่อเปิดบท</span></div>${LOCAL ? `<p class="pvnote"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ประวัติการทำข้อสอบบันทึกไว้ในเครื่องของคุณเท่านั้น ไม่ถูกส่งหรือบันทึกให้เจ้าของเว็บ <a href="#settings">อ่านเพิ่ม</a></p><p class="pvnote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg> มีไอเดียอยากให้เว็บดีขึ้น? <a href="#idea">ส่งแบบไม่ระบุชื่อ</a></p>` : ""}
+    <div class="karyo-key"><span><i style="background:#5CC48A"></i>ถูก</span><span><i style="background:#F0606B"></i>ผิด</span><span><i style="background:rgba(255,255,255,.25)"></i>ยังไม่ทำ</span><span class="sp"></span><span>แตะโครโมโซมเพื่อเปิดบท</span></div>${LOCAL ? `<p class="pvnote"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ประวัติการทำข้อสอบบันทึกไว้ในเครื่องของคุณเท่านั้น ไม่ถูกส่งหรือบันทึกให้เจ้าของเว็บ <a href="#settings">อ่านเพิ่ม</a></p><p class="pvnote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg> มีไอเดียอยากให้เว็บดีขึ้น? <a href="#idea">ส่งแบบไม่ระบุชื่อ</a></p>${pwaInstalled() ? "" : `<p class="pvnote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> ใส่เนโกะเซนเซไว้บนหน้าจอมือถือ ใช้ได้แม้ไม่มีเน็ต <a href="#settings" data-a="pwago">ติดตั้งเป็นแอป</a></p>`}` : ""}
     </div></section>`;
   h += vHanko() + vRewards() + vTitles();
   const nKf = Object.values(B.q).filter(q => q.format === "kf").length;
@@ -1772,7 +1780,8 @@ function vSettings() {
       <p style="margin:0"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ประวัติการทำข้อสอบไม่ถูกบันทึกให้เจ้าของเว็บ</b></p>
       <p class="mut small" style="margin:6px 0 0">คำตอบ สถิติ ข้อผิด ข้อติดธง ตราประทับ ฉายา และเซียมซี บันทึกไว้ในเบราว์เซอร์ของเครื่องที่คุณใช้เท่านั้น ไม่ถูกส่งไปที่ไหน เจ้าของเว็บและคนอื่นมองไม่เห็นข้อมูลของคุณ เว็บนี้ไม่มีระบบล็อกอิน และไม่เก็บชื่อหรืออีเมล</p>
       <p class="mut small" style="margin:6px 0 0">สิ่งเดียวที่ถึงเจ้าของเว็บคือข้อความที่คุณพิมพ์แล้วกดส่งเองใน <a href="#idea">ส่งไอเดียพัฒนาเว็บ</a> ซึ่งส่งผ่าน Google Forms แบบไม่ระบุชื่อ ไม่แนบประวัติหรือข้อมูลอื่นไปด้วย</p></section>
-    <div class="sec-h"><h2>ส่งไอเดียพัฒนาเว็บ</h2></div><section class="card"><div class="srow"><div class="lt"><b>มีอะไรอยากให้เพิ่มหรือแก้ไหม</b><small>ไม่ระบุชื่อ ไม่ต้องล็อกอิน</small></div><button class="btn sm" data-go="idea">เขียนไอเดีย</button></div></section>`;
+    <div class="sec-h"><h2>ส่งไอเดียพัฒนาเว็บ</h2></div><section class="card"><div class="srow"><div class="lt"><b>มีอะไรอยากให้เพิ่มหรือแก้ไหม</b><small>ไม่ระบุชื่อ ไม่ต้องล็อกอิน</small></div><button class="btn sm" data-go="idea">เขียนไอเดีย</button></div></section>
+    <div class="sec-h" id="pwasec"><h2>ติดตั้งเป็นแอป</h2></div><section class="card">${pwaCard()}</section>`;
   h += `<div class="sec-h"><h2>${LOCAL ? "สำรองความคืบหน้า" : "รหัสสำรอง · ใช้บนเครื่องที่ไม่มี Claude"}</h2></div><section class="card">
       ${LOCAL ? `<p class="mut small" style="margin:0 0 12px">ความคืบหน้า ตราประทับ และของรางวัลที่ใส่ไว้ เก็บในเบราว์เซอร์เครื่องนี้ ถ้าล้างข้อมูลหรือสลับไปใช้อีกเครื่องจะไม่ตามไป คัดลอกรหัสจากเครื่องนี้ แล้ววางในอีกเครื่อง ข้อมูลสองเครื่องจะรวมกัน ไม่ทับของเดิม</p>`
         : `<p class="mut small" style="margin:0 0 6px">โปรแกรมนี้ซิงก์กับบัญชี Claude อยู่แล้ว ถ้าจะไปใช้เครื่องที่ไม่มี Claude:</p>
@@ -2748,6 +2757,7 @@ document.addEventListener("click", e => {
     return render(); }
   if (t.dataset.omi === "draw") { const el = t; el.classList.add("omi-shake"); el.disabled = true; sfx("tap"); setTimeout(() => { omiDraw(); sfx("combo"); render(); const o = document.querySelector(".omi"); if (o) o.classList.add("omi-reveal"); }, 950); return; }
   if (t.dataset.ideak) { ui.ideaTx = ($("#ideatx") || {}).value || ui.ideaTx; ui.ideaK = +t.dataset.ideak; return render(); }
+  if (t.dataset.a === "pwainst" && BIP) { const e = BIP; BIP = null; e.prompt(); e.userChoice.then(c => { if (c.outcome !== "accepted") BIP = e; render(); }).catch(() => render()); return; }
   if (t.dataset.ttfold) { const p = lsGetJ("prefs") || {}, f = { ...(p.ttfold || {}) }, k = t.dataset.ttfold; f[k] = !f[k]; lsPut("prefs", { ...p, ttfold: f }); sfx("tap"); render(); const b = document.querySelector(`[data-ttfold="${k}"]`); if (b) b.focus({ preventScroll: true }); return; }
   if (t.dataset.rch) { lsPut("prefs", { ...(lsGetJ("prefs") || {}), rch: t.dataset.rch }); sfx("tap"); return render(); }
   if (t.dataset.rvk) { ui.rvk = t.dataset.rvk; sfx("tap"); return render(); }
@@ -2897,6 +2907,26 @@ document.addEventListener("change", async e => {
     setSync("กำลังนำเข้า…"); await DB.doc("private/concepts").set(d); CM = d; setSync("นำเข้าแผนที่แล้ว"); render();
   } catch (err) { setSync("นำเข้าไม่สำเร็จ" + (err && (err.code || err.message) ? ": " + (err.code || err.message) : " เลือก concepts_owner.json อีกครั้ง"), true); }
 });
+
+/* ---------- install as an app (friends' site only; the owner's copy lives inside Claude) ---------- */
+const PWA_OK = "serviceWorker" in navigator && /(^|\.)github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname);
+let BIP = null;
+const pwaInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (PWA_OK) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); BIP = e; if (ui.route === "settings" || ui.route === "home") render(); });
+  document.addEventListener("click", e => { if (e.target.closest('[data-a="pwago"]')) setTimeout(() => { const x = document.getElementById("pwasec"); if (x) x.scrollIntoView({ behavior: "smooth" }); }, 200); });
+  addEventListener("appinstalled", () => { BIP = null; setSync("ติดตั้งแล้ว เปิดจากไอคอนเนโกะเซนเซได้เลย"); render(); });
+}
+function pwaCard() {
+  const lead = `<p class="mut small" style="margin:0 0 10px">มีไอคอนเนโกะเซนเซบนหน้าจอ เปิดเต็มจอเหมือนแอป และทำข้อสอบได้แม้ไม่มีเน็ต ความคืบหน้ายังเก็บในเครื่องเหมือนเดิม ลบแอปเมื่อไหร่ก็ได้ ไม่ต้องสมัครอะไร</p>`;
+  if (pwaInstalled()) return `<div class="srow"><div class="lt"><b>ติดตั้งแล้ว ✓</b><small>ตอนนี้เปิดจากแอปอยู่ ใช้ได้แม้ไม่มีเน็ต</small></div></div>`;
+  if (!PWA_OK) return lead + `<p class="mut small" style="margin:0">ติดตั้งได้จากเว็บ titleguthib.github.io/elitizlnwza</p>`;
+  if (BIP) return lead + `<div class="row"><button class="btn pri sm" data-a="pwainst">ติดตั้งแอปเนโกะเซนเซ</button></div>`;
+  if (isIOS()) return lead + `<ol class="mut small" style="margin:0;padding-left:20px;line-height:1.8"><li>เปิดเว็บนี้ด้วย <b>Safari</b> (ถ้าเปิดจากในไลน์หรือไอจี ให้กด ⋯ แล้วเลือกเปิดใน Safari ก่อน)</li><li>แตะปุ่ม <b>แชร์</b> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg> ด้านล่างจอ</li><li>เลื่อนลงแล้วเลือก <b>“เพิ่มไปยังหน้าจอโฮม”</b> แล้วกด <b>เพิ่ม</b></li></ol>`;
+  return lead + `<ol class="mut small" style="margin:0;padding-left:20px;line-height:1.8"><li>เปิดเว็บนี้ด้วย <b>Chrome</b> (ถ้าเปิดจากในไลน์หรือไอจี ให้กด ⋮ แล้วเลือกเปิดในเบราว์เซอร์ก่อน)</li><li>แตะเมนู <b>⋮</b> มุมขวาบน</li><li>เลือก <b>“ติดตั้งแอป”</b> หรือ <b>“เพิ่มไปที่หน้าจอหลัก”</b></li></ol><p class="mut small" style="margin:8px 0 0">บนคอม กดไอคอนติดตั้ง <b>⊕</b> ท้ายช่องที่อยู่เว็บใน Chrome หรือ Edge</p>`;
+}
 
 /* ---------- boot ---------- */
 async function loadBank() {
