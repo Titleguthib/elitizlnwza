@@ -1,0 +1,1402 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L05",
+  "display_name": "05 Single Gene Disorders & Pedigree",
+  "folder_id": "fld-gen388",
+  "sort_order": 5,
+  "source_file_ref": "Genome/Lectures/05 Single Gene Disorders/_notes.md",
+  "blueprint_tags": [
+   "Single Gene Disorders & Pedigree Analysis"
+  ],
+  "subtopics": [
+   "Pedigree symbols & construction",
+   "Autosomal dominant",
+   "Autosomal recessive & thalassemia",
+   "Hardy-Weinberg & carrier frequency",
+   "X-linked & Y-linked",
+   "Atypical pedigrees & Bayes"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L05-M01",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Pedigree symbols & construction",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Pedigree symbols & construction"
+   ],
+   "stem": "นักศึกษาแพทย์กำลังเขียน pedigree ของ proband หญิงอายุ 30 ปี และต้องระบุระดับความเป็นญาติ (degree of relatives) ของสมาชิกแต่ละคน ญาติคนใดต่อไปนี้เป็น second-degree relative ของ proband",
+   "options": [
+    {
+     "id": "a",
+     "text": "พี่ชายแท้ที่มีพ่อแม่เดียวกันกับ proband"
+    },
+    {
+     "id": "b",
+     "text": "ลูกชายคนโตของ proband เอง"
+    },
+    {
+     "id": "c",
+     "text": "ลูกสาวของพี่ชายแท้ของ proband"
+    },
+    {
+     "id": "d",
+     "text": "ลูกสาวของน้าสาวฝั่งแม่ของ proband"
+    },
+    {
+     "id": "e",
+     "text": "ลูกชายของลูกพี่ลูกน้องฝั่งแม่ของ proband"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ลูกสาวของพี่ชาย = หลาน (บุตรของพี่น้อง) ซึ่งสไลด์จัดเป็น 2° ร่วมกับปู่ย่าตายาย ลุงป้าน้าอา และหลานรุ่นถัดไป (grandchildren) — ญาติ 2° มียีนร่วมกับ proband ราว 1/4",
+    "distractor_rationales": {
+     "a": "พี่น้องท้องเดียวกันเป็น first-degree (1°) ร่วมกับบิดามารดาและบุตร",
+     "b": "บุตรของ proband เป็น first-degree (1°)",
+     "d": "ลูกของน้า = ลูกพี่ลูกน้อง (first cousin) เป็น third-degree (3°)",
+     "e": "ลูกของลูกพี่ลูกน้อง = first cousin once removed เป็น fourth-degree (4°)"
+    },
+    "citation": "[P12]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "ตัวเลข 'มียีนร่วมราว 1/4' ในคำอธิบายเป็นความรู้เสริม สไลด์ระบุเพียงสมาชิกที่จัดเป็นแต่ละ degree ซึ่งเพียงพอสำหรับคำตอบ"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L05-M02",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Pedigree symbols & construction",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Pedigree symbols & construction"
+   ],
+   "stem": "ครอบครัวหนึ่งเป็นโรคถุงน้ำในไต (polycystic kidney disease) ถ่ายทอดแบบ autosomal dominant ชายอายุ 25 ปีในครอบครัวนี้ตรวจยีนพบ pathogenic variant ใน PKD1 แต่ยังไม่มีอาการใดๆ และอัลตราซาวด์ไตยังปกติ ตามสัญลักษณ์มาตรฐานของ pedigree ควรเขียนชายคนนี้ด้วยสัญลักษณ์ใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "สี่เหลี่ยมที่มีจุดอยู่ตรงกลางสัญลักษณ์"
+    },
+    {
+     "id": "b",
+     "text": "สี่เหลี่ยมที่มีเส้นแนวตั้งแบ่งกลางสัญลักษณ์"
+    },
+    {
+     "id": "c",
+     "text": "สี่เหลี่ยมที่ระบายทึบเต็มทั้งสัญลักษณ์"
+    },
+    {
+     "id": "d",
+     "text": "สี่เหลี่ยมที่มีขีดเฉียงพาดผ่านสัญลักษณ์"
+    },
+    {
+     "id": "e",
+     "text": "สี่เหลี่ยมที่มีลูกศรและอักษร P กำกับข้างสัญลักษณ์"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "เส้นแบ่งแนวตั้งภายในสัญลักษณ์ = currently non-expressing carrier ซึ่งมักใช้กับ dominant phenotype คือผู้ที่มี variant แล้วแต่ยังไม่แสดงอาการ ตรงกับชายคนนี้",
+    "distractor_rationales": {
+     "a": "จุดกลาง = carrier for recessive phenotype ใช้กับพาหะโรคถ่ายทอดแบบ recessive ไม่ใช่โรค AD",
+     "c": "ระบายทึบ = affected แต่ชายคนนี้ยังไม่มีอาการ",
+     "d": "ขีดเฉียง = deceased (เสียชีวิตแล้ว)",
+     "e": "ลูกศร + P = proband คือผู้ป่วยคนแรกที่ทำให้ครอบครัวมาพบแพทย์ โจทย์ไม่ได้ระบุว่าเขาเป็น proband"
+    },
+    "citation": "[P10]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M03",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Autosomal dominant",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Autosomal dominant"
+   ],
+   "stem": "Pedigree 3 รุ่นของครอบครัวหนึ่ง: I-1 (ชาย, ป่วย) แต่งงานกับ I-2 (หญิงปกติ) มีลูก 3 คน คือ II-2 (หญิง, ป่วย), II-3 (ชาย, ปกติ) และ II-4 (ชาย, ป่วย) · II-2 มีลูกสาว III-1 ป่วย · II-3 มีลูก 2 คน ปกติทั้งคู่ · II-4 แต่งงานกับหญิงปกติ มีลูกชาย III-5 ป่วย และลูกสาว III-6 ปกติ ข้อมูลใดใน pedigree นี้ที่ตัดการถ่ายทอดแบบ X-linked ออกได้ทันที",
+   "options": [
+    {
+     "id": "a",
+     "text": "พบผู้ป่วยต่อเนื่องครบทั้งสามรุ่น"
+    },
+    {
+     "id": "b",
+     "text": "ชายและหญิงเป็นโรคในจำนวนใกล้เคียงกัน"
+    },
+    {
+     "id": "c",
+     "text": "ชายป่วย II-4 มีลูกชาย III-5 ที่ป่วย"
+    },
+    {
+     "id": "d",
+     "text": "II-3 ซึ่งปกติมีลูกที่ปกติทั้งสองคน"
+    },
+    {
+     "id": "e",
+     "text": "หญิงป่วย II-2 มีลูกสาว III-1 ที่ป่วย"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "พ่อให้โครโมโซม Y แก่ลูกชาย จึงถ่ายทอดยีนบน X ให้ลูกชายไม่ได้ การพบพ่อป่วย → ลูกชายป่วย (II-4 → III-5 และ I-1 → II-4) จึงตัด X-linked ออกได้ทันที เป็นคำถามแรกที่สไลด์เน้นซ้ำ และสนับสนุน AD",
+    "distractor_rationales": {
+     "a": "ผู้ป่วยทุกรุ่นชี้ไปทาง dominant แต่ X-linked dominant ก็พบทุกรุ่นได้ จึงตัด X-linked ไม่ได้",
+     "b": "สัดส่วนชายหญิงใกล้กันสนับสนุน autosomal แต่ยังไม่ใช่จุดชี้ขาด เพราะครอบครัวเล็กสัดส่วนคลาดเคลื่อนได้ และ XLD ก็มีผู้ป่วยทั้งสองเพศ",
+     "d": "ผู้ไม่เป็นโรคไม่ถ่ายทอดต่อสอดคล้องกับ AD แต่ก็เข้ากับ X-linked dominant ได้เช่นกัน",
+     "e": "แม่ป่วยถ่ายทอดสู่ลูกสาวเกิดได้ทั้ง AD และ XLD (แม่ป่วย XLD ลูกทุกเพศเสี่ยง 50%)"
+    },
+    "citation": "[P14], [P16], [P61]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M04",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Autosomal dominant",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Autosomal dominant"
+   ],
+   "stem": "หญิงอายุ 32 ปีเป็น Marfan syndrome (FBN1, autosomal dominant) สามีปกติ ลูกสองคนแรกได้รับการวินิจฉัย Marfan syndrome ทั้งคู่ ขณะนี้เธอตั้งครรภ์ลูกคนที่สามและถามว่า \"ลูกคนนี้น่าจะรอดแล้วใช่ไหม เพราะสองคนแรกเป็นไปแล้ว\" คำตอบใดถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "50% เท่ากับการตั้งครรภ์ทุกครั้งที่ผ่านมา"
+    },
+    {
+     "id": "b",
+     "text": "25% เพราะลูกสองคนแรกป่วยไปก่อนแล้ว"
+    },
+    {
+     "id": "c",
+     "text": "ต่ำกว่า 50% เพราะครอบครัวป่วยเกินสัดส่วน"
+    },
+    {
+     "id": "d",
+     "text": "75% เพราะครอบครัวนี้มีแนวโน้มให้ลูกป่วย"
+    },
+    {
+     "id": "e",
+     "text": "100% เพราะลูกทุกคนก่อนหน้านี้ป่วยหมด"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ผู้ป่วย AD (Aa) × คู่สมรสปกติ (aa) → ลูกแต่ละคนเสี่ยง 50% และความเสี่ยงคิดใหม่ทุกการตั้งครรภ์ ลูกคนก่อนเป็นโรคไม่ได้ทำให้ลูกคนต่อไปปลอดภัยขึ้นหรือเสี่ยงขึ้น",
+    "distractor_rationales": {
+     "b": "เข้าใจผิดว่ามี 'โควตา' ต่อครอบครัว แต่แต่ละการตั้งครรภ์เป็นอิสระต่อกัน",
+     "c": "การตั้งครรภ์ก่อนหน้าไม่เปลี่ยนโอกาสของครรภ์นี้ ตัวเลข 50% หมายถึงทุกครรภ์ ไม่ใช่ครึ่งหนึ่งของลูกทั้งหมด",
+     "d": "ไม่มีกลไกใดทำให้เสี่ยงเพิ่มจากผลของลูกคนก่อน ยังคงเป็น 50%",
+     "e": "แม่เป็น heterozygote (Aa) ส่งอัลลีลก่อโรคให้ลูกได้ครึ่งหนึ่งเท่านั้น ไม่ใช่ทุกคน"
+    },
+    "citation": "[P16], [P17], [P19], [P62]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M05",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Autosomal dominant",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Autosomal dominant"
+   ],
+   "stem": "ทารกอายุ 4 เดือนมาด้วยกระดูกหักหลายตำแหน่งในเวลาต่างกัน ตาขาวสีฟ้า (blue sclera) แพทย์ต้องแยกจาก child abuse และตรวจพบ heterozygous variant ใน COL1A1 ทำให้สร้างสายคอลลาเจนผิดรูป อาการของผู้ป่วยกลุ่มนี้รุนแรงกว่าผู้ที่เพียงขาดยีนไป 1 ชุด กลไกระดับโมเลกุลใดอธิบายได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Haploinsufficiency: โปรตีนปกติเหลือครึ่งเดียวไม่เพียงพอ"
+    },
+    {
+     "id": "b",
+     "text": "Gain of function: โปรตีนทำงานมากเกินหรือทำงานตลอดเวลา"
+    },
+    {
+     "id": "c",
+     "text": "Dominant negative: โปรตีนผิดปกติรบกวนโปรตีนปกติ"
+    },
+    {
+     "id": "d",
+     "text": "Somatic mosaicism: variant อยู่เฉพาะบางเซลล์ของร่างกาย"
+    },
+    {
+     "id": "e",
+     "text": "Imprinting: การเกิดโรคขึ้นกับว่ายีนมาจากพ่อหรือแม่"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "สไลด์ยก COL1A1 ใน osteogenesis imperfecta เป็นตัวอย่างของ dominant negative: โปรตีนผิดปกติเข้าไปรบกวนโปรตีนปกติ จึงเสียหายมากกว่าการขาดไปเฉยๆ ตรงกับข้อมูลที่ว่ารุนแรงกว่าผู้ที่ขาดยีน 1 ชุด",
+    "distractor_rationales": {
+     "a": "Haploinsufficiency คือขาดไปครึ่งหนึ่งแล้วไม่พอ (ตัวอย่างในสไลด์: PAX6 ใน aniridia) ไม่อธิบายว่าทำไมรุนแรงกว่าการขาดยีน",
+     "b": "Gain of function ตัวอย่างในสไลด์คือ FGFR3 ใน achondroplasia และ KRAS ในมะเร็ง ไม่ใช่ COL1A1",
+     "d": "Somatic mosaicism ทำให้อาการเป็นเฉพาะที่ แต่ทารกรายนี้มี heterozygous variant และอาการทั่วร่างกาย",
+     "e": "Imprinting ใช้อธิบายโรคอย่าง Prader-Willi/Angelman ไม่เกี่ยวกับ OI"
+    },
+    "citation": "[P23], [P59]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L05-M06",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Autosomal recessive & thalassemia",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Autosomal recessive & thalassemia"
+   ],
+   "stem": "ชายอายุ 26 ปี สุขภาพดี น้องชายของเขาเสียชีวิตตอนอายุ 1 ปีจาก spinal muscular atrophy type 1 (SMN1, autosomal recessive) พ่อแม่ปกติทั้งคู่ เขากำลังจะแต่งงานกับหญิงที่ไม่มีประวัติครอบครัวและยังไม่ได้ตรวจพาหะ กำหนดให้ความถี่พาหะ SMA ในประชากรประมาณ 1 ใน 50 โอกาสที่ลูกคนแรกของทั้งคู่จะเป็น SMA เท่ากับเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/200"
+    },
+    {
+     "id": "b",
+     "text": "1/300"
+    },
+    {
+     "id": "c",
+     "text": "1/400"
+    },
+    {
+     "id": "d",
+     "text": "1/75"
+    },
+    {
+     "id": "e",
+     "text": "1/100"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "พ่อแม่ปกติแต่มีลูกป่วย → เป็นพาหะทั้งคู่; ชายคนนี้ไม่ป่วย จึงตัด aa ออก เหลือโอกาสเป็นพาหะ 2/3 · ภรรยาเป็นพาหะ 1/50 · ถ้าเป็นพาหะทั้งคู่ ลูกป่วย 1/4 → 2/3 × 1/50 × 1/4 = 2/600 = 1/300",
+    "distractor_rationales": {
+     "a": "1/200 = 1 × 1/50 × 1/4 คือถือว่าชายคนนี้เป็นพาหะแน่นอน ซึ่งไม่ถูก เพราะเขาอาจเป็น AA ได้",
+     "c": "1/400 = 1/2 × 1/50 × 1/4 ใช้ 1/2 แทน 2/3 ซึ่งเป็นตัวลวงที่สไลด์เตือนไว้ (พี่น้องปกติของผู้ป่วย AR เป็นพาหะ 2/3 ไม่ใช่ 1/2)",
+     "d": "1/75 = 2/3 × 1/50 ลืมคูณ 1/4 (โอกาสที่คู่พาหะจะมีลูกป่วย)",
+     "e": "1/100 = 1/2 × 1/50 ทั้งใช้ 1/2 แทน 2/3 และลืมคูณ 1/4"
+    },
+    "citation": "[P31], [P34], [P35], [P64]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M07",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Autosomal recessive & thalassemia",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Autosomal recessive & thalassemia"
+   ],
+   "stem": "หญิงตั้งครรภ์ 10 สัปดาห์และสามีมารับการคัดกรองธาลัสซีเมียตามโปรแกรมระดับชาติ แพทย์อธิบายว่าเป้าหมายหลักคือป้องกันโรคธาลัสซีเมียชนิดรุนแรง 3 โรค ข้อใดเป็นหนึ่งใน 3 โรคดังกล่าว",
+   "options": [
+    {
+     "id": "a",
+     "text": "β-thalassemia trait (พาหะ)"
+    },
+    {
+     "id": "b",
+     "text": "β-thalassemia/Hb E disease"
+    },
+    {
+     "id": "c",
+     "text": "α-thalassemia trait (พาหะ)"
+    },
+    {
+     "id": "d",
+     "text": "Hb E trait (พาหะ Hb E)"
+    },
+    {
+     "id": "e",
+     "text": "Hereditary spherocytosis"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "3 โรครุนแรงที่ต้องป้องกันตามสไลด์คือ Hb Bart's hydrops fetalis, homozygous β-thalassemia และ β-thalassemia/Hb E",
+    "distractor_rationales": {
+     "a": "พาหะ β-thalassemia ไม่มีอาการ เป็นเป้าหมายของการคัดกรองเพื่อหาคู่เสี่ยง ไม่ใช่โรครุนแรงที่ต้องป้องกัน",
+     "c": "พาหะ α-thalassemia ไม่มีอาการ ส่วนโรครุนแรงในกลุ่ม α คือ Hb Bart's hydrops fetalis",
+     "d": "พาหะ Hb E ไม่มีอาการ จะเป็นปัญหาเมื่อรวมกับ β-thalassemia (β-thal/Hb E)",
+     "e": "Hereditary spherocytosis เป็นโรค AD (ANK1) ไม่ใช่ธาลัสซีเมีย และไม่อยู่ในโปรแกรมนี้"
+    },
+    "citation": "[P24], [P29], [P39]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M08",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Hardy-Weinberg & carrier frequency",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Hardy-Weinberg & carrier frequency"
+   ],
+   "stem": "ในประชากรหนึ่งซึ่งสมมติว่าอยู่ในสมดุล Hardy-Weinberg พบโรค autosomal recessive ชนิดหนึ่ง 1 ใน 90,000 ของทารกแรกเกิด หญิงคนหนึ่งมีลูกคนแรกเป็นโรคนี้กับสามีเดิม ต่อมาเธอแต่งงานใหม่กับชายในประชากรเดียวกันที่ไม่มีประวัติครอบครัว โอกาสที่ลูกคนแรกกับสามีใหม่จะเป็นโรคนี้ใกล้เคียงข้อใดมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/300"
+    },
+    {
+     "id": "b",
+     "text": "1/150"
+    },
+    {
+     "id": "c",
+     "text": "1/1200"
+    },
+    {
+     "id": "d",
+     "text": "1/600"
+    },
+    {
+     "id": "e",
+     "text": "1/900"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "q² = 1/90,000 → q = 1/300, p ≈ 1 → พาหะ 2pq ≈ 2/300 = 1/150 · หญิงคนนี้เป็นพาหะแน่นอน (มีลูกป่วย) → 1 × 1/150 × 1/4 = 1/600 (หลักเดียวกับตัวอย่าง PKU ในภาคผนวก: พาหะที่รู้ตัว × คู่ใหม่ = ความถี่พาหะ × 1/4)",
+    "distractor_rationales": {
+     "a": "1/300 คือค่า q (ความถี่อัลลีล) หรือ 1/150 × 1/2 — ไม่ได้คิดโอกาส 1/4 ของคู่พาหะ",
+     "b": "1/150 คือความถี่พาหะ (2pq) ของสามีใหม่เท่านั้น ยังไม่ได้คูณ 1/4",
+     "c": "1/1200 = 1/300 × 1/4 ใช้ q แทน 2pq เป็นความถี่พาหะ",
+     "e": "1/900 = 2/3 × 1/150 × 1/4 นำหลัก 2/3 มาใช้ผิดที่ หญิงที่มีลูกป่วยเป็นพาหะแน่นอน (obligate carrier) ไม่ใช่ 2/3"
+    },
+    "citation": "[P37], [P38], [P68]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M09",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Hardy-Weinberg & carrier frequency",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Hardy-Weinberg & carrier frequency"
+   ],
+   "stem": "ภาวะพร่อง G6PD (X-linked recessive) พบในชายไทยราว 10% สมมติว่าประชากรอยู่ในสมดุล Hardy-Weinberg หญิงไทยคนหนึ่งซึ่งสุ่มมาจากประชากรนี้และไม่ทราบประวัติครอบครัว ตั้งครรภ์ทารกเพศชาย สามีของเธอไม่มีภาวะพร่อง G6PD โอกาสที่ลูกชายคนนี้จะมีภาวะพร่อง G6PD ใกล้เคียงข้อใดมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ประมาณ 18%"
+    },
+    {
+     "id": "b",
+     "text": "ประมาณ 9%"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณ 5%"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณ 1%"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณ 10%"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "โรค X-linked ใช้ความถี่ในผู้ชายแทน q ได้โดยตรง → q = 0.1 ลูกชายได้ X จากแม่เพียงแท่งเดียว (พ่อให้ Y) โอกาสที่ X แท่งนั้นมีอัลลีลก่อโรค = q = 0.1 · ตรวจสอบ: แม่พาหะ 2pq = 2 × 0.9 × 0.1 = 0.18 × 1/2 = 0.09 บวกแม่ที่เป็นโรคเอง q² = 0.01 × 1 = 0.01 → รวม 0.10 (≈10%)",
+    "distractor_rationales": {
+     "a": "18% คือสัดส่วนหญิงพาหะ (2pq) ไม่ใช่โอกาสที่ลูกชายจะเป็นโรค",
+     "b": "9% คิดเฉพาะแม่ที่เป็นพาหะ (0.18 × 1/2) แต่ลืมหญิงที่เป็น homozygous (q² = 0.01) ซึ่งลูกชายจะเป็นโรคทุกคน",
+     "c": "5% = q × 1/2 เข้าใจผิดว่าต้องคูณ 1/2 อีกครั้ง ทั้งที่ q คือความถี่ของ X แท่งที่ลูกชายได้รับอยู่แล้ว",
+     "d": "1% คือ q² = สัดส่วนหญิงที่เป็นโรคเอง ไม่ใช่โอกาสของลูกชาย"
+    },
+    "citation": "[P42], [P46], [P69]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M10",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "X-linked & Y-linked",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "X-linked & Y-linked"
+   ],
+   "stem": "หญิงอายุ 32 ปี บิดาเป็น hemophilia A มารดาปกติ เธอมีเลือดออกนานผิดปกติหลังถอนฟัน ตรวจพบ PTT ยาว PT ปกติ และระดับ factor VIII ต่ำกว่าค่าปกติ ข้อใดอธิบายการที่เธอมีอาการได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Germline mosaicism: variant อยู่เฉพาะในเซลล์สืบพันธุ์ของบิดา"
+    },
+    {
+     "id": "b",
+     "text": "Skewed X-inactivation: ปิด X แท่งปกติไว้ในเซลล์ส่วนใหญ่"
+    },
+    {
+     "id": "c",
+     "text": "Anticipation: อาการรุนแรงและเกิดเร็วขึ้นในรุ่นถัดไป"
+    },
+    {
+     "id": "d",
+     "text": "Sex-influenced: ยีนบน autosome แสดงออกต่างกันตามเพศ"
+    },
+    {
+     "id": "e",
+     "text": "Phenocopy: อาการเหมือนโรคพันธุกรรมแต่เกิดจากสิ่งแวดล้อม"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ลูกสาวของผู้ป่วยชาย XLR เป็นพาหะทุกคน (obligate carrier) หญิงเป็น mosaic เพราะ X-inactivation (XIST) เกิดแบบสุ่ม ถ้าบังเอิญปิด X แท่งปกติมากเกินไป (skewed X-inactivation) พาหะจะมีอาการได้ ซึ่งสไลด์ยกตัวอย่าง hemophilia, DMD และ G6PD",
+    "distractor_rationales": {
+     "a": "บิดาป่วยเอง (variant อยู่ทุกเซลล์) จึงไม่ใช่ germline mosaicism และไม่อธิบายว่าทำไมพาหะมีอาการ",
+     "c": "Anticipation สัมพันธ์กับ repeat expansion ไม่ใช่กลไกของ hemophilia",
+     "d": "Hemophilia A อยู่บน X (F8) ไม่ใช่ยีนบน autosome",
+     "e": "ระดับ factor VIII ต่ำในลูกสาวของผู้ป่วยอธิบายได้ด้วยพันธุกรรม ไม่ใช่สิ่งแวดล้อม"
+    },
+    "citation": "[P41], [P43], [P45]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M11",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "X-linked & Y-linked",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "X-linked & Y-linked"
+   ],
+   "stem": "เด็กหญิงอายุ 10 ปี ตัวเตี้ยกว่าเกณฑ์มาก ผลโครโมโซมเป็น 45,X (Turner syndrome) ข้อใดอธิบายกลไกที่ทำให้เด็กคนนี้ตัวเตี้ยได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ขาดยีน AZF บนโครโมโซม Y ที่ควบคุมการเจริญเติบโต"
+    },
+    {
+     "id": "b",
+     "text": "ยีน FGFR3 ทำงานมากเกินแบบ gain of function"
+    },
+    {
+     "id": "c",
+     "text": "ยีน SHOX ใน X ที่เหลือถูกปิดโดย XIST"
+    },
+    {
+     "id": "d",
+     "text": "ขาดยีน SHOX ใน pseudoautosomal region ไป 1 ชุด"
+    },
+    {
+     "id": "e",
+     "text": "ยีนจากบิดาถูกปิดโดย genomic imprinting"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "SHOX อยู่ใน pseudoautosomal region (PAR) ซึ่งมีทั้งบน X และ Y จึงปกติมี 2 ชุดทั้งในชายและหญิง และถ่ายทอดเหมือนยีนบน autosome ผู้ที่เป็น 45,X มี SHOX เพียงชุดเดียว → ตัวเตี้ย",
+    "distractor_rationales": {
+     "a": "AZF region บน Y เกี่ยวกับการสร้างอสุจิ (ขาดแล้วเป็น azoospermia) ไม่เกี่ยวกับความสูง",
+     "b": "FGFR3 gain of function เป็นกลไกของ achondroplasia ไม่ใช่ Turner syndrome",
+     "c": "ปัญหาคือ SHOX มีไม่ครบ 2 ชุด ไม่ใช่ถูกปิดด้วย XIST",
+     "e": "Imprinting อธิบายโรคอย่าง Prader-Willi/Angelman ไม่ใช่ตัวเตี้ยใน Turner"
+    },
+    "citation": "[P51], [P59]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "เหตุผลของตัวเลือก c (ยีนใน PAR ไม่ถูกปิดด้วย X-inactivation และ 45,X มี X เดียว) เป็นความรู้เสริม สไลด์ระบุเพียงว่า SHOX อยู่ใน PAR และการขาด 1 ชุดอธิบายตัวเตี้ยใน Turner ซึ่งเพียงพอสำหรับคำตอบ"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L05-M12",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Atypical pedigrees & Bayes",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Atypical pedigrees & Bayes"
+   ],
+   "stem": "ชายอายุ 20 ปี มี café-au-lait spots หลายจุดและ neurofibroma 2 ก้อน ทั้งหมดอยู่เฉพาะลำตัวและแขนซีกขวา ผิวหนังซีกซ้ายปกติ พ่อแม่และพี่น้องตรวจร่างกายปกติ ข้อใดอธิบายลักษณะนี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Germline mosaicism ในเซลล์สืบพันธุ์ของบิดาหรือมารดา"
+    },
+    {
+     "id": "b",
+     "text": "Somatic mosaicism จาก variant ที่เกิดหลังการปฏิสนธิ"
+    },
+    {
+     "id": "c",
+     "text": "Variable expressivity ของ NF1 ที่ได้รับจากพ่อแม่"
+    },
+    {
+     "id": "d",
+     "text": "Incomplete penetrance ทำให้พ่อแม่ไม่แสดงอาการ"
+    },
+    {
+     "id": "e",
+     "text": "Locus heterogeneity จากยีนก่อโรคหลายตัวในคนเดียว"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ความผิดปกติที่เป็น 'เฉพาะซีก' ให้นึกถึง somatic mosaicism: variant เกิดหลังปฏิสนธิ อยู่เฉพาะบางส่วนของร่างกาย อาการจึงเป็นเฉพาะที่ ตัวอย่างในสไลด์คือ segmental NF1 (และบางรายเป็น gonosomal ซึ่งถ่ายทอดได้)",
+    "distractor_rationales": {
+     "a": "Germline mosaicism พ่อแม่ปกติแต่ลูกได้ variant ไปทุกเซลล์ ลูกจะมีอาการทั่วร่างกาย ไม่ใช่เฉพาะซีก",
+     "c": "Variable expressivity อธิบายความรุนแรงที่ต่างกันระหว่างคนในครอบครัวที่มี variant เดียวกัน แต่พ่อแม่รายนี้ปกติ และไม่อธิบายการกระจายเฉพาะซีก",
+     "d": "Incomplete penetrance อธิบายการ 'ข้ามรุ่น' แต่ไม่อธิบายว่าทำไมผู้ป่วยมีอาการเพียงซีกเดียว",
+     "e": "Locus heterogeneity คือโรคเดียวเกิดจากยีนต่างตัวกันในคนละครอบครัว ไม่เกี่ยวกับการกระจายของอาการ"
+    },
+    "citation": "[P53], [P54], [P56], [P58]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-K01",
+   "lecture_id": "gen388-L05",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Atypical pedigrees & Bayes",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Atypical pedigrees & Bayes",
+    "Autosomal dominant"
+   ],
+   "stem": "ชายอายุ 24 ปี (III-1) มาขอคำปรึกษาก่อนแต่งงาน เขาสุขภาพดี ประวัติครอบครัว: ตาของเขา (I-1, พ่อของแม่) เริ่มมีการเคลื่อนไหวผิดปกติแบบ chorea อารมณ์เปลี่ยน และสมองเสื่อมตั้งแต่อายุ 42 ปี เสียชีวิตเมื่ออายุ 60 ปี ยาย (I-2) ปกติ · น้าชาย (II-3, น้องชายของแม่) อายุ 46 ปี เริ่มมี chorea เมื่ออายุ 44 ปี ตรวจพบ CAG repeat expansion ในยีน HTT · แม่ของผู้มาปรึกษา (II-2) อายุ 50 ปี ยังไม่มีอาการใดๆ และไม่เคยตรวจยีน · พ่อ (II-1) ปกติ ไม่มีประวัติครอบครัว · ไม่มีการแต่งงานในเครือญาติ",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "รูปแบบการถ่ายทอดที่เข้ากับครอบครัวนี้มากที่สุด และหลักฐานสำคัญจาก pedigree คือข้อใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "AD เพราะมีการถ่ายทอดจากพ่อ (I-1) สู่ลูกชาย (II-3)"
+      },
+      {
+       "id": "b",
+       "text": "XLR เพราะผู้ป่วยที่ยืนยันแล้วในครอบครัวเป็นชายทั้งหมด"
+      },
+      {
+       "id": "c",
+       "text": "XLD เพราะลูกสาวของชายป่วย I-1 ต้องเป็นโรคทุกคน"
+      },
+      {
+       "id": "d",
+       "text": "AR เพราะแม่ยังไม่มีอาการ ทำให้ดูเหมือนข้ามรุ่น"
+      },
+      {
+       "id": "e",
+       "text": "Mitochondrial เพราะโรคส่งผ่านทางฝั่งแม่ของผู้มาปรึกษา"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "I-1 (ชายป่วย) → II-3 (ลูกชายป่วย) คือการถ่ายทอดพ่อสู่ลูกชาย ตัด X-linked ออกทันที ร่วมกับผู้ป่วยหลายรุ่นแนวตั้ง จึงเข้ากับ AD ซึ่งตรงกับ Huntington disease (CAG repeat expansion ใน HTT, onset 35–45 ปี)",
+      "distractor_rationales": {
+       "b": "ผู้ป่วยเป็นชายในครอบครัวเล็กอาจเป็นความบังเอิญ และ XLR ไม่มีการถ่ายทอดพ่อสู่ลูกชาย แต่ครอบครัวนี้มี",
+       "c": "ถ้าเป็น XLD พ่อป่วยต้องไม่ถ่ายทอดให้ลูกชายเลย แต่ II-3 ป่วย จึงขัดกับ XLD",
+       "d": "แม่อายุ 50 ยังไม่มีอาการไม่ได้แปลว่าไม่มียีน (age-dependent penetrance) และ AR ไม่อธิบายพ่อป่วย → ลูกชายป่วย",
+       "e": "Mitochondrial ถ่ายทอดผ่านแม่เท่านั้น แต่ II-3 ได้โรคจากพ่อ (I-1)"
+      },
+      "citation": "[P14], [P16], [P21], [P61]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "กำหนดให้ผู้ที่มียีนนี้ประมาณ 3/4 เริ่มมีอาการแล้วเมื่ออายุ 50 ปี ใช้ Bayes ปรับความเสี่ยง โอกาสที่แม่ (II-2) ซึ่งอายุ 50 ปีและยังไม่มีอาการจะมียีนนี้เท่ากับเท่าใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "1/2"
+      },
+      {
+       "id": "b",
+       "text": "1/3"
+      },
+      {
+       "id": "c",
+       "text": "1/4"
+      },
+      {
+       "id": "d",
+       "text": "1/5"
+      },
+      {
+       "id": "e",
+       "text": "1/8"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "Prior: มียีน 1/2 · ไม่มียีน 1/2 | Conditional (ไม่มีอาการเมื่ออายุ 50): มียีน 1/4 · ไม่มียีน 1 | Joint: 1/8 · 1/2 (= 4/8) | Posterior = (1/8) ÷ (1/8 + 4/8) = 1/5",
+      "distractor_rationales": {
+       "a": "1/2 คือ prior ตามเมนเดล ยังไม่ได้ใช้ข้อมูลว่าอายุ 50 แล้วยังไม่มีอาการ",
+       "b": "1/3 คือคำตอบของตัวอย่างในสไลด์ (อายุ 45, conditional 1/2) ใช้ตัวเลขผิดชุด",
+       "c": "1/4 คือ conditional probability เพียงค่าเดียว ไม่ใช่ posterior",
+       "e": "1/8 คือ joint probability ที่ยังไม่ได้หารด้วยผลรวม joint ทุกสมมติฐาน"
+      },
+      "citation": "[P57], [P65], [P67]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ผู้มาปรึกษา (III-1) อายุ 24 ปี ยังน้อยกว่าช่วงอายุที่มักเริ่มมีอาการ จึงไม่ต้องปรับความเสี่ยงตามอายุของเขาเอง โอกาสที่เขามียีนนี้เท่ากับเท่าใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "1/4"
+      },
+      {
+       "id": "b",
+       "text": "1/6"
+      },
+      {
+       "id": "c",
+       "text": "1/10"
+      },
+      {
+       "id": "d",
+       "text": "1/5"
+      },
+      {
+       "id": "e",
+       "text": "1/16"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "โอกาสที่แม่มียีน (posterior) 1/5 × โอกาสที่แม่ซึ่งเป็น heterozygote จะส่งต่อให้ลูก 1/2 = 1/10",
+      "distractor_rationales": {
+       "a": "1/4 = 1/2 × 1/2 ใช้ prior ของแม่โดยไม่ปรับด้วยข้อมูลที่แม่ยังไม่มีอาการ",
+       "b": "1/6 คือคำตอบของตัวอย่าง HD ในสไลด์ (posterior 1/3 × 1/2) ไม่ใช่ตัวเลขของครอบครัวนี้",
+       "d": "1/5 คือความเสี่ยงของแม่ ลืมคูณ 1/2 ที่แม่จะถ่ายทอดสู่ลูก",
+       "e": "1/16 = joint 1/8 × 1/2 ใช้ joint ที่ยังไม่ normalize แทน posterior"
+      },
+      "citation": "[P17], [P67]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "4",
+     "prompt": "ผู้มาปรึกษาถามว่า \"หมอว่าผมควรตรวจยีนไหม และควรมีลูกหรือเปล่า\" การให้คำปรึกษาข้อใดเหมาะสมที่สุดตามหลักที่สอน",
+     "options": [
+      {
+       "id": "a",
+       "text": "แนะนำให้ตรวจทันที เพราะถ้าพบเร็วจะรักษาให้หายขาดได้"
+      },
+      {
+       "id": "b",
+       "text": "บอกว่าเขาไม่มีความเสี่ยงเลย เพราะแม่อายุ 50 ยังไม่มีอาการ"
+      },
+      {
+       "id": "c",
+       "text": "บอกตัวเลขความเสี่ยงและทางเลือก แล้วให้เขาตัดสินใจเอง"
+      },
+      {
+       "id": "d",
+       "text": "ตัดสินใจแทนว่าไม่ควรมีบุตรเพื่อตัดโรคออกจากครอบครัว"
+      },
+      {
+       "id": "e",
+       "text": "บอกว่าถ้าลูกคนแรกปกติ ลูกคนต่อไปก็จะปลอดภัยไปด้วย"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "หลักการให้คำปรึกษาคือเป็นกลาง ไม่ชี้นำ (non-directive): บอกตัวเลขและทางเลือก แล้วให้ครอบครัวตัดสินใจเอง โดยเฉพาะ HD ซึ่งยังไม่มีการรักษาที่หยุดโรค การตรวจทำนาย (predictive testing) จึงเป็นโจทย์จริยธรรม",
+      "distractor_rationales": {
+       "a": "HD ยังไม่มีการรักษาที่หยุดโรค การบอกว่ารักษาหายได้ไม่ถูกต้องและเป็นการชี้นำ",
+       "b": "ยังไม่มีอาการ ≠ ไม่มียีน (age-dependent penetrance) ความเสี่ยงของเขาลดลงแต่ไม่เป็นศูนย์",
+       "d": "การตัดสินใจแทนผู้มาปรึกษาเป็นแบบชี้นำ (directive) ขัดกับหลักที่สอน",
+       "e": "ความเสี่ยงคิดใหม่ทุกการตั้งครรภ์ ผลของลูกคนก่อนไม่เปลี่ยนความเสี่ยงของลูกคนต่อไป"
+      },
+      "citation": "[P17], [P21], [P57], [P62]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M13",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Hardy-Weinberg & carrier frequency",
+   "difficulty": "medium",
+   "hot_concept": "Hardy-Weinberg: carrier/affected/genotype frequency (autosomal)",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Hardy-Weinberg & carrier frequency"
+   ],
+   "stem": "โรค autosomal recessive ชนิดหนึ่งพบในทารกแรกเกิด 1 ใน 6,400 ราย มหาวิทยาลัยแห่งหนึ่งมีนักศึกษา 2,000 คนซึ่งมาจากประชากรเดียวกันนี้ สมมติว่าประชากรอยู่ในสมดุล Hardy-Weinberg คาดว่าจะมีนักศึกษาที่เป็นพาหะ (heterozygote) ของโรคนี้ประมาณกี่คน",
+   "options": [
+    {
+     "id": "a",
+     "text": "ประมาณ 0.3 คน"
+    },
+    {
+     "id": "b",
+     "text": "ประมาณ 12 คน"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณ 25 คน"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณ 50 คน"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณ 100 คน"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "q² = 1/6,400 → q = 1/80 (0.0125), p = 1 − q ≈ 0.99 · พาหะ = 2pq ≈ 2 × 0.9875 × 0.0125 ≈ 0.0247 (≈ 1/40) · จำนวนพาหะ ≈ 0.0247 × 2,000 ≈ 49 ≈ 50 คน — สะท้อนประเด็นที่สไลด์เน้นว่าพาหะพบบ่อยกว่าผู้ป่วยมาก (ผู้ป่วยที่คาดไว้มีไม่ถึง 1 คน)",
+    "distractor_rationales": {
+     "a": "0.3 คน = q² × 2,000 คือจำนวนผู้ป่วย (homozygote) ที่คาดไว้ ไม่ใช่พาหะ",
+     "b": "12 คน = พาหะ 50 คน × 1/4 สับสนกับโอกาส 1/4 ที่คู่พาหะจะมีลูกป่วย ซึ่งไม่เกี่ยวกับการนับพาหะ",
+     "c": "25 คน = q × 2,000 ใช้ความถี่อัลลีล (q) แทนความถี่พาหะ (2pq) ลืมคูณ 2",
+     "e": "100 คน = คูณ 2 ซ้ำ (เช่น 2 × 2q × 2,000) นับเกินไปเท่าตัว"
+    },
+    "citation": "[P37], [P38], [P64]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M14",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Atypical pedigrees & Bayes",
+   "difficulty": "medium",
+   "hot_concept": "Germline mosaicism (two affected sons, mother negative; de novo achondroplasia recurrence)",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Atypical pedigrees & Bayes"
+   ],
+   "stem": "คู่สามีภรรยาสุขภาพดี ความสูงปกติ ไม่มีประวัติกระดูกหักง่ายและไม่มีประวัติครอบครัว ลูกคนแรกเป็น osteogenesis imperfecta ชนิดรุนแรง เสียชีวิตหลังคลอด ตรวจพบ heterozygous pathogenic variant ใน COL1A1 ส่วนการตรวจเลือดของพ่อและแม่ไม่พบ variant นี้ ต่อมาในครรภ์ที่สอง อัลตราซาวด์พบกระดูกยาวหักหลายแห่ง และตรวจพบ variant เดียวกันในทารก ข้อใดอธิบายเหตุการณ์นี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Germline mosaicism: variant อยู่ในเซลล์สืบพันธุ์ของพ่อหรือแม่"
+    },
+    {
+     "id": "b",
+     "text": "Incomplete penetrance: พ่อหรือแม่มี variant แต่ไม่แสดงอาการ"
+    },
+    {
+     "id": "c",
+     "text": "Somatic mosaicism: variant เกิดหลังปฏิสนธิในทารกแต่ละคน"
+    },
+    {
+     "id": "d",
+     "text": "Autosomal recessive: พ่อและแม่เป็นพาหะของ variant ทั้งคู่"
+    },
+    {
+     "id": "e",
+     "text": "De novo variant: เกิดขึ้นใหม่แบบบังเอิญซ้ำกันสองครั้ง"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "พ่อแม่ปกติ ตรวจเลือดไม่พบ variant แต่มีลูกเป็นโรคมากกว่า 1 คนด้วย variant เดียวกัน = germline (gonadal) mosaicism คือ variant อยู่เฉพาะในเซลล์สืบพันธุ์ของพ่อหรือแม่ สไลด์ยก OI และ DMD เป็นตัวอย่าง และย้ำว่าทำให้โอกาสเกิดซ้ำ 'ต่ำแต่ไม่เป็นศูนย์'",
+    "distractor_rationales": {
+     "b": "ถ้าพ่อหรือแม่มี variant ในทุกเซลล์ (germline ปกติ) ต้องตรวจพบในเลือด แต่ผลเลือดเป็นลบ",
+     "c": "Somatic mosaicism ทำให้อาการเป็นเฉพาะที่ และไม่อธิบายว่าทำไมพี่น้องสองคนได้ variant เดียวกัน",
+     "d": "ทารกเป็น heterozygote (variant ชุดเดียว) และพ่อแม่ตรวจไม่พบ variant จึงไม่ใช่ AR",
+     "e": "De novo variant เดียวกันเกิดซ้ำโดยอิสระสองครั้งเป็นไปได้น้อยมาก การเกิดซ้ำในพี่น้องคือเหตุผลที่สไลด์ให้นึกถึง germline mosaicism"
+    },
+    "citation": "[P23], [P53], [P55], [P60]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "เหตุผลของตัวเลือก e (โอกาสเกิด de novo variant เดียวกันซ้ำสองครั้งต่ำมาก) เป็นความรู้เสริม สไลด์ระบุเพียงว่า germline mosaicism คือพ่อแม่ตรวจไม่พบแต่มีลูกเป็นโรคได้มากกว่า 1 คน ซึ่งเพียงพอสำหรับคำตอบ"
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M15",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Autosomal dominant",
+   "difficulty": "hard",
+   "hot_concept": "AD pedigree risk (50%; affected son 25%)",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Autosomal dominant"
+   ],
+   "stem": "ชายและหญิงที่เป็น achondroplasia ทั้งคู่ (แต่ละคนเป็น heterozygote ของ FGFR3 variant) แต่งงานกันและวางแผนมีบุตร ในแต่ละการตั้งครรภ์ (นับตั้งแต่ปฏิสนธิ) โอกาสที่ลูกจะเป็น achondroplasia แบบเดียวกับพ่อแม่ และโอกาสที่ลูกจะมีความสูงปกติ เท่ากับข้อใดตามลำดับ",
+   "options": [
+    {
+     "id": "a",
+     "text": "3/4 และ 1/4"
+    },
+    {
+     "id": "b",
+     "text": "1/2 และ 1/2"
+    },
+    {
+     "id": "c",
+     "text": "1/2 และ 1/4"
+    },
+    {
+     "id": "d",
+     "text": "2/3 และ 1/3"
+    },
+    {
+     "id": "e",
+     "text": "1/4 และ 1/2"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "Aa × Aa → AA 1/4 : Aa 1/2 : aa 1/4 · heterozygote (Aa) เป็น achondroplasia แบบพ่อแม่ = 1/2 · aa สูงปกติ = 1/4 · ส่วน AA (homozygote) 1/4 รุนแรงมากจนถึงเสียชีวิต สไลด์จึงใช้ achondroplasia เป็นตัวอย่าง incomplete dominance ที่ homozygote รุนแรงกว่า heterozygote มาก",
+    "distractor_rationales": {
+     "a": "3/4 รวม homozygote (AA) เข้าไปด้วย แต่ AA ไม่ใช่ achondroplasia แบบเดียวกับพ่อแม่ เพราะรุนแรงถึงเสียชีวิต",
+     "b": "1/2 และ 1/2 คือผลของ Aa × aa (ผู้ป่วย × คู่สมรสปกติ) ไม่ใช่กรณีพ่อแม่ป่วยทั้งคู่",
+     "d": "2/3 และ 1/3 คือสัดส่วนเฉพาะในทารกที่รอดชีวิต (ตัด AA ออก) แต่โจทย์ถามทุกการตั้งครรภ์นับจากปฏิสนธิ",
+     "e": "สลับค่ากัน — heterozygote พบ 1/2 ส่วนลูกปกติ (aa) พบ 1/4"
+    },
+    "citation": "[P9], [P17], [P18]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M16",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "X-linked & Y-linked",
+   "difficulty": "medium",
+   "hot_concept": "Identify the inheritance mode / disease from a pedigree",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "X-linked & Y-linked"
+   ],
+   "stem": "เด็กหญิงอายุ 3 ปี ขาโก่ง โตช้า ฟอสเฟตในเลือดต่ำ ให้วิตามินดีแล้วไม่ดีขึ้น ประวัติครอบครัว: พ่อของเธอเตี้ยและขาโก่งตั้งแต่เด็ก แม่ปกติ ทั้งคู่มีลูก 5 คน คือลูกสาว 3 คน (รวมผู้ป่วย) มีอาการทุกคน และลูกชาย 2 คนปกติทั้งคู่ · ย่า (แม่ของพ่อ) ขาโก่ง ปู่ปกติ · พี่น้องของพ่อมีอาสาวที่ขาโก่ง 1 คน และอาชายที่ปกติ 1 คน · ไม่มีการแต่งงานในเครือญาติ รูปแบบการถ่ายทอดใดเข้ากับครอบครัวนี้มากที่สุด และถ้าอาสาวที่ป่วยมีบุตรกับชายปกติ ลูกชายแต่ละคนจะเสี่ยงเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "XLD · ลูกชายของอาสาวไม่ป่วยเลย"
+    },
+    {
+     "id": "b",
+     "text": "AD · ลูกชายของอาสาวเสี่ยง 1/2"
+    },
+    {
+     "id": "c",
+     "text": "XLR · ลูกชายของอาสาวเสี่ยง 1/2"
+    },
+    {
+     "id": "d",
+     "text": "XLD · ลูกชายของอาสาวเสี่ยง 1/2"
+    },
+    {
+     "id": "e",
+     "text": "AR · ลูกชายของอาสาวเสี่ยง 1/4"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "พ่อป่วย → ลูกสาวป่วยทุกคน (3/3) และลูกชายไม่ป่วยเลย (0/2) คือจุดชี้ขาดของ X-linked dominant ร่วมกับภาพทางคลินิก (ขาโก่ง ฟอสเฟตต่ำ ไม่ตอบสนองวิตามินดี) เข้ากับ X-linked hypophosphatemic rickets · อาสาวป่วยเป็น heterozygote แม่ที่เป็นโรค XLD ถ่ายทอดให้ลูกแต่ละคน 50% ไม่ว่าเพศใด → ลูกชายเสี่ยง 1/2",
+    "distractor_rationales": {
+     "a": "กฎ 'ลูกชายไม่ป่วยเลย' ใช้เมื่อพ่อเป็นผู้ป่วย XLD (พ่อให้ Y แก่ลูกชาย) แต่อาสาวเป็นแม่ ลูกชายได้ X จากเธอ จึงเสี่ยง 50%",
+     "b": "AD ก็ให้ 1/2 ได้ แต่ AD ไม่อธิบายรูปแบบพ่อป่วย → ลูกสาวป่วยทุกคน ลูกชายปกติทุกคน และไม่มีการถ่ายทอดพ่อสู่ลูกชายให้เห็นในครอบครัวนี้",
+     "c": "XLR ผู้ป่วยเกือบทั้งหมดเป็นชายและลูกสาวของชายป่วยเป็นเพียงพาหะ แต่ครอบครัวนี้ผู้ป่วยส่วนใหญ่เป็นหญิงและลูกสาวของพ่อป่วยมีอาการทุกคน",
+     "e": "AR มักเป็นแนวนอนรุ่นเดียว แต่ครอบครัวนี้พบผู้ป่วยต่อเนื่อง 3 รุ่น · vitamin D-dependent rickets ที่เป็น AR ไม่เข้ากับ pedigree นี้"
+    },
+    "citation": "[P14], [P49], [P50], [P63]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M17",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "X-linked & Y-linked",
+   "difficulty": "hard",
+   "hot_concept": "X-linked transmission rules (affected father -> all daughters)",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "X-linked & Y-linked"
+   ],
+   "stem": "ชายอายุ 28 ปีเป็น hemophilia B (F9, X-linked recessive) แต่งงานกับหญิงสุขภาพดีอายุ 26 ปี ซึ่งพี่ชายของเธอเป็น hemophilia B และน้าชาย (น้องชายของแม่เธอ) ก็เป็นโรคเดียวกัน พ่อของเธอปกติ เธอยังไม่เคยมีบุตรและยังไม่ได้ตรวจพาหะ ถ้าทั้งคู่มีลูกสาว โอกาสที่ลูกสาวคนนั้นจะเป็น hemophilia B (ได้อัลลีลก่อโรคทั้งจากพ่อและแม่) เท่ากับเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "0 (0%)"
+    },
+    {
+     "id": "b",
+     "text": "1/8 (12.5%)"
+    },
+    {
+     "id": "c",
+     "text": "1/2 (50%)"
+    },
+    {
+     "id": "d",
+     "text": "1/4 (25%)"
+    },
+    {
+     "id": "e",
+     "text": "1 (100%)"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "แม่ของภรรยามีทั้งลูกชายและน้องชายป่วย → เป็นพาหะแน่นอน (ผู้ป่วยชายเชื่อมกันผ่านผู้หญิงที่ไม่มีอาการ) · ภรรยาจึงเป็นพาหะ 1/2 · ลูกสาวได้ X ที่มีอัลลีลก่อโรคจากพ่อป่วยแน่นอน (ลูกสาวของผู้ป่วยชายได้อัลลีลทุกคน) และได้ X ที่มีอัลลีลก่อโรคจากแม่พาหะ 1/2 → 1/2 × 1/2 = 1/4",
+    "distractor_rationales": {
+     "a": "เข้าใจผิดว่าหญิงเป็นโรค XLR ไม่ได้ — หญิงเป็นได้ถ้าได้อัลลีลก่อโรคทั้งสองแท่ง เช่นพ่อป่วย × แม่พาหะ",
+     "b": "1/8 คูณ 1/2 ของเพศลูกซ้ำ ทั้งที่โจทย์กำหนดแล้วว่าเป็นลูกสาว",
+     "c": "1/2 ถือว่าภรรยาเป็นพาหะแน่นอน แต่เธอเป็นเพียงลูกสาวของพาหะ จึงเป็นพาหะ 1/2",
+     "e": "ลูกสาวทุกคนได้อัลลีลจากพ่อจริง แต่ทำให้เป็นพาหะ ไม่ใช่ผู้ป่วย จนกว่าจะได้อัลลีลจากแม่ด้วย"
+    },
+    "citation": "[P41], [P42], [P45]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M18",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Atypical pedigrees & Bayes",
+   "difficulty": "easy",
+   "hot_concept": "Variable expressivity, penetrance, pleiotropy & heterogeneity",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Atypical pedigrees & Bayes"
+   ],
+   "stem": "คลินิกจักษุพบผู้ป่วย retinitis pigmentosa จาก 3 ครอบครัว อาการเหมือนกัน (ตาบอดกลางคืน ลานสายตาแคบลง) ครอบครัวแรกพบผู้ป่วยทุกรุ่นและมีพ่อถ่ายทอดสู่ลูกชาย ครอบครัวที่สองพ่อแม่ปกติเป็นลูกพี่ลูกน้องกัน มีลูกป่วย 2 ใน 4 คน ครอบครัวที่สามมีแต่ผู้ชายที่ป่วย เชื่อมกันผ่านผู้หญิงที่ไม่มีอาการ แพทย์จึงส่งตรวจเป็นชุดยีน (gene panel) แทนการตรวจยีนเดียว ข้อใดอธิบายปรากฏการณ์นี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Allelic heterogeneity: ยีนเดียวกันแต่ variant ต่างตำแหน่ง"
+    },
+    {
+     "id": "b",
+     "text": "Locus heterogeneity: อาการเดียวกันแต่เกิดจากยีนต่างตัว"
+    },
+    {
+     "id": "c",
+     "text": "Pleiotropy: ยีนตัวเดียวส่งผลต่อหลายระบบของร่างกาย"
+    },
+    {
+     "id": "d",
+     "text": "Variable expressivity: variant เดียวกันแต่รุนแรงต่างกัน"
+    },
+    {
+     "id": "e",
+     "text": "Phenocopy: อาการเหมือนโรคพันธุกรรมแต่มาจากสิ่งแวดล้อม"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "โรคเดียวกัน (อาการเหมือนกัน) แต่ถ่ายทอดคนละรูปแบบ (AD, AR, XLR) แสดงว่าเกิดจากยีนต่างตัวกัน = locus heterogeneity สไลด์ยก retinitis pigmentosa (มียีนก่อโรค ~130 ยีน ถ่ายทอดได้หลายรูปแบบ) และย้ำว่านี่คือเหตุผลที่ต้องตรวจเป็นชุดยีน",
+    "distractor_rationales": {
+     "a": "Allelic heterogeneity คือ variant ต่างตำแหน่งในยีนเดียวกัน (เช่น CFTR, β-globin) ยีนเดียวจะไม่ทำให้ครอบครัวต่างๆ ถ่ายทอดได้ทั้ง AD, AR และ XLR",
+     "c": "Pleiotropy คือยีนเดียวกระทบหลายระบบ (เช่น Marfan: ตา หัวใจ กระดูก) แต่ผู้ป่วยทั้ง 3 ครอบครัวมีอาการเฉพาะที่ตา",
+     "d": "Variable expressivity อธิบายความรุนแรงที่ต่างกันในคนที่มี variant เดียวกัน ไม่อธิบายรูปแบบการถ่ายทอดที่ต่างกันระหว่างครอบครัว",
+     "e": "Phenocopy เป็นสาเหตุจากสิ่งแวดล้อม แต่ทั้ง 3 ครอบครัวมีรูปแบบการถ่ายทอดทางพันธุกรรมชัดเจน"
+    },
+    "citation": "[P14], [P58], [P60]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M19",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Autosomal dominant",
+   "difficulty": "medium",
+   "hot_concept": "Inheritance mode of named disorders (Rett XLD, ADA AR, achondroplasia AD, G6PD/Fabry XLR)",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Autosomal dominant"
+   ],
+   "stem": "ชายอายุ 32 ปี ซีดเรื้อรัง ตัวเหลืองเป็นพักๆ ม้ามโต และเคยผ่าตัดนิ่วในถุงน้ำดี ลูกชายอายุ 6 ปีมีอาการแบบเดียวกัน แม่ของชายคนนี้ (ย่าของเด็ก) ก็ซีดและม้ามโต ส่วนภรรยาของเขาสุขภาพดีและผลคัดกรองธาลัสซีเมียไม่พบว่าเป็นพาหะ จากรูปแบบการถ่ายทอดในครอบครัวนี้ โรคใดเข้ากันได้มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hereditary spherocytosis"
+    },
+    {
+     "id": "b",
+     "text": "G6PD deficiency"
+    },
+    {
+     "id": "c",
+     "text": "β-thalassemia major"
+    },
+    {
+     "id": "d",
+     "text": "Wilson disease"
+    },
+    {
+     "id": "e",
+     "text": "Hereditary hemochromatosis"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ผู้ป่วยต่อเนื่อง 3 รุ่น (ย่า → พ่อ → ลูกชาย) และมีการถ่ายทอดพ่อสู่ลูกชาย → AD ซึ่งตัด X-linked ออกทันที · โรคเม็ดเลือดแดงแตกที่ถ่ายทอดแบบ AD ในสไลด์คือ hereditary spherocytosis (ANK1): ซีด ตัวเหลือง ม้ามโต นิ่วในถุงน้ำดี",
+    "distractor_rationales": {
+     "b": "G6PD deficiency เป็น XLR พ่อให้ Y แก่ลูกชาย จึงถ่ายทอดโรคให้ลูกชายไม่ได้",
+     "c": "β-thalassemia major เป็น AR ลูกจะป่วยได้ต้องได้อัลลีลจากทั้งพ่อและแม่ แต่ภรรยาไม่เป็นพาหะ และ AR ไม่ให้ภาพแนวตั้ง 3 รุ่น",
+     "d": "Wilson disease เป็น AR อาการเด่นคือตับอักเสบเรื้อรัง อาการทางระบบประสาท และ Kayser-Fleischer ring ไม่ใช่ภาพเม็ดเลือดแดงแตกแนวตั้ง",
+     "e": "Hereditary hemochromatosis เป็น AR อาการจากเหล็กสะสมในผู้ใหญ่ (ตับแข็ง เบาหวาน ผิวคล้ำ) ไม่เข้ากับเด็ก 6 ปีที่ซีดและม้ามโต"
+    },
+    "citation": "[P14], [P24], [P29], [P33], [P46]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-M20",
+   "lecture_id": "gen388-L05",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Atypical pedigrees & Bayes",
+   "difficulty": "hard",
+   "hot_concept": "DMD/BMD family case: XLR carrier status, CPK, MLPA, manifesting carrier",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Atypical pedigrees & Bayes",
+    "X-linked & Y-linked"
+   ],
+   "stem": "หญิงอายุ 30 ปี พี่ชายของเธอเป็น Duchenne muscular dystrophy เสียชีวิตเมื่ออายุ 19 ปี และน้าชาย (น้องชายของแม่) ก็เป็น DMD เช่นกัน แม่ของเธอจึงเป็นพาหะแน่นอน เธอมีลูกชายสุขภาพดี 2 คน อายุ 8 และ 10 ปี เดินวิ่งปกติและระดับ CK ปกติ ขณะนี้ตั้งครรภ์ 8 สัปดาห์ ยังไม่ทราบเพศทารก ใช้ Bayes ปรับความเสี่ยงจากลูกชายปกติ 2 คน โอกาสที่ทารกในครรภ์นี้จะเป็น DMD เท่ากับเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/5"
+    },
+    {
+     "id": "b",
+     "text": "1/10"
+    },
+    {
+     "id": "c",
+     "text": "1/8"
+    },
+    {
+     "id": "d",
+     "text": "1/20"
+    },
+    {
+     "id": "e",
+     "text": "1/36"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Prior: พาหะ 1/2 · ไม่เป็นพาหะ 1/2 | Conditional (ลูกชายปกติ 2 คน): พาหะ (1/2)² = 1/4 · ไม่เป็นพาหะ 1 | Joint: 1/8 · 1/2 (= 4/8) | Posterior พาหะ = (1/8) ÷ (1/8 + 4/8) = 1/5 · ทารกจะเป็น DMD ต้องเป็นชาย (1/2) และได้ X ที่มีอัลลีลก่อโรค (1/2) → 1/5 × 1/2 × 1/2 = 1/20",
+    "distractor_rationales": {
+     "a": "1/5 คือ posterior ที่เธอเป็นพาหะ ยังไม่ได้คิดโอกาสถ่ายทอดและเพศของทารก",
+     "b": "1/10 คือความเสี่ยงถ้าทราบแล้วว่าทารกเป็นชาย (1/5 × 1/2) แต่โจทย์ยังไม่ทราบเพศ",
+     "c": "1/8 = 1/2 × 1/2 × 1/2 ใช้ prior 1/2 โดยไม่ปรับด้วยข้อมูลลูกชายปกติ 2 คน",
+     "e": "1/36 คือคำตอบของตัวอย่างในสไลด์ (ลูกชายปกติ 3 คน, posterior 1/9) ใช้ตัวเลขผิดชุด"
+    },
+    "citation": "[P42], [P44], [P65], [P66]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L05-K02",
+   "lecture_id": "gen388-L05",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Autosomal recessive & thalassemia",
+   "difficulty": "hard",
+   "hot_concept": "KF: draw a standard pedigree from a family story & give recurrence risk",
+   "blueprint_tags": [
+    "Single Gene Disorders & Pedigree Analysis",
+    "Autosomal recessive & thalassemia",
+    "Pedigree symbols & construction"
+   ],
+   "stem": "นางสาวฟ้า อายุ 24 ปี สุขภาพดี มาขอคำปรึกษาก่อนแต่งงานกับนายต้น อายุ 26 ปี สุขภาพดี ซึ่งเป็นลูกชายคนเดียวของน้าสาวแท้ๆ ของเธอ (น้าสาว = น้องสาวท้องเดียวกันของแม่ฟ้า) · ประวัติครอบครัว: ฟ้าเป็นลูกคนแรกของพ่อและแม่ซึ่งสุขภาพดีทั้งคู่และไม่ได้เป็นญาติกัน ฟ้ามีน้องชายอายุ 20 ปี และน้องสาวอายุ 15 ปี ทั้งสองได้รับการวินิจฉัย phenylketonuria (PKU) จากการคัดกรองทารกแรกเกิด และควบคุมอาหารจำกัด phenylalanine มาตลอด · ตาและยายของฟ้า (พ่อแม่ของแม่) สุขภาพดี ไม่ได้เป็นญาติกัน มีลูก 2 คน คือแม่ของฟ้า (คนโต) และน้าสาว · น้าสาวแต่งงานกับชายที่ไม่ได้เป็นญาติและไม่มีประวัติครอบครัว มีลูกคนเดียวคือนายต้น · ไม่มีผู้ป่วยรายอื่นในครอบครัว ทั้งฝั่งพ่อของฟ้าและฝั่งพ่อของต้น",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "เมื่อเขียน pedigree มาตรฐาน 3 รุ่นของครอบครัวนี้ (รุ่น I = ตายาย, รุ่น II = พ่อแม่ของฟ้า น้าสาวและสามี, รุ่น III = ฟ้า น้องทั้งสอง และต้น) ข้อใดถูกต้อง",
+     "options": [
+      {
+       "id": "a",
+       "text": "ฟ้ากับต้นเป็นญาติ 2° และเชื่อมคู่ด้วยเส้นเดี่ยวตามปกติ"
+      },
+      {
+       "id": "b",
+       "text": "ฟ้ากับต้นเป็น first cousins (3°) และเชื่อมคู่ด้วยเส้นคู่"
+      },
+      {
+       "id": "c",
+       "text": "ฟ้ากับต้นเป็น first cousins (3°) แต่เชื่อมคู่ด้วยเส้นเดี่ยว"
+      },
+      {
+       "id": "d",
+       "text": "พ่อแม่ของฟ้าเชื่อมกันด้วยเส้นคู่ เพราะเป็นพาหะทั้งคู่"
+      },
+      {
+       "id": "e",
+       "text": "น้องชายและน้องสาวที่ป่วยเขียนเป็นสัญลักษณ์มีจุดกลาง"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "แม่ของฟ้ากับแม่ของต้นเป็นพี่น้องกัน ฟ้ากับต้นจึงเป็นลูกพี่ลูกน้อง (first cousins) ซึ่งสไลด์จัดเป็นญาติ 3° · คู่ที่เป็นเครือญาติกัน (consanguineous union) เขียนด้วยเส้นคู่",
+      "distractor_rationales": {
+       "a": "ญาติ 2° คือปู่ย่าตายาย ลุงป้าน้าอา หลาน ส่วนลูกพี่ลูกน้องเป็น 3° และคู่ที่เป็นญาติกันต้องใช้เส้นคู่",
+       "c": "ระดับญาติถูกแล้ว แต่การแต่งงานในเครือญาติต้องเขียนด้วยเส้นคู่ ไม่ใช่เส้นเดี่ยว",
+       "d": "เส้นคู่หมายถึงคู่ที่เป็นญาติกัน ไม่ได้หมายถึงพาหะ และพ่อแม่ของฟ้าไม่ได้เป็นญาติกัน",
+       "e": "จุดกลางสัญลักษณ์ = carrier for recessive phenotype ส่วนผู้ป่วยต้องระบายทึบ"
+      },
+      "citation": "[P10], [P11], [P12]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "รูปแบบการถ่ายทอดที่เข้ากับครอบครัวนี้มากที่สุด และหลักฐานสำคัญจาก pedigree คือข้อใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "XLR เพราะแม่เป็นพาหะและส่งโรคให้ลูกทั้งชายและหญิง"
+      },
+      {
+       "id": "b",
+       "text": "AD ที่มี incomplete penetrance ในพ่อหรือแม่ของฟ้า"
+      },
+      {
+       "id": "c",
+       "text": "Mitochondrial เพราะโรคส่งต่อมาทางฝั่งแม่ของฟ้า"
+      },
+      {
+       "id": "d",
+       "text": "XLD เพราะพบผู้ป่วยหญิงในครอบครัวนี้ไม่น้อยกว่าชาย"
+      },
+      {
+       "id": "e",
+       "text": "AR เพราะพ่อแม่ปกติมีลูกป่วยทั้งชายและหญิงในรุ่นเดียว"
+      }
+     ],
+     "correct_answer": "e",
+     "explanation": {
+      "correct_rationale": "พ่อแม่ปกติ มีลูกป่วยหลายคนในรุ่นเดียว (แนวนอน) ทั้งชายและหญิง = ลักษณะ AR · ลูกสาวป่วยทั้งที่พ่อปกติ ตัด XLR ออก · PKU เป็น inborn error of metabolism ซึ่งส่วนใหญ่ถ่ายทอดแบบ AR เพราะเอนไซม์ครึ่งเดียวในพาหะยังเพียงพอ",
+      "distractor_rationales": {
+       "a": "ใน XLR ลูกสาวจะป่วยได้ต้องได้อัลลีลจากพ่อด้วย แต่พ่อของฟ้าปกติ ลูกสาวจึงเป็นได้แค่พาหะ",
+       "b": "ต้องสมมติว่าพ่อหรือแม่มียีนแต่ไม่แสดงอาการ ทั้งที่รูปแบบแนวนอนจากพ่อแม่ปกติอธิบายด้วย AR ได้ตรงกว่า และ PKU เป็นโรค AR",
+       "c": "Mitochondrial ถ่ายทอดผ่านแม่สู่ลูกทุกคน แต่แม่ของฟ้า ยาย และฟ้าเองไม่มีอาการ",
+       "d": "XLD แม่หรือพ่อที่ส่งต่อต้องป่วยเอง แต่พ่อแม่ของฟ้าปกติทั้งคู่"
+      },
+      "citation": "[P26], [P27], [P30], [P33], [P61]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "สมมติว่าโรคนี้พบน้อย ในรุ่นตายายมีพาหะเพียง 1 คน และพ่อของต้น (ซึ่งแต่งงานเข้ามา) ไม่เป็นพาหะ โอกาสที่ฟ้าและต้นเป็นพาหะเท่ากับข้อใดตามลำดับ",
+     "options": [
+      {
+       "id": "a",
+       "text": "ฟ้า 1/2 และต้น 1/4"
+      },
+      {
+       "id": "b",
+       "text": "ฟ้า 2/3 และต้น 1/2"
+      },
+      {
+       "id": "c",
+       "text": "ฟ้า 2/3 และต้น 1/4"
+      },
+      {
+       "id": "d",
+       "text": "ฟ้า 1/2 และต้น 1/2"
+      },
+      {
+       "id": "e",
+       "text": "ฟ้า 1 และต้น 1/4"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "ฟ้า: พ่อแม่เป็นพาหะทั้งคู่ (มีลูกป่วย) และฟ้าไม่ป่วย จึงตัด aa ออก → พาหะ 2/3 · ต้น: แม่ของฟ้าเป็นพาหะแน่นอน และได้อัลลีลนี้มาจากตาหรือยายคนใดคนหนึ่ง น้าสาวซึ่งเป็นพี่น้องของแม่ฟ้าจึงได้อัลลีลเดียวกันจากพ่อแม่ที่เป็นพาหะ 1/2 → ต้นได้รับต่อจากน้าสาว 1/2 → 1/2 × 1/2 = 1/4",
+      "distractor_rationales": {
+       "a": "ฟ้าไม่ป่วยแล้ว จึงต้องใช้ 2/3 ไม่ใช่ 1/2 (ตัวลวงที่สไลด์เตือนไว้)",
+       "b": "1/2 คือโอกาสที่น้าสาว (แม่ของต้น) เป็นพาหะ ยังไม่ได้คูณ 1/2 ที่น้าสาวจะส่งต่อให้ต้น",
+       "d": "ผิดทั้งสองค่า: ฟ้าต้องใช้ 2/3 และต้นต้องคูณ 1/2 อีกหนึ่งรุ่น",
+       "e": "ฟ้าไม่ใช่ obligate carrier เพราะไม่ได้มีลูกป่วย — เธออาจเป็น AA ได้"
+      },
+      "citation": "[P9], [P27], [P34], [P64]",
+      "relies_on_outside_knowledge": true,
+      "outside_knowledge_note": "การไล่โอกาสเป็นพาหะของลูกพี่ลูกน้อง (1/2 ต่อรุ่นผ่านน้าสาว) ใช้กฎการแยกตัวของเมนเดล [P9] แต่สไลด์ไม่ได้มีตัวอย่างคำนวณแบบลูกพี่ลูกน้องโดยตรง; สมมติฐาน 'โรคพบน้อย ตายายมีพาหะคนเดียว คนที่แต่งเข้ามาไม่เป็นพาหะ' ระบุไว้ในโจทย์แล้ว"
+     }
+    },
+    {
+     "part_id": "4",
+     "prompt": "โอกาสที่ลูกคนแรกของฟ้าและต้นจะเป็น PKU เท่ากับเท่าใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "1/6"
+      },
+      {
+       "id": "b",
+       "text": "1/12"
+      },
+      {
+       "id": "c",
+       "text": "1/16"
+      },
+      {
+       "id": "d",
+       "text": "1/24"
+      },
+      {
+       "id": "e",
+       "text": "1/32"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "ฟ้าเป็นพาหะ 2/3 × ต้นเป็นพาหะ 1/4 × ถ้าเป็นพาหะทั้งคู่ ลูกป่วย 1/4 = 2/48 = 1/24 · ความเสี่ยงนี้สูงกว่าการแต่งงานกับชายที่ไม่ใช่ญาติมาก (เช่น ใช้ความถี่พาหะ PKU ≈ 1/34 จากภาคผนวก: 2/3 × 1/34 × 1/4 ≈ 1/204) สอดคล้องกับที่สไลด์ว่าการแต่งงานในเครือญาติเพิ่มโอกาสโรค AR · ความเสี่ยงนี้คิดใหม่ทุกการตั้งครรภ์",
+      "distractor_rationales": {
+       "a": "1/6 = 2/3 × 1 × 1/4 ถือว่าต้นเป็นพาหะแน่นอน (เลียนแบบโจทย์ 1/6 ในสไลด์ที่สามีเป็นพาหะแน่นอน)",
+       "b": "1/12 = 2/3 × 1/2 × 1/4 ใช้โอกาสพาหะของน้าสาว (1/2) แทนของต้น",
+       "c": "1/16 = 1 × 1/4 × 1/4 ถือว่าฟ้าเป็นพาหะแน่นอน ทั้งที่เธอเป็นพาหะ 2/3",
+       "e": "1/32 = 1/2 × 1/4 × 1/4 ใช้ 1/2 แทน 2/3 สำหรับฟ้า"
+      },
+      "citation": "[P26], [P27], [P35], [P62], [P68]",
+      "relies_on_outside_knowledge": true,
+      "outside_knowledge_note": "เหมือนข้อ 3: การคำนวณโอกาสพาหะของลูกพี่ลูกน้องไม่มีตัวอย่างตรงในสไลด์ (ใช้กฎของเมนเดล P9); ตัวเลขเปรียบเทียบ 1/204 เป็นเพียงคำอธิบายเสริม ไม่จำเป็นต่อคำตอบ"
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  }
+ ]
+}

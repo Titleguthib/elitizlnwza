@@ -1,0 +1,1016 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L02",
+  "display_name": "02 Gene Expression: Transcription",
+  "folder_id": "fld-gen388",
+  "sort_order": 2,
+  "source_file_ref": "Genome/Lectures/02 Gene Expression - Transcription/_notes.md",
+  "blueprint_tags": [
+   "Gene Expression: Transcription"
+  ],
+  "subtopics": [
+   "Nucleic acids, RNA types & gene structure",
+   "Transcription process (initiation–elongation–termination)",
+   "RNA processing: capping, splicing, polyadenylation",
+   "Cis-regulatory elements & transcription factors",
+   "Post-transcriptional control: splicing, export, mRNA stability",
+   "miRNA, epigenetics & disease"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L02-M01",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Nucleic acids, RNA types & gene structure",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Nucleic acids, RNA types & gene structure"
+   ],
+   "stem": "ชายอายุ 30 ปี ตรวจพบ single-nucleotide variant ในยีนหนึ่ง เมื่อนำไปเทียบกับ RNA พบว่าตำแหน่งของ variant นี้ปรากฏอยู่ทั้งใน pre-mRNA และใน mature mRNA แต่อยู่ upstream ของ start codon จึงไม่ได้กำหนดลำดับ amino acid ของโปรตีน variant นี้น่าจะอยู่ในบริเวณใดของยีน",
+   "options": [
+    {
+     "id": "a",
+     "text": "Intron ระหว่าง exon 1 กับ exon 2"
+    },
+    {
+     "id": "b",
+     "text": "TATA box ภายใน core promoter"
+    },
+    {
+     "id": "c",
+     "text": "5' untranslated region (5'UTR)"
+    },
+    {
+     "id": "d",
+     "text": "Enhancer ที่อยู่ห่างออกไปหลาย kb"
+    },
+    {
+     "id": "e",
+     "text": "Exon ในส่วน protein coding region"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "5'UTR เป็นส่วนของ transcribed segment จึงอยู่ทั้งใน pre-mRNA และ mature mRNA (mature mRNA มี 5 ส่วน: 5'cap, 5'UTR, coding region, 3'UTR, poly A tail) แต่เป็นลำดับที่ปลาย 5' ที่ 'does not code for product' และอยู่ก่อน start codon",
+    "distractor_rationales": {
+     "a": "Intron ถูก transcribe อยู่ใน pre-mRNA แต่ถูกตัดออกด้วย RNA splicing จึงไม่อยู่ใน mature mRNA",
+     "b": "TATA box เป็นส่วนของ promoter (regulatory region) ซึ่งไม่ถูก transcribe จึงไม่พบใน RNA",
+     "d": "Enhancer เป็น regulatory DNA sequence ที่ activator มาจับ ไม่ได้อยู่ใน transcript",
+     "e": "Exon ใน protein coding region อยู่หลัง start codon และกำหนดลำดับ amino acid ของโปรตีน"
+    },
+    "citation": "[S9, S12, H4–H5, H10, S22]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L02-M02",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Nucleic acids, RNA types & gene structure",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Nucleic acids, RNA types & gene structure"
+   ],
+   "stem": "นักศึกษาแพทย์ศึกษา mRNA ของแบคทีเรียก่อโรคชนิดหนึ่ง พบว่า mRNA 1 สายถูกแปลรหัสได้โปรตีน 3 ชนิดที่ต่างกัน ขณะที่ mRNA ของเซลล์มนุษย์ 1 สายถูกแปลเป็นโปรตีนเพียงชนิดเดียว ลักษณะใดของ mRNA แบคทีเรียอธิบายข้อสังเกตนี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "มี translation start site หลายตำแหน่งบน mRNA สายเดียว"
+    },
+    {
+     "id": "b",
+     "text": "มี 5'UTR ยาวซึ่งถูกใช้เป็นแม่แบบสร้างโปรตีนเพิ่มเติม"
+    },
+    {
+     "id": "c",
+     "text": "มี intron หลายตำแหน่งที่ถูกตัดออกแบบ alternative splicing"
+    },
+    {
+     "id": "d",
+     "text": "ถูกส่งออกผ่าน nuclear pore ก่อนเริ่มการแปลรหัสทุกครั้ง"
+    },
+    {
+     "id": "e",
+     "text": "มี miRNA จับที่ 3'UTR เพื่อตัด mRNA เป็นสามส่วนย่อย"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Prokaryotic mRNA เป็นแบบ polycistronic (operon): มี RBS และ ORF (start…stop) หลายชุดเรียงกัน จึงมี multiple translation start sites ได้หลายโปรตีนจาก mRNA เดียว ส่วน eukaryotic mRNA มี single translation start site",
+    "distractor_rationales": {
+     "b": "5'UTR เป็นลำดับที่ไม่ code for product จึงไม่ถูกแปลเป็นโปรตีน",
+     "c": "ยีน prokaryote ในแผนภาพไม่มี intron; alternative splicing เป็นกลไกของ eukaryote (เช่น calcitonin/CGRP)",
+     "d": "Prokaryote ไม่มี nucleus; transcription และ translation เกิดใน cytoplasm และ RNA transport เกิดใน eukaryote เท่านั้น",
+     "e": "miRNA ยับยั้งหรือทำให้ mRNA ถูกย่อย ไม่ได้ทำให้เกิดโปรตีนหลายชนิด"
+    },
+    "citation": "[S8, S10, S12, H2–H3]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-M03",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Transcription process (initiation–elongation–termination)",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Transcription process (initiation–elongation–termination)"
+   ],
+   "stem": "จากการหาลำดับ mRNA ที่สกัดจากเซลล์ผู้ป่วย ได้ลำดับช่วงหนึ่งเป็น 5'-AUGGCU-3' สาย DNA ที่ RNA polymerase ใช้เป็นแม่แบบ (template หรือ antisense strand) ในบริเวณนี้คือข้อใด เมื่อเขียนจากปลาย 5' ไป 3'",
+   "options": [
+    {
+     "id": "a",
+     "text": "5'-AGCCAT-3'"
+    },
+    {
+     "id": "b",
+     "text": "5'-ATGGCT-3'"
+    },
+    {
+     "id": "c",
+     "text": "5'-TACCGA-3'"
+    },
+    {
+     "id": "d",
+     "text": "5'-TCGGTA-3'"
+    },
+    {
+     "id": "e",
+     "text": "5'-AGCCAU-3'"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "mRNA มีลำดับเหมือน sense strand (U แทน T) และเป็นคู่สมแบบ antiparallel กับ template/antisense strand: mRNA 5'-AUGGCU-3' จับคู่กับ 3'-TACCGA-5' ซึ่งเมื่อเขียนจาก 5'→3' คือ 5'-AGCCAT-3'",
+    "distractor_rationales": {
+     "b": "เป็นลำดับของ sense (non-template) strand ซึ่งเหมือน mRNA แต่ใช้ T แทน U",
+     "c": "เบสคู่สมถูกต้องแต่ใส่ทิศผิด (ลำดับนี้คือ template ที่อ่าน 3'→5' แต่ติดป้ายเป็น 5'→3')",
+     "d": "เป็น sense strand ที่เขียนกลับทิศ ไม่ใช่คู่สมของ mRNA",
+     "e": "DNA ไม่มีเบส U (U พบใน RNA แทน T)"
+    },
+    "citation": "[S6, S14, S17, H8]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L02-M04",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Transcription process (initiation–elongation–termination)",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Transcription process (initiation–elongation–termination)"
+   ],
+   "stem": "ชายอายุ 40 ปี ไอเรื้อรัง 3 สัปดาห์ น้ำหนักลด ได้รับการวินิจฉัยเป็น tuberculosis และได้รับยา rifampin ตามที่สอนใน lecture ยานี้ออกฤทธิ์ยับยั้งกระบวนการใดโดยตรง",
+   "options": [
+    {
+     "id": "a",
+     "text": "การสังเคราะห์ DNA สายใหม่ (DNA replication)"
+    },
+    {
+     "id": "b",
+     "text": "การสังเคราะห์ RNA จาก DNA (transcription)"
+    },
+    {
+     "id": "c",
+     "text": "การตัด intron ออกจาก pre-mRNA (splicing)"
+    },
+    {
+     "id": "d",
+     "text": "การสร้างโปรตีนจาก mRNA (translation)"
+    },
+    {
+     "id": "e",
+     "text": "การสร้าง cDNA จาก RNA (reverse transcription)"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "สไลด์ 'Inhibition of transcription process': rifampin ยับยั้ง RNA polymerase ทำให้ 'Start of transcription' ไม่เกิด จึงไม่มีการสังเคราะห์ RNA จาก DNA template",
+    "distractor_rationales": {
+     "a": "DNA replication ใช้ DNA polymerase ไม่ใช่เป้าหมายของ rifampin ตาม lecture",
+     "c": "Splicing ทำโดย spliceosome (snRNPs) หลัง transcription",
+     "d": "Translation เกิดที่ ribosome ใน cytoplasm ไม่ใช่ขั้นที่ rifampin ยับยั้งใน lecture",
+     "e": "Reverse transcription (RNA→cDNA) เป็นขั้นตอนของ HIV ไม่เกี่ยวกับ rifampin"
+    },
+    "citation": "[S30]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "ในตำรามาตรฐาน rifampin ยับยั้ง bacterial DNA-dependent RNA polymerase ของ M. tuberculosis (ไม่ใช่ของคน); สไลด์ S30 บอกเพียงว่ายับยั้ง RNA polymerase/transcription"
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L02-M05",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "RNA processing: capping, splicing, polyadenylation",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "RNA processing: capping, splicing, polyadenylation"
+   ],
+   "stem": "ในการทดลองกับ reporter gene ในเซลล์มนุษย์ ผู้วิจัยเปลี่ยนลำดับ 5'-AAUAAA-3' ที่อยู่ใกล้ปลาย 3' ของ transcript ให้เป็นลำดับอื่น โดยส่วนอื่นของยีนปกติทั้งหมด ขั้นตอนใดน่าจะได้รับผลกระทบโดยตรงมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "การเติม 7-methylguanine ที่ปลาย 5' ของ RNA"
+    },
+    {
+     "id": "b",
+     "text": "การตัดสาย RNA และเติม poly A ที่ปลาย 3'"
+    },
+    {
+     "id": "c",
+     "text": "การจับของ snRNPs ที่ splice site 5'GU"
+    },
+    {
+     "id": "d",
+     "text": "การจับของ RNA polymerase ที่ TATA box"
+    },
+    {
+     "id": "e",
+     "text": "การจับของ cap-binding protein ที่ปลาย 5'"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "5'-AAUAAA-3' คือ polyadenylation signal ในขั้น termination [S18]; ลำดับนี้ส่งสัญญาณให้ตัดสาย mRNA และ RNA polymerase แยกจาก DNA [H8] จากนั้น poly A polymerase เติม poly A tail ที่ปลาย 3' [H9]",
+    "distractor_rationales": {
+     "a": "5' capping เกิดตั้งแต่ RNA ยาวประมาณ 25–30 nt ที่ปลาย 5' ไม่ขึ้นกับสัญญาณที่ปลาย 3'",
+     "c": "Splice site คือ 5'GU และ 3'AG ของ intron ไม่ใช่ AAUAAA",
+     "d": "TATA box อยู่ใน promoter (DNA) ก่อนตำแหน่ง +1 ไม่อยู่ใน transcript",
+     "e": "Cap-binding protein จับที่ 5' cap เกี่ยวกับการส่งออก ไม่ได้อาศัยลำดับ AAUAAA"
+    },
+    "citation": "[S18, H8, H9]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-M06",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "RNA processing: capping, splicing, polyadenylation",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "RNA processing: capping, splicing, polyadenylation"
+   ],
+   "stem": "เด็กชายอายุ 5 ปี ตรวจพบ variant ใน DNA ที่ทำให้นิวคลีโอไทด์ 2 ตัวแรกของ intron 3 ใน pre-mRNA เปลี่ยนจาก GU เป็น AU กระบวนการและองค์ประกอบใดได้รับผลกระทบโดยตรงมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "RNA splicing โดย spliceosome ที่ประกอบด้วย snRNPs"
+    },
+    {
+     "id": "b",
+     "text": "5' capping โดยการเติม 7-methylguanine nucleotide"
+    },
+    {
+     "id": "c",
+     "text": "Polyadenylation โดยเอนไซม์ poly A polymerase"
+    },
+    {
+     "id": "d",
+     "text": "Transcription initiation ที่ TATA box ของ promoter"
+    },
+    {
+     "id": "e",
+     "text": "mRNA export โดย cap-binding protein ผ่าน nuclear pore"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Splice site ของ intron คือ 5'GU ที่ต้น intron และ 3'AG ที่ปลาย (มี A เป็น branch point) โดย snRNPs 4 โมเลกุลมาจับเป็น spliceosome และ RNA ทำหน้าที่เป็น ribozyme ตัด intron; เมื่อ GU เปลี่ยน การจดจำ splice site และการตัด intron จึงผิดปกติ",
+    "distractor_rationales": {
+     "b": "Capping เกิดที่ปลาย 5' ของ RNA ไม่เกี่ยวกับลำดับภายใน intron",
+     "c": "Polyadenylation เกิดที่ปลาย 3' หลัง polyadenylation signal ไม่ใช่ที่ต้น intron",
+     "d": "TATA box อยู่ใน promoter ซึ่งไม่ถูก transcribe; variant นี้อยู่ใน intron",
+     "e": "การ export เกิดหลัง processing เสร็จ ไม่ใช่ขั้นที่จดจำลำดับ GU ของ intron โดยตรง"
+    },
+    "citation": "[H9, S20]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-M07",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "RNA processing: capping, splicing, polyadenylation",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "RNA processing: capping, splicing, polyadenylation"
+   ],
+   "stem": "เซลล์เพาะเลี้ยงชนิดหนึ่งมีความบกพร่องของเอนไซม์ poly A polymerase ทำให้ transcript ของยีน X ได้รับ 5' cap และผ่าน splicing ครบถ้วน แต่ไม่มี poly A tail ตามที่สอนใน lecture ผลที่คาดว่าจะเกิดกับ mRNA นี้มากที่สุดคือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ถูกส่งออกไป cytoplasm ตามปกติ เพราะมี 5' cap ปกป้องแล้ว"
+    },
+    {
+     "id": "b",
+     "text": "ไม่ถูกส่งออกจาก nucleus และถูกเอนไซม์ในนิวเคลียสกำจัด"
+    },
+    {
+     "id": "c",
+     "text": "ถูกส่งออกได้ และถูกแปลเป็นโปรตีนหลายชนิดจาก mRNA เดียว"
+    },
+    {
+     "id": "d",
+     "text": "ถูกเติม poly A tail ภายหลังใน cytoplasm แล้วจึงแปลรหัส"
+    },
+    {
+     "id": "e",
+     "text": "ถูกส่งออกได้ แต่ถูก 5' exonuclease ทำลายทันทีใน cytoplasm"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "S24 แสดงว่า mRNA ที่มีแค่ 5' cap แต่ไม่มี poly-A tail ถูกกากบาท ไม่ถูกส่งออกจาก nucleus; การส่งออกต้องมี poly-A-binding protein, cap-binding protein และ EJC และ mRNA ที่โครงสร้างไม่สมบูรณ์จะไม่ถูกส่งออกและถูกกำจัดด้วยเอนไซม์ในนิวเคลียส [H15]",
+    "distractor_rationales": {
+     "a": "การมี 5' cap อย่างเดียวไม่พอ ต้องมีทั้ง cap และ poly A tail จึงจะถูกส่งออก [S24]",
+     "c": "การได้หลายโปรตีนจาก mRNA เดียวเป็นลักษณะ prokaryotic mRNA (multiple start sites) ไม่เกี่ยวกับการขาด poly A",
+     "d": "Poly A tail ถูกเติมใน nucleus หลัง RNA หลุดจาก DNA template ไม่มีการเติมทดแทนใน cytoplasm ตาม lecture",
+     "e": "5' cap ป้องกัน 5' exonuclease อยู่แล้ว และ mRNA นี้ไม่ถูกส่งออกตั้งแต่แรก"
+    },
+    "citation": "[S24, S25, H9, H14–H15]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L02-M08",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cis-regulatory elements & transcription factors",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Cis-regulatory elements & transcription factors"
+   ],
+   "stem": "การศึกษาครอบครัวที่มีโรคพันธุกรรมชนิดหนึ่ง พบ transcription factor กลายพันธุ์ ซึ่งการทดสอบ DNA-binding assay แสดงว่ายังจับ regulatory region ของยีนเป้าหมายได้ปกติ แต่ไม่สามารถเพิ่มอัตราการถอดรหัสของยีนเป้าหมายได้ ความผิดปกติน่าจะอยู่ที่ส่วนใดของโปรตีนนี้มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Zinc finger ซึ่งเป็น DNA binding domain ชนิดหนึ่ง"
+    },
+    {
+     "id": "b",
+     "text": "Transactivation domain ที่ทำงานร่วมกับ mediator"
+    },
+    {
+     "id": "c",
+     "text": "Helix-loop-helix ซึ่งเป็น DNA binding domain"
+    },
+    {
+     "id": "d",
+     "text": "ส่วนที่จับคู่เบสกับ 3'UTR ของ mRNA เป้าหมาย"
+    },
+    {
+     "id": "e",
+     "text": "ส่วน RNA ที่ทำหน้าที่ ribozyme ตัด intron ออก"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "TF มี 2 ส่วน: DNA binding domain (จับลำดับเบสจำเพาะ) และ transactivation domain ซึ่งกระตุ้นหรือยับยั้ง promoter และควบคุม 'อัตรา' การถอดรหัส โดยทำงานร่วมกับ mediator protein; เมื่อจับ DNA ได้ปกติแต่ไม่เพิ่มอัตราการถอดรหัส จึงบ่งชี้ความผิดปกติที่ transactivation domain",
+    "distractor_rationales": {
+     "a": "Zinc finger เป็น DNA binding domain; ถ้าผิดปกติ TF จะจับ DNA ไม่ได้ ขัดกับผล DNA-binding assay",
+     "c": "Helix-loop-helix เป็น DNA binding domain เช่นกัน จึงขัดกับการที่ยังจับ DNA ได้ปกติ",
+     "d": "การจับคู่เบสกับ 3'UTR เป็นกลไกของ miRNA/RISC ไม่ใช่ส่วนประกอบของ TF",
+     "e": "Ribozyme ที่ตัด intron คือ RNA ใน snRNPs ของ spliceosome ไม่ใช่ TF"
+    },
+    "citation": "[H12–H13]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-M09",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cis-regulatory elements & transcription factors",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Cis-regulatory elements & transcription factors"
+   ],
+   "stem": "ครอบครัวหนึ่งมีการแสดงออกของยีน X ลดลงมาก การหาลำดับพบ deletion ขนาดเล็กอยู่ห่างจาก transcription start site (+1) ไปทาง upstream ประมาณ 20,000 bp ขณะที่ promoter และ exon ทุกตัวปกติ และยังตรวจพบการถอดรหัสในระดับต่ำอยู่ deletion นี้น่าจะทำลายลำดับใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "TATA box ซึ่งอยู่ห่างจากตำแหน่ง +1 ราว 25–30 nt"
+    },
+    {
+     "id": "b",
+     "text": "Enhancer ที่ activator มาจับโดย DNA โค้งเป็นห่วง"
+    },
+    {
+     "id": "c",
+     "text": "Silencer ที่ repressor protein มาจับเพื่อยับยั้ง"
+    },
+    {
+     "id": "d",
+     "text": "CAAT box ซึ่งอยู่ภายใน promoter ถัดจาก TATA box"
+    },
+    {
+     "id": "e",
+     "text": "Intron ที่ถูกตัดออกจาก pre-mRNA โดย spliceosome"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Enhancer เป็น regulatory DNA ที่ activator มาจับ เพิ่มอัตราการถอดรหัส และอาจอยู่ห่างจากยีน 'many thousands of base pairs'; DNA โค้งเป็นห่วงนำ activator เข้าใกล้ promoter เกิด transcription initiation complex การเสีย enhancer จึงลดการแสดงออกแต่ promoter ยังทำให้ถอดรหัสได้ระดับต่ำ",
+    "distractor_rationales": {
+     "a": "TATA box อยู่ใกล้ +1 (~25–30 nt) ภายใน promoter ซึ่งโจทย์บอกว่าปกติ",
+     "c": "Silencer จับ repressor เพื่อยับยั้ง การเสีย silencer ควรทำให้การแสดงออกเพิ่มขึ้น ไม่ใช่ลดลง",
+     "d": "CAAT box เป็นส่วนของ promoter ซึ่งปกติ และไม่ได้อยู่ห่างถึง 20,000 bp",
+     "e": "Intron อยู่ภายใน transcribed segment ไม่ได้อยู่ upstream ของ +1"
+    },
+    "citation": "[S11, S15, H5–H6]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-M10",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Post-transcriptional control: splicing, export, mRNA stability",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Post-transcriptional control: splicing, export, mRNA stability"
+   ],
+   "stem": "หญิงอายุ 28 ปี ปวดศีรษะไมเกรนเป็นประจำ ตรวจพบ calcitonin gene-related peptide (CGRP) ในซีรัมสูง ทั้งที่ CGRP ในเซลล์ประสาทและ calcitonin ในต่อม thyroid ถูกสร้างจาก calcitonin gene ยีนเดียวกัน กลไกใดทำให้ยีนเดียวได้ผลผลิตต่างกันในเนื้อเยื่อต่างชนิด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Alternative splicing ของ pre-mRNA ที่ต่างกันตามชนิดเซลล์"
+    },
+    {
+     "id": "b",
+     "text": "Mutation ของ calcitonin gene ที่เกิดเฉพาะในเซลล์ประสาท"
+    },
+    {
+     "id": "c",
+     "text": "miRNA ย่อยสลาย mRNA ของ calcitonin ในเซลล์ไทรอยด์"
+    },
+    {
+     "id": "d",
+     "text": "Reverse transcription ของ mRNA กลับเป็น DNA ในเซลล์ประสาท"
+    },
+    {
+     "id": "e",
+     "text": "การใช้ DNA คนละสายเป็นแม่แบบในการถอดรหัสแต่ละเนื้อเยื่อ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Calcitonin gene ถูกถอดรหัสแล้วผ่าน alternative splicing (ร่วมกับ alternative polyadenylation pA1/pA2): thyroid ได้ mRNA exon 1-2-3-4 → calcitonin; neuronal cells ได้ exon 1-2-3-5 → CGRP ซึ่งสัมพันธ์กับไมเกรน",
+    "distractor_rationales": {
+     "b": "ทั้งสองเนื้อเยื่อมียีนปกติเหมือนกัน ความต่างเกิดที่ระดับ RNA processing ไม่ใช่ mutation",
+     "c": "การย่อย mRNA ด้วย miRNA ลดปริมาณโปรตีน แต่ไม่สร้างผลผลิตใหม่อย่าง CGRP",
+     "d": "Reverse transcription เป็นตัวอย่างของ HIV ไม่ใช่กลไกสร้างโปรตีนต่างชนิดในเนื้อเยื่อ",
+     "e": "Lecture อธิบายความต่างด้วยการตัดต่อ exon ที่ต่างกัน ไม่ใช่การสลับสาย template"
+    },
+    "citation": "[H14–H15 รูปที่ 13]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-M11",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Post-transcriptional control: splicing, export, mRNA stability",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Post-transcriptional control: splicing, export, mRNA stability"
+   ],
+   "stem": "ผู้วิจัยสร้าง reporter construct 2 แบบที่มี promoter และ coding region เหมือนกันทุกประการ ต่างกันเพียงแบบที่ 2 มีลำดับ AUUUA ซ้ำหลายชุด (AU-rich) แทรกอยู่ใน 3'UTR ผลการทดลองพบว่าอัตราการถอดรหัสของทั้งสองแบบเท่ากัน แต่ปริมาณ mRNA และโปรตีนในแบบที่ 2 ต่ำกว่ามาก คำอธิบายที่ดีที่สุดคือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "mRNA แบบที่ 2 มี half-life สั้นลงและถูกย่อยเร็วขึ้นใน cytoplasm"
+    },
+    {
+     "id": "b",
+     "text": "ลำดับ AUUUA ทำหน้าที่เป็น silencer ให้ repressor จับและลดการถอดรหัส"
+    },
+    {
+     "id": "c",
+     "text": "ลำดับ AUUUA ทำให้ intron ไม่ถูกตัดออกจาก pre-mRNA โดย spliceosome"
+    },
+    {
+     "id": "d",
+     "text": "ลำดับ AUUUA ขัดขวางการเติม 7-methylguanine cap ที่ปลาย 5'"
+    },
+    {
+     "id": "e",
+     "text": "ลำดับ AUUUA ทำให้ลำดับ amino acid ของโปรตีนเปลี่ยนไปทั้งสาย"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ลำดับ 3'UTR (AUUUA / AU rich) เป็นปัจจัยด้าน mRNA stability และเป็นสัญญาณการย่อยสลาย; ระดับ mRNA ขึ้นกับทั้งอัตราการสังเคราะห์และ mRNA decay rate เมื่ออัตราการถอดรหัสเท่ากัน ความต่างจึงมาจาก half-life ที่สั้นลง (ย่อยโดย exonuclease ใน cytoplasm)",
+    "distractor_rationales": {
+     "b": "Silencer เป็นลำดับ DNA ที่ควบคุมการถอดรหัส แต่โจทย์บอกว่าอัตราการถอดรหัสเท่ากัน",
+     "c": "AUUUA อยู่ใน 3'UTR ซึ่งเป็นส่วนของ mature mRNA ไม่ใช่ splice site (5'GU…3'AG)",
+     "d": "Capping เกิดที่ปลาย 5' ตั้งแต่ RNA ยาว ~25–30 nt; lecture ไม่ได้ระบุว่า 3'UTR ควบคุม capping",
+     "e": "3'UTR ไม่ code for product จึงไม่เปลี่ยนลำดับ amino acid"
+    },
+    "citation": "[S26, H16, S12]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L02-M12",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "miRNA, epigenetics & disease",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "miRNA, epigenetics & disease"
+   ],
+   "stem": "การศึกษาเซลล์ที่สัมผัสสารเคมีชนิดหนึ่ง พบการเปลี่ยนแปลงระดับการแสดงออกของยีนกลุ่มหนึ่ง โดยลำดับเบสของ DNA ไม่เปลี่ยนแปลง และผลนี้ยังคงพบในเซลล์ลูกหลังการแบ่งเซลล์ ตาม lecture กลไก epigenetics ใดอธิบายการคงอยู่ของผลในเซลล์ลูกได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "DNA methylation"
+    },
+    {
+     "id": "b",
+     "text": "Histone modification"
+    },
+    {
+     "id": "c",
+     "text": "RNA-associated silencing"
+    },
+    {
+     "id": "d",
+     "text": "Alternative splicing"
+    },
+    {
+     "id": "e",
+     "text": "Reverse transcription"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Epigenetics มี 3 กระบวนการหลัก (DNA methylation, histone modification, RNA-associated silencing) ซึ่งถือว่าชั่วคราวและย้อนกลับได้ แต่ lecture ระบุว่า DNA methylation ส่งผ่านจากเซลล์แม่ไปเซลล์ลูกได้ ผลจึงยังคงอยู่ในเซลล์ลูก",
+    "distractor_rationales": {
+     "b": "Histone modification เป็นกลไก epigenetics แต่ lecture ไม่ได้ระบุว่าส่งผ่านไปเซลล์ลูก",
+     "c": "RNA-associated silencing ควบคุมได้ทั้งก่อนและหลัง transcription แต่ lecture ไม่ได้ระบุการถ่ายทอดสู่เซลล์ลูก",
+     "d": "Alternative splicing เป็น RNA processing control ไม่ใช่หนึ่งใน 3 กลไก epigenetics ของ lecture",
+     "e": "Reverse transcription (RNA→cDNA) เป็นขั้นตอนของ HIV ไม่ใช่กลไก epigenetics"
+    },
+    "citation": "[S27]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-K01",
+   "lecture_id": "gen388-L02",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "miRNA, epigenetics & disease",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "miRNA, epigenetics & disease"
+   ],
+   "stem": "ชายอายุ 68 ปี มาด้วยต่อมน้ำเหลืองโตหลายตำแหน่ง ตรวจ CBC พบ lymphocyte สูงมาก ได้รับการวินิจฉัยเป็น B-cell chronic lymphocytic leukemia (B-CLL) ผลการศึกษาในเซลล์มะเร็งของผู้ป่วยพบว่าระดับ miR-15 และ miR-16 ลดลงอย่างมากเมื่อเทียบกับ B-cell ปกติ ขณะที่ mRNA เป้าหมายของ miRNA ทั้งสอง ซึ่งเป็นยีนที่ส่งเสริมการอยู่รอดและการแบ่งตัวของเซลล์ ถูกแปลรหัสเป็นโปรตีนมากขึ้น",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "จากข้อมูลนี้ miR-15/16 ในผู้ป่วยรายนี้เข้ากับแบบจำลองบทบาทของ miRNA ในมะเร็งตาม lecture แบบใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "miRNA ที่ทำหน้าที่เป็น tumour suppressor"
+      },
+      {
+       "id": "b",
+       "text": "miRNA ที่ทำหน้าที่เป็น oncogene"
+      },
+      {
+       "id": "c",
+       "text": "Repressor ที่จับ DNA เพื่อยับยั้ง transcription"
+      },
+      {
+       "id": "d",
+       "text": "Proto-oncogene ที่กระตุ้นการแบ่งเซลล์โดยตรง"
+      },
+      {
+       "id": "e",
+       "text": "Activator ที่จับ enhancer ของยีนเป้าหมาย"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "S35b: เมื่อ miRNA ที่ทำหน้าที่เป็น tumour suppressor ลดลง/หายไป mRNA ของ oncogene ถูกแปลรหัสเต็มที่ ได้ oncoprotein → proliferation เพิ่ม, cell death ลด เกิด tumour formation ตรงกับผู้ป่วยที่ miRNA ลดลงและโปรตีนเป้าหมายที่ส่งเสริมการแบ่งตัวเพิ่มขึ้น",
+      "distractor_rationales": {
+       "b": "miRNA แบบ oncogene (S35c) ถูกสร้างมากเกินและไปยับยั้ง tumour-suppressor gene ซึ่งตรงข้ามกับผู้ป่วยที่ miRNA ลดลง",
+       "c": "miRNA เป็น noncoding RNA ที่ทำงานที่ระดับ RNA ไม่ได้จับ DNA แบบ repressor",
+       "d": "miR-15/16 เป็น miRNA ไม่ใช่ proto-oncogene ที่สร้างโปรตีนกระตุ้นการแบ่งเซลล์",
+       "e": "Activator เป็น transcription factor ที่จับ enhancer ไม่ใช่บทบาทของ miRNA"
+      },
+      "citation": "[S33, S34, S35]",
+      "relies_on_outside_knowledge": true,
+      "outside_knowledge_note": "Lecture (S33) ระบุเพียงว่า miR-15/16 สัมพันธ์กับ B-CLL; ข้อมูลว่าระดับลดลงในเซลล์มะเร็งเป็นข้อมูลจากตำรา ซึ่งโจทย์ให้ไว้ในสถานการณ์แล้ว"
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "ใน B-cell ปกติ mature miR-15/16 ยับยั้ง mRNA เป้าหมายผ่านกลไกใดมากที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "จับกับ promoter ของยีนเป้าหมายเพื่อขัดขวาง RNA polymerase"
+      },
+      {
+       "id": "b",
+       "text": "เข้าสู่ RISC แล้วจับคู่เบสกับ 3'UTR ของ mRNA เป้าหมาย"
+      },
+      {
+       "id": "c",
+       "text": "ทำหน้าที่เป็น ribozyme ตัด intron ออกจาก pre-mRNA เป้าหมาย"
+      },
+      {
+       "id": "d",
+       "text": "ถูกแปลรหัสเป็นโปรตีนที่ไปจับและยับยั้งการทำงานของ ribosome"
+      },
+      {
+       "id": "e",
+       "text": "จับกับ enhancer ร่วมกับ activator เพื่อลดอัตราการถอดรหัส"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "Guide strand ของ miRNA เข้าสู่ RISC (ร่วมกับ Argonaute) แล้วจับ mRNA เป้าหมายที่ 3'UTR ด้วยเบสคู่สม ทำให้ mRNA ถูกตัด/ย่อยสลาย (deadenylation, cleavage) หรือยับยั้ง translation (initiation/elongation block)",
+      "distractor_rationales": {
+       "a": "miRNA ทำงานหลัง transcription ที่ระดับ mRNA ไม่ได้จับ promoter",
+       "c": "RNA ที่ทำหน้าที่ ribozyme ตัด intron คือ snRNA ใน spliceosome",
+       "d": "miRNA เป็น noncoding RNA ไม่ถูกแปลรหัสเป็นโปรตีน",
+       "e": "การจับ enhancer เป็นหน้าที่ของ activator (TF) ซึ่งเพิ่มการถอดรหัส ไม่ใช่กลไก miRNA"
+      },
+      "citation": "[S31, S32, H16–H17]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ในเซลล์มะเร็งบางกลุ่ม ผู้วิจัยพบ pre-miRNA ของ miR-15/16 สะสมอยู่ใน nucleus แต่ไม่พบ mature miRNA ใน cytoplasm ความบกพร่องน่าจะอยู่ที่โปรตีนใดมากที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Drosha และ DGCR8 ที่ตัด pri-miRNA ใน nucleus"
+      },
+      {
+       "id": "b",
+       "text": "Exportin 5 ที่นำ pre-miRNA ออกจาก nucleus"
+      },
+      {
+       "id": "c",
+       "text": "Dicer และ TRBP ที่ตัด pre-miRNA เป็น duplex"
+      },
+      {
+       "id": "d",
+       "text": "RNA polymerase II ที่ถอดรหัส miRNA gene"
+      },
+      {
+       "id": "e",
+       "text": "Argonaute ใน RISC ที่จับ guide strand ไว้"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "ลำดับ biogenesis: miRNA gene → pri-miRNA → (Drosha + DGCR8) → pre-miRNA → Exportin 5 นำออกไป cytoplasm → Dicer + TRBP → duplex → guide strand เข้า RISC; การมี pre-miRNA ค้างใน nucleus แปลว่าขั้นก่อนหน้าทำงานแล้ว แต่ขั้นส่งออก (Exportin 5) บกพร่อง",
+      "distractor_rationales": {
+       "a": "ถ้า Drosha/DGCR8 บกพร่อง จะมี pri-miRNA ค้าง ไม่ได้ pre-miRNA",
+       "c": "Dicer/TRBP ทำงานใน cytoplasm; ถ้าบกพร่อง pre-miRNA จะสะสมใน cytoplasm ไม่ใช่ใน nucleus",
+       "d": "ถ้าการถอดรหัส miRNA gene ไม่เกิด จะไม่มี pre-miRNA ให้สะสมเลย",
+       "e": "Argonaute/RISC เป็นขั้นสุดท้ายใน cytoplasm หลัง pre-miRNA ถูกส่งออกแล้ว"
+      },
+      "citation": "[S31, S39, H16]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "4",
+     "prompt": "หากต้องการพัฒนาการรักษาที่ใช้ miRNA เป็น therapeutic agent สำหรับผู้ป่วยรายนี้ แนวทางใดสอดคล้องกับกลไกของโรคมากที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "ให้ antagomiR ต่อ miR-15/16 เพื่อลด miRNA ลงอีก"
+      },
+      {
+       "id": "b",
+       "text": "ให้ยายับยั้ง Dicer เพื่อลดการสร้าง mature miRNA"
+      },
+      {
+       "id": "c",
+       "text": "ให้ miRNA mimics ของ miR-15/16 ทดแทนส่วนที่ขาด"
+      },
+      {
+       "id": "d",
+       "text": "ให้ยายับยั้ง Exportin 5 เพื่อลดการส่งออก miRNA"
+      },
+      {
+       "id": "e",
+       "text": "ให้ antagomiR ที่ยับยั้ง RISC ทุกชนิดในเซลล์มะเร็ง"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "S39: miRmimics ถูกให้เข้ากระแสเลือดเพื่อ induce RISC ทำให้เกิด mRNA cleavage/translational repression; ในผู้ป่วยที่ขาด miRNA แบบ tumour suppressor การทดแทนด้วย mimics จะกลับมายับยั้ง mRNA เป้าหมายที่ส่งเสริมการแบ่งตัว",
+      "distractor_rationales": {
+       "a": "AntagomiR ยับยั้ง miRNA เหมาะกับ miRNA ที่ทำหน้าที่เป็น oncogene (สร้างมากเกิน) ไม่ใช่กรณีที่ miRNA ขาด",
+       "b": "การยับยั้ง Dicer ลด mature miRNA ทุกตัว ยิ่งทำให้ขาด miR-15/16 มากขึ้น",
+       "d": "การยับยั้ง Exportin 5 ทำให้ pre-miRNA ออกจาก nucleus ไม่ได้ ซ้ำเติมการขาด miRNA",
+       "e": "AntagomiR ออกฤทธิ์ยับยั้ง miRNA ตาม S39 และการลดการทำงานของ RISC ยิ่งทำให้ mRNA เป้าหมายถูกแปลรหัสมากขึ้น"
+      },
+      "citation": "[S35, S39]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L02-M13",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "RNA processing: capping, splicing, polyadenylation",
+   "difficulty": "hard",
+   "hot_concept": "Mature mRNA & processing (no introns, cap, poly-A, splicing)",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "RNA processing: capping, splicing, polyadenylation"
+   ],
+   "stem": "ยีน Y ในมนุษย์มี transcribed segment ประกอบด้วย 5'UTR ยาว 60 nt, protein coding region ที่มี exon 5 exon ยาว 150, 120, 200, 90 และ 180 nt คั่นด้วย intron 4 intron ยาว 1,100, 800, 1,500 และ 600 nt และ 3'UTR ยาว 200 nt เมื่อ pre-mRNA ผ่าน RNA splicing สมบูรณ์แล้ว mature mRNA (ไม่นับ 5' cap และ poly A tail) จะยาวเท่าใด และมี intron ถูกตัดออกกี่ชิ้น",
+   "options": [
+    {
+     "id": "a",
+     "text": "1,000 nt และมี intron ถูกตัดออก 4 ชิ้น"
+    },
+    {
+     "id": "b",
+     "text": "740 nt และมี intron ถูกตัดออก 4 ชิ้น"
+    },
+    {
+     "id": "c",
+     "text": "5,000 nt และมี intron ถูกตัดออก 4 ชิ้น"
+    },
+    {
+     "id": "d",
+     "text": "1,000 nt และมี intron ถูกตัดออก 5 ชิ้น"
+    },
+    {
+     "id": "e",
+     "text": "4,000 nt และมี intron ถูกตัดออก 4 ชิ้น"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Mature mRNA เก็บ 5'UTR, exon ทุกตัว และ 3'UTR ไว้ (5 ส่วน: 5'cap, 5'UTR, coding region, 3'UTR, poly A tail) ส่วน intron ทั้งหมดถูกตัดออกด้วย splicing: exon = 150+120+200+90+180 = 740 nt; รวม UTR = 60+740+200 = 1,000 nt; intron 4 ชิ้นถูกตัดออก (1,100+800+1,500+600 = 4,000 nt)",
+    "distractor_rationales": {
+     "b": "740 nt คือผลรวมเฉพาะ exon ใน coding region ลืมว่า 5'UTR และ 3'UTR เป็น transcribed segment ที่ยังอยู่ใน mature mRNA",
+     "c": "5,000 nt คือความยาวของ pre-mRNA (1,000 + intron 4,000) ก่อน splicing ไม่ใช่ mature mRNA",
+     "d": "ความยาวถูก แต่จำนวน intron ที่ถูกตัดเท่ากับจำนวน intron (4) ไม่ใช่จำนวน exon (5)",
+     "e": "4,000 nt คือความยาวรวมของ intron ที่ถูกตัดทิ้ง ไม่ใช่ความยาวของ mature mRNA"
+    },
+    "citation": "[H4–H5, S12, S19, H9–H10, S22]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-M14",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Transcription process (initiation–elongation–termination)",
+   "difficulty": "medium",
+   "hot_concept": "Transcription initiation: TF + RNA polymerase bind promoter",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Transcription process (initiation–elongation–termination)"
+   ],
+   "stem": "ผู้วิจัยติดตามเหตุการณ์ที่ promoter ของยีนหนึ่งในเซลล์มนุษย์ ตั้งแต่ก่อนเริ่มถอดรหัสจนได้ RNA สายแรก โดยบันทึกเหตุการณ์ 4 อย่าง: (1) RNA polymerase เริ่มต่อ ribonucleotide ที่จุดเริ่มต้น (+1) (2) Transcription factor จับที่ promoter (3) Hydrogen bond ระหว่างเบสถูกทำลาย DNA แยกเป็นสายเดี่ยวเกิดเป็น loop (4) RNA polymerase เข้ามาจับที่ promoter ลำดับเหตุการณ์ที่ถูกต้องตาม lecture คือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "(2) → (4) → (3) → (1)"
+    },
+    {
+     "id": "b",
+     "text": "(4) → (2) → (3) → (1)"
+    },
+    {
+     "id": "c",
+     "text": "(2) → (3) → (4) → (1)"
+    },
+    {
+     "id": "d",
+     "text": "(4) → (3) → (2) → (1)"
+    },
+    {
+     "id": "e",
+     "text": "(2) → (4) → (1) → (3)"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ขั้น initiation: transcription factor มาจับที่ promoter ก่อน แล้วเหนี่ยวนำให้ RNA polymerase มาจับ promoter [H6]; การจับของ RNA polymerase ทำลาย hydrogen bond ระหว่างเบส DNA แยกเป็นสายเดี่ยวเป็น loop [H6, S14 'DNA is unwound by RNA polymerase II'] จากนั้น polymerase จึงเริ่มสังเคราะห์ RNA ที่ start point บน template strand [S17]",
+    "distractor_rationales": {
+     "b": "RNA polymerase ไม่ได้จับ promoter ก่อน TF; lecture ระบุว่า TF จับก่อนแล้วเหนี่ยวนำ RNA polymerase ให้มาจับ",
+     "c": "DNA ถูกคลายเกลียว/แยกสายโดยการจับของ RNA polymerase จึงเกิดก่อน polymerase มาจับไม่ได้",
+     "d": "ผิดทั้งลำดับ TF กับ RNA polymerase และให้ DNA แยกสายก่อนที่ TF จะจับ promoter",
+     "e": "RNA polymerase ต้องใช้สายเดี่ยวเป็นแม่แบบ จึงต้องแยกสาย DNA ก่อนเริ่มต่อ ribonucleotide"
+    },
+    "citation": "[H6, S14, S17]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-M15",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Transcription process (initiation–elongation–termination)",
+   "difficulty": "medium",
+   "hot_concept": "Write the mRNA from a DNA template (sense vs antisense)",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Transcription process (initiation–elongation–termination)"
+   ],
+   "stem": "รายงานผลการหาลำดับ DNA ของผู้ป่วยรายหนึ่งระบุลำดับของสายที่ RNA polymerase ใช้เป็นแม่แบบ (template หรือ antisense strand) ในบริเวณหนึ่งของ exon เป็น 5'-CAGTTACG-3' (เขียนจากปลาย 5' ไป 3') ลำดับ mRNA ที่ถอดรหัสจากบริเวณนี้ เมื่อเขียนจากปลาย 5' ไป 3' คือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "5'-CGUAACUG-3'"
+    },
+    {
+     "id": "b",
+     "text": "5'-GUCAAUGC-3'"
+    },
+    {
+     "id": "c",
+     "text": "5'-CAGUUACG-3'"
+    },
+    {
+     "id": "d",
+     "text": "5'-CGTAACTG-3'"
+    },
+    {
+     "id": "e",
+     "text": "5'-GCAUUGAC-3'"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "mRNA เป็นคู่สมแบบ antiparallel กับ template (antisense) strand และใช้ U แทน T [H8, S14]: template 5'-CAGTTACG-3' จับคู่กับ 3'-GUCAAUGC-5' เมื่อกลับมาเขียน 5'→3' ได้ 5'-CGUAACUG-3' (ตรงกับ sense strand 5'-CGTAACTG-3' โดยเปลี่ยน T เป็น U)",
+    "distractor_rationales": {
+     "b": "เบสคู่สมถูกต้องแต่ไม่ได้กลับทิศ: ลำดับนี้คือ mRNA ที่อ่าน 3'→5' แต่ติดป้ายเป็น 5'→3'",
+     "c": "เป็นการคัดลอก template แล้วเปลี่ยน T เป็น U ซึ่งถูกต้องเฉพาะเมื่อสายที่ให้มาเป็น sense strand",
+     "d": "เป็นลำดับของ sense strand (DNA) ซึ่งเหมือน mRNA แต่ยังใช้ T; RNA ใช้ U แทน T",
+     "e": "เป็นการกลับทิศ template แล้วเปลี่ยน T เป็น U โดยไม่ได้หาเบสคู่สม"
+    },
+    "citation": "[S6, S14, S17, H8]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L02-M16",
+   "lecture_id": "gen388-L02",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Post-transcriptional control: splicing, export, mRNA stability",
+   "difficulty": "hard",
+   "hot_concept": "mRNA function & stability (UTRs, cap)",
+   "blueprint_tags": [
+    "Gene Expression: Transcription",
+    "Post-transcriptional control: splicing, export, mRNA stability"
+   ],
+   "stem": "ในเซลล์ตับเพาะเลี้ยง ยีน A และยีน B มีอัตราการถอดรหัสเท่ากัน แต่ระดับ mRNA ของ A ต่ำกว่า B มาก ผู้วิจัยหยุดการถอดรหัสทั้งหมดในเซลล์ (เวลา 0) แล้ววัด mRNA ที่เหลือ พบว่า mRNA A มี half-life 30 นาที ส่วน mRNA B มี half-life 6 ชั่วโมง ที่เวลา 2 ชั่วโมง mRNA A จะเหลือประมาณกี่เปอร์เซ็นต์ของระดับที่เวลา 0 และลักษณะใดของ mRNA A อธิบายผลนี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "A เหลือราว 6% และน่าจะมีลำดับ AU-rich (AUUUA) ใน 3'UTR"
+    },
+    {
+     "id": "b",
+     "text": "A เหลือราว 6% และน่าจะมี poly A tail ที่ยาวกว่าของ B"
+    },
+    {
+     "id": "c",
+     "text": "A เหลือราว 25% และน่าจะมีลำดับ AU-rich (AUUUA) ใน 3'UTR"
+    },
+    {
+     "id": "d",
+     "text": "A เหลือราว 50% และน่าจะมี 5' cap ที่สมบูรณ์กว่าของ B"
+    },
+    {
+     "id": "e",
+     "text": "A เหลือราว 6% และน่าจะมี enhancer ที่จับ activator ได้มากกว่า B"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "2 ชั่วโมง = 120 นาที = 4 half-lives ของ A → เหลือ (1/2)^4 = 1/16 ≈ 6.25%; เมื่ออัตราการสังเคราะห์เท่ากัน ระดับ mRNA ที่ต่างกันเกิดจาก mRNA decay rate [H16]; ลำดับ AU-rich/AUUUA ใน 3'UTR เป็นปัจจัย mRNA stability และเป็นสัญญาณการย่อยสลายโดย exonuclease ใน cytoplasm [S26, H16] จึงสอดคล้องกับ half-life ที่สั้นของ A",
+    "distractor_rationales": {
+     "b": "ตัวเลขถูก แต่ poly A tail ที่ยาวขึ้นเพิ่มความคงตัวและป้องกัน 3' exonuclease [H9, H14] จะทำให้ half-life ยาวขึ้น ไม่ใช่สั้นลง",
+     "c": "25% = (1/2)^2 คือคิดเพียง 2 half-lives (1 ชั่วโมง) แต่ 2 ชั่วโมงเท่ากับ 4 half-lives ของ A",
+     "d": "50% คือ 1 half-life; อีกทั้ง 5' cap ที่สมบูรณ์ป้องกัน 5' exonuclease ทำให้ mRNA เสถียรขึ้น ไม่ใช่ถูกย่อยเร็ว",
+     "e": "Enhancer/activator เพิ่มอัตราการถอดรหัส แต่โจทย์ระบุอัตราการถอดรหัสเท่ากันและหยุดการถอดรหัสแล้ว จึงไม่อธิบายความต่างของ half-life"
+    },
+    "citation": "[S26, H16, H9, H14, H5]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "Lecture ให้เพียงแนวคิด half-life และ mRNA decay rate [H16]; การคำนวณปริมาณที่เหลือแบบ (1/2)^n เป็นคณิตศาสตร์พื้นฐานนอก lecture"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}

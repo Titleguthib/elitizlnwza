@@ -1,0 +1,628 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L10",
+  "display_name": "10 Next Generation Genetic Testing",
+  "folder_id": "fld-gen388",
+  "sort_order": 10,
+  "source_file_ref": "Genome/Lectures/10 Next Generation Genetic Testing/_notes.md",
+  "blueprint_tags": [
+   "Next Generation Genetic Testing"
+  ],
+  "subtopics": [
+   "NGS workflow, read depth & coverage",
+   "Choosing Sanger vs panel vs WES vs WGS",
+   "Variant interpretation & reporting",
+   "Limitations of NGS & long-read sequencing"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L10-M01",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "NGS workflow, read depth & coverage",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "NGS workflow, read depth & coverage"
+   ],
+   "stem": "นักศึกษาแพทย์เปิดดูผล NGS ของผู้ป่วยใน IGV (Integrative Genomics Viewer) ที่ตำแหน่งหนึ่งของยีนที่สงสัย พบว่ามี short reads ที่ align ซ้อนทับตำแหน่งนี้ทั้งหมด 40 reads โดย 21 reads เป็น C และ 19 reads เป็น T ตัวเลข \"40 reads ที่ซ้อนทับตำแหน่งเดียวกัน\" นี้เรียกว่าอะไร",
+   "options": [
+    {
+     "id": "a",
+     "text": "Coverage ของยีนที่สนใจทั้งยีน"
+    },
+    {
+     "id": "b",
+     "text": "Read length ของแต่ละ read"
+    },
+    {
+     "id": "c",
+     "text": "Read depth ของตำแหน่งนั้น"
+    },
+    {
+     "id": "d",
+     "text": "Target enrichment ของ library"
+    },
+    {
+     "id": "e",
+     "text": "Fragment size หลังการ shearing"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "Read depth คือจำนวน reads ที่ซ้อนกัน (align) ณ ตำแหน่งหนึ่ง ตามภาพ alignment ใน slide ซึ่งใช้วงเล็บข้าง reads แสดง read depth ส่วนตัวอย่าง IGV ใน slide ก็แสดง total count ของ reads ที่ตำแหน่งนั้นแยกตามเบส (C/T)",
+    "distractor_rationales": {
+     "a": "Coverage คือสัดส่วนของบริเวณจีโนมที่สนใจที่มี read depth เพียงพอ (Proportion of genomic area of interest with sufficient read depth) เป็นค่าระดับบริเวณ ไม่ใช่จำนวน reads ที่ตำแหน่งเดียว",
+     "b": "Read length คือความยาวของ read แต่ละเส้น (NGS เป็น short reads) ไม่ใช่จำนวน reads ที่ซ้อนกัน",
+     "d": "Target enrichment เป็นขั้นตอนจับบริเวณเป้าหมายด้วย probe ใน WES/targeted sequencing ไม่ใช่ตัวชี้วัดที่ตำแหน่งหนึ่ง",
+     "e": "Fragmentation/shearing เป็นขั้น library preparation ที่ตัด DNA เป็นชิ้นสั้น ไม่ใช่จำนวน reads ที่ตำแหน่งนั้น"
+    },
+    "citation": "[P23] [P35] [P21]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M02",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Choosing Sanger vs panel vs WES vs WGS",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "Choosing Sanger vs panel vs WES vs WGS"
+   ],
+   "stem": "ชายอายุ 19 ปี มีกล้ามเนื้ออ่อนแรงแบบค่อยเป็นค่อยไป อาการเข้าได้ชัดเจนกับกลุ่มโรค neuromuscular disorders ที่ทราบยีนเกี่ยวข้องแน่ชัด แพทย์เลือกส่ง neuromuscular disorders gene panel แทน WES ข้อใดเป็นข้อได้เปรียบของ targeted gene sequencing เมื่อเทียบกับ WES/WGS ตามที่บทเรียนสอน",
+   "options": [
+    {
+     "id": "a",
+     "text": "พบสาเหตุใหม่ในยีนที่อยู่นอก panel ได้ดีกว่า"
+    },
+    {
+     "id": "b",
+     "text": "ได้ sequencing depth ในยีนเป้าหมายสูงกว่า"
+    },
+    {
+     "id": "c",
+     "text": "ตรวจ non-coding และ regulatory region ได้ครบ"
+    },
+    {
+     "id": "d",
+     "text": "นับจำนวน repeat expansion ได้แม่นยำกว่า"
+    },
+    {
+     "id": "e",
+     "text": "มี depth สม่ำเสมอทั่วทั้งจีโนมมากที่สุด"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ตารางเปรียบเทียบ [P26] ระบุข้อดีของ targeted gene sequencing: customizable, low cost, higher sequencing depth than WES/WGS, easy interpretation, short turnaround; และ [D1] ระบุว่าความแม่นยำในการตรวจหา variant ค่อนข้างสูง เหมาะกับผู้ป่วยที่อาการชัดเจน/ทราบยีนแน่ชัด [P54, D2]",
+    "distractor_rationales": {
+     "a": "เป็นข้อจำกัดของ targeted: do not identify unexpected/novel cause และตรวจได้เฉพาะยีนใน panel [P26, D1]; การหา novel cause เป็นข้อดีของ WES/WGS",
+     "c": "การรวม non-coding, intronic, regulatory regions เป็นข้อดีของ WGS [P26] ไม่ใช่ panel",
+     "d": "Repeat expansion เป็นข้อจำกัดของ NGS ทุกแบบ (short-read) [P27]; ควรใช้ long-read [P50, P56]",
+     "e": "Most uniform depth เป็นข้อดีของ WGS ในตาราง [P26]"
+    },
+    "citation": "[P26] [P54] [D1] [D2]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M03",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "NGS workflow, read depth & coverage",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "NGS workflow, read depth & coverage"
+   ],
+   "stem": "ในขั้นตอนของ NGS มีขั้น \"Target enrichment and amplification\" ซึ่งใช้ capture probe จับเฉพาะบริเวณ DNA เป้าหมายก่อนนำไปหาลำดับเบส ตามบทเรียน ขั้นตอนนี้ใช้ในการตรวจแบบใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sanger sequencing และ PCR"
+    },
+    {
+     "id": "b",
+     "text": "Long-read sequencing แบบ nanopore"
+    },
+    {
+     "id": "c",
+     "text": "Karyotyping และ FISH จากหลอด heparin"
+    },
+    {
+     "id": "d",
+     "text": "WES และ targeted gene sequencing"
+    },
+    {
+     "id": "e",
+     "text": "Chromosomal microarray และ QF-PCR"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Workflow NGS 4 ขั้น: library preparation (fragmentation, adapter ligation) → target enrichment and amplification → sequencing → data analysis; slide หมายเหตุตัวแดงว่า \"Target enrichment step for whole exome sequencing and targeted gene sequencing\"",
+    "distractor_rationales": {
+     "a": "Sanger ใช้ PCR product + primer เดียว + ddNTP ตรวจทีละ target [P13–P15] ไม่มีขั้น capture probe",
+     "b": "Long-read อ่าน native DNA โมเลกุลเดี่ยว ไม่มี fragmentation และไม่มี PCR amplification [P49]",
+     "c": "Karyotyping/FISH เป็น cytogenetics ใช้หลอด heparin เพาะเลี้ยงเซลล์ [P7, P8] ไม่ใช่ขั้นของ NGS",
+     "e": "CMA และ QF-PCR เป็น molecular cytogenetic/molecular techniques สำหรับความผิดปกติของโครโมโซม [P7] ไม่ใช่ขั้น target enrichment ของ NGS"
+    },
+    "citation": "[P21] [P23] [P49]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M04",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Choosing Sanger vs panel vs WES vs WGS",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "Choosing Sanger vs panel vs WES vs WGS"
+   ],
+   "hot_concept": "NGS vs Sanger: when to use NGS (many genes / unknown variants)",
+   "stem": "เด็กหญิงอายุ 4 ปี พัฒนาการล่าช้าทุกด้าน มี autism spectrum disorder ร่วมกับ congenital heart defect และ dysmorphic features แพทย์สงสัยโรคพันธุกรรมแต่ไม่สามารถระบุกลุ่มอาการหรือยีนที่สงสัยได้ การตรวจด้วย sequencing ใดเหมาะสมที่สุดในทางคลินิกตามแนวทางของบทเรียน",
+   "options": [
+    {
+     "id": "a",
+     "text": "Whole exome sequencing ด้วย NGS"
+    },
+    {
+     "id": "b",
+     "text": "Sanger sequencing ยีนที่สงสัย 1–2 ยีน"
+    },
+    {
+     "id": "c",
+     "text": "Targeted epilepsy gene panel ด้วย NGS"
+    },
+    {
+     "id": "d",
+     "text": "Long-read sequencing หา repeat expansion"
+    },
+    {
+     "id": "e",
+     "text": "PCR ตรวจ known variant ที่พบบ่อย"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ผู้ป่วยอาการกว้าง ซับซ้อน วินิจฉัยเจาะจงไม่ได้ และไม่มี strong candidate gene → WES ซึ่งนิยมใช้ทางคลินิกมากที่สุดเพราะคุ้มค่า [P25, P54, D2]; D2 ยกตัวอย่าง ASD, ID, DD, congenital anomalies ว่าแนะนำ WES; algorithm P56: multiple/no strong candidate genes → WES",
+    "distractor_rationales": {
+     "b": "Sanger เหมาะเมื่อมี 1–2 candidate genes หรือตำแหน่ง variant ที่สนใจ [P53, P56] และต้องรู้ target เพื่อออกแบบ primer [P17] ซึ่งผู้ป่วยรายนี้ไม่มี",
+     "c": "Targeted panel เหมาะกับผู้ป่วยอาการชัดเจน/ทราบยีนแน่ชัด และตรวจได้เฉพาะยีนใน panel [P54, D1] อีกทั้งผู้ป่วยไม่ได้มีอาการชักเด่น",
+     "d": "Long-read ใช้เมื่อสงสัย repeat expansion หรือ structural variant [P50, P56] ไม่ใช่การตรวจแรกในผู้ป่วยรายนี้",
+     "e": "PCR ใช้ identify known mutations (มี/ไม่มี PCR product) และตรวจ unknown mutation ได้ยาก [P18]"
+    },
+    "citation": "[P25] [P29] [P54] [P56] [D2]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M05",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Choosing Sanger vs panel vs WES vs WGS",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "Choosing Sanger vs panel vs WES vs WGS"
+   ],
+   "hot_concept": "NGS vs Sanger: when to use NGS (many genes / unknown variants)",
+   "stem": "หญิงอายุ 30 ปี ตรวจพบ aortic root dilatation มีญาติสายตรง 2 คนเสียชีวิตจาก aortic dissection แพทย์สงสัย hereditary aortopathy ซึ่งเป็นกลุ่มโรคที่ทราบยีนเกี่ยวข้องแน่ชัดหลายสิบยีน และยังไม่รู้ว่า variant อยู่ที่ยีนใด การส่งตรวจใดเหมาะสมที่สุดเป็นลำดับแรก",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sanger sequencing ทีละยีนจนครบ"
+    },
+    {
+     "id": "b",
+     "text": "Whole genome sequencing เป็นการตรวจแรก"
+    },
+    {
+     "id": "c",
+     "text": "Long-read sequencing ทั้งจีโนม"
+    },
+    {
+     "id": "d",
+     "text": "Chromosomal microarray (CMA)"
+    },
+    {
+     "id": "e",
+     "text": "Aortopathy gene panel ด้วย NGS"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "Suspected disease with strong candidate genes → targeted gene sequencing [P56]; targeted เหมาะกับผู้ป่วยอาการชัดเจน เป็นโรคที่ทราบยีนเกี่ยวข้องแน่ชัด [P54, D2]; NGS ตรวจ unknown variant ได้หลายยีนพร้อมกัน [P20, D1] (ตัวอย่าง report: Invitae Aortopathy panel 35 genes [P36])",
+    "distractor_rationales": {
+     "a": "Sanger เหมาะกับ 1–2 ยีน; หลายสิบยีนต้องทำหลายครั้ง ค่าใช้จ่ายและเวลาเพิ่มตามจำนวน region [P17, P53]",
+     "b": "WGS แพงที่สุด ใช้เวลานานที่สุด ข้อมูลมาก และเสี่ยง incidental findings [P25, P26]; slide แนะนำ WGS เมื่อ targeted/WES ไม่พบ pathogenic variant [P56]",
+     "c": "Long-read ใช้เมื่อสงสัย repeat expansion หรือ structural variant [P50, P56] ไม่ใช่ลำดับแรกสำหรับหา point mutation ในยีนที่ทราบ",
+     "d": "CMA เป็นเทคนิคสำหรับความผิดปกติระดับโครโมโซม/large deletion-duplication [P7, D3] ไม่เหมาะหา point mutation หรือ small INDEL"
+    },
+    "citation": "[P56] [P54] [P20] [P36] [D2]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M06",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Choosing Sanger vs panel vs WES vs WGS",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "Choosing Sanger vs panel vs WES vs WGS"
+   ],
+   "stem": "ชายอายุ 35 ปี ได้รับการวินิจฉัย Marfan syndrome จากผล aortopathy gene panel พบ pathogenic heterozygous variant ใน FBN1 c.1638C>G (p.Cys546Trp) น้องสาวอายุ 28 ปี ยังไม่มีอาการ ต้องการตรวจว่าตนมี variant เดียวกันหรือไม่ (cascade testing) วิธีใดเหมาะสมและคุ้มค่าที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Whole exome sequencing ของน้องสาว"
+    },
+    {
+     "id": "b",
+     "text": "Sanger sequencing เฉพาะตำแหน่งนี้"
+    },
+    {
+     "id": "c",
+     "text": "Aortopathy panel 35 ยีนซ้ำทั้งชุด"
+    },
+    {
+     "id": "d",
+     "text": "Whole genome sequencing ของน้องสาว"
+    },
+    {
+     "id": "e",
+     "text": "Chromosomal microarray ของน้องสาว"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Variant ในครอบครัวทราบตำแหน่งแล้ว ยีนเดียว → Sanger เหมาะสำหรับตรวจเฉพาะตำแหน่ง variant ที่สนใจ/โรคที่เกี่ยวข้องกับยีนไม่มาก (~1–2 ยีน) และเป็น gold standard สำหรับ single nucleotide change [P13, P53, P56]; ผล P/LP นำไปสู่ cascade testing ในญาติ [P40]",
+    "distractor_rationales": {
+     "a": "WES ใช้เมื่ออาการกว้าง/ไม่มี candidate gene [P54, D2] สิ้นเปลืองเกินจำเป็นเมื่อทราบ variant แล้ว และเสี่ยง incidental findings [P26]",
+     "c": "Panel เหมาะเมื่อยังไม่รู้ว่า variant อยู่ยีนใด [P56]; เมื่อทราบตำแหน่งแล้ว ตรวจทั้ง panel ไม่คุ้มค่า",
+     "d": "WGS แพงที่สุดและนานที่สุด [P25, P26] ไม่จำเป็นสำหรับ known familial variant",
+     "e": "CMA ใช้หา chromosome abnormality/large deletion-duplication [P7, D3] ตรวจ single base change c.1638C>G ไม่ได้"
+    },
+    "citation": "[P53] [P56] [P13] [P40] [P36]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M07",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Variant interpretation & reporting",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "Variant interpretation & reporting"
+   ],
+   "stem": "เด็กชายอายุ 3 ปี global developmental delay ได้รับการตรวจ WES ผลพบ heterozygous missense variant ในยีนที่สัมพันธ์กับโรค neurodevelopmental แบบ autosomal dominant ซึ่งเข้ากับอาการ แต่ห้องปฏิบัติการจัดเป็น variant of uncertain significance (VUS) ขั้นตอนถัดไปที่เหมาะสมที่สุดตามบทเรียนคือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ถือเป็นการวินิจฉัยแล้วเริ่ม cascade testing ในญาติ"
+    },
+    {
+     "id": "b",
+     "text": "แจ้งว่าผลเป็นลบและไม่ใช่โรคพันธุกรรมแน่นอน"
+    },
+    {
+     "id": "c",
+     "text": "ตรวจ variant นี้ในพ่อแม่ (segregation analysis)"
+    },
+    {
+     "id": "d",
+     "text": "ส่ง WGS ทันทีเพราะ VUS ถือเทียบเท่าผลลบ"
+    },
+    {
+     "id": "e",
+     "text": "ส่ง long-read sequencing เพื่อจัด class ใหม่"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "Flow การแปลผล NGS [P40]: (??) VUS → แนะนำตรวจการถ่ายทอดในพ่อแม่และสมาชิกในครอบครัว (segregation analysis) เพื่อช่วยประกอบการแปลผล; D2 ก็ระบุว่า VUS ข้อมูลยังไม่เพียงพอ อาจแนะนำตรวจการถ่ายทอดในครอบครัว และ post-test counseling ควรอธิบายกรณี VUS",
+    "distractor_rationales": {
+     "a": "Diagnosis, management, genetic counseling, cascade testing เป็นการดำเนินการสำหรับ Pathogenic/Likely pathogenic [P40] ไม่ใช่ VUS",
+     "b": "VUS ไม่ใช่ผลลบ และแม้ผลลบก็ไม่ตัดการวินิจฉัยโรคพันธุกรรม [P27, P38]",
+     "d": "การส่ง WGS/long-read อยู่ในแขนของผล Benign/Likely benign (ผลลบ) [P40, D2]; VUS ควรทำ segregation analysis ก่อน",
+     "e": "Long-read มีบทบาทหา repeat expansion/structural variant [P50, P56] ไม่ได้เป็นวิธีจัด class ของ missense VUS"
+    },
+    "citation": "[P40] [D2] [P36]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M08",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Variant interpretation & reporting",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "Variant interpretation & reporting"
+   ],
+   "stem": "เด็กหญิงอายุ 6 ปี สงสัยโรคท่อไตทางพันธุกรรม ส่งตรวจ renal tubular disorders gene panel ผลรายงาน \"NEGATIVE\" ไม่พบ pathogenic หรือ likely pathogenic variant มารดาถามว่า \"แปลว่าลูกไม่ได้เป็นโรคพันธุกรรมใช่ไหม\" ข้อใดเป็นคำตอบที่ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ไม่ใช่ ผลลบไม่ได้ตัดโรคพันธุกรรม อาจพิจารณาตรวจเพิ่ม"
+    },
+    {
+     "id": "b",
+     "text": "ใช่ เพราะ panel ครอบคลุมยีนก่อโรคทั้งหมดของมนุษย์"
+    },
+    {
+     "id": "c",
+     "text": "ใช่ เพราะ NGS ตรวจได้ทั้ง repeat และ structural variant"
+    },
+    {
+     "id": "d",
+     "text": "ใช่ ถ้ายืนยันผลลบนี้ซ้ำด้วย Sanger sequencing แล้ว"
+    },
+    {
+     "id": "e",
+     "text": "ไม่แน่ชัด ต้องทำ segregation analysis ของผลลบก่อน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Negative test report does not exclude the possibility of an underlying genetic disease [P27]; report ผลลบต้องระบุชัดว่าไม่ได้ตัดการวินิจฉัยทางพันธุกรรม [P38]; ผลลบ (B/LB) อาจพิจารณาส่งตรวจอื่นเพิ่ม เช่น WGS, long-read sequencing [P40, D2]",
+    "distractor_rationales": {
+     "b": "Targeted panel ตรวจได้เฉพาะยีนที่อยู่ใน panel เท่านั้น [P54, D1] ไม่ครอบคลุมทุกยีน",
+     "c": "NGS ตรวจ repeat expansion, repetitive regions และ large structural variants ได้ยาก [P27, P39]",
+     "d": "การยืนยันด้วย Sanger ใช้กับ variant ที่ตรวจพบ (โดยเฉพาะ P/LP) [P37] ไม่ได้ทำให้ผลลบตัดโรคได้",
+     "e": "Segregation analysis เป็นขั้นตอนสำหรับ VUS [P40] ไม่ใช่สำหรับผลลบ"
+    },
+    "citation": "[P27] [P38] [P40] [D2]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M09",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Variant interpretation & reporting",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "Variant interpretation & reporting"
+   ],
+   "stem": "เด็กชายอายุ 9 ปี intellectual disability ร่วมกับชัก ส่งตรวจ WES โดยผู้ปกครองลงนามยินยอมให้รายงาน incidental findings ตามข้อแนะนำ ACMG ไว้ตั้งแต่ตอนสั่งตรวจ ผลไม่พบ variant ที่อธิบายอาการของผู้ป่วย แต่พบ heterozygous pathogenic variant ใน APC (familial adenomatous polyposis) ข้อใดถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "เป็น primary finding เพราะเป็น pathogenic variant จาก WES"
+    },
+    {
+     "id": "b",
+     "text": "ไม่ควรรายงาน เพราะยีนนี้ไม่เกี่ยวข้องกับอาการของผู้ป่วย"
+    },
+    {
+     "id": "c",
+     "text": "ต้องจัดเป็น VUS เพราะผู้ป่วยยังไม่มีอาการของ FAP เลย"
+    },
+    {
+     "id": "d",
+     "text": "เป็น secondary finding รายงานได้ตามความยินยอมที่ให้ไว้"
+    },
+    {
+     "id": "e",
+     "text": "ผล WES ครั้งนี้ถือเป็นผลบวกที่อธิบายสาเหตุของ ID ได้"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Incidental/secondary findings = ความผิดปกติของยีนที่ไม่เกี่ยวข้องกับอาการ มักพบใน WES/WGS แต่อาจมีผลต่อผู้ป่วยในอนาคตหรือดูแลได้ [P41]; ACMG gene list รวมยีน cancer เช่น APC (FAP) และให้รายงาน All P and LP [P42]; ผู้ป่วยต้องได้ข้อมูลและให้ความยินยอมเรื่อง secondary findings ตั้งแต่ตอนสั่งตรวจ และผู้ป่วยอายุ <18 ปี ผู้ปกครองเป็นผู้ยินยอม [P42, P43]; ตัวอย่าง report P44: primary finding negative แต่ secondary finding positive (LDLR/FH)",
+    "distractor_rationales": {
+     "a": "Primary finding ต้องเป็นยีนที่เกี่ยวข้องโดยตรงกับอาการหรือโรคของผู้ป่วย [P41] APC ไม่เกี่ยวกับ ID/ชัก",
+     "b": "แม้ไม่เกี่ยวกับอาการ ยีนในกลุ่ม ACMG (ป้องกัน/รักษาได้) ควรรายงานเมื่อได้รับความยินยอม [P42, P43]",
+     "c": "การจัด class ขึ้นกับหลักฐานของ variant ไม่ใช่การที่ผู้ป่วยยังไม่มีอาการ; โจทย์ระบุว่าเป็น pathogenic และ ACMG SF ให้รายงาน P/LP [P42]",
+     "e": "Primary finding ยังเป็นลบ (ไม่พบ variant ที่อธิบาย ID) เหมือนตัวอย่าง P44 ที่ primary negative แต่ secondary positive"
+    },
+    "citation": "[P41] [P42] [P43] [P44] [D2]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M10",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Limitations of NGS & long-read sequencing",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Next Generation Genetic Testing",
+    "Limitations of NGS & long-read sequencing"
+   ],
+   "stem": "ทารกหญิงอายุ 8 เดือน hypotonia และเลี้ยงไม่โต แพทย์พันธุศาสตร์สงสัยโรคที่เกิดจาก uniparental disomy (UPD) แต่แพทย์ประจำบ้านได้ส่ง WES ไปก่อน ผลรายงานไม่พบ pathogenic หรือ likely pathogenic variant ข้อใดคือการตีความและขั้นตอนถัดไปที่เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "WES ลบจึงตัด UPD ออกได้ ไม่ต้องตรวจเพิ่มเติม"
+    },
+    {
+     "id": "b",
+     "text": "ส่ง WGS เพราะตรวจ UPD ได้ดีกว่า WES เสมอ"
+    },
+    {
+     "id": "c",
+     "text": "ส่ง targeted panel เพราะ depth สูงกว่า WES"
+    },
+    {
+     "id": "d",
+     "text": "ส่ง Sanger sequencing ทั้งโครโมโซมที่สงสัย"
+    },
+    {
+     "id": "e",
+     "text": "NGS ตรวจ UPD ไม่ได้ ควรทำ MS-PCR/SNP array"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "NGS Limitations [P27]: Cannot detect uniparental disomy (UPD) → ใช้ Methylation specific PCR, SNP microarray; และผลลบไม่ตัดการวินิจฉัยโรคพันธุกรรม [P27, P38]",
+    "distractor_rationales": {
+     "a": "NGS ตรวจ UPD ไม่ได้ และ negative report does not exclude genetic disease [P27]",
+     "b": "WGS ยังเป็น NGS ซึ่ง slide ระบุว่าตรวจ UPD ไม่ได้ [P27]; ที่ WGS ดีกว่า WES คือการตรวจ structural variants ไม่ใช่ UPD",
+     "c": "Depth ที่สูงกว่าของ panel [P26] ไม่แก้ข้อจำกัดที่ NGS ตรวจ UPD ไม่ได้ [P27]",
+     "d": "Sanger อ่านได้ราว 500–1000 bp ต่อครั้งเฉพาะ region ที่รู้ [P17, P53] จึงไม่ใช่วิธีตรวจ UPD"
+    },
+    "citation": "[P27] [P38] [D3]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "อาการ hypotonia/เลี้ยงไม่โตที่ทำให้สงสัย UPD เป็นบริบททางคลินิกที่ตั้งขึ้น slide ไม่ได้สอนอาการของโรค UPD; คำตอบยึด P27 เท่านั้น"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M11",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Limitations of NGS & long-read sequencing",
+   "difficulty": "hard",
+   "hot_concept": "Long-read sequencing for repetitive regions",
+   "stem": "เด็กชายอายุ 6 ปี intellectual disability สงสัย fragile X syndrome ซึ่งอาจมี CGG repeat มากกว่า 200 ซ้ำ ห้องปฏิบัติการแจ้งว่า short-read NGS ไม่สามารถบอกจำนวน repeat ได้ถูกต้อง จึงแนะนำ long-read sequencing ข้อใดอธิบายเหตุผลได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ใช้ PCR ขยายช่วง repeat ก่อน จึงได้สัญญาณมากขึ้น"
+    },
+    {
+     "id": "b",
+     "text": "Read ยาวเฉลี่ยราว 10 kb จึงอ่านคร่อม repeat ได้ทั้งช่วง"
+    },
+    {
+     "id": "c",
+     "text": "ตัด DNA เป็นชิ้นสั้นก่อน ทำให้ map ตำแหน่งได้ง่าย"
+    },
+    {
+     "id": "d",
+     "text": "ใช้ target enrichment เฉพาะยีนจึงได้ depth สูงขึ้น"
+    },
+    {
+     "id": "e",
+     "text": "ใช้ ddNTP เป็น chain terminator อ่านทีละตำแหน่ง"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Long-read (third generation) อ่าน native DNA โมเลกุลเดี่ยว ได้ read ยาว ~10 kb on average [P11, P52]; long reads map uniquely and span large variants [P47]; เหมาะกับ repetitive region/repeat expansion เช่น fragile X (CGG > 200 ซ้ำ) ซึ่ง short-read หาจำนวนซ้ำไม่ได้ถูกต้อง [P50, P55, D1]; short-read cannot accurately measure the length of repeats [P24]",
+    "distractor_rationales": {
+     "a": "Long-read ไม่มีขั้น PCR amplification [P47, P49, P55]",
+     "c": "Long-read ไม่มีขั้น fragmentation [P49]; การตัดเป็นชิ้นสั้นคือ library preparation ของ NGS ซึ่งเป็นเหตุที่อ่าน repeat ยาวไม่ได้",
+     "d": "Target enrichment เป็นขั้นของ WES/targeted short-read NGS [P21] และ NGS ยังตรวจ repeat expansion ได้ยาก [P27]",
+     "e": "ddNTP chain terminator เป็นหลักการของ Sanger [P14] ซึ่งก็ไม่เหมาะกับ repetitive regions [P52]"
+    },
+    "citation": "[P11] [P24] [P47] [P49] [P50] [P55] [D1]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L10-M12",
+   "lecture_id": "gen388-L10",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Choosing Sanger vs panel vs WES vs WGS",
+   "difficulty": "medium",
+   "hot_concept": "Whole-genome sequencing for pathogens (SARS-CoV-2 variants)",
+   "stem": "หน่วยควบคุมการติดเชื้อของโรงพยาบาลพบผู้ป่วยติดเชื้อแบคทีเรียดื้อยาชนิดเดียวกัน 5 รายใน ICU ภายใน 2 สัปดาห์ ต้องการเปรียบเทียบลำดับเบสทั้งหมดของเชื้อที่แยกได้จากผู้ป่วยแต่ละรายเพื่อดูว่าเป็นสายพันธุ์เดียวกันหรือไม่ วิธีใดเหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sanger sequencing ยีนดื้อยาเพียงยีนเดียว"
+    },
+    {
+     "id": "b",
+     "text": "Whole exome sequencing ของผู้ป่วยทุกราย"
+    },
+    {
+     "id": "c",
+     "text": "Whole genome sequencing ของเชื้อด้วย NGS"
+    },
+    {
+     "id": "d",
+     "text": "Chromosomal microarray ของผู้ป่วยทุกราย"
+    },
+    {
+     "id": "e",
+     "text": "Cancer gene panel ของผู้ป่วยทุกรายด้วย NGS"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "WGS ตรวจลำดับเบสทั้ง genome และ slide ระบุว่าใช้ตรวจระบุชนิดของแบคทีเรีย ไวรัส [P25, P54]; ตาราง P26: WGS เหมาะเมื่อต้องการข้อมูลทั้งจีโนม; การเปรียบเทียบทั้งจีโนมของเชื้อจึงต้องใช้ WGS",
+    "distractor_rationales": {
+     "a": "Sanger อ่านเฉพาะ region ที่รู้ ~500–1000 bp ต่อครั้ง [P17, P53] ไม่ได้ข้อมูลทั้งจีโนมของเชื้อ",
+     "b": "WES ตรวจ exon ของมนุษย์ (ผู้ป่วย) ไม่ใช่จีโนมของเชื้อ [P25]",
+     "d": "CMA ตรวจความผิดปกติของโครโมโซมของผู้ป่วย [P7] ไม่เกี่ยวกับการเปรียบเทียบสายพันธุ์เชื้อ",
+     "e": "Cancer gene panel ตรวจยีนมะเร็งของผู้ป่วย [P25] ไม่ใช่จีโนมเชื้อ"
+    },
+    "citation": "[P25] [P26] [P54]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "การใช้ WGS เปรียบเทียบ isolate เพื่อสอบสวนการระบาดในโรงพยาบาลเป็นความรู้ทั่วไป slide ระบุเพียงว่า WGS ใช้ตรวจระบุชนิดของแบคทีเรียและไวรัส"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}

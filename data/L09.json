@@ -1,0 +1,643 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L09",
+  "display_name": "09 Conventional Genetic Testing",
+  "folder_id": "fld-gen388",
+  "sort_order": 9,
+  "source_file_ref": "Genome/Lectures/09 Conventional Genetic Testing/_notes.md",
+  "blueprint_tags": [
+   "Conventional Genetic Testing"
+  ],
+  "subtopics": [
+   "Specimens & choosing a technique",
+   "PCR principle & limitations",
+   "PCR variants: multiplex, RT-PCR, allele-specific, PCR-RFLP",
+   "QF-PCR, MS-PCR & MLPA",
+   "Blotting techniques"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L09-M01",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Specimens & choosing a technique",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "Specimens & choosing a technique"
+   ],
+   "hot_concept": "Specimen & tube selection (heparin vs EDTA; marrow, CVS)",
+   "stem": "ชายอายุ 30 ปี สงสัย CADASIL แพทย์ส่งตรวจ PCR และ Sanger sequencing ของยีน NOTCH3 แต่เจาะเลือดใส่หลอดฝาเขียว (heparin) ส่งมา ห้องปฏิบัติการควรแนะนำอย่างไรตามหลักการเลือกสิ่งส่งตรวจในบทเรียน",
+   "options": [
+    {
+     "id": "a",
+     "text": "ใช้หลอดเดิมได้ แต่ต้องนำเลือดไปเพาะเลี้ยงเซลล์ก่อนสกัด DNA"
+    },
+    {
+     "id": "b",
+     "text": "ใช้หลอดเดิมได้ หากแช่แข็งที่ −80 °C ทันทีก่อนนำส่งห้องแล็บ"
+    },
+    {
+     "id": "c",
+     "text": "เจาะเลือดใหม่ใส่หลอด EDTA (ฝาม่วง) เพื่อนำไปสกัด DNA โดยตรง"
+    },
+    {
+     "id": "d",
+     "text": "เจาะเลือดใหม่ใส่หลอด Streck cell-free DNA เพื่อนำไปสกัด DNA"
+    },
+    {
+     "id": "e",
+     "text": "เปลี่ยนไปส่ง karyotyping แทน เพราะใช้หลอด heparin เดิมได้"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "การตรวจระดับ DNA (PCR-based techniques, Sanger DNA sequencing, QF-PCR, microarray, NGS) ใช้หลอด EDTA (purple top) แล้วนำไปสกัด DNA [P5]; การเก็บเลือดผิดหลอด heparin vs EDTA เป็นสาเหตุหนึ่งของ 'All negative results' ที่สไลด์ยกตัวอย่าง [P4]",
+    "distractor_rationales": {
+     "a": "การเพาะเลี้ยงเซลล์เป็นขั้นตอนของ karyotyping/FISH ที่ใช้หลอด heparin ไม่ใช่การเตรียมตัวอย่างสำหรับ PCR/Sanger ซึ่งต้องใช้ EDTA [P5]",
+     "b": "สไลด์ระบุว่าหลอด heparin 'DO NOT freeze the sample'; การแช่แข็ง −20/−80 °C เป็นวิธีเก็บระยะยาวของเลือด EDTA [P5]",
+     "d": "Streck Cell-free DNA tube ใช้สำหรับ NIPT ไม่ใช่หลอดมาตรฐานของการตรวจยีนจาก genomic DNA ในบทนี้ [P5]",
+     "e": "Karyotyping ตรวจความผิดปกติระดับโครโมโซม ไม่สามารถตรวจ point mutation ในยีน NOTCH3 ได้ จึงเป็น inappropriate request [P4] [P8]"
+    },
+    "citation": "[P4] [P5] [P8]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M02",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "PCR principle & limitations",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "PCR principle & limitations"
+   ],
+   "hot_concept": "PCR principle & reagents",
+   "stem": "นักศึกษาต้องการขยายบริเวณยีนขนาด 12 kb ให้เป็น amplicon เดียวด้วย conventional PCR (Taq DNA polymerase) เพื่อนำไปตรวจต่อ ตามข้อจำกัดของ PCR ในบทเรียน แนวทางใดเหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "เพิ่มจำนวนรอบเป็น 60 cycles เพื่อให้ได้ product ยาวครบ 12 kb"
+    },
+    {
+     "id": "b",
+     "text": "ออกแบบ primer หลายคู่ ให้แต่ละ amplicon สั้นกว่าประมาณ 1 kb"
+    },
+    {
+     "id": "c",
+     "text": "ลดอุณหภูมิ extension ลงเป็น 55 °C เพื่อให้ Taq ต่อสายได้ยาวขึ้น"
+    },
+    {
+     "id": "d",
+     "text": "ใช้ primer เพียงตัวเดียว เพราะ product ยาวไม่ต้องใช้ primer คู่"
+    },
+    {
+     "id": "e",
+     "text": "เพิ่ม MgCl₂ ให้สูงกว่า 5 mM เพื่อให้ได้ product ยาวเกิน 10 kb"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ข้อจำกัดของ PCR: product ยาวได้ถึง ~10 kb แต่ได้ผลดีที่สุดเมื่อ < 1 kb เพราะข้อจำกัดของ Taq [P18] การแบ่งเป็นหลาย amplicon ขนาดเล็กจึงสอดคล้องกับข้อจำกัดนี้",
+    "distractor_rationales": {
+     "a": "จำนวน cycle เพิ่มจำนวน copy (2ⁿ) ไม่ได้เพิ่มความยาวสูงสุดของ product [P12] [P18]",
+     "c": "Extension ทำที่ 72 °C; 55–65 °C คือช่วง annealing ให้ primer จับ template [P15]",
+     "d": "PCR ต้องใช้ forward และ reverse primer ที่จับบริเวณ known sequence ขนาบเป้าหมาย [P15] [P18]",
+     "e": "MgCl₂ เป็น co-factor ของ DNA polymerase ใช้ 1–5 mM ไม่ได้แก้ข้อจำกัดเรื่องความยาว product [P14] [P18]"
+    },
+    "citation": "[P14] [P15] [P18]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "สไลด์ระบุเพียงขีดจำกัดขนาด product (~10 kb, ดีที่สุด < 1 kb); การแบ่งออกแบบหลาย amplicon เป็นการประยุกต์ที่ผู้เขียนข้อสอบอนุมานจากข้อจำกัดนี้"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M03",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "PCR principle & limitations",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "PCR principle & limitations"
+   ],
+   "hot_concept": "PCR principle & reagents",
+   "stem": "เริ่มปฏิกิริยา PCR ด้วย DNA เป้าหมายสายคู่ 1 โมเลกุล หากทุก cycle มีประสิทธิภาพสมบูรณ์ (จำนวนเพิ่มเป็น 2 เท่าทุกรอบ) เมื่อครบ 30 cycles จะได้ DNA เป้าหมายประมาณกี่ copies",
+   "options": [
+    {
+     "id": "a",
+     "text": "60 copies (2 × 30 รอบ)"
+    },
+    {
+     "id": "b",
+     "text": "900 copies (30 ยกกำลัง 2)"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณ 32,768 copies (2¹⁵)"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณ 1.07 × 10⁹ copies (2³⁰)"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณ 5.9 × 10¹⁴ copies (30¹⁰)"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "PCR เป็น chain reaction: copy ใหม่เป็น template ของรอบถัดไป จำนวนจึงเป็น 2ⁿ; 30 cycles = 2³⁰ = 1,073,741,824 copies [P12] (เพิ่มเป็นล้านเท่าในเวลาสั้น [P18])",
+    "distractor_rationales": {
+     "a": "เป็นการเพิ่มแบบบวก (linear) ไม่ใช่ exponential ซึ่งไม่ตรงกับหลัก 'copies from copies produced' [P12]",
+     "b": "30² ใช้จำนวนรอบเป็นฐาน ซึ่งผิดสูตร; ที่ถูกคือ 2 ยกกำลังจำนวนรอบ [P12]",
+     "c": "2¹⁵ คือจำนวนหลังเพียง 15 cycles ไม่ใช่ 30 cycles [P12]",
+     "e": "30¹⁰ สลับฐานกับเลขชี้กำลัง; สูตรที่ถูกคือ 2³⁰ [P12]"
+    },
+    "citation": "[P12] [P18]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M04",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "PCR variants: multiplex, RT-PCR, allele-specific, PCR-RFLP",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "PCR variants: multiplex, RT-PCR, allele-specific, PCR-RFLP"
+   ],
+   "hot_concept": "RT-PCR / qPCR: gene expression & RNA viruses (SARS-CoV-2, HIV)",
+   "stem": "ห้องปฏิบัติการสกัด RNA จากชิ้นเนื้อกล้ามเนื้อ ทำ reverse transcription เป็น cDNA แล้วทำ PCR และดู product บน agarose gel แบบ endpoint ผลจากการตรวจนี้ให้ข้อมูลใดได้เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "การมีหรือไม่มีการแสดงออกของยีนเป้าหมายในเนื้อเยื่อนั้น"
+    },
+    {
+     "id": "b",
+     "text": "ระดับการแสดงออกของยีนเป็นตัวเลขเชิงปริมาณจากค่า Ct"
+    },
+    {
+     "id": "c",
+     "text": "ปริมาณ viral load ของ DNA virus ที่ติดเชื้อในกล้ามเนื้อ"
+    },
+    {
+     "id": "d",
+     "text": "สถานะ methylation ของ promoter ยีนเป้าหมายในเซลล์"
+    },
+    {
+     "id": "e",
+     "text": "deletion หลาย exon ของยีนเป้าหมายในระดับ genomic DNA"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "RT-PCR: template = RNA → cDNA → PCR + gel electrophoresis ให้ผล gene expression แบบ Presence or Absence (Endpoint) [P23] [P27]",
+    "distractor_rationales": {
+     "b": "การวัดระดับ expression เชิงปริมาณ (Ct, fluorescence ระหว่างปฏิกิริยา) คือ RT-qPCR; gel ให้ผลที่ไม่เป็นตัวเลข [P24] [P27]",
+     "c": "Viral load ของ DNA virus ใช้ real-time PCR (qPCR) ที่ใช้ DNA เป็น template [P27]",
+     "d": "Methylation status ตรวจด้วย MS-PCR ที่ทำ bisulfite conversion บน DNA [P30]",
+     "e": "Deletion/duplication ระดับ DNA ตรวจด้วย qPCR, MLPA หรือ CMA [P11] [P46]"
+    },
+    "citation": "[P23] [P24] [P27]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M05",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "PCR variants: multiplex, RT-PCR, allele-specific, PCR-RFLP",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "PCR variants: multiplex, RT-PCR, allele-specific, PCR-RFLP"
+   ],
+   "hot_concept": "Gel electrophoresis & DNA visualisation",
+   "stem": "ทารกแรกเกิดมีอวัยวะเพศกำกวม (ambiguous genitalia) ส่งตรวจ multiplex PCR ด้วย primer 2 คู่: internal control บน X (300 bp) และยีน SRY (254 bp) ตัวอย่างชายปกติพบทั้งสองแถบ ส่วนทารกพบแถบ 300 bp เพียงแถบเดียว ข้อสรุปใดเหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ปฏิกิริยาล้มเหลวทั้งหมด จึงต้องเจาะเลือดใหม่ตรวจซ้ำ"
+    },
+    {
+     "id": "b",
+     "text": "ตรวจพบยีน SRY แต่มีขนาดสั้นกว่าปกติไป 46 bp"
+    },
+    {
+     "id": "c",
+     "text": "แปลผลไม่ได้ เพราะไม่มีแถบ 254 bp ของ internal control"
+    },
+    {
+     "id": "d",
+     "text": "ตรวจพบยีน SRY จำนวน 2 copies บนโครโมโซม X"
+    },
+    {
+     "id": "e",
+     "text": "ตรวจไม่พบยีน SRY โดยปฏิกิริยา PCR ทำงานได้ปกติ"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "แถบ 300 bp ของ internal control ยืนยันว่า PCR ทำงาน; ไม่มีแถบ 254 bp = ไม่พบ SRY ซึ่งตรงรูปแบบ Female (300 bp เท่านั้น) บนสไลด์ [P21]",
+    "distractor_rationales": {
+     "a": "มีแถบ 300 bp ของ internal control แสดงว่าปฏิกิริยาไม่ได้ล้มเหลว [P21]",
+     "b": "แถบ 300 bp คือ internal control ไม่ใช่ SRY ที่ยาวขึ้น/สั้นลง; SRY คือแถบ 254 bp [P21]",
+     "c": "254 bp คือขนาดของ SRY (บน Y) ส่วน internal control คือ 300 bp [P21]",
+     "d": "SRY อยู่บนโครโมโซม Y และในเจลนี้ไม่มีแถบ 254 bp เลย [P21]"
+    },
+    "citation": "[P20] [P21]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M06",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "PCR variants: multiplex, RT-PCR, allele-specific, PCR-RFLP",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "PCR variants: multiplex, RT-PCR, allele-specific, PCR-RFLP"
+   ],
+   "stem": "ตรวจ point mutation G>T ที่ทราบตำแหน่งแล้วด้วย allele-specific PCR (ARMS) โดยใช้ outer primers ให้ common amplicon ร่วมกับ inner primer จำเพาะอัลลีล G และอัลลีล T ผู้ป่วยพบแถบ common amplicon และแถบจำเพาะ T เท่านั้น ข้อใดแปลผลถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "Wild type (G/G) เพราะยังพบแถบ common amplicon ชัดเจน"
+    },
+    {
+     "id": "b",
+     "text": "Heterozygous (G/T) เพราะพบแถบรวมกันสองแถบบนเจล"
+    },
+    {
+     "id": "c",
+     "text": "Homozygous mutant (T/T) เพราะไม่มีแถบจำเพาะอัลลีล G"
+    },
+    {
+     "id": "d",
+     "text": "แปลผลไม่ได้ เพราะ primer ที่ 3′ mismatch ยังต่อสายได้ดี"
+    },
+    {
+     "id": "e",
+     "text": "แปลผลไม่ได้ เพราะ ARMS ใช้กับ mutation ที่ไม่ทราบตำแหน่ง"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ARMS: primer ที่ 3′ mismatch กับ template จะ extend ไม่ได้ (refractory); รูปแบบ common + T-specific เท่านั้น = T/T (ab/ab) [P29]",
+    "distractor_rationales": {
+     "a": "Common amplicon เกิดจาก outer primers จึงพบในทุก genotype; G/G ต้องมีแถบจำเพาะ G [P29]",
+     "b": "G/T ต้องพบ common + แถบจำเพาะทั้ง G และ T (สามแถบ) [P29]",
+     "d": "หลักการคือ primer ที่ 3′ mismatch ถูก Taq extend ไม่ได้ จึงแยกอัลลีลได้ [P29]",
+     "e": "Allele-specific PCR ใช้ตรวจ known point mutations (sequence changes) [P19] [P46]"
+    },
+    "citation": "[P19] [P29] [P46]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M07",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "PCR variants: multiplex, RT-PCR, allele-specific, PCR-RFLP",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "PCR variants: multiplex, RT-PCR, allele-specific, PCR-RFLP"
+   ],
+   "hot_concept": "PCR-RFLP",
+   "stem": "Variant c.A>G ที่ทราบแล้วในยีนหนึ่ง: อัลลีล A มีตำแหน่งตัดของ restriction enzyme อยู่ใน amplicon ขนาด 400 bp (ตัดได้ 250 + 150 bp) แต่อัลลีล G ทำให้ตำแหน่งตัดหายไป หลังทำ PCR-RFLP พี่น้อง 3 คนได้ผล: คนที่ 1 = 400 bp · คนที่ 2 = 250 + 150 bp · คนที่ 3 = 400 + 250 + 150 bp ข้อใดถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "คนที่ 1 เป็น AA, คนที่ 2 เป็น GG, คนที่ 3 เป็น AG"
+    },
+    {
+     "id": "b",
+     "text": "คนที่ 1 เป็น AA, คนที่ 2 เป็น AG, คนที่ 3 เป็น GG"
+    },
+    {
+     "id": "c",
+     "text": "คนที่ 1 เป็น GG, คนที่ 2 เป็น AG, คนที่ 3 เป็น AA"
+    },
+    {
+     "id": "d",
+     "text": "คนที่ 1 เป็น AG, คนที่ 2 เป็น AA, คนที่ 3 เป็น GG"
+    },
+    {
+     "id": "e",
+     "text": "คนที่ 1 เป็น GG, คนที่ 2 เป็น AA, คนที่ 3 เป็น AG"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "หลัก PCR-RFLP: อัลลีลที่มี site ถูกตัด อัลลีลที่ไม่มี site ไม่ถูกตัด; homozygote ได้รูปแบบเดียว heterozygote ได้ uncut + cut (3 แถบ) [P34] ในโจทย์นี้อัลลีล A ถูกตัด (กลับกับตัวอย่างบนสไลด์ที่ G ถูกตัด) → 400 = GG, 250+150 = AA, ครบ 3 แถบ = AG",
+    "distractor_rationales": {
+     "a": "สลับ: 400 bp (uncut) คืออัลลีล G ที่ไม่มี site ไม่ใช่ A [P34]",
+     "b": "รูปแบบ 3 แถบต้องเป็น heterozygote ไม่ใช่ homozygote GG [P34]",
+     "c": "250+150 bp (ถูกตัดทั้งหมด) เป็น homozygote AA ไม่ใช่ heterozygote [P34]",
+     "d": "แถบเดียว 400 bp แปลว่าไม่มีอัลลีลที่ถูกตัดเลย จึงเป็น homozygote ไม่ใช่ AG [P34]"
+    },
+    "citation": "[P19] [P34]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M08",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "QF-PCR, MS-PCR & MLPA",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "QF-PCR, MS-PCR & MLPA"
+   ],
+   "stem": "หญิงตั้งครรภ์อายุ 39 ปี ตรวจ QF-PCR จากน้ำคร่ำ STR markers บนโครโมโซม 21 ได้ผล: marker A = 2:1, marker B = 1:1:1, marker C = 1 peak ส่วน markers ของโครโมโซม 13, 18 และ sex chromosomes ปกติ ข้อใดถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "เข้าได้กับ trisomy 21 และควรยืนยันผลผิดปกติด้วย karyotyping"
+    },
+    {
+     "id": "b",
+     "text": "marker C ที่มี 1 peak บ่งชี้ว่ามี monosomy 21 ซ่อนในบางเซลล์"
+    },
+    {
+     "id": "c",
+     "text": "สรุปไม่ได้ เพราะ marker ที่ผิดปกติต้องเป็นแบบ 1:1:1 ทุกตัว"
+    },
+    {
+     "id": "d",
+     "text": "ยืนยัน trisomy 21 แล้ว และบอกได้ว่าไม่มี translocation ร่วม"
+    },
+    {
+     "id": "e",
+     "text": "เข้าได้กับโครโมโซม 21 ปกติ เพราะ 2:1 คือ heterozygote ปกติ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Trisomy = 1:1:1 หรือ 2:1 [P37]; มี informative markers ผิดปกติ ≥ 2 ตัว (A, B) จึงเข้าได้กับ trisomy 21 และผลผิดปกติต้องยืนยันด้วยวิธีที่สอง เช่น karyotyping [P38] [P39]",
+    "distractor_rationales": {
+     "b": "1 peak = normal homozygote หรือ uninformative ไม่ได้บ่งชี้ monosomy [P37]",
+     "c": "ทั้ง 2:1 และ 1:1:1 เป็นรูปแบบ trisomy; เกณฑ์คือ ≥ 2 informative markers ผิดปกติ [P37] [P38]",
+     "d": "QF-PCR ตรวจ structural abnormalities (inversion/translocation) ไม่ได้ และผลผิดปกติต้อง validate ด้วย karyotyping [P39]",
+     "e": "Normal heterozygote = 1:1 (2 peaks เท่ากัน); 2:1 เป็นรูปแบบ trisomy [P37]"
+    },
+    "citation": "[P35] [P37] [P38] [P39]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M09",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "QF-PCR, MS-PCR & MLPA",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "QF-PCR, MS-PCR & MLPA"
+   ],
+   "hot_concept": "Methylation-specific PCR principle",
+   "stem": "การตรวจ MS-PCR ของยีน SNRPN ในเด็กที่สงสัย PWS/AS ต้องทำ bisulfite conversion กับ DNA ก่อน PCR ข้อใดอธิบายได้ถูกต้องว่าทำไมอัลลีลจากแม่จึงถูกขยายด้วย primer ชุด methylated (174 bp)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bisulfite เปลี่ยน 5-methylcytosine บนอัลลีลแม่เป็น uracil ทั้งหมด"
+    },
+    {
+     "id": "b",
+     "text": "อัลลีลแม่ไม่มี methylation จึงคง cytosine ไว้หลังทำ bisulfite"
+    },
+    {
+     "id": "c",
+     "text": "อัลลีลแม่ถูกตัดด้วย restriction enzyme ที่จำเพาะกับ methyl group"
+    },
+    {
+     "id": "d",
+     "text": "อัลลีลแม่มี 5-methylcytosine ซึ่งไม่ถูกเปลี่ยนเป็น uracil"
+    },
+    {
+     "id": "e",
+     "text": "อัลลีลแม่ยาวกว่าอัลลีลพ่อ 74 bp จาก CA repeat ที่มากกว่า"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Bisulfite เปลี่ยน C → U แต่ 5-methylcytosine ไม่ถูกเปลี่ยน [P30]; อัลลีลแม่ของ SNRPN ถูกกดด้วย methylation จึงคงลำดับ methylated และถูกขยายด้วย primer ชุด methylated (174 bp) [P33]",
+    "distractor_rationales": {
+     "a": "กลับกัน: 5-mC ไม่ถูกเปลี่ยน ส่วน C ที่ไม่มี methyl ถูกเปลี่ยนเป็น U [P30] [P31]",
+     "b": "อัลลีลแม่ของ SNRPN เป็น methylated allele; อัลลีลที่ unmethylated คืออัลลีลพ่อ (100 bp) [P33]",
+     "c": "MS-PCR อาศัย bisulfite conversion และ primer จำเพาะ ไม่ใช่การตัดด้วย restriction enzyme (นั่นคือหลัก PCR-RFLP) [P30] [P34]",
+     "e": "สไลด์ไม่ได้อธิบายขนาด 174/100 bp ว่ามาจาก repeat; ขนาดผูกกับ primer ชุด methylated/unmethylated [P30] [P33]"
+    },
+    "citation": "[P30] [P31] [P33]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M10",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "QF-PCR, MS-PCR & MLPA",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "QF-PCR, MS-PCR & MLPA"
+   ],
+   "hot_concept": "MLPA: exon deletion/duplication testing (DMD males & carriers)",
+   "stem": "เด็กชายอายุ 5 ปี กล้ามเนื้ออ่อนแรง สงสัย DMD ตรวจ MLPA ครอบคลุม 79 exons ของยีน DMD เทียบกับ normal control พบว่า peak ของ exon 45–50 หายไป ส่วน exon อื่นปกติ ข้อใดแปลผลและอธิบายกลไกได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "Duplication exon 45–50 เพราะ probe จับซ้อนจนสัญญาณหักล้างกัน"
+    },
+    {
+     "id": "b",
+     "text": "Deletion exon 45–50 เพราะ probe ไม่ ligate จึงไม่มี PCR product"
+    },
+    {
+     "id": "c",
+     "text": "Point mutation ใน exon 45 เพราะ MLPA อ่านลำดับเบสทีละตำแหน่ง"
+    },
+    {
+     "id": "d",
+     "text": "เป็นพาหะเพศหญิง เพราะ peak ลดลงเหลือครึ่งหนึ่งของ normal control"
+    },
+    {
+     "id": "e",
+     "text": "ผลลบลวง เพราะ MLPA ใช้ตรวจได้เฉพาะ methylation ของยีนเท่านั้น"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "MLPA: เมื่อไม่มีลำดับเป้าหมาย/มี mismatch ที่ตำแหน่ง probe ligation → ไม่ ligate → ไม่มี amplification product (peak หาย) เพราะ PCR ขยายเฉพาะ ligated probes; peak หายหลาย exon ในชาย = deletion [P40] [P41]",
+    "distractor_rationales": {
+     "a": "Peak ที่หายไปบ่งชี้ deletion ไม่ใช่ duplication; MLPA ขยายเฉพาะ probe ที่ ligate ได้ [P40] [P41]",
+     "c": "MLPA ไม่ได้อ่านลำดับเบส และตาราง P46 ระบุ MLPA × point mutations = ✗ (ต้องใช้ sequencing) [P41] [P46]",
+     "d": "ผู้ป่วยเป็นเด็กชาย และโจทย์ระบุว่า peak หายไป ไม่ได้ลดลงครึ่งหนึ่ง [P41]",
+     "e": "MLPA ใช้ตรวจ deletions/duplications ของยีน; การตรวจ methylation คือ MS-MLPA ซึ่งเป็นอีกแบบ [P40]"
+    },
+    "citation": "[P40] [P41] [P46]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L09-M11",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Specimens & choosing a technique",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "Specimens & choosing a technique"
+   ],
+   "hot_concept": "Sanger sequencing: ddNTP chain termination & when to use it",
+   "stem": "จับคู่ความผิดปกติกับเทคนิคที่ตรวจได้ (✓) ตามตารางสรุปและเนื้อหาในบทเรียน: (1) point mutation ในยีนที่ทราบ (2) deletion หลาย exon ขนาด > 1 kb (3) CAG repeat expansion (4) methylation status ของ 15q11-13 ในผู้ป่วยสงสัย PWS ข้อใดถูกต้องทั้งหมด",
+   "options": [
+    {
+     "id": "a",
+     "text": "1-MLPA, 2-Sanger, 3-Fluorescent PCR, 4-MS-PCR"
+    },
+    {
+     "id": "b",
+     "text": "1-Sanger, 2-MLPA, 3-Real-time PCR, 4-MS-PCR"
+    },
+    {
+     "id": "c",
+     "text": "1-Sanger, 2-MLPA, 3-Fluorescent PCR, 4-MS-PCR"
+    },
+    {
+     "id": "d",
+     "text": "1-Sanger, 2-Allele-specific PCR, 3-Fluorescent PCR, 4-RT-PCR"
+    },
+    {
+     "id": "e",
+     "text": "1-Allele-specific PCR, 2-MLPA, 3-MLPA, 4-Northern blot"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ตาราง P46: Sanger × point mutations = ✓ · MLPA × large deletions/duplications = ✓ · Fluorescent PCR × repeat expansion = ✓; methylation status ตรวจด้วย MS-PCR (P19) และเป็นการตรวจลำดับแรกในผู้ป่วยสงสัย PWS/AS (P32)",
+    "distractor_rationales": {
+     "a": "MLPA × point mutations = ✗ และ Sanger × large deletions/duplications = ✗ [P46]",
+     "b": "Real-time PCR × repeat expansion = ✗ [P46]",
+     "d": "Allele-specific PCR × large deletions/duplications = ✗ และ RT-PCR ตรวจ gene expression จาก RNA ไม่ใช่ methylation [P27] [P46]",
+     "e": "MLPA × repeat expansion = ✗ และ Northern blot ตรวจ RNA ไม่ใช่ methylation status [P44] [P46]"
+    },
+    "citation": "[P19] [P32] [P46]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L09-M12",
+   "lecture_id": "gen388-L09",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Blotting techniques",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Conventional Genetic Testing",
+    "Blotting techniques"
+   ],
+   "hot_concept": "Blotting: Southern / Western / Northern",
+   "stem": "นักวิจัยต้องการเปรียบเทียบปริมาณและขนาดของ mRNA ของยีนหนึ่งในเนื้อเยื่อตับ ไต และสมอง โดยแยกตัวอย่างแต่ละเนื้อเยื่อบน gel ถ่ายโอนลง membrane แล้วตรวจด้วย labeled probe ที่ complementary เทคนิคใดเหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Southern blot ซึ่งใช้ DNA เป็น template"
+    },
+    {
+     "id": "b",
+     "text": "Northern blot ซึ่งใช้ RNA เป็น template"
+    },
+    {
+     "id": "c",
+     "text": "Western blot ซึ่งใช้ protein เป็น template"
+    },
+    {
+     "id": "d",
+     "text": "MLPA ซึ่งใช้ probe สองท่อนที่ ligate กัน"
+    },
+    {
+     "id": "e",
+     "text": "Allele-specific PCR ซึ่งใช้ inner primers"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Northern blot: RNA จากเซลล์ต่างชนิดวิ่งคนละ lane แยกตามขนาด → transfer ลง membrane → probe ที่ complementary กับ RNA เป้าหมาย; ใช้ตรวจปริมาณ RNA/ระดับ gene expression [P44] [P46]",
+    "distractor_rationales": {
+     "a": "Southern blot ตรวจ DNA (DNA fragment ขนาดใหญ่ระดับ kb) ไม่ใช่ mRNA [P43] [P46]",
+     "c": "Western blot ตรวจ protein ด้วย labeled antibodies ไม่ใช่ mRNA [P45] [P46]",
+     "d": "MLPA ตรวจ deletions/duplications ระดับ DNA ไม่ได้วัดปริมาณ mRNA ในเนื้อเยื่อ [P40]",
+     "e": "Allele-specific PCR ตรวจ known point mutations ใน DNA ไม่ใช่ขนาด/ปริมาณ mRNA [P19] [P29]"
+    },
+    "citation": "[P42] [P44] [P46]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}

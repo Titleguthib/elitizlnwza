@@ -1,0 +1,923 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L08",
+  "display_name": "08 Chromosomal Disorders",
+  "folder_id": "fld-gen388",
+  "sort_order": 8,
+  "source_file_ref": "Genome/Lectures/08 Chromosomal Disorders/_notes.md",
+  "blueprint_tags": [
+   "Chromosomal Disorders"
+  ],
+  "subtopics": [
+   "Karyotype nomenclature & chromosome basics",
+   "Numerical abnormalities, nondisjunction & mosaicism",
+   "Translocation & inversion inheritance",
+   "Cytogenetic testing (karyotype, FISH, CMA)",
+   "Aneuploidy & sex chromosome syndromes",
+   "Microdeletion & deletion syndromes"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L08-M01",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Karyotype nomenclature & chromosome basics",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Karyotype nomenclature & chromosome basics"
+   ],
+   "stem": "ทารกเพศหญิงมีใบหน้าคล้าย 'Greek warrior helmet' โตช้าและชัก ใบรายงานโครโมโซมระบุว่ามี deletion ที่ตำแหน่ง 4p16 ข้อใดอ่านตำแหน่ง 4p16 ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "โครโมโซม 4 แขนสั้น region 1 band 6"
+    },
+    {
+     "id": "b",
+     "text": "โครโมโซม 4 แขนสั้น band ที่ 16 นับจากปลาย"
+    },
+    {
+     "id": "c",
+     "text": "โครโมโซม 4 แขนยาว region 1 band 6"
+    },
+    {
+     "id": "d",
+     "text": "โครโมโซม 4 แขนสั้น region 16 ที่ centromere"
+    },
+    {
+     "id": "e",
+     "text": "โครโมโซม 16 แขนสั้น region 4 band 1"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "อ่านจาก centromere ออกไปตามลำดับ โครโมโซม · แขน · region · band และอ่านเลขทีละตัว: 4p16 = โครโมโซม 4 แขน p (แขนสั้น) region 1 band 6 ซึ่งตรงกับ 4p deletion ของ Wolf-Hirschhorn syndrome",
+    "distractor_rationales": {
+     "b": "ต้องอ่านเลขทีละตัว ('หนึ่ง-หก') ไม่ใช่ 'สิบหก' และนับจาก centromere ออกไป ไม่ใช่นับจากปลาย",
+     "c": "p = แขนสั้น (petit) ส่วน q = แขนยาว",
+     "d": "เลขหลังแขนคือ region ตามด้วย band ไม่มี region 16 และไม่ได้หมายถึงตำแหน่งที่ centromere",
+     "e": "ตัวเลขแรกคือหมายเลขโครโมโซม (4) ไม่ใช่ตัวเลขหลังแขน"
+    },
+    "citation": "[P7] [P10] [P75]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M02",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Numerical abnormalities, nondisjunction & mosaicism",
+   "difficulty": "medium",
+   "hot_concept": "Hydatidiform mole & triploidy",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Numerical abnormalities, nondisjunction & mosaicism"
+   ],
+   "stem": "หญิงอายุ 29 ปี แท้งเองเมื่ออายุครรภ์ 11 สัปดาห์ ผล karyotype ของชิ้นเนื้อทารกคือ 69,XXX การตรวจ DNA marker พบว่าทารกมีชุดโครโมโซมจากแม่ 2 ชุด และจากพ่อ 1 ชุด กลไกใดอธิบายผลนี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Dispermy คือไข่ 1 ใบปฏิสนธิกับอสุจิ 2 ตัว"
+    },
+    {
+     "id": "b",
+     "text": "Digyny คืออสุจิ 1 ตัวผสมกับไข่ที่เป็น diploid"
+    },
+    {
+     "id": "c",
+     "text": "Failure of cytokinesis หลังการแบ่ง nucleus"
+    },
+    {
+     "id": "d",
+     "text": "Endoreduplication ของ zygote ก่อนเข้า mitosis"
+    },
+    {
+     "id": "e",
+     "text": "Trisomy rescue ของ zygote ที่มี 47 แท่ง"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "69 แท่ง = triploidy (เกินทั้งชุด) ถ้ามีชุดจากแม่ 2 ชุด แสดงว่าไข่เป็น diploid แล้วปฏิสนธิกับอสุจิ 1 ตัว = digyny → digynic triploidy",
+    "distractor_rationales": {
+     "a": "Dispermy ให้ชุดจากพ่อ 2 ชุด = diandric triploidy ตรงข้ามกับผล marker",
+     "c": "Failure of cytokinesis ให้ tetraploidy (92 แท่ง) ไม่ใช่ 69",
+     "d": "Endoreduplication ทำให้ทุกชุดเพิ่มเป็นเท่าตัว (polyploidy เช่น 92) สัดส่วนพ่อ:แม่ยังเท่ากัน",
+     "e": "Trisomy rescue ทำให้กลับเป็น 46 แท่งและอาจเกิด UPD ± mosaicism ไม่ได้ให้ 69 แท่ง"
+    },
+    "citation": "[P14] [P27]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M03",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Numerical abnormalities, nondisjunction & mosaicism",
+   "difficulty": "hard",
+   "hot_concept": "Nondisjunction & aneuploidy facts (Down cause, maternal meiosis I)",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Numerical abnormalities, nondisjunction & mosaicism"
+   ],
+   "stem": "ทารก Down syndrome karyotype 47,XY,+21 จากการตรวจ DNA marker บนโครโมโซม 21 บริเวณใกล้ centromere พบว่าโครโมโซม 21 สองแท่งที่ได้จากแม่มี marker ต่างกัน โดยแท่งหนึ่งตรงกับของตาและอีกแท่งตรงกับของยาย (ฝั่งแม่) ความผิดพลาดใดอธิบายได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nondisjunction ของ homologs ใน meiosis I ของแม่"
+    },
+    {
+     "id": "b",
+     "text": "Nondisjunction ของ sister chromatids ใน meiosis II ของแม่"
+    },
+    {
+     "id": "c",
+     "text": "Nondisjunction ของ homologs ใน meiosis I ของพ่อ"
+    },
+    {
+     "id": "d",
+     "text": "Mitotic error หลังปฏิสนธิทำให้เกิด mosaicism"
+    },
+    {
+     "id": "e",
+     "text": "แม่เป็นพาหะ Robertsonian translocation rob(14;21)"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ใน meiosis I สิ่งที่ไม่แยกคือ homologs ซึ่งเป็นแท่งที่แม่ได้มาจากตาและยายคนละแท่ง ไข่ n+1 จึงมีโครโมโซม 21 สองแท่งที่ต่างกัน เมื่อปฏิสนธิกับอสุจิ n → trisomy 21; free trisomy ส่วนใหญ่มาจาก nondisjunction ของแม่และเสี่ยงขึ้นตามอายุแม่",
+    "distractor_rationales": {
+     "b": "Meiosis II แยก sister chromatids ซึ่งเป็นสำเนาเดียวกัน บริเวณใกล้ centromere จึงควรเหมือนกัน (ทั้งคู่มาจากตาหรือจากยายคนเดียว)",
+     "c": "โครโมโซมเกินมาจากฝั่งแม่ตามผล marker ไม่ใช่จากพ่อ",
+     "d": "Post-zygotic error ทำให้เกิด mosaic (มีทั้งเซลล์ปกติและเซลล์ผิดปกติ) และไม่ได้ทำให้ได้ homolog จากแม่ 2 แท่งที่ต่างกัน",
+     "e": "Translocation Down จะมี 46 แท่งร่วมกับ der(14;21) ไม่ใช่ 47,XY,+21 แบบ free trisomy"
+    },
+    "citation": "[P9] [P24] [P26] [P57]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "การใช้ DNA marker ใกล้ centromere เพื่อแยก meiosis I กับ meiosis II เป็นการประยุกต์นอกสไลด์ แต่หลักการ (MI = homologs, MII = sister chromatids) อยู่ใน [P24]"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M04",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Numerical abnormalities, nondisjunction & mosaicism",
+   "difficulty": "easy",
+   "hot_concept": "Mosaicism: mechanism (anaphase lag) & detection (interphase FISH)",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Numerical abnormalities, nondisjunction & mosaicism"
+   ],
+   "stem": "เด็กชายอายุ 3 ปี มีพัฒนาการช้าเล็กน้อยและตาเฉียงขึ้น ผล karyotype จากเลือดคือ mos 47,XY,+21[6]/46,XY[24] ข้อใดแปลผลได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "trisomy 21 ร้อยละ 25 และเกิดจาก NDJ ใน meiosis ของแม่"
+    },
+    {
+     "id": "b",
+     "text": "trisomy 21 ร้อยละ 20 และอวัยวะอื่นอาจมีสัดส่วนต่างไป"
+    },
+    {
+     "id": "c",
+     "text": "trisomy 21 ร้อยละ 80 เพราะนับเซลล์ปกติได้ 24 เซลล์"
+    },
+    {
+     "id": "d",
+     "text": "trisomy 21 ร้อยละ 20 และเท่ากันทุกอวัยวะในร่างกาย"
+    },
+    {
+     "id": "e",
+     "text": "trisomy 21 ร้อยละ 20 จากเซลล์ 2 สายที่มาจาก 2 zygote"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ตัวเลขใน [ ] คือจำนวนเซลล์ที่นับ: 6/(6+24) = 6/30 = 20% · ค่านี้มาจากการสุ่มเซลล์เลือดจำนวนน้อย จึงอาจไม่ใช่สัดส่วนจริง และอวัยวะต่างๆ มีสัดส่วนเซลล์ผิดปกติต่างกันได้ ('ตรวจเลือดปกติ ไม่ได้แปลว่าทุกอวัยวะปกติ')",
+    "distractor_rationales": {
+     "a": "6/24 = 25% ใช้ตัวหารผิด (ต้องหารด้วยเซลล์ทั้งหมด 30) และ mosaicism เกิดจาก post-zygotic error ไม่ใช่ NDJ ใน meiosis",
+     "c": "24/30 = 80% คือสัดส่วนเซลล์ปกติ ไม่ใช่เซลล์ trisomy",
+     "d": "ระดับ mosaic ในแต่ละอวัยวะต่างกันได้ ขึ้นกับว่า error เกิดเร็วหรือช้าในการแบ่งตัว",
+     "e": "เซลล์ 2 สายจาก 2 zygote คือ chimerism; mosaicism มาจาก zygote เดียวกัน"
+    },
+    "citation": "[P11] [P20] [P21]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M05",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Numerical abnormalities, nondisjunction & mosaicism",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Numerical abnormalities, nondisjunction & mosaicism"
+   ],
+   "stem": "ชายอายุ 30 ปี เป็น acute myeloid leukemia ได้รับการปลูกถ่ายไขกระดูกจากน้องสาวเมื่อ 1 ปีก่อน ผล karyotype จากเลือดคือ 46,XX[18]/46,XY[2] ข้อใดอธิบายผลนี้ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mosaicism จาก error หลังปฏิสนธิใน zygote เดียวกัน"
+    },
+    {
+     "id": "b",
+     "text": "Constitutional chimera จากแฝดที่รวมกันตั้งแต่ระยะแรก"
+    },
+    {
+     "id": "c",
+     "text": "Acquired chimera จากเซลล์ 2 สายต่าง zygote กัน"
+    },
+    {
+     "id": "d",
+     "text": "Klinefelter แบบ mosaic ที่ตรวจไม่พบเซลล์ XXY"
+    },
+    {
+     "id": "e",
+     "text": "การเสีย Y chromosome ใน mitosis ของเซลล์มะเร็ง"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "เซลล์ XX มาจากไขกระดูกของน้องสาว (คนละ zygote) และเซลล์ XY เหลือจากตัวผู้ป่วย = chimerism ที่เกิดหลังปลูกถ่ายไขกระดูก (acquired chimera)",
+    "distractor_rationales": {
+     "a": "Mosaicism มีเซลล์ 2 สายจาก zygote เดียวกัน แต่ที่นี่เซลล์ XX มาจากผู้บริจาค",
+     "b": "Constitutional chimera เกิดจากแฝด 2 ใบรวมกันตั้งแต่ระยะแรกและพบน้อยมาก ประวัติปลูกถ่ายไขกระดูกอธิบายได้ตรงกว่า",
+     "d": "ไม่มีเซลล์ 47,XXY ในผล และ 46,XX[18] อธิบายด้วยเซลล์ผู้บริจาคได้",
+     "e": "การเสีย Y ทำให้ได้ 45,X ไม่ใช่ 46,XX ที่มี X สองแท่ง"
+    },
+    "citation": "[P20] [P21]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M06",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Translocation & inversion inheritance",
+   "difficulty": "medium",
+   "hot_concept": "Robertsonian translocation: Down risk for carriers (der(14;21), der(21;21))",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Translocation & inversion inheritance"
+   ],
+   "stem": "หญิงสุขภาพดีอายุ 27 ปี karyotype 45,XX,rob(14;21)(q10;q10) ถ้าไข่ของเธอได้ der(14;21) ร่วมกับโครโมโซม 14 ปกติ 1 แท่ง แล้วปฏิสนธิกับอสุจิปกติ ผลที่คาดว่าจะเกิดคือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ลูกเป็น translocation Down syndrome 46 แท่ง"
+    },
+    {
+     "id": "b",
+     "text": "ลูกเป็นพาหะ balanced 45 แท่ง สุขภาพปกติ"
+    },
+    {
+     "id": "c",
+     "text": "ตัวอ่อนเป็น trisomy 14 จึงมักแท้ง"
+    },
+    {
+     "id": "d",
+     "text": "ตัวอ่อนเป็น monosomy 21 จึงมักแท้ง"
+    },
+    {
+     "id": "e",
+     "text": "ลูกมีโครโมโซม 46 แท่งปกติทุกคู่"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "der(14;21) มี 14q อยู่แล้ว เมื่อรวมกับ 14 ปกติในไข่และ 14 จากอสุจิ จะมี 14q 3 ชุด = trisomy 14 ซึ่งไม่รอด → แท้ง (แถวล่างในตาราง [P31–P32]) จึงทำให้พาหะมาด้วยการแท้งซ้ำ",
+    "distractor_rationales": {
+     "a": "Translocation Down เกิดเมื่อไข่ได้ der(14;21) ร่วมกับ 21 ปกติ ไม่ใช่ 14",
+     "b": "พาหะ balanced เกิดเมื่อไข่ได้ der(14;21) อย่างเดียว",
+     "d": "Monosomy 21 เกิดเมื่อไข่ได้ 14 อย่างเดียว",
+     "e": "ลูกปกติเกิดเมื่อไข่ได้ 14 และ 21 ปกติ ไม่มี der"
+    },
+    "citation": "[P30] [P31] [P32]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M07",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Translocation & inversion inheritance",
+   "difficulty": "hard",
+   "hot_concept": "Reciprocal translocation segregation (alternate, adjacent-1, 3:1; Emanuel t(11;22))",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Translocation & inversion inheritance"
+   ],
+   "stem": "แม่สุขภาพดี karyotype 46,XX,t(2;9)(q33;p22) ลูกสาวพัฒนาการช้าและมีหน้าตาผิดปกติ karyotype 46,XX,der(9)t(2;9)(q33;p22)mat ลูกสาวมีสารพันธุกรรมขาดและเกินบริเวณใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "เกิน 2q33→qter และขาด 9p22→pter"
+    },
+    {
+     "id": "b",
+     "text": "ขาด 2q33→qter และเกิน 9p22→pter"
+    },
+    {
+     "id": "c",
+     "text": "ขาด 2q33→qter และขาด 9p22→pter"
+    },
+    {
+     "id": "d",
+     "text": "ไม่ขาดไม่เกิน เป็นพาหะ balanced"
+    },
+    {
+     "id": "e",
+     "text": "เกินโครโมโซม 9 ทั้งแท่ง (trisomy 9)"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "der(9) คือโครโมโซม 9 ที่ปลายแขนสั้น (9p22→pter) ถูกแทนด้วยชิ้น 2q33→qter ลูกได้ der(9) + โครโมโซม 2 ปกติจากแม่ และ 2, 9 ปกติจากพ่อ → มี 2q33→qter 3 ชุด (partial trisomy) และ 9p22→pter 1 ชุด (partial monosomy) = unbalanced (เกิดจาก adjacent-1: ปกติไปกับ der ที่ centromere ต่างกัน)",
+    "distractor_rationales": {
+     "b": "กลับทิศ: ชิ้นที่หายไปจาก der(9) คือ 9p ส่วนชิ้นที่ติดมาคือ 2q",
+     "c": "ลูกได้โครโมโซม 2 ครบ 2 แท่งร่วมกับชิ้น 2q บน der(9) จึงเกินไม่ใช่ขาด",
+     "d": "Balanced ต้องได้ทั้ง der(2) และ der(9) (alternate) แต่ลูกมี der(9) อย่างเดียว",
+     "e": "ลูกมี 46 แท่ง โครโมโซม 9 ปกติ 1 แท่ง + der(9) ซึ่งไม่มี 9p ส่วนปลาย จึงไม่ใช่ trisomy 9"
+    },
+    "citation": "[P11] [P15] [P16] [P33] [P35] [P37]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M08",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Translocation & inversion inheritance",
+   "difficulty": "hard",
+   "hot_concept": "Reciprocal translocation segregation (alternate, adjacent-1, 3:1; Emanuel t(11;22))",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Translocation & inversion inheritance"
+   ],
+   "stem": "ชายสุขภาพดีเป็นพาหะ balanced reciprocal translocation 46,XY,t(4;12) หากสมมติว่า segregation เป็นแบบ 2:2 เท่านั้น และ gamete ทั้ง 6 แบบเกิดในสัดส่วนเท่ากัน ลูกที่ได้รับสารพันธุกรรมสมดุล (ปกติหรือพาหะ balanced) มีสัดส่วนเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/6 ของลูกทั้งหมด"
+    },
+    {
+     "id": "b",
+     "text": "1/4 ของลูกทั้งหมด"
+    },
+    {
+     "id": "c",
+     "text": "1/3 ของลูกทั้งหมด"
+    },
+    {
+     "id": "d",
+     "text": "1/2 ของลูกทั้งหมด"
+    },
+    {
+     "id": "e",
+     "text": "2/3 ของลูกทั้งหมด"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "2:2 segregation ให้ gamete 6 แบบ: alternate 2 แบบ (A+B → ลูกปกติ, der(A)+der(B) → ลูกพาหะ balanced) · adjacent-1 2 แบบ และ adjacent-2 2 แบบ → unbalanced ทั้งหมด ดังนั้นสมดุล = 2/6 = 1/3 (ในความเป็นจริงสัดส่วนไม่เท่ากัน เพราะ alternate พบบ่อยที่สุด รองลงมาคือ adjacent-1 — สมมติฐานใช้เพื่อการคำนวณเท่านั้น)",
+    "distractor_rationales": {
+     "a": "1/6 นับเฉพาะลูกที่ karyotype ปกติ (A+B) ลืมนับลูกพาหะ balanced",
+     "b": "1/4 ไม่สอดคล้องกับ gamete 6 แบบ เป็นการคิดแบบ Mendelian",
+     "d": "1/2 นับ adjacent แบบใดแบบหนึ่งเป็นสมดุลด้วย ซึ่งผิด เพราะ adjacent ให้ unbalanced ทั้งหมด",
+     "e": "2/3 = 4/6 คือสัดส่วนลูกที่ unbalanced (adjacent-1 + adjacent-2)"
+    },
+    "citation": "[P35] [P36] [P37] [P38] [P41]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M09",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Translocation & inversion inheritance",
+   "difficulty": "hard",
+   "hot_concept": "Inversion carriers: paracentric/pericentric gametes; inv(9)",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Translocation & inversion inheritance"
+   ],
+   "stem": "คู่สามีภรรยาสุขภาพดี แท้งเองในไตรมาสแรก 3 ครั้ง ไม่เคยมีลูกพิการ ผล karyotype สามี 46,XY,inv(9)(p12q13) ภรรยา 46,XX,inv(7)(q22q34) ข้อใดอธิบายประวัติแท้งซ้ำได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "inv(9) ของสามีเป็น pericentric ทำให้ gamete มี dup/del"
+    },
+    {
+     "id": "b",
+     "text": "inv(7) ของภรรยาเป็น pericentric ทำให้ลูกมี dup/del"
+    },
+    {
+     "id": "c",
+     "text": "inv(7) ของภรรยาเป็น paracentric ทำให้เกิด dicentric/acentric"
+    },
+    {
+     "id": "d",
+     "text": "ทั้งสอง inversion เป็น heteromorphism จึงต้องหาสาเหตุอื่น"
+    },
+    {
+     "id": "e",
+     "text": "ทั้งคู่เป็นความผิดปกติแบบ unbalanced จึงมีผลต่อการตั้งครรภ์"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "inv(7)(q22q34) มีจุดแตกทั้งสองบนแขน q = paracentric inversion; crossing over ในห่วง inversion ให้ recombinant แบบ dicentric/acentric ซึ่งไม่สมดุลและมักไม่รอด → พาหะ paracentric มักมาด้วยแท้งซ้ำมากกว่าลูกพิการ ส่วน inv(9)(p12q13) เป็น heteromorphism ปกติ",
+    "distractor_rationales": {
+     "a": "inv(9)(p12q13) เป็น heteromorphism ปกติ ไม่เพิ่มความเสี่ยง แม้จะคร่อม centromere",
+     "b": "จุดแตก q22 และ q34 อยู่แขนเดียวกัน จึงเป็น paracentric ไม่ใช่ pericentric",
+     "d": "เฉพาะ inv(9)(p12q13) เท่านั้นที่เป็น heteromorphism; inv(7) ของภรรยาไม่ใช่",
+     "e": "Inversion เป็น balanced (สารพันธุกรรมครบ แค่กลับทิศ) ผู้เป็นพาหะจึงไม่มีอาการ"
+    },
+    "citation": "[P16] [P19] [P42] [P43] [P44] [P45]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M10",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cytogenetic testing (karyotype, FISH, CMA)",
+   "difficulty": "medium",
+   "hot_concept": "What karyotype vs CMA vs FISH can and cannot detect",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Cytogenetic testing (karyotype, FISH, CMA)"
+   ],
+   "stem": "คู่สามีภรรยาอายุ 31 และ 33 ปี แท้งเองในไตรมาสแรก 3 ครั้ง แพทย์ที่คลินิกเดิมส่ง chromosomal microarray (CMA) จากเลือดของทั้งคู่ ผลปกติทั้งสองคน ขั้นตอนต่อไปที่เหมาะสมที่สุดคือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ไม่ต้องตรวจเพิ่ม เพราะ CMA ละเอียดกว่า karyotype"
+    },
+    {
+     "id": "b",
+     "text": "ส่ง G-banding karyotype ของทั้งสามีและภรรยา"
+    },
+    {
+     "id": "c",
+     "text": "ส่ง interphase FISH 13, 18, 21, X, Y ของทั้งคู่"
+    },
+    {
+     "id": "d",
+     "text": "ส่ง CMA ซ้ำด้วย probe ที่ความละเอียดสูงขึ้นอีก"
+    },
+    {
+     "id": "e",
+     "text": "ส่ง methylation test ของทั้งคู่เพื่อหา imprinting"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "แท้งซ้ำ ≥ 2–3 ครั้ง ต้องนึกถึงพาหะ balanced translocation/inversion ซึ่งสารพันธุกรรมครบ copy number ปกติ CMA จึงมองไม่เห็น ต้องใช้ G-banding karyotype ซึ่งเห็นโครงสร้างทั้ง genome และบอกกลไกได้",
+    "distractor_rationales": {
+     "a": "CMA ละเอียดกว่าในแง่ขนาด แต่ไม่เห็น balanced translocation/inversion ซึ่งเป็นสาเหตุที่ต้องหา",
+     "c": "Interphase FISH ดูเฉพาะจำนวนของตำแหน่ง probe ใช้คัดกรอง aneuploidy ก่อนคลอด ไม่เหมาะหาพาหะ balanced",
+     "d": "เพิ่มความละเอียดของ CMA ก็ยังวัดได้แค่ copy number ไม่เห็นการย้ายที่แบบ balanced",
+     "e": "methylation test ใช้เมื่อสงสัย imprinting disorder เช่น PWS/Angelman ไม่เกี่ยวกับแท้งซ้ำ"
+    },
+    "citation": "[P47] [P49] [P50] [P52] [P53]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M11",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Microdeletion & deletion syndromes",
+   "difficulty": "medium",
+   "hot_concept": "Microdeletion syndromes: 22q11 (DiGeorge) by FISH, Langer-Giedion, cri-du-chat",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Microdeletion & deletion syndromes"
+   ],
+   "stem": "ทารกอายุ 2 เดือน เป็น tetralogy of Fallot ชักจากแคลเซียมต่ำ และติดเชื้อบ่อย metaphase FISH พบสัญญาณ control probe บนโครโมโซม 22 ทั้ง 2 แท่ง แต่สัญญาณ target probe 22q11.2 พบเพียงแท่งเดียว ความผิดปกติชนิดนี้พบที่ตำแหน่งและขนาดเดิมในผู้ป่วยหลายรายเพราะกลไกใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "NAHR ระหว่าง low-copy repeats ที่ขนาบบริเวณนั้น"
+    },
+    {
+     "id": "b",
+     "text": "NHEJ ซ่อม double-strand break ที่ไม่ใช้ homology"
+    },
+    {
+     "id": "c",
+     "text": "Nondisjunction ของโครโมโซม 22 ใน meiosis I"
+    },
+    {
+     "id": "d",
+     "text": "Clastogen ทำให้ DNA strand แตกที่ตำแหน่งสุ่ม"
+    },
+    {
+     "id": "e",
+     "text": "Imprinting ปิดยีนบน 22q11.2 จากพ่อหรือแม่"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ผล FISH = del(22)(q11.2) (DiGeorge, CATCH-22) บริเวณนี้มี low-copy repeat/segmental duplication ขนาบสองข้าง ใน meiosis โครโมโซมจับคู่ผิดตำแหน่งแล้วแลกชิ้น (NAHR) จึงขาดที่ตำแหน่งและขนาดเดิม = recurrent microdeletion (genomic disorder)",
+    "distractor_rationales": {
+     "b": "NHEJ ให้ความผิดปกติแบบ non-recurrent ขนาดและจุดแตกต่างกันในแต่ละราย",
+     "c": "Nondisjunction ทำให้จำนวนโครโมโซมผิดทั้งแท่ง แต่ผลนี้มีโครโมโซม 22 ครบ 2 แท่ง",
+     "d": "Clastogen ทำให้จุดแตกเกิดสุ่ม ไม่ได้อธิบายการขาดหายตำแหน่งเดิมซ้ำๆ ในหลายคน",
+     "e": "ผล FISH แสดงการขาดหายของ DNA จริง ไม่ใช่การปิดยีนแบบ imprinting"
+    },
+    "citation": "[P17] [P18] [P28] [P51] [P72]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M12",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Microdeletion & deletion syndromes",
+   "difficulty": "medium",
+   "hot_concept": "Translocation carrier counseling & cascade karyotyping",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Microdeletion & deletion syndromes"
+   ],
+   "stem": "ทารกแรกเกิดเพศชายร้องเสียงแหลมคล้ายแมว ศีรษะเล็ก ตาห่าง คางเล็ก ผล karyotype พบ deletion ของแขนสั้นโครโมโซม 5 พ่อแม่สุขภาพดีและต้องการมีลูกอีกคน ขั้นตอนต่อไปที่เหมาะสมที่สุดคือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "แจ้งว่าไม่ต้องตรวจเพิ่ม เพราะ deletion เกิดใหม่ทุกราย"
+    },
+    {
+     "id": "b",
+     "text": "ส่ง karyotype พ่อแม่เพื่อหาพาหะ balanced translocation"
+    },
+    {
+     "id": "c",
+     "text": "ส่ง CMA ของพ่อแม่เพื่อหา balanced translocation"
+    },
+    {
+     "id": "d",
+     "text": "ส่ง methylation test ของทารกเพื่อยืนยันการวินิจฉัย"
+    },
+    {
+     "id": "e",
+     "text": "ส่ง FISH 22q11.2 ของทารกเพื่อหา deletion ร่วม"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Cri du chat (5p deletion) 10–15% มาจากพ่อแม่ที่เป็นพาหะ translocation และหลักทางคลินิกคือ ลูกมีความผิดปกติด้านโครงสร้าง → ตรวจโครโมโซมพ่อและแม่ หาพาหะ balanced ถ้าพบ → ตรวจญาติ ให้คำปรึกษา และเสนอตรวจก่อนคลอด",
+    "distractor_rationales": {
+     "a": "10–15% ของ Cri du chat มาจากพ่อแม่ที่เป็นพาหะ translocation จึงต้องตรวจพ่อแม่ก่อนให้ความเสี่ยงเกิดซ้ำ",
+     "c": "CMA ไม่เห็น balanced translocation",
+     "d": "methylation test ใช้กับ imprinting disorder (PWS/Angelman) และวินิจฉัยได้แล้วจาก karyotype",
+     "e": "ลักษณะเข้าได้กับ 5p deletion ที่ตรวจพบแล้ว ไม่มีข้อบ่งชี้หา 22q11.2"
+    },
+    "citation": "[P47] [P52] [P74] [P75]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M13",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Aneuploidy & sex chromosome syndromes",
+   "difficulty": "easy",
+   "hot_concept": "Sex chromosome aneuploidy: Turner, Klinefelter, XXX/XYY counseling",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Aneuploidy & sex chromosome syndromes"
+   ],
+   "stem": "เด็กหญิงอายุ 14 ปี ตัวเตี้ยมาก ยังไม่มีประจำเดือนและเต้านมยังไม่เจริญ คอเป็นปีก ผลการเรียนดี karyotype 45,X นอกจากการดูแลเรื่องการเจริญเติบโตแล้ว ควรประเมินระบบใดเพิ่มเติมเป็นสำคัญ",
+   "options": [
+    {
+     "id": "a",
+     "text": "ตรวจ IQ เพราะส่วนใหญ่สติปัญญาบกพร่องรุนแรง"
+    },
+    {
+     "id": "b",
+     "text": "ตรวจ CBC เป็นระยะเพื่อเฝ้าระวัง leukemia"
+    },
+    {
+     "id": "c",
+     "text": "ตรวจหัวใจหา coarctation และอัลตราซาวด์ไต"
+    },
+    {
+     "id": "d",
+     "text": "ตรวจระดับแคลเซียมและภูมิคุ้มกันจาก thymus"
+    },
+    {
+     "id": "e",
+     "text": "ส่ง methylation test เพื่อหาความผิดปกติร่วม"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "Turner syndrome สัมพันธ์กับ coarctation of aorta และ horseshoe kidney สไลด์ Case 2 แนะนำให้ส่ง karyotype และประเมินหัวใจและไต",
+    "distractor_rationales": {
+     "a": "Turner สติปัญญาส่วนใหญ่ปกติ (ผู้ป่วยรายนี้เรียนดี)",
+     "b": "ความเสี่ยง leukemia ที่ต้องตรวจ CBC เป็นประเด็นของ Down syndrome",
+     "d": "แคลเซียมต่ำและ thymic hypoplasia เป็นลักษณะของ DiGeorge (22q11.2 deletion)",
+     "e": "methylation test ใช้กับ imprinting disorder เช่น PWS/Angelman ไม่ใช่ Turner"
+    },
+    "citation": "[P60] [P68] [P72] [P76]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-M14",
+   "lecture_id": "gen388-L08",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Aneuploidy & sex chromosome syndromes",
+   "difficulty": "medium",
+   "hot_concept": "X;autosome translocation & skewed X-inactivation",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Aneuploidy & sex chromosome syndromes"
+   ],
+   "stem": "หญิงอายุ 20 ปี ตัวเตี้ยเล็กน้อย karyotype 46,X,del(X)(p11.2) ถ้าศึกษารูปแบบ X-inactivation ในเม็ดเลือดขาวของเธอ คาดว่าจะพบผลใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ปิด X ทั้งสองแท่งแบบสุ่มเซลล์ละครึ่ง (50:50)"
+    },
+    {
+     "id": "b",
+     "text": "ปิด X ปกติเกือบทุกเซลล์ X ที่ขาดยัง active"
+    },
+    {
+     "id": "c",
+     "text": "ปิด X ที่ขาดเกือบทุกเซลล์ X ปกติยัง active"
+    },
+    {
+     "id": "d",
+     "text": "X ทั้งสองแท่ง active ในทุกเซลล์ ไม่มีการปิด"
+    },
+    {
+     "id": "e",
+     "text": "X ทั้งสองแท่งถูกปิดเป็น Barr body ทุกเซลล์"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "X ที่ผิดปกติเชิงโครงสร้าง (X deletion, ring X) มักเกิด nonrandom (skewed) X-inactivation โดย abnormal X ถูกปิด และ normal X ทำงาน ช่วยลดความรุนแรง (แต่ยีนที่หนีการปิดบน Xp ยังขาด จึงยังมีอาการได้)",
+    "distractor_rationales": {
+     "a": "random 50:50 เป็นรูปแบบของหญิงปกติ ไม่ใช่เมื่อมี X ผิดปกติเชิงโครงสร้าง",
+     "b": "การปิด normal X เป็นรูปแบบของ balanced X;autosome translocation ไม่ใช่ X deletion",
+     "d": "เซลล์ใช้ X ได้ 1 แท่ง ที่เหลือถูกปิดโดย XIST",
+     "e": "ต้องมี X ที่ active 1 แท่งเสมอ ไม่ปิดทั้งสองแท่ง"
+    },
+    "citation": "[P64] [P66] [P67]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L08-K01",
+   "lecture_id": "gen388-L08",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Cytogenetic testing (karyotype, FISH, CMA)",
+   "difficulty": "medium",
+   "hot_concept": "Indications for chromosome study",
+   "blueprint_tags": [
+    "Chromosomal Disorders",
+    "Cytogenetic testing (karyotype, FISH, CMA)"
+   ],
+   "stem": "คุณแพร อายุ 34 ปี 8 เดือน ตั้งครรภ์แรก อายุครรภ์ 12 สัปดาห์ กำหนดคลอดตรงกับช่วงที่เธอจะอายุ 35 ปี 2 เดือน สามีอายุ 36 ปี ทั้งคู่สุขภาพดี ไม่มีประวัติโรคทางพันธุกรรมในครอบครัว ultrasound ครั้งแรกปกติ เธอถามว่าควรตรวจโครโมโซมทารกหรือไม่",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ข้อใดถูกต้องที่สุดเกี่ยวกับข้อบ่งชี้ในการตรวจโครโมโซมทารกของคุณแพร",
+     "options": [
+      {
+       "id": "a",
+       "text": "ยังไม่มีข้อบ่งชี้ เพราะวันนี้อายุยังไม่ถึง 35 ปี"
+      },
+      {
+       "id": "b",
+       "text": "มีข้อบ่งชี้ เพราะอายุ ณ วันกำหนดคลอด ≥ 35 ปี"
+      },
+      {
+       "id": "c",
+       "text": "มีข้อบ่งชี้ เพราะสามีอายุมากกว่า 35 ปีแล้ว"
+      },
+      {
+       "id": "d",
+       "text": "ยังไม่มีข้อบ่งชี้ จนกว่าจะเคยแท้งมาก่อน 3 ครั้ง"
+      },
+      {
+       "id": "e",
+       "text": "ยังไม่มีข้อบ่งชี้ เพราะ ultrasound ครั้งแรกปกติ"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "ข้อบ่งชี้ก่อนคลอดคือแม่อายุ ≥ 35 ปี ณ วันกำหนดคลอด (advanced maternal age) เพราะความเสี่ยง trisomy 21, 18, 13 เพิ่มชัดเจนหลังอายุ 35 ปี",
+      "distractor_rationales": {
+       "a": "เกณฑ์ใช้อายุ ณ วันกำหนดคลอด ไม่ใช่อายุ ณ วันที่มาฝากครรภ์",
+       "c": "ข้อบ่งชี้ในสไลด์คืออายุแม่ เพราะไข่หยุดอยู่ใน meiosis I นานหลายสิบปี ไม่ใช่อายุพ่อ",
+       "d": "แท้งซ้ำเป็นข้อบ่งชี้ให้ตรวจโครโมโซมคู่สามีภรรยา ไม่ใช่เงื่อนไขก่อนตรวจทารก",
+       "e": "AMA เป็นข้อบ่งชี้ด้วยตัวเอง ไม่ต้องรอ ultrasound ผิดปกติ"
+      },
+      "citation": "[P25] [P26] [P49]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "อายุครรภ์ 17 สัปดาห์ ultrasound พบ holoprosencephaly, ปากแหว่ง และนิ้วเกิน ทำ amniocentesis แล้ว คุณแพรกังวลมากและอยากทราบผลโดยเร็ว การตรวจใดให้คำตอบเรื่อง aneuploidy ที่พบบ่อยได้เร็วที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "G-banding karyotype จากเซลล์น้ำคร่ำที่เพาะเลี้ยง"
+      },
+      {
+       "id": "b",
+       "text": "Interphase FISH ด้วย probe 13, 18, 21, X, Y"
+      },
+      {
+       "id": "c",
+       "text": "Metaphase FISH probe 22q11.2 หา microdeletion"
+      },
+      {
+       "id": "d",
+       "text": "Methylation test ของเซลล์น้ำคร่ำหา imprinting"
+      },
+      {
+       "id": "e",
+       "text": "Karyotype จากเลือดของพ่อและแม่ด้วยหลอด heparin"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "Interphase FISH ไม่ต้องเพาะเลี้ยงเซลล์ ได้ผลใน 1–2 วัน ใช้คัดกรอง 13, 18, 21, X, Y ก่อนคลอด; ลักษณะ ultrasound ชี้ไปที่ trisomy 13",
+      "distractor_rationales": {
+       "a": "Karyotype ต้องเพาะเลี้ยงเซลล์ ใช้เวลา 1–3 สัปดาห์ จึงไม่เร็วที่สุด",
+       "c": "22q11.2 deletion ไม่ใช่ aneuploidy และลักษณะทารกเข้าได้กับ trisomy 13 มากกว่า",
+       "d": "methylation test ใช้เมื่อสงสัย imprinting disorder ไม่ได้ตรวจจำนวนโครโมโซม",
+       "e": "ยังไม่ทราบว่าทารกผิดปกติอะไร การตรวจพ่อแม่ไม่ได้ให้คำตอบเรื่องทารกโดยตรง"
+      },
+      "citation": "[P51] [P53] [P62]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ผล interphase FISH พบสัญญาณ probe โครโมโซม 13 จำนวน 3 จุดในเซลล์ส่วนใหญ่ probe อื่นปกติ ขั้นตอนต่อไปที่เหมาะสมที่สุดคือข้อใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "ไม่ต้องตรวจเพิ่ม เพราะ FISH ยืนยัน free trisomy 13"
+      },
+      {
+       "id": "b",
+       "text": "ส่ง CMA จากน้ำคร่ำเพื่อหา balanced translocation"
+      },
+      {
+       "id": "c",
+       "text": "ส่ง G-banding karyotype เพื่อดูกลไกของ trisomy 13"
+      },
+      {
+       "id": "d",
+       "text": "ทำ interphase FISH ซ้ำด้วย probe อื่นอีกหลายชุด"
+      },
+      {
+       "id": "e",
+       "text": "ส่ง methylation test เพื่อแยก UPD ของโครโมโซม 13"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "Interphase FISH นับจำนวนสัญญาณได้แต่ไม่บอกโครงสร้าง; G-banding karyotype ดูทั้งจำนวนและโครงสร้างของทั้ง genome และบอกกลไกได้ (free trisomy หรือ Robertsonian translocation) ซึ่งจำเป็นต่อการให้คำปรึกษาเรื่องการเกิดซ้ำ",
+      "distractor_rationales": {
+       "a": "สัญญาณ 3 จุดเกิดได้ทั้งจาก free trisomy และ translocation trisomy FISH แยกสองแบบนี้ไม่ได้",
+       "b": "CMA วัด copy number ได้ แต่ไม่เห็นโครงสร้างแบบ translocation และไม่บอกกลไก",
+       "d": "เพิ่ม probe ก็ยังตรวจได้เฉพาะตำแหน่งที่เลือก ไม่เห็นการจัดเรียงของโครโมโซม",
+       "e": "ผล FISH แสดงโครโมโซม 13 เกิน ไม่ใช่ปัญหา UPD และ methylation test ไม่บอกกลไกของ trisomy"
+      },
+      "citation": "[P50] [P51] [P52] [P53] [P79]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "4",
+     "prompt": "ผล karyotype ของทารกคือ 46,XX,der(13;14)(q10;q10),+13 ข้อใดเหมาะสมที่สุดในการดูแลครอบครัวนี้ต่อ",
+     "options": [
+      {
+       "id": "a",
+       "text": "ตรวจ karyotype พ่อแม่ และตรวจญาติหากพบพาหะ"
+      },
+      {
+       "id": "b",
+       "text": "แจ้งว่าเกิดจาก NDJ ตามอายุแม่ ไม่ต้องตรวจพ่อแม่"
+      },
+      {
+       "id": "c",
+       "text": "ส่ง CMA ของพ่อและแม่เพื่อหาพาหะ Robertsonian"
+      },
+      {
+       "id": "d",
+       "text": "แจ้งว่าเป็นพาหะ balanced ทารกจะมีลักษณะปกติ"
+      },
+      {
+       "id": "e",
+       "text": "ตรวจ karyotype เฉพาะแม่ เพราะไข่เป็นต้นเหตุเสมอ"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "ทารกมี 46 แท่งแต่มี 13q 3 ชุด (normal 13 ×2 + der(13;14)) = translocation trisomy 13 ซึ่งเป็นความผิดปกติด้านโครงสร้าง → ตรวจโครโมโซมพ่อและแม่หาพาหะ balanced (rob(13;14) พบบ่อยที่สุดคู่หนึ่ง) ถ้าพบ → ตรวจญาติ ให้คำปรึกษา และเสนอตรวจก่อนคลอดครรภ์ถัดไป",
+      "distractor_rationales": {
+       "b": "der(13;14) บ่งว่าเป็น translocation ไม่ใช่ free trisomy จากอายุแม่ ต้องตรวจพ่อแม่",
+       "c": "พาหะ Robertsonian มีสารพันธุกรรมครบ (แขนสั้นที่หายมีแต่ยีน rRNA ซ้ำ) CMA จึงตรวจไม่พบ ต้องใช้ karyotype",
+       "d": "ทารกมี +13 ร่วมกับ der จึงเป็น unbalanced (trisomy 13) ไม่ใช่พาหะ balanced",
+       "e": "พาหะอาจเป็นพ่อหรือแม่ก็ได้ ต้องตรวจทั้งคู่"
+      },
+      "citation": "[P30] [P47] [P52] [P57] [P77]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}

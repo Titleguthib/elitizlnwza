@@ -1,0 +1,976 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L03",
+  "display_name": "03 Gene Expression: Translation",
+  "folder_id": "fld-gen388",
+  "sort_order": 3,
+  "source_file_ref": "Genome/Lectures/03 Gene Expression - Translation/_notes.md",
+  "blueprint_tags": [
+   "Gene Expression: Translation"
+  ],
+  "subtopics": [
+   "Genetic code & mutations",
+   "tRNA, wobble & ribosome structure",
+   "Steps of protein synthesis & antibiotics",
+   "Post-translational modifications & defects",
+   "Regulation of translation & protein degradation"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L03-M01",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Genetic code & mutations",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Genetic code & mutations"
+   ],
+   "stem": "ผู้ป่วยเด็กรายหนึ่งตรวจพบ point mutation ใน coding region ของยีนหนึ่ง ทำให้ codon หนึ่งบน mRNA เปลี่ยนจาก 5'-UGG-3' (Tryptophan) เป็น 5'-UGA-3' โดยเปลี่ยนเพียง base ตำแหน่งที่ 3 ของ codon ข้อใดอธิบายผลของ mutation นี้ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Silent mutation เพราะเปลี่ยนที่ base ที่ 3 จึงยังได้ Trp เหมือนเดิม"
+    },
+    {
+     "id": "b",
+     "text": "Nonsense mutation เพราะ UGA เป็น stop codon ได้ truncated protein"
+    },
+    {
+     "id": "c",
+     "text": "Missense mutation เพราะ UGA ให้ amino acid ชนิดอื่นแทนที่ Trp"
+    },
+    {
+     "id": "d",
+     "text": "Frame-shift mutation เพราะ reading frame หลังจุดนี้เลื่อนไปทั้งหมด"
+    },
+    {
+     "id": "e",
+     "text": "Missense mutation เพราะ UGA ถูกอ่านเป็น Met ซึ่งเป็น initiation codon"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ตาม codon table UGA เป็น 1 ใน 3 stop codons (UAA, UAG, UGA) ดังนั้น codon ที่เคยแทน Trp กลายเป็น termination signal = nonsense mutation ได้ protein ที่สั้นลง (truncated protein) — การจำแนกชนิด mutation ต้องดูจากผลต่อ amino acid ไม่ใช่จากตำแหน่ง base",
+    "distractor_rationales": {
+     "a": "ตำแหน่ง base ที่ 3 ในรูปตัวอย่าง UCA→UCU ของสไลด์เป็นแค่ตัวอย่าง ไม่ใช่กฎ; ที่นี่ codon ใหม่เป็น stop codon จึงไม่ใช่ silent",
+     "c": "UGA ไม่ได้ code amino acid ใด แต่เป็น termination codon จึงไม่ใช่ missense",
+     "d": "เป็นการแทนที่ base 1 ตัว (substitution) ไม่ได้ insert/delete nucleotide จึงไม่เกิด frame-shift",
+     "e": "Met/initiation codon คือ AUG เท่านั้น UGA เป็น stop codon"
+    },
+    "citation": "[S7] [S8] [S13]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L03-M02",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Genetic code & mutations",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Genetic code & mutations"
+   ],
+   "stem": "mRNA ประกอบด้วย base 4 ชนิด (A, G, C, U) และ ribosome อ่านรหัสทีละ codon ซึ่งมี 3 base ข้อใดสรุปจำนวน codon ใน genetic code ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "64 codons: 63 codons แทน amino acid และ 1 codon เป็น stop"
+    },
+    {
+     "id": "b",
+     "text": "64 codons: 60 codons แทน amino acid และ 4 codons เป็น stop"
+    },
+    {
+     "id": "c",
+     "text": "64 codons: 61 codons แทน amino acid และ 3 codons เป็น stop"
+    },
+    {
+     "id": "d",
+     "text": "20 codons: 20 codons แทน amino acid และไม่มี stop codon เลย"
+    },
+    {
+     "id": "e",
+     "text": "64 codons: ทั้ง 64 codons แทน amino acid และไม่มี stop codon"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "4³ = 64 possible combinations; 61 codons ใช้ code 20 common amino acids และอีก 3 codons (UAA, UAG, UGA) เป็น termination signals",
+    "distractor_rationales": {
+     "a": "stop codon มี 3 ตัว ไม่ใช่ 1",
+     "b": "stop codon มี 3 ตัว (UAA, UAG, UGA) ไม่ใช่ 4; AUG เป็น initiation codon แต่ก็ code Met ด้วย",
+     "d": "สับสนจำนวน amino acid (20) กับจำนวน codon; codon มี 4³ = 64",
+     "e": "มี 3 codons ที่เป็น termination signal ไม่ได้ code amino acid"
+    },
+    "citation": "[S6] [S7]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L03-M03",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Genetic code & mutations",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Genetic code & mutations"
+   ],
+   "stem": "coding sequence ของ mRNA ปกติคือ 5'-AUG CUA AGC GGU UGG UAA-3' ได้ peptide Met-Leu-Ser-Gly-Trp หากเกิด deletion ของ C ซึ่งเป็น base แรกของ codon ที่ 2 (CUA) โดยส่วนอื่นไม่เปลี่ยน ข้อใดอธิบาย product ของ translation ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ได้ Met-Leu-Ser-Gly-Trp เหมือนเดิม เพราะเป็น silent mutation"
+    },
+    {
+     "id": "b",
+     "text": "ได้ Met-Ser-Gly-Trp คือขาด Leu ไป 1 ตัว ส่วนที่เหลือคงเดิม"
+    },
+    {
+     "id": "c",
+     "text": "ได้ Met-Ala-Val-Gly ต่อไปจนกว่าจะพบ stop codon ตัวถัดไป"
+    },
+    {
+     "id": "d",
+     "text": "ได้เพียง Met 1 ตัว เพราะ codon ถัดจาก AUG กลายเป็น UAA"
+    },
+    {
+     "id": "e",
+     "text": "ไม่ได้ peptide เลย เพราะ deletion นี้ทำลาย start codon AUG"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "เมื่อ C หายไป ลำดับกลายเป็น 5'-AUGUAAGCGGUUGGUAA-3' อ่านจาก AUG ได้ AUG | UAA | ... → frame-shift ทำให้ codon ที่ 2 เป็น stop codon (UAA) ทันที translation จึงหยุดหลัง Met ได้ truncated product",
+    "distractor_rationales": {
+     "a": "deletion 1 nucleotide ใน coding region คือ frame-shift mutation ไม่ใช่ silent",
+     "b": "การขาด amino acid 1 ตัวโดยที่เหลือคงเดิมต้องเป็น deletion 3 nucleotides (ทั้ง codon) ไม่ใช่ 1 base",
+     "c": "GCG (Ala), GUU (Val), GGU (Gly) คือ codon ที่ตามหลัง UAA ใน frame ใหม่ แต่ ribosome หยุดที่ UAA ก่อนแล้ว",
+     "e": "base ที่หายอยู่ใน codon ที่ 2 AUG ยังอยู่ครบ initiation จึงเกิดได้"
+    },
+    "citation": "[S6] [S7] [S8] [S23]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L03-M04",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "tRNA, wobble & ribosome structure",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "tRNA, wobble & ribosome structure"
+   ],
+   "stem": "tRNA ของ Serine ที่มี anticodon 5'-UGA-3' สามารถจับได้ทั้ง codon 5'-UCA-3' และ 5'-UCG-3' บน mRNA ความยืดหยุ่นนี้ (wobble) เกิดจากการจับคู่ระหว่าง base ตำแหน่งใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "base ที่ 3 (3') ของ anticodon กับ base ที่ 1 (5') ของ codon"
+    },
+    {
+     "id": "b",
+     "text": "base ที่ 2 (กลาง) ของ anticodon กับ base ที่ 2 (กลาง) ของ codon"
+    },
+    {
+     "id": "c",
+     "text": "base ที่ 1 (5') ของ anticodon กับ base ที่ 1 (5') ของ codon"
+    },
+    {
+     "id": "d",
+     "text": "base ที่ 1 (5') ของ anticodon กับ base ที่ 3 (3') ของ codon"
+    },
+    {
+     "id": "e",
+     "text": "base ที่ 3 (3') ของ anticodon กับ base ที่ 3 (3') ของ codon"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "codon กับ anticodon จับกันแบบ antiparallel: base 1–2 ของ codon จับแบบ traditional (A:U, G:C) ส่วน 1st (5') base ของ anticodon ไม่ถูกตรึงตำแหน่งแน่นเท่า จึงจับแบบ nontraditional กับ 3rd (3') base ของ codon — ที่นี่ U ของ anticodon จับได้ทั้ง A และ G",
+    "distractor_rationales": {
+     "a": "3' base ของ anticodon จับกับ 5' base ของ codon แบบ traditional base-pairing",
+     "b": "ตำแหน่งกลางจับแบบ traditional (G:C ในตัวอย่างนี้) ไม่ใช่ตำแหน่ง wobble",
+     "c": "การจับเป็น antiparallel: 5' ของ anticodon ต้องตรงกับ 3' ของ codon ไม่ใช่ 5' กับ 5'",
+     "e": "3' ของ anticodon ตรงกับ 5' ของ codon จึงไม่จับกับ base ที่ 3 ของ codon"
+    },
+    "citation": "[S12]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L03-M05",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "tRNA, wobble & ribosome structure",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "tRNA, wobble & ribosome structure"
+   ],
+   "stem": "ในขั้น tRNA activation, tRNA-activating enzyme ใช้ ATP สร้าง amino acid–AMP complex แล้วถ่าย amino acid ไปยัง tRNA จนได้ 'charged' tRNA amino acid นี้เกาะที่ส่วนใดของ tRNA",
+   "options": [
+    {
+     "id": "a",
+     "text": "anticodon loop ที่อยู่ด้านล่างของ tRNA"
+    },
+    {
+     "id": "b",
+     "text": "ปลาย 3' (…ACCA) ของ acceptor stem"
+    },
+    {
+     "id": "c",
+     "text": "loop ของ D arm ที่มี D หลายตัว"
+    },
+    {
+     "id": "d",
+     "text": "loop ของ T arm ที่มี T, Ψ และ C"
+    },
+    {
+     "id": "e",
+     "text": "ปลาย 5' ของสาย tRNA ด้าน acceptor stem"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Acceptor stem (amino acid) — amino acid เกาะที่ A ปลาย 3' end (…ACCA) ของ tRNA ได้ charged tRNA และปล่อย AMP ออก",
+    "distractor_rationales": {
+     "a": "anticodon loop ใช้จับคู่กับ codon บน mRNA ไม่ใช่ที่เกาะ amino acid",
+     "c": "D arm กำกับบนสไลด์ว่าเกี่ยวกับ tRNA activating enzyme แต่ไม่ใช่ตำแหน่งที่ amino acid เกาะ",
+     "d": "T arm กำกับบนสไลด์ว่าเกี่ยวกับ ribosome",
+     "e": "amino acid เกาะที่ปลาย 3' (ACCA) ไม่ใช่ปลาย 5'"
+    },
+    "citation": "[S11] [S19]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L03-M06",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "tRNA, wobble & ribosome structure",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "tRNA, wobble & ribosome structure"
+   ],
+   "stem": "ยาปฏิชีวนะตัวใหม่ถูกออกแบบให้จับ rRNA ใน small ribosomal subunit ของแบคทีเรีย (30S) โดยไม่จับ ribosome ของเซลล์มนุษย์ ยานี้จับกับ rRNA ชนิดใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "18S rRNA"
+    },
+    {
+     "id": "b",
+     "text": "23S rRNA"
+    },
+    {
+     "id": "c",
+     "text": "28S rRNA"
+    },
+    {
+     "id": "d",
+     "text": "5.8S rRNA"
+    },
+    {
+     "id": "e",
+     "text": "16S rRNA"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "Prokaryotic ribosome 70S = 50S (23S + 5S rRNA) + 30S (16S rRNA) ดังนั้น rRNA ของ small subunit แบคทีเรียคือ 16S",
+    "distractor_rationales": {
+     "a": "18S rRNA อยู่ใน 40S small subunit ของ eukaryote (มนุษย์)",
+     "b": "23S rRNA อยู่ใน 50S large subunit ของ prokaryote",
+     "c": "28S rRNA อยู่ใน 60S large subunit ของ eukaryote",
+     "d": "5.8S rRNA อยู่ใน 60S large subunit ของ eukaryote เท่านั้น"
+    },
+    "citation": "[S14] [S15]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L03-M07",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Steps of protein synthesis & antibiotics",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Steps of protein synthesis & antibiotics"
+   ],
+   "stem": "นักวิจัยพบลำดับ 5'-…AGGAGGU…AUG…-3' บน mRNA ตัวหนึ่ง โดย AGGAGGU อยู่ upstream ของ start codon ไม่กี่ base mRNA นี้น่าจะมาจากเซลล์ชนิดใด และ initiation อาศัยองค์ประกอบใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Eukaryote; จับคู่กับ 18S rRNA และ amino acid แรกคือ Met"
+    },
+    {
+     "id": "b",
+     "text": "Prokaryote; จับคู่กับ 23S rRNA และ amino acid แรกคือ Met"
+    },
+    {
+     "id": "c",
+     "text": "Prokaryote; จับคู่กับ 16S rRNA และ amino acid แรกคือ fMet"
+    },
+    {
+     "id": "d",
+     "text": "Eukaryote; จับ 5' cap–eIFs และ amino acid แรกคือ fMet"
+    },
+    {
+     "id": "e",
+     "text": "Prokaryote; จับคู่กับ 16S rRNA และ amino acid แรกคือ Met"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "AGGAGGU คือ Shine-Dalgarno sequence (ribosome binding site 3–9 bp บนด้าน 5' ของ start codon) พบเฉพาะ prokaryote; จับคู่กับปลาย 3' ของ 16S rRNA ใน 30S subunit และ amino acid แรกคือ formyl-methionine (fMet)",
+    "distractor_rationales": {
+     "a": "eukaryote ใช้ 5' cap–eIFs–40S subunit แล้ว scanning หา AUG (Kozak) ไม่ใช่ Shine-Dalgarno",
+     "b": "23S rRNA อยู่ใน large subunit; Shine-Dalgarno จับกับ 16S rRNA และ amino acid แรกของ prokaryote คือ fMet",
+     "d": "Shine-Dalgarno พบเฉพาะ prokaryote และ eukaryote เริ่มด้วย Met ไม่ใช่ fMet",
+     "e": "rRNA ถูก แต่ amino acid แรกของ prokaryote คือ formyl-methionine"
+    },
+    "citation": "[S18] [S21]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L03-M08",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Steps of protein synthesis & antibiotics",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Steps of protein synthesis & antibiotics"
+   ],
+   "stem": "ผู้ป่วยติดเชื้อแบคทีเรียได้รับ chloramphenicol ตาม Table 7-3 ในบทเรียน ยานี้ยับยั้งขั้นใดของการสังเคราะห์โปรตีนบน ribosome ของแบคทีเรีย",
+   "options": [
+    {
+     "id": "a",
+     "text": "Codon recognition: aminoacyl-tRNA เข้าสู่ A site"
+    },
+    {
+     "id": "b",
+     "text": "Translocation: translocase เลื่อน ribosome ไป 1 codon"
+    },
+    {
+     "id": "c",
+     "text": "Termination: release factor เข้าจับที่ A site"
+    },
+    {
+     "id": "d",
+     "text": "Peptide bond formation: ปฏิกิริยา peptidyl transferase"
+    },
+    {
+     "id": "e",
+     "text": "tRNA activation: เติม amino acid ให้ tRNA โดยใช้ ATP"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Table 7-3: Chloramphenicol blocks the peptidyl transferase reaction on ribosomes (step 2 = peptide bond formation ใน elongation)",
+    "distractor_rationales": {
+     "a": "การกั้น aminoacyl-tRNA เข้า A site (step 1) คือกลไกของ tetracycline",
+     "b": "ตารางระบุว่า cycloheximide เป็นตัวที่ block translocation (step 3)",
+     "c": "ไม่มียาในตารางที่ระบุว่ายับยั้ง release factor; chloramphenicol ทำที่ peptidyl transferase",
+     "e": "tRNA activation โดย tRNA-activating enzyme ไม่ใช่เป้าหมายของ chloramphenicol ตามตาราง"
+    },
+    "citation": "[S22] [S34] [S35]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L03-M09",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Post-translational modifications & defects",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Post-translational modifications & defects"
+   ],
+   "stem": "ใน fibroblast ระหว่างการสร้าง α chains ของ collagen จะมี post-translational modification ชนิดหนึ่งเกิดกับ residue ของ proline และ lysine อย่างมาก modification นี้คืออะไร และเกิดที่ใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Phosphorylation ที่ endoplasmic reticulum"
+    },
+    {
+     "id": "b",
+     "text": "Hydroxylation ที่ endoplasmic reticulum"
+    },
+    {
+     "id": "c",
+     "text": "Hydroxylation ใน cytosol บน free ribosome"
+    },
+    {
+     "id": "d",
+     "text": "O-linked glycosylation ที่ Golgi apparatus"
+    },
+    {
+     "id": "e",
+     "text": "Ubiquitination ก่อนส่งเข้า 26S proteasome"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Proline และ lysine residues ของ α chains of collagen ถูก hydroxylate อย่างมากใน ER (ได้ hydroxyprolyl residue)",
+    "distractor_rationales": {
+     "a": "phosphorylation เกิดที่ hydroxyl ของ serine, threonine, tyrosine ไม่ใช่ modification หลักของ Pro/Lys ใน collagen",
+     "c": "ชนิด modification ถูก แต่สไลด์ระบุว่าเกิดใน ER",
+     "d": "O-linked glycosylation เกิดที่ hydroxyl ของ serine/threonine ไม่ใช่ proline",
+     "e": "ubiquitination ติดที่ lysine เพื่อ mark ให้ย่อยสลาย ไม่ใช่ขั้นตอนการสร้าง collagen ที่สไลด์กล่าวถึง"
+    },
+    "citation": "[S26] [S27] [S28] [S29]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L03-M10",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Post-translational modifications & defects",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Post-translational modifications & defects"
+   ],
+   "stem": "ใน β-cell ของตับอ่อน preproinsulin ถูกตัด signal peptide ออกได้ proinsulin จากนั้นตัด C chain ออกได้ insulin ที่มี A chain และ B chain เชื่อมด้วย disulfide bond กระบวนการตัดนี้จัดเป็น post-translational modification แบบใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Glycosylation ที่ Golgi"
+    },
+    {
+     "id": "b",
+     "text": "Trimming (proteolysis)"
+    },
+    {
+     "id": "c",
+     "text": "Phosphorylation ที่ serine"
+    },
+    {
+     "id": "d",
+     "text": "Acetylation ที่ N-terminus"
+    },
+    {
+     "id": "e",
+     "text": "Ubiquitination ที่ lysine"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "PTM แบ่งเป็น trimming และ covalent alteration; การตัด signal peptide และ C chain ของ insulin คือตัวอย่างของ trimming (proteolysis)",
+    "distractor_rationales": {
+     "a": "glycosylation คือการเติม sugar (covalent alteration) ไม่ใช่การตัดสาย",
+     "c": "phosphorylation คือการเติม phosphate ไม่ใช่การตัด peptide",
+     "d": "acetylation เติม acetyl group ที่ N-terminus เพื่อเพิ่ม stability ไม่ได้ตัดสาย",
+     "e": "ubiquitination ติด ubiquitin ที่ lysine เพื่อ mark ให้ถูกทำลาย"
+    },
+    "citation": "[S25] [S26]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L03-M11",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Regulation of translation & protein degradation",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Regulation of translation & protein degradation"
+   ],
+   "stem": "ผลชิ้นเนื้อตับของผู้ป่วยรายหนึ่งพบว่าเซลล์ตับมีความเข้มข้นของเหล็ก (iron) สูงมาก ข้อใดอธิบายการควบคุมการสร้าง ferritin ในเซลล์เหล่านี้ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "IRE-binding protein จับ IRE ช่วง 5' ของ mRNA จึงยับยั้งการแปลรหัส ferritin"
+    },
+    {
+     "id": "b",
+     "text": "Fe จับ IRE บน mRNA โดยตรง ทำให้ ribosome จับ ferritin mRNA ไม่ได้"
+    },
+    {
+     "id": "c",
+     "text": "Fe จับ IRE-binding protein ให้ inactive ribosome จึงแปลรหัส ferritin ได้"
+    },
+    {
+     "id": "d",
+     "text": "Fe เพิ่ม transcription ของยีน ferritin ที่ promoter โดยไม่เกี่ยวกับ translation"
+    },
+    {
+     "id": "e",
+     "text": "ferritin ที่สร้างแล้วถูก ubiquitinate และย่อยที่ 26S proteasome มากขึ้น"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "High iron: Fe จับ IRE-binding protein ทำให้ inactive จับ IRE ไม่ได้ ribosome จึงวิ่งผ่าน IRE และ translation ของ ferritin mRNA ดำเนินต่อ (translational control แบบ ability of ribosome to bind mRNA)",
+    "distractor_rationales": {
+     "a": "เป็นสถานการณ์ low iron: IRE-binding protein ที่ active จับ IRE และ inhibit translation",
+     "b": "Fe ไม่ได้จับ IRE โดยตรง แต่จับ IRE-binding protein",
+     "d": "ตัวอย่าง ferritin ในบทเรียนเป็นการควบคุมระดับ translation ไม่ใช่ transcription",
+     "e": "ในภาวะเหล็กสูง ferritin ถูกสร้างเพิ่ม ไม่ได้ถูกเร่งย่อย; ตัวอย่างนี้ไม่ได้ใช้ ubiquitin–proteasome"
+    },
+    "citation": "[S30] [S31]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L03-M12",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Regulation of translation & protein degradation",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Regulation of translation & protein degradation"
+   ],
+   "stem": "นักวิจัยใส่สารที่ยับยั้งการทำงานของ 26S proteasome ให้เซลล์เพาะเลี้ยง แล้วติดตามโปรตีนที่ถูก mark ให้ย่อยสลายตามปกติ ข้อใดคือสิ่งที่คาดว่าจะพบมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "โปรตีนที่มีสาย ubiquitin ต่อที่ cysteine สะสมเพิ่มขึ้น"
+    },
+    {
+     "id": "b",
+     "text": "โปรตีนที่มี phosphate ต่อที่ serine ถูกย่อยเร็วขึ้น"
+    },
+    {
+     "id": "c",
+     "text": "ubiquitin อิสระเพิ่มขึ้นเพราะถูกปล่อยจาก proteasome"
+    },
+    {
+     "id": "d",
+     "text": "โปรตีนที่มีสาย ubiquitin ต่อที่ lysine สะสมเพิ่มขึ้น"
+    },
+    {
+     "id": "e",
+     "text": "โปรตีนเป้าหมายถูกเติม mannose 6-phosphate แทน"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Ubiquitination เติม ubiquitin ที่ lysine residue (ใช้ ATP) เพื่อ mark ให้ทำลาย แล้ว 26S proteasome ย่อยโปรตีนและปล่อย UB ออก ถ้า proteasome ถูกยับยั้ง โปรตีนที่ติด polyubiquitin จะย่อยไม่ได้และสะสม",
+    "distractor_rationales": {
+     "a": "ubiquitin ติดที่ lysine ไม่ใช่ cysteine (cysteine เกี่ยวกับ disulfide bond)",
+     "b": "proteasome ถูกยับยั้ง การย่อยจึงไม่เร็วขึ้น และ phosphorylation ไม่ใช่สัญญาณ mark ทำลายตามสไลด์",
+     "c": "UB ถูกปล่อยออกหลัง proteasome ย่อยโปรตีนแล้ว ถ้า proteasome ไม่ทำงาน UB อิสระจะไม่เพิ่ม",
+     "e": "mannose 6-phosphate เป็นสัญญาณนำ enzyme ไป lysosome ไม่เกี่ยวกับ proteasome"
+    },
+    "citation": "[S26] [S32]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L03-K01",
+   "lecture_id": "gen388-L03",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Post-translational modifications & defects",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Post-translational modifications & defects"
+   ],
+   "stem": "เด็กอายุ 1 ปี มาด้วยความผิดปกติหลายระบบ การตรวจเซลล์ fibroblast ด้วยกล้องจุลทรรศน์พบ inclusion bodies จำนวนมากในไซโทพลาซึม ผลตรวจทางห้องปฏิบัติการพบ lysosomal hydrolases หลายชนิดในพลาสมาสูงกว่าปกติมาก ขณะที่ปริมาณ enzyme เหล่านี้ภายใน lysosome ของเซลล์ต่ำ แพทย์สงสัย I-cell disease",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ความผิดปกติของ enzyme ใดอธิบายภาพรวมของผู้ป่วยรายนี้ได้ดีที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Lysosomal hydrolase ชนิดใดชนิดหนึ่งใน lysosome"
+      },
+      {
+       "id": "b",
+       "text": "Peptidyl transferase ใน large ribosomal subunit"
+      },
+      {
+       "id": "c",
+       "text": "Protein kinase ที่เติม phosphate ให้กับ serine"
+      },
+      {
+       "id": "d",
+       "text": "GlcNAc phosphotransferase ใน cis Golgi network"
+      },
+      {
+       "id": "e",
+       "text": "26S proteasome ที่ย่อยโปรตีนที่ติด ubiquitin"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "I-cell disease: mutation ทำให้ได้ mutant GlcNAc phosphotransferase จึงไม่มีการ transfer GlcNAc 1-P ไปยัง mannose ของ enzyme ที่ต้องไป lysosome (ขั้น phosphorylate mannose เกิดใน cis Golgi network)",
+      "distractor_rationales": {
+       "a": "ถ้าขาด hydrolase เพียงชนิดเดียว จะไม่อธิบายว่าทำไม hydrolase หลายชนิดไปอยู่ในพลาสมาสูง",
+       "b": "peptidyl transferase บกพร่องจะกระทบการสร้างโปรตีนทั้งหมด ไม่ใช่เฉพาะการส่ง enzyme ไป lysosome",
+       "c": "protein kinase เติม phosphate ที่ Ser/Thr/Tyr ของโปรตีน ไม่ใช่ที่ mannose ของ lysosomal enzyme",
+       "e": "proteasome ทำหน้าที่ย่อยโปรตีนที่ติด ubiquitin ไม่เกี่ยวกับการ target enzyme ไป lysosome"
+      },
+      "citation": "[S36] [S37] [S38]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "lysosomal hydrolases ของผู้ป่วยถูก secrete ออกนอกเซลล์แทนที่จะไป lysosome เพราะขาดสัญญาณใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Polyubiquitin chain บน lysine residue"
+      },
+      {
+       "id": "b",
+       "text": "Phosphate บน hydroxyl ของ tyrosine"
+      },
+      {
+       "id": "c",
+       "text": "Mannose 6-phosphate บน oligosaccharide"
+      },
+      {
+       "id": "d",
+       "text": "Hydroxyprolyl residue บน α chain"
+      },
+      {
+       "id": "e",
+       "text": "Acetyl group ที่ N-terminus ของโปรตีน"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "enzyme ที่ไม่ได้รับ GlcNAc 1-P จึงขาด Man 6-P (บน N-linked oligosaccharide ที่มี terminal mannose) ไม่สามารถจับ M6P receptor ที่ trans Golgi network ได้ จึงถูก secrete ออกนอกเซลล์ (เช่นเข้าสู่ plasma)",
+      "distractor_rationales": {
+       "a": "polyubiquitin เป็นสัญญาณให้ 26S proteasome ย่อย ไม่ใช่สัญญาณนำไป lysosome",
+       "b": "phosphorylation ของ tyrosine เป็น covalent alteration ทั่วไป ไม่ใช่ lysosomal targeting signal",
+       "d": "hydroxylation ของ proline เป็นลักษณะของ collagen ใน ER",
+       "e": "acetylation ที่ N-terminus เพิ่ม stability ไม่ได้ใช้ target enzyme ไป lysosome"
+      },
+      "citation": "[S28] [S36] [S37] [S38]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ในเซลล์ปกติ หลัง enzyme ที่ติด Man 6-P ถูกบรรจุใน transport vesicle แล้ว enzyme หลุดออกจาก receptor ที่ใดและด้วยเหตุใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Trans Golgi network เพราะ pH สูงขึ้น"
+      },
+      {
+       "id": "b",
+       "text": "Rough ER เพราะมีการเติม carbohydrate"
+      },
+      {
+       "id": "c",
+       "text": "Cis Golgi network เพราะ mannose ถูกตัดออก"
+      },
+      {
+       "id": "d",
+       "text": "Late endosome เพราะ pH ลดต่ำลง"
+      },
+      {
+       "id": "e",
+       "text": "Plasma membrane เพราะ receptor ถูกย่อย"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "เส้นทาง lysosomal enzyme: rough ER (เติม carbohydrate) → cis Golgi (mannose ถูก phosphorylate) → trans Golgi (Man 6-P จับ receptor, บรรจุ vesicle) → late endosome (pH ลดลง enzyme หลุดจาก receptor) → receptor ถูก recycle",
+      "distractor_rationales": {
+       "a": "trans Golgi network คือที่ Man 6-P จับ receptor ไม่ใช่ที่หลุด และกลไกคือ pH ลดลง ไม่ใช่สูงขึ้น",
+       "b": "rough ER เป็นที่สังเคราะห์ enzyme และเติม carbohydrate ยังไม่มีการจับ receptor",
+       "c": "cis Golgi network เป็นที่ mannose ถูก phosphorylate ไม่ใช่ถูกตัด",
+       "e": "receptor ถูก recycle กลับ ไม่ได้ถูกย่อยที่ plasma membrane"
+      },
+      "citation": "[S36]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L03-M13",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "tRNA, wobble & ribosome structure",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "tRNA, wobble & ribosome structure"
+   ],
+   "hot_concept": "Anticodon is on tRNA (tRNA/rRNA roles)",
+   "stem": "ในเซลล์ตับของมนุษย์ ขณะ ribosome แปลรหัส mRNA ของ albumin มี codon 5'-CAU-3' (Histidine) เลื่อนเข้ามาอยู่ที่ A site โมเลกุลใดต่อไปนี้จะเข้ามาจับคู่เบสกับ codon นี้ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "tRNA ที่มี anticodon 5'-AUG-3'"
+    },
+    {
+     "id": "b",
+     "text": "tRNA ที่มี anticodon 5'-GUA-3'"
+    },
+    {
+     "id": "c",
+     "text": "rRNA ที่มีลำดับเบส 5'-AUG-3'"
+    },
+    {
+     "id": "d",
+     "text": "miRNA ที่มีลำดับเบส 5'-AUG-3'"
+    },
+    {
+     "id": "e",
+     "text": "tRNA ที่มี anticodon 5'-CAU-3'"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Anticodon อยู่บน tRNA (loop ล่างของ cloverleaf) และจับกับ codon แบบ complementary + antiparallel: codon 5'-C-A-U-3' จับกับ 3'-G-U-A-5' ซึ่งเมื่อเขียน 5'→3' คือ anticodon 5'-AUG-3' (A ตำแหน่ง 5' ของ anticodon จับ U ตำแหน่ง 3' ของ codon) — ระวังว่า anticodon นี้หน้าตาเหมือน start codon แต่ไม่ใช่ codon",
+    "distractor_rationales": {
+     "b": "5'-GUA-3' คือการเขียน complementary โดยไม่กลับทิศ; anticodon นี้ (3'-AUG-5') จะจับ codon 5'-UAC/UAU-3' (Tyr) ไม่ใช่ CAU",
+     "c": "rRNA เป็นโครงสร้าง/ตัวเร่งของ ribosome (เช่น 16S rRNA จับ Shine-Dalgarno ใน prokaryote) ไม่ได้มี anticodon มาอ่าน codon ที่ A site",
+     "d": "miRNA ไม่ได้อยู่ในกลุ่ม RNA ที่ทำหน้าที่ใน translation ตามสไลด์ (mRNA, tRNA, rRNA) และไม่ได้นำ amino acid มาที่ A site",
+     "e": "anticodon 5'-CAU-3' (= 3'-UAC-5') จับกับ codon 5'-AUG-3' คือ initiator Met-tRNA ไม่ใช่ tRNA ของ His; การเขียน anticodon ซ้ำกับ codon เป็นความผิดพลาดที่พบบ่อย"
+    },
+    "citation": "[S7] [S9] [S11] [S12] [S16] [S21]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L03-M14",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Steps of protein synthesis & antibiotics",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Steps of protein synthesis & antibiotics"
+   ],
+   "hot_concept": "Start codon AUG & translation initiation",
+   "stem": "mature mRNA จากเซลล์มนุษย์มีลำดับต่อจาก 5' cap ดังนี้ 5'-GCCACCAUGGCUUCAGAUUGGUAGCAAAGC…-3' หลัง 40S subunit จับที่ 5' cap แล้ว scanning ข้อใดอธิบายจุดเริ่มแปลรหัสและ peptide ที่ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "เริ่มที่ AUG; ได้ peptide 5 amino acids ตัวแรกคือ Met"
+    },
+    {
+     "id": "b",
+     "text": "เริ่มที่ AUG; ได้ peptide 5 amino acids ตัวแรกคือ fMet"
+    },
+    {
+     "id": "c",
+     "text": "เริ่มที่ GCC; ได้ peptide 7 amino acids ตัวแรกคือ Ala"
+    },
+    {
+     "id": "d",
+     "text": "เริ่มที่ AUG; ได้ peptide 4 amino acids ตัวแรกคือ Met"
+    },
+    {
+     "id": "e",
+     "text": "เริ่มที่ AUG; ได้ peptide 6 amino acids ตัวแรกคือ Met"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ใน eukaryote 40S จับ 5' cap แล้ว scan หา start codon AUG (ที่นี่อยู่ในบริบท ACCAUGG ซึ่งเข้ากับ Kozak 5'-G/ANNAUGG-3') อ่านเป็น AUG|GCU|UCA|GAU|UGG|UAG = Met-Ala-Ser-Asp-Trp แล้วหยุดที่ stop codon UAG → 5 amino acids โดยตัวแรกคือ Methionine",
+    "distractor_rationales": {
+     "b": "formyl-methionine เป็น amino acid แรกของ prokaryote; mRNA นี้มาจากเซลล์มนุษย์ (eukaryote) จึงเริ่มด้วย Met",
+     "c": "translation ไม่ได้เริ่มที่ base แรกหลัง 5' cap; GCCACC เป็น 5' UTR ribosome ต้อง scan ไปจนถึง AUG",
+     "d": "UGG คือ Tryptophan ไม่ใช่ stop codon (stop = UAA, UAG, UGA) จึงต้องนับ Trp ด้วยเป็น 5 ตัว",
+     "e": "stop codon UAG ไม่ได้ code amino acid ใด (release factor เข้าจับที่ A site แทน tRNA) จึงไม่นับเป็นตัวที่ 6"
+    },
+    "citation": "[S7] [S10] [S18] [S21] [S23]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L03-M15",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Regulation of translation & protein degradation",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Regulation of translation & protein degradation"
+   ],
+   "hot_concept": "PTM & protein degradation (phosphorylation, ubiquitin)",
+   "stem": "นักวิจัยสร้างโปรตีน X (โปรตีนใน cytosol) ชนิดกลายพันธุ์ที่เปลี่ยน lysine ทุกตำแหน่งเป็น arginine พบว่าโปรตีนกลายพันธุ์อยู่ในเซลล์ได้นานกว่าโปรตีนปกติหลายเท่า แม้ phosphorylation ที่ serine ยังเกิดได้ตามปกติ การกลายพันธุ์นี้น่าจะขัดขวาง PTM ใด และเกิดผลอย่างไร",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ubiquitination ที่ lysine จึงไม่ถูกส่งไปย่อยที่ 26S proteasome"
+    },
+    {
+     "id": "b",
+     "text": "Phosphorylation ที่ lysine จึงไม่ถูกส่งไปย่อยที่ 26S proteasome"
+    },
+    {
+     "id": "c",
+     "text": "Acetylation ที่ N-terminus จึงทำให้ stability ของโปรตีนลดลง"
+    },
+    {
+     "id": "d",
+     "text": "Hydroxylation ที่ lysine จึงไม่ถูกส่งไปย่อยภายใน lysosome"
+    },
+    {
+     "id": "e",
+     "text": "Disulfide bond ที่ lysine จึงพับตัวผิดและถูกย่อยช้าลงมาก"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Ubiquitination เติม ubiquitin ที่ lysine residue เพื่อ mark โปรตีนให้ถูกทำลาย (ใช้ ATP) แล้ว 26S proteasome ย่อย; เมื่อไม่มี lysine ให้ ubiquitin ต่อ โปรตีนจึงไม่ถูก mark และอยู่ได้นานขึ้น — การที่ phosphorylation ที่ serine ยังปกติบอกว่าปัญหาเฉพาะที่ residue lysine",
+    "distractor_rationales": {
+     "b": "phosphorylation เกิดที่ hydroxyl ของ serine, threonine, tyrosine ไม่ใช่ lysine และโจทย์บอกว่า phosphorylation ยังปกติ",
+     "c": "acetylation ที่ N-terminus เพิ่ม stability และไม่ขึ้นกับ lysine; อีกทั้งผลที่พบคือโปรตีนอยู่นานขึ้น ไม่ใช่ stability ลดลง",
+     "d": "hydroxylation ของ Pro/Lys เป็นลักษณะของ α chain ของ collagen ใน ER ไม่ใช่สัญญาณให้ย่อยสลาย และโปรตีน X อยู่ใน cytosol",
+     "e": "disulfide bond เชื่อม S ของ cysteine 2 ตัว ไม่ได้เกิดที่ lysine"
+    },
+    "citation": "[S26] [S27] [S29] [S30] [S32]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "การเปลี่ยน Lys→Arg เพื่อตัดตำแหน่งที่ ubiquitin ต่อ (arginine รับ ubiquitin ไม่ได้) เป็นเทคนิคทดลองทั่วไป ไม่อยู่ในสไลด์; คำตอบอาศัยเพียงข้อเท็จจริงในสไลด์ว่า ubiquitin ต่อที่ lysine"
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L03-M16",
+   "lecture_id": "gen388-L03",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Post-translational modifications & defects",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Expression: Translation",
+    "Post-translational modifications & defects"
+   ],
+   "hot_concept": "Secreted proteins made on rough ER; protein targeting (M6P)",
+   "stem": "เด็กที่ได้รับการวินิจฉัย I-cell disease แพทย์ศึกษา fibroblast ของผู้ป่วยโดยติดฉลาก amino acid กัมมันตรังสีช่วงสั้น ๆ แล้วติดตามตำแหน่งของ lysosomal hydrolase ที่เพิ่งสังเคราะห์ใหม่ตามเวลา เส้นทางของ enzyme นี้ในเซลล์ผู้ป่วยข้อใดถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rough ER → cis Golgi → trans Golgi → late endosome → lysosome"
+    },
+    {
+     "id": "b",
+     "text": "Rough ER → cis Golgi → trans Golgi → หลั่งออกนอกเซลล์"
+    },
+    {
+     "id": "c",
+     "text": "Free ribosome ใน cytosol → cis Golgi → หลั่งออกนอกเซลล์"
+    },
+    {
+     "id": "d",
+     "text": "Rough ER → trans Golgi → cis Golgi → หลั่งออกนอกเซลล์"
+    },
+    {
+     "id": "e",
+     "text": "Free ribosome ใน cytosol → ubiquitin → 26S proteasome"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "lysosomal enzyme (เช่นเดียวกับโปรตีนที่หลั่งออกนอกเซลล์) ถูกสังเคราะห์ที่ rough ER และเติม carbohydrate → ไป cis Golgi → trans Golgi; ในผู้ป่วย I-cell, mutant GlcNAc phosphotransferase ทำให้ mannose ไม่ถูก phosphorylate จึงไม่มี Man 6-P จับ receptor ที่ trans Golgi enzyme จึงถูก secrete ออกนอกเซลล์ (เช่นเข้าสู่ plasma) แทนการไป lysosome",
+    "distractor_rationales": {
+     "a": "เป็นเส้นทางของเซลล์ปกติที่มี Man 6-P จับ receptor แล้วไป late endosome/lysosome; ผู้ป่วย I-cell ขาด Man 6-P จึงไปไม่ถึง lysosome",
+     "c": "lysosomal enzyme และโปรตีนที่หลั่งออกนอกเซลล์ถูกสร้างบน rough ER (มีการเติม carbohydrate ใน ER) ไม่ใช่ free ribosome",
+     "d": "ลำดับในสไลด์คือ cis Golgi network (phosphorylate mannose) ก่อน trans Golgi network (จับ receptor) ไม่ใช่ย้อนกลับ",
+     "e": "ubiquitin–26S proteasome เป็นเส้นทางย่อยโปรตีนใน cytosol ไม่ใช่ความผิดปกติของ I-cell disease ซึ่งเป็น defect ของ glycosylation/targeting"
+    },
+    "citation": "[S24] [S28] [S36] [S37] [S38]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "หลักการ pulse-chase labeling และการที่โปรตีนหลั่งออกจาก trans Golgi ไปยัง plasma membrane เป็น cell biology ทั่วไป; สไลด์ระบุเพียงว่า enzyme ที่ขาด Man 6-P 'are secreted from cells' และลำดับ rough ER → cis → trans Golgi"
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  }
+ ]
+}

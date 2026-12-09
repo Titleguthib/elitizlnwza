@@ -1,0 +1,1503 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L06",
+  "display_name": "06 Complex & Non-Mendelian",
+  "folder_id": "fld-gen388",
+  "sort_order": 6,
+  "source_file_ref": "Genome/Lectures/06 Complex & Non-Mendelian/_notes.md",
+  "blueprint_tags": [
+   "Complex & Non-Mendelian Inheritance"
+  ],
+  "subtopics": [
+   "Epigenetics",
+   "Genomic imprinting & UPD",
+   "Mitochondrial inheritance",
+   "Dynamic mutation (repeat expansion)",
+   "Digenic inheritance",
+   "Multifactorial inheritance"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L06-M01",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Epigenetics",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Epigenetics"
+   ],
+   "stem": "นักวิจัยเลี้ยงเซลล์ตับแล้วพบว่า histone บริเวณ promoter ของยีน A ถูกเติมหมู่ acetyl (histone acetylation) มากขึ้นอย่างชัดเจน ขณะที่ลำดับเบสของยีน A ไม่เปลี่ยนแปลงเลย ข้อใดคือผลที่คาดว่าจะเกิดกับยีน A มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "chromatin ขดแน่นขึ้น ยีน A ถูกปิดการแสดงออก"
+    },
+    {
+     "id": "b",
+     "text": "chromatin คลายตัว ยีน A มีการแสดงออกเพิ่มขึ้น"
+    },
+    {
+     "id": "c",
+     "text": "cytosine ใน CpG island ถูกเปลี่ยนเป็นเบสอื่นถาวร"
+    },
+    {
+     "id": "d",
+     "text": "ยีน A ทำงานจากชุดที่ได้มาจากแม่เพียงชุดเดียว"
+    },
+    {
+     "id": "e",
+     "text": "exon ของยีน A ถูกตัดต่อผิดตำแหน่งระหว่าง splicing"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Histone acetylation ทำให้ประจุของ histone เปลี่ยน chromatin คลายตัวเป็น euchromatin ยีนจึงเปิด (gene on) โดยลำดับเบสไม่เปลี่ยน ซึ่งเป็นนิยามของ epigenetics",
+    "distractor_rationales": {
+     "a": "chromatin ขดแน่น (heterochromatin) สัมพันธ์กับ histone deacetylation (HDACs) และ DNA methylation ไม่ใช่ acetylation",
+     "c": "epigenetics ไม่เปลี่ยนลำดับเบส และการเติม methyl ที่ CpG ก็ไม่ได้เปลี่ยนเบสเป็นเบสอื่น",
+     "d": "การทำงานจากชุดเดียวตามแหล่งที่มาคือ genomic imprinting ซึ่งอาศัยการปิดอีกชุดด้วย methylation ไม่ใช่ผลของ acetylation",
+     "e": "การตัดต่อ RNA ผิดปกติเป็นกลไกของ repeat ที่ 3′UTR ใน DM1 ไม่เกี่ยวกับ histone acetylation"
+    },
+    "citation": "[P7] [P8] [P9]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M02",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Epigenetics",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Epigenetics"
+   ],
+   "stem": "หญิงอายุ 30 ปี มีบุตรชายป่วยด้วยโรคที่ถ่ายทอดแบบ X-linked recessive ผลตรวจยืนยันว่าเธอเป็น heterozygous carrier ของ variant เดียวกัน (มี X ปกติอีก 1 แท่ง) แต่ตัวเธอเองมีอาการของโรคชัดเจนแม้จะเบากว่าบุตร ข้อใดอธิบายได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Paternal isodisomy ของโครโมโซม X ที่ได้รับมาจากพ่อ"
+    },
+    {
+     "id": "b",
+     "text": "Heteroplasmy ของ mtDNA ทำให้ความรุนแรงต่างกัน"
+    },
+    {
+     "id": "c",
+     "text": "Skewed X-inactivation ปิด X แท่งปกติในเซลล์ส่วนใหญ่"
+    },
+    {
+     "id": "d",
+     "text": "Anticipation จากจำนวน repeat ที่เพิ่มในรุ่นของเธอ"
+    },
+    {
+     "id": "e",
+     "text": "Imprinting ทำให้ยีนบน X จากแม่ทำงานเพียงชุดเดียว"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ผู้หญิงปิด X แท่งหนึ่งในทุกเซลล์ (X-inactivation, Barr body) จึงเป็น mosaic โดยธรรมชาติ ถ้าบังเอิญปิด X แท่งปกติมากเกินไป (skewed X-inactivation) พาหะหญิงของ X-linked recessive ก็มีอาการได้",
+    "distractor_rationales": {
+     "a": "ถ้าเป็น isodisomy จะมี X สองแท่งเหมือนกัน ไม่ใช่ heterozygote ที่มี X ปกติอีกแท่งตามผลตรวจ",
+     "b": "heteroplasmy เป็นลักษณะของโรค mtDNA ไม่เกี่ยวกับโรคที่ถ่ายทอดแบบ X-linked",
+     "d": "anticipation เป็นลักษณะของโรค repeat expansion ไม่ใช่คำอธิบายของพาหะที่มีอาการ",
+     "e": "imprinting เกิดที่ imprinted loci บางตำแหน่ง ไม่ใช่กลไกที่ทำให้พาหะ X-linked recessive มีอาการตามที่บรรยาย"
+    },
+    "citation": "[P10]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M03",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Genomic imprinting & UPD",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Genomic imprinting & UPD"
+   ],
+   "stem": "เด็กชาย 2 ปี มีลักษณะเข้าได้กับ Prader-Willi syndrome ผล methylation test ที่ 15q11-q13 ผิดปกติ ไม่พบ deletion และ SNP array พบว่าโครโมโซม 15 ทั้งสองแท่งมาจากแม่และเหมือนกันทุกประการตลอดทั้งแท่ง (maternal isodisomy) ข้อใดเป็นกลไกการเกิดที่สอดคล้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nondisjunction ใน meiosis I ของไข่ แล้วเกิด trisomy rescue"
+    },
+    {
+     "id": "b",
+     "text": "Nondisjunction ใน meiosis II ของไข่ แล้วเกิด trisomy rescue"
+    },
+    {
+     "id": "c",
+     "text": "Nondisjunction ใน meiosis II ของอสุจิ แล้วเกิด trisomy rescue"
+    },
+    {
+     "id": "d",
+     "text": "Deletion 15q11-q13 บนโครโมโซม 15 ที่ได้รับมาจากพ่อ"
+    },
+    {
+     "id": "e",
+     "text": "Imprinting center deletion ที่พ่อเป็นพาหะและส่งต่อให้ลูก"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Isodisomy (สองแท่งเหมือนกันทุกประการ) เกิดจาก nondisjunction ใน meiosis II (หรือ whole chromosome duplication) เมื่อไข่ที่มีโครโมโซม 15 สองแท่งปฏิสนธิกลายเป็น trisomy แล้วตัวอ่อนทิ้งแท่งจากพ่อ (trisomy rescue) จะเหลือ maternal UPD 15 ซึ่งให้ PWS ผ่านกลไก imprinting",
+    "distractor_rationales": {
+     "a": "Nondisjunction ใน meiosis I ให้สองแท่งที่ต่างกันจากฝ่ายเดียว คือ heterodisomy ไม่ใช่ isodisomy",
+     "c": "ความผิดพลาดในอสุจิแล้ว rescue จะได้ paternal UPD 15 ซึ่งสัมพันธ์กับ Angelman syndrome ไม่ใช่ maternal UPD",
+     "d": "Paternal deletion เป็นสาเหตุที่พบบ่อยของ PWS แต่ผู้ป่วยรายนี้ไม่พบ deletion และมี chr 15 จากแม่ทั้งสองแท่ง",
+     "e": "Imprinting center deletion ไม่ทำให้โครโมโซม 15 ทั้งสองแท่งมาจากแม่ จึงไม่อธิบายผล SNP array"
+    },
+    "citation": "[P20] [P23] [P24] [P25]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L06-M04",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Genomic imprinting & UPD",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Genomic imprinting & UPD"
+   ],
+   "stem": "เด็กหญิง 4 ปี พัฒนาการช้ามาก พูดไม่ได้ เดินเซและยกแขนค้างเวลาเดิน หัวเราะบ่อยผิดปกติ และชัก ตรวจพบ UBE3A pathogenic variant และพบว่าแม่ซึ่งไม่มีอาการมี variant เดียวกัน พ่อแม่วางแผนมีบุตรคนที่ 2 ข้อใดเป็นการให้คำปรึกษาเรื่องความเสี่ยงเกิดซ้ำที่ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "น้อยกว่าร้อยละ 1 เพราะเป็นความผิดปกติแบบ imprinting"
+    },
+    {
+     "id": "b",
+     "text": "ร้อยละ 25 เพราะต้องได้รับ variant จากทั้งพ่อและแม่"
+    },
+    {
+     "id": "c",
+     "text": "สูงถึงร้อยละ 50 เพราะแม่ส่งต่อ variant ได้ครึ่งหนึ่ง"
+    },
+    {
+     "id": "d",
+     "text": "ร้อยละ 100 เพราะ UBE3A ที่มาจากแม่ทำงานเพียงชุดเดียว"
+    },
+    {
+     "id": "e",
+     "text": "เกือบร้อยละ 0 เพราะแม่ที่มี variant ไม่มีอาการใด"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "Angelman syndrome เกิดจากการขาด copy จากแม่ของ 15q11-q13 โดยยีนหลัก UBE3A ทำงานเฉพาะชุดจากแม่ในเซลล์ประสาท ในกลุ่ม UBE3A pathogenic variant ที่แม่เป็นพาหะ โอกาสเกิดซ้ำสูงถึง 50% (แม่ส่ง allele ที่มี variant ให้ลูกได้ครึ่งหนึ่ง และเมื่อมาจากแม่จะก่อโรค)",
+    "distractor_rationales": {
+     "a": "<1% ใช้กับ deletion, UPD หรือ imprinting defect ที่โครโมโซมพ่อแม่ปกติ ไม่ใช่กรณี UBE3A variant ที่แม่เป็นพาหะ",
+     "b": "ไม่ใช่โรค AR ลูกเป็นโรคได้เมื่อรับ variant จากแม่เพียงชุดเดียว",
+     "d": "แม่ส่ง allele ใดอัลลีลหนึ่งจากสองอัลลีล ลูกจึงไม่ได้รับ variant ทุกคน",
+     "e": "แม่ไม่มีอาการได้เพราะ copy ของเธอเองที่ทำงานในเซลล์ประสาทคือชุดจากแม่ของเธอ แต่เมื่อเธอส่ง variant ต่อ ลูกจะได้เป็นชุดจากแม่ ความเสี่ยงจึงไม่ใช่ 0"
+    },
+    "citation": "[P19] [P21]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M05",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Mitochondrial inheritance",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Mitochondrial inheritance"
+   ],
+   "stem": "ชาย 38 ปี มาด้วยหูตึงทั้งสองข้าง เบาหวาน และกล้ามเนื้ออ่อนแรงเหนื่อยง่าย มารดามีหูตึงและเบาหวาน น้าสาว (น้องสาวของแม่) มีกล้ามเนื้ออ่อนแรงและลูกของน้าสาวมีอาการชัก ส่วนลุง (พี่ชายของแม่) มีอาการแต่ลูกของลุงทุกคนปกติ ควรส่งตรวจใดเป็นลำดับแรก",
+   "options": [
+    {
+     "id": "a",
+     "text": "Methylation test บริเวณ 15q11-q13"
+    },
+    {
+     "id": "b",
+     "text": "Repeat sizing ของ CTG ในยีน DMPK"
+    },
+    {
+     "id": "c",
+     "text": "Polygenic risk score สำหรับเบาหวาน"
+    },
+    {
+     "id": "d",
+     "text": "ตรวจวิเคราะห์ mtDNA หา variant"
+    },
+    {
+     "id": "e",
+     "text": "Karyotype เพื่อหา chromosome aneuploidy"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "อาการหลายระบบที่ดูไม่เกี่ยวกัน (หูตึง + เบาหวาน + กล้ามเนื้ออ่อนแรง) ในอวัยวะที่ใช้พลังงานมาก และถ่ายทอดผ่านสายแม่ทุกครั้ง โดยผู้ชายที่ป่วย (ลุง) ไม่ส่งต่อให้ลูก เข้าได้กับ mitochondrial inheritance จึงควรสั่งตรวจ mtDNA",
+    "distractor_rationales": {
+     "a": "methylation test ใช้เมื่ออาการขึ้นกับว่ามาจากพ่อหรือแม่ เช่น PWS/AS ไม่เข้ากับอาการหลายระบบแบบนี้",
+     "b": "DM1 เป็น AD ผู้ชายที่ป่วยส่งต่อให้ลูกได้ ไม่เข้ากับ pedigree ที่ลูกของลุงปกติทุกคน",
+     "c": "PRS ยังไม่ใช่การตรวจมาตรฐานในไทย และ pedigree นี้มีรูปแบบถ่ายทอดทางแม่ชัดเจน ไม่ใช่ multifactorial",
+     "e": "aneuploidy ไม่อธิบายรูปแบบที่ถ่ายทอดผ่านสายแม่และมีหลายคนในหลายรุ่นป่วย"
+    },
+    "citation": "[P2] [P27] [P30] [P31] [P58]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M06",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Mitochondrial inheritance",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Mitochondrial inheritance"
+   ],
+   "stem": "หญิงอายุ 35 ปี ไม่มีอาการใด ตรวจพบ mtDNA pathogenic variant สัดส่วนราวร้อยละ 20 ของ mtDNA ทั้งหมด ส่วนบุตรชายอายุ 10 ปีของเธอมีอาการชัก กล้ามเนื้ออ่อนแรง และ lactic acidosis ตรวจพบ variant เดียวกันสัดส่วนราวร้อยละ 85 ข้อใดอธิบายได้ดีที่สุดว่าทำไมแม่ไม่มีอาการ",
+   "options": [
+    {
+     "id": "a",
+     "text": "Threshold effect: สัดส่วน mtDNA ผิดปกติของแม่ยังไม่ถึงระดับก่ออาการ"
+    },
+    {
+     "id": "b",
+     "text": "Anticipation: จำนวน repeat เพิ่มขึ้นเมื่อส่งผ่านจากแม่ไปสู่บุตรชายของเธอ"
+    },
+    {
+     "id": "c",
+     "text": "Imprinting: mtDNA ที่แม่ได้รับมาจากยายถูกปิดด้วย methylation"
+    },
+    {
+     "id": "d",
+     "text": "Paternal mtDNA: บุตรชายได้รับ mtDNA ผิดปกติเพิ่มจากฝั่งของพ่อ"
+    },
+    {
+     "id": "e",
+     "text": "Skewed X-inactivation: แม่ปิด X แท่งที่มี variant เกือบทุกเซลล์"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ในภาวะ heteroplasmy อาการจะเกิดเมื่อสัดส่วน mtDNA ผิดปกติเกินระดับหนึ่ง (threshold effect) แม่มีเพียง ~20% จึงไม่มีอาการ ส่วนลูกได้รับสัดส่วนสูงจาก bottleneck ในไข่ (~85%) จึงเกิน threshold และมีอาการ",
+    "distractor_rationales": {
+     "b": "anticipation เป็นลักษณะของ repeat expansion ไม่ใช่ mtDNA variant",
+     "c": "imprinting เกิดกับยีนในนิวเคลียสที่ทำงานตามเพศผู้ให้ ไม่ใช่กลไกควบคุม mtDNA ในสไลด์",
+     "d": "โดยทั่วไปไม่พบ mtDNA ของอสุจิในไซโกต ไมโทคอนเดรียของตัวอ่อนมาจากไข่",
+     "e": "โรค mtDNA ไม่ได้อยู่บนโครโมโซม X จึงไม่เกี่ยวกับ X-inactivation"
+    },
+    "citation": "[P27] [P28] [P29]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L06-M07",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Dynamic mutation (repeat expansion)",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Dynamic mutation (repeat expansion)"
+   ],
+   "stem": "หญิงตั้งครรภ์อายุ 28 ปี มีน้องชายเป็น Fragile X syndrome ตรวจ FMR1 ของเธอพบ CGG 30 และ 75 ซ้ำ ข้อมูลจากตำราระบุว่าแม่ที่มี premutation ขนาด 70–79 ซ้ำ มีโอกาสที่ repeat จะขยายเป็น full mutation ระหว่าง oogenesis ร้อยละ 58 โอกาสที่ทารกในครรภ์ครั้งนี้จะได้รับ full mutation เป็นเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ประมาณร้อยละ 10"
+    },
+    {
+     "id": "b",
+     "text": "ประมาณร้อยละ 29"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณร้อยละ 36"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณร้อยละ 50"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณร้อยละ 58"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ใช้หลักเดียวกับตัวอย่างในสไลด์: โอกาสที่แม่ส่ง X ที่มี premutation (0.5) × โอกาสที่ repeat ขยายเป็น full mutation ระหว่าง oogenesis (0.58 สำหรับ 70–79 ซ้ำ) = 0.29 หรือประมาณร้อยละ 29",
+    "distractor_rationales": {
+     "a": "0.5 × 0.20 เป็นค่าของ premutation ขนาด 60–69 ซ้ำ ไม่ใช่ 75 ซ้ำ",
+     "c": "0.5 × 0.72 = 36% เป็นตัวอย่างในสไลด์ของ premutation 80 ซ้ำ (ช่วง 80–89)",
+     "d": "50% คือโอกาสที่ได้รับ X แท่งที่มี repeat ยาว โดยยังไม่คูณโอกาสที่ขยายเป็น full mutation",
+     "e": "58% คือโอกาสขยายตัวเมื่อ X แท่งนั้นถูกส่งต่อแล้ว ลืมคูณ 0.5"
+    },
+    "citation": "[P37] [P38]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L06-M08",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Dynamic mutation (repeat expansion)",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Dynamic mutation (repeat expansion)"
+   ],
+   "stem": "ชาย 40 ปี กำมือแล้วคลายช้า หนังตาตก ต้อกระจก ศีรษะล้านด้านหน้า และตรวจพบ arrhythmia ผลตรวจพบ CTG repeat expansion บริเวณ 3′UTR ของยีน DMPK ข้อใดเป็นกลไกระดับโมเลกุลที่ทำให้เกิดโรคนี้มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "โปรตีนมี polyglutamine ยาวผิดปกติ จึงพับผิดรูปและเป็นพิษต่อเซลล์"
+    },
+    {
+     "id": "b",
+     "text": "promoter ถูก methylate จนยีนถูกปิดสนิท จึงขาดโปรตีนที่ยีนสร้าง"
+    },
+    {
+     "id": "c",
+     "text": "RNA ที่มี repeat สะสมในนิวเคลียสและจับ splicing factor ไว้"
+    },
+    {
+     "id": "d",
+     "text": "repeat ใน intron รบกวนการถอดรหัส ทำให้สร้าง mRNA ได้ลดลง"
+    },
+    {
+     "id": "e",
+     "text": "mtDNA ผิดปกติสะสมในกล้ามเนื้อจนสัดส่วนเกินระดับ threshold"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ตำแหน่งของ repeat กำหนดกลไก: DM1 มี CTG ที่ 3′UTR ของ DMPK RNA ที่มี repeat สะสมในนิวเคลียสและจับ splicing factor ไว้ ทำให้ RNA splicing ของยีนอื่นผิดปกติ",
+    "distractor_rationales": {
+     "a": "polyQ เป็นกลไกของ CAG ใน exon เช่น Huntington disease และ SCA",
+     "b": "promoter methylation เป็นกลไกของ CGG ที่ 5′UTR ใน Fragile X syndrome (ขาด FMRP)",
+     "d": "repeat ใน intron ที่รบกวนการถอดรหัสเป็นกลไกของ Friedreich ataxia (GAA ใน FXN)",
+     "e": "threshold effect เป็นของโรค mtDNA ไม่ใช่ CTG repeat ในยีนบนนิวเคลียส"
+    },
+    "citation": "[P34] [P35]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M09",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Dynamic mutation (repeat expansion)",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Dynamic mutation (repeat expansion)"
+   ],
+   "stem": "เด็กชาย 14 ปี เดินเซมากขึ้นเรื่อยๆ ตรวจพบกล้ามเนื้อหัวใจหนาและเบาหวาน พ่อแม่และญาติไม่มีใครมีอาการ ตรวจพบ GAA repeat expansion ใน intron 1 ของยีน FXN ทั้งสองอัลลีล ข้อใดถูกต้องที่สุดเกี่ยวกับโรคนี้",
+   "options": [
+    {
+     "id": "a",
+     "text": "ถ่ายทอดแบบ AD และลูกของผู้ป่วยจะเริ่มมีอาการเร็วขึ้น"
+    },
+    {
+     "id": "b",
+     "text": "ถ่ายทอดแบบ AR และมักไม่พบ anticipation ในครอบครัว"
+    },
+    {
+     "id": "c",
+     "text": "repeat ขยายมากเมื่อถ่ายทอดจากพ่อ เช่นเดียวกับ HD"
+    },
+    {
+     "id": "d",
+     "text": "repeat ขยายมากเมื่อถ่ายทอดจากแม่ เช่นเดียวกับ DM1"
+    },
+    {
+     "id": "e",
+     "text": "repeat ทำให้โปรตีนจากยีน FXN มี polyglutamine ยาว"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Friedreich ataxia (GAA ใน intron 1 ของ FXN) ถ่ายทอดแบบ AR ไม่มี parent-of-origin effect ที่ชัดเจน และเมื่อถ่ายทอด repeat มักคงที่หรือหดสั้นลง จึงไม่เห็น anticipation",
+    "distractor_rationales": {
+     "a": "โรคนี้เป็น AR (พบ expansion ทั้งสองอัลลีล พ่อแม่ไม่มีอาการ) และไม่เห็น anticipation",
+     "c": "การขยายตัวเมื่อถ่ายทอดจากพ่อเป็นลักษณะของ CAG ใน HD ไม่ใช่ GAA ใน FXN",
+     "d": "การขยายตัวเมื่อถ่ายทอดจากแม่เป็นลักษณะของ CTG (DM1) และ CGG (FXS)",
+     "e": "repeat อยู่ใน intron จึงไม่ถูกแปลเป็นกรดอะมิโน กลไกคือรบกวนการถอดรหัสและ RNA toxicity ไม่ใช่ polyQ"
+    },
+    "citation": "[P34] [P35] [P39]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M10",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Digenic inheritance",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Digenic inheritance"
+   ],
+   "stem": "บุตรคนแรกของคู่สามีภรรยาคู่หนึ่งมีอาการตาบอดกลางคืนและลานสายตาแคบลง วินิจฉัยเป็น retinitis pigmentosa ตรวจพบ heterozygous variant ใน PRPH2 (chr 6) ร่วมกับ heterozygous variant ใน ROM1 (chr 11) สามีมีเฉพาะ variant ใน PRPH2 ภรรยามีเฉพาะ variant ใน ROM1 และทั้งคู่สายตาปกติ โอกาสที่บุตรคนถัดไปจะเป็น RP แบบเดียวกันเป็นเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ร้อยละ 0 เพราะทั้งพ่อและแม่ไม่มีอาการของโรค"
+    },
+    {
+     "id": "b",
+     "text": "ร้อยละ 12.5 เพราะต้องได้รับรวมสามอัลลีล"
+    },
+    {
+     "id": "c",
+     "text": "ร้อยละ 25 เพราะต้องได้ variant จากทั้งสองฝ่าย"
+    },
+    {
+     "id": "d",
+     "text": "ร้อยละ 50 เพราะได้ variant ยีนใดยีนหนึ่งก็พอ"
+    },
+    {
+     "id": "e",
+     "text": "ร้อยละ 100 เพราะเป็นการถ่ายทอดแบบ digenic"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "นี่คือ digenic diallelic: ต้องเป็น double heterozygote ของสองยีนที่ไม่เชื่อมโยงกัน (PRPH2 บน chr 6, ROM1 บน chr 11) จึงเป็นโรค ลูกได้ PRPH2 variant จากพ่อ 1/2 และ ROM1 variant จากแม่ 1/2 อย่างอิสระ → 1/2 × 1/2 = 1/4 (25%)",
+    "distractor_rationales": {
+     "a": "พ่อแม่มี variant ยีนเดียวจึงไม่เป็นโรค แต่ลูกยังได้รับทั้งสอง variant พร้อมกันได้",
+     "b": "สามอัลลีลในสองยีนคือ digenic triallelic เช่น Bardet-Biedl syndrome ไม่ใช่ RP จาก PRPH2 + ROM1",
+     "d": "ถ้ามี variant เพียงยีนเดียวจะไม่เป็น RP ต้องมีทั้งสองยีน",
+     "e": "digenic ไม่ได้แปลว่าลูกได้รับ variant ทุกคน แต่ละ allele ถูกส่งต่อด้วยโอกาส 1/2"
+    },
+    "citation": "[P41] [P42] [P43]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "สไลด์ให้นิยาม digenic diallelic และตัวอย่าง PRPH2 + ROM1 แต่ไม่ได้คำนวณความเสี่ยงให้; การคูณ 1/2 × 1/2 ใช้หลัก independent assortment ของยีนที่อยู่คนละโครโมโซมตามกฎเมนเดล"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M11",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Multifactorial inheritance",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Multifactorial inheritance"
+   ],
+   "stem": "ความพิการแต่กำเนิดชนิดหนึ่งเป็นโรคหลายปัจจัย (multifactorial) มีความชุกในประชากรราว 1 ใน 2,500 หญิงคนหนึ่งมีพี่ชายแท้ๆ เป็นโรคนี้ และไม่มีญาติคนอื่นเป็น เธอถามว่าตัวเธอเองมีโอกาสเป็นโรคเดียวกันเท่าใด ตาม rule of thumb ในบทเรียน คำตอบใดใกล้เคียงที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ประมาณร้อยละ 0.04"
+    },
+    {
+     "id": "b",
+     "text": "ประมาณร้อยละ 2"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณร้อยละ 10"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณร้อยละ 25"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณร้อยละ 50"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ความเสี่ยงของญาติลำดับที่ 1 ≈ รากที่สองของความชุก: √(1/2,500) = 1/50 ≈ 2% (เป็น rule of thumb ไม่ใช่กฎตายตัว)",
+    "distractor_rationales": {
+     "a": "0.04% (1/2,500) คือความเสี่ยงของประชากรทั่วไป ไม่ใช่ของญาติลำดับที่ 1 ซึ่งสูงกว่าเพราะ familial aggregation",
+     "c": "ไม่ได้มาจากการถอดรากที่สองของความชุก",
+     "d": "25% เป็นตัวเลขเมนเดลของ AR ซึ่งไม่ใช้กับโรคหลายปัจจัย",
+     "e": "50% เป็นตัวเลขเมนเดลของ AD ซึ่งไม่ใช้กับโรคหลายปัจจัย"
+    },
+    "citation": "[P45] [P48] [P51]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M12",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Multifactorial inheritance",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Multifactorial inheritance"
+   ],
+   "stem": "ผู้ป่วยโรคหลายปัจจัยรายหนึ่งอ่านพบว่างานวิจัยในประชากรของเขารายงานค่า heritability (h²) ของโรคนี้เท่ากับ 0.8 จึงถามแพทย์ว่าหมายความว่าอย่างไร ข้อใดเป็นการแปลผลที่ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "โรคของผู้ป่วยรายนี้เกิดจากพันธุกรรมร้อยละ 80 และสิ่งแวดล้อมร้อยละ 20"
+    },
+    {
+     "id": "b",
+     "text": "ญาติลำดับที่ 1 ของผู้ป่วยรายนี้มีโอกาสเป็นโรคเดียวกันประมาณร้อยละ 80"
+    },
+    {
+     "id": "c",
+     "text": "ในประชากรนี้ ความแตกต่างระหว่างคนร้อยละ 80 อธิบายได้ด้วยพันธุกรรม"
+    },
+    {
+     "id": "d",
+     "text": "แฝดเหมือนของผู้ป่วยรายนี้มีโอกาสเป็นโรคเดียวกันประมาณร้อยละ 80"
+    },
+    {
+     "id": "e",
+     "text": "การปรับสิ่งแวดล้อมป้องกันโรคนี้ได้เพียงร้อยละ 20 ของผู้ป่วยทั้งหมด"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "Heritability เป็นค่าของประชากร ไม่ใช่ของบุคคล h² = 0.8 แปลว่าในประชากรนี้ ความแปรผันระหว่างคน 80% อธิบายได้ด้วยพันธุกรรม และค่านี้เปลี่ยนได้เมื่อสิ่งแวดล้อมเปลี่ยน",
+    "distractor_rationales": {
+     "a": "เป็นความเข้าใจผิดที่สไลด์เตือนไว้โดยตรง h² ไม่ได้บอกสัดส่วนสาเหตุในคนแต่ละคน",
+     "b": "ความเสี่ยงของญาติวัดด้วย empiric risk หรือ λr ไม่ใช่ค่า h²",
+     "d": "twin concordance เป็นอีกตัววัดหนึ่ง ไม่ได้เท่ากับค่า h²",
+     "e": "h² ไม่ได้บอกว่าการปรับสิ่งแวดล้อมป้องกันได้เท่าใด และค่านี้เปลี่ยนได้เมื่อสิ่งแวดล้อมเปลี่ยน"
+    },
+    "citation": "[P49] [P50]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-K01",
+   "lecture_id": "gen388-L06",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Multifactorial inheritance",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Multifactorial inheritance"
+   ],
+   "stem": "คุณสมชาย อายุ 30 ปี เคยผ่าตัดแก้ไขปากแหว่งเพดานโหว่ข้างเดียวตั้งแต่เด็ก ภรรยาอายุ 28 ปี ไม่มีปากแหว่ง บุตรคนแรกอายุ 6 เดือน เกิดมาเป็นปากแหว่งข้างเดียวร่วมกับเพดานโหว่ ไม่มีญาติคนอื่นเป็น ทั้งคู่ไม่ใช่ญาติกัน ภรรยาสูบบุหรี่วันละ 5 มวนตลอดการตั้งครรภ์แรกและยังไม่ได้รับประทานกรดโฟลิก ทั้งคู่ต้องการมีบุตรคนที่ 2 ภายใน 1 ปี และมาขอคำปรึกษาเรื่องความเสี่ยง",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ก่อนให้ตัวเลขความเสี่ยงแก่ครอบครัวนี้ ขั้นตอนใดควรทำเป็นลำดับแรก",
+     "options": [
+      {
+       "id": "a",
+       "text": "แจ้งความเสี่ยงร้อยละ 50 เพราะพ่อเป็นโรคแบบ AD"
+      },
+      {
+       "id": "b",
+       "text": "แจ้งความเสี่ยงร้อยละ 25 เพราะพ่อแม่เป็นพาหะ AR"
+      },
+      {
+       "id": "c",
+       "text": "ตรวจร่างกายบุตรหาลักษณะอื่นเพื่อแยก syndromic"
+      },
+      {
+       "id": "d",
+       "text": "ส่งตรวจ polygenic risk score ของพ่อเป็นอันดับแรก"
+      },
+      {
+       "id": "e",
+       "text": "ส่ง methylation test ของบุตรเพื่อหา imprinting"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "ปากแหว่งเพดานโหว่ต้องแยกแบบ syndromic ก่อน เช่น trisomy 13, โรคยีนเดี่ยว หรือ teratogen เพราะตัวเลข empiric risk ใช้กับแบบ non-syndromic ที่เป็นโรคหลายปัจจัย",
+      "distractor_rationales": {
+       "a": "CL/P แบบ non-syndromic เป็นโรคหลายปัจจัย ใช้ตัวเลขเมนเดล 50% ไม่ได้",
+       "b": "ไม่มีหลักฐานของ AR และโรคหลายปัจจัยไม่ใช้ตัวเลข 25%",
+       "d": "PRS ยังทำนายระดับบุคคลได้ไม่ดีพอและยังไม่ใช่การตรวจมาตรฐานในไทย",
+       "e": "methylation test ใช้เมื่อสงสัย imprinting disorder ไม่ใช่ขั้นแรกของปากแหว่งเพดานโหว่"
+      },
+      "citation": "[P53] [P56] [P59]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "ตรวจแล้วไม่พบลักษณะ syndromic ในบุตรและในคุณสมชาย ใช้ตาราง empiric risk ของ CL(P) (%) ต่อไปนี้ — ไม่มีญาติเป็น: 0.1 / 3 / 34 · พี่น้อง 1 คน: 3 / 11 / 40 · พี่น้อง 2 คน: 8 / 19 / 45 (ตัวเลขเรียงตาม พ่อแม่เป็นโรค 0 / 1 / 2 คน) ความเสี่ยงที่บุตรคนที่ 2 จะเป็น CL(P) ใกล้เคียงข้อใดที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "ประมาณร้อยละ 3"
+      },
+      {
+       "id": "b",
+       "text": "ประมาณร้อยละ 11"
+      },
+      {
+       "id": "c",
+       "text": "ประมาณร้อยละ 19"
+      },
+      {
+       "id": "d",
+       "text": "ประมาณร้อยละ 40"
+      },
+      {
+       "id": "e",
+       "text": "ประมาณร้อยละ 50"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "บุตรคนที่ 2 มีพี่น้องเป็นโรค 1 คน (บุตรคนแรก) และพ่อแม่เป็นโรค 1 คน (คุณสมชาย) → ตารางให้ 11%",
+      "distractor_rationales": {
+       "a": "3% คือกรณีพี่น้องเป็น 1 คนแต่พ่อแม่ไม่เป็น หรือพ่อแม่เป็น 1 คนแต่ไม่มีพี่น้องเป็น — ลืมนับญาติไปหนึ่งคน",
+       "c": "19% คือกรณีพี่น้องเป็น 2 คนร่วมกับพ่อแม่เป็น 1 คน",
+       "d": "40% คือกรณีพ่อแม่เป็นโรคทั้ง 2 คนร่วมกับพี่น้อง 1 คน",
+       "e": "50% เป็นตัวเลขเมนเดลแบบ AD ซึ่งไม่ใช้กับโรคหลายปัจจัย"
+      },
+      "citation": "[P51] [P53]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ถ้าข้อมูลของครอบครัวนี้เปลี่ยนไปเพียงข้อเดียว ข้อใดจะทำให้ความเสี่ยงเกิดซ้ำสูงขึ้นกว่าที่คำนวณไว้",
+     "options": [
+      {
+       "id": "a",
+       "text": "ญาติที่เป็นโรคคือลูกพี่ลูกน้องแทนที่จะเป็นบุตรคนแรก"
+      },
+      {
+       "id": "b",
+       "text": "บุตรคนแรกเป็นปากแหว่งสองข้างแทนที่จะเป็นข้างเดียว"
+      },
+      {
+       "id": "c",
+       "text": "ทารกคนถัดไปเป็นเพศเดียวกับบุตรคนแรกที่เป็นโรค"
+      },
+      {
+       "id": "d",
+       "text": "คุณสมชายได้รับการผ่าตัดแก้ไขจนแผลหายสมบูรณ์แล้ว"
+      },
+      {
+       "id": "e",
+       "text": "ทั้งคู่ตรวจ exome แล้วไม่พบ variant ที่อธิบายโรคได้"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "ความรุนแรงของผู้ป่วยเป็นปัจจัยหนึ่งที่เพิ่ม recurrence risk ของโรคหลายปัจจัย: ปากแหว่งสองข้างเสี่ยงเกิดซ้ำสูงกว่าข้างเดียว (liability สูงกว่า)",
+      "distractor_rationales": {
+       "a": "ญาติห่าง (ลำดับ 3) แทนญาติสายตรงลำดับ 1 ทำให้ความเสี่ยงลดลง ไม่ใช่สูงขึ้น",
+       "c": "ปัจจัยด้านเพศในบทเรียนคือผู้ป่วยเป็นเพศที่พบโรคนั้นน้อย ไม่ใช่การที่ทารกคนถัดไปมีเพศเดียวกับพี่",
+       "d": "การผ่าตัดแก้ไขแผลไม่เปลี่ยน liability ทางพันธุกรรมที่ส่งต่อ",
+       "e": "ผล exome ปกติสอดคล้องกับโรคหลายปัจจัยที่แต่ละยีนมีผลเล็กน้อย ไม่ได้ทำให้ empiric risk สูงขึ้น"
+      },
+      "citation": "[P51]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "4",
+     "prompt": "คำแนะนำใดเหมาะสมที่สุดเพื่อลดความเสี่ยงในการตั้งครรภ์ครั้งถัดไปของครอบครัวนี้",
+     "options": [
+      {
+       "id": "a",
+       "text": "ภรรยางดบุหรี่และเริ่มกรดโฟลิกก่อนตั้งครรภ์"
+      },
+      {
+       "id": "b",
+       "text": "ไม่ต้องปรับอะไรเพราะโรคเกิดจากพันธุกรรมล้วน"
+      },
+      {
+       "id": "c",
+       "text": "ตรวจ polygenic risk score เพื่อเลือกตัวอ่อน"
+      },
+      {
+       "id": "d",
+       "text": "ตรวจ mtDNA ของภรรยาก่อนการตั้งครรภ์ครั้งใหม่"
+      },
+      {
+       "id": "e",
+       "text": "รอให้สามีอายุมากขึ้นเพื่อให้ความเสี่ยงลดลง"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "โรคหลายปัจจัยป้องกันได้บางส่วนเพราะมีส่วนของสิ่งแวดล้อม ปัจจัยสิ่งแวดล้อมของปากแหว่งในสไลด์ได้แก่ บุหรี่ ยากันชัก และการขาดกรดโฟลิก ครอบครัวนี้มีบุหรี่และยังไม่ได้รับโฟลิก",
+      "distractor_rationales": {
+       "b": "โรคหลายปัจจัยมีส่วนของสิ่งแวดล้อม จึงป้องกันได้บางส่วน ไม่ใช่พันธุกรรมล้วน",
+       "c": "PRS ยังไม่ใช่การตรวจมาตรฐานในไทยและทำนายระดับบุคคลได้ไม่ดีพอ",
+       "d": "ไม่มีลักษณะการถ่ายทอดทางแม่หรืออาการหลายระบบที่ชี้ถึงโรค mtDNA",
+       "e": "อายุของพ่อไม่อยู่ในปัจจัยที่บทเรียนระบุว่าเพิ่มหรือลดความเสี่ยงของปากแหว่ง"
+      },
+      "citation": "[P45] [P53]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M13",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Genomic imprinting & UPD",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Genomic imprinting & UPD"
+   ],
+   "hot_concept": "PWS/AS: methylation-specific PCR is the test of choice",
+   "stem": "เด็กหญิง 5 ปี พัฒนาการช้ามาก พูดได้เพียงไม่กี่คำ เดินเซและยกแขนค้างเวลาเดิน หัวเราะง่ายผิดปกติ และชัก แพทย์สงสัย Angelman syndrome จึงส่ง methylation test บริเวณ 15q11-q13 ผลออกมา \"ปกติ\" คือพบทั้งรูปแบบ methylation จากพ่อและจากแม่ ข้อใดเป็นการแปลผลและขั้นตอนถัดไปที่เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ตัด AS ออกได้ เพราะ methylation test ครอบคลุมทุกกลไกของโรค"
+    },
+    {
+     "id": "b",
+     "text": "ยังเป็น AS จาก UBE3A variant ได้ ควรตรวจลำดับเบสของ UBE3A ต่อ"
+    },
+    {
+     "id": "c",
+     "text": "ผลเข้าได้กับ paternal UPD 15 ควรตรวจ marker ของพ่อแม่ยืนยัน"
+    },
+    {
+     "id": "d",
+     "text": "ผลเข้าได้กับ maternal deletion ควรตรวจ FISH เพื่อยืนยันกลไก"
+    },
+    {
+     "id": "e",
+     "text": "ผลเข้าได้กับ imprinting center defect ควรตรวจพ่อแม่ทันที"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Deletion จากแม่, paternal UPD 15 และ imprinting defect ล้วนทำให้ขาดรูปแบบ methylation จากแม่ ผล methylation test จึงผิดปกติ แต่ UBE3A pathogenic variant (~10% ของ AS) เป็นการเปลี่ยนลำดับเบสในยีนเดียวโดยรูปแบบ methylation ยังปกติ เด็กที่อาการเข้ากับ AS มากแต่ methylation ปกติจึงควรตรวจ UBE3A ต่อ ซึ่งสำคัญมากเพราะถ้าแม่เป็นพาหะ โอกาสเกิดซ้ำสูงถึง 50%",
+    "distractor_rationales": {
+     "a": "methylation test เป็นการตรวจอันดับแรกและครอบคลุมกลไกส่วนใหญ่ แต่ไม่เห็นกลุ่ม UBE3A variant ซึ่งยังเป็น AS ได้",
+     "c": "paternal UPD 15 ทำให้ไม่มีโครโมโซม 15 จากแม่ รูปแบบ methylation จะผิดปกติ (มีแต่แบบจากพ่อ) ไม่ใช่ปกติ",
+     "d": "maternal deletion ทำให้ขาดชุดจากแม่ methylation test จะผิดปกติ ไม่ใช่ปกติตามที่ได้",
+     "e": "imprinting center defect ทำให้ imprint ผิดเพศ รูปแบบ methylation จะผิดปกติ ไม่ใช่ปกติ"
+    },
+    "citation": "[P14] [P19] [P21] [P58]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "สไลด์ระบุว่า UBE3A variant เป็นกลไกหนึ่งของ AS (~10%) และ methylation test เป็นการตรวจอันดับแรก แต่ไม่ได้เขียนตรงๆ ว่ากลุ่ม UBE3A variant ให้ผล methylation ปกติ ข้อนี้อาศัยหลักว่า point variant ในยีนไม่เปลี่ยนรูปแบบ imprint ของทั้งบริเวณ (ตำรามาตรฐาน)"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M14",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Genomic imprinting & UPD",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Genomic imprinting & UPD"
+   ],
+   "hot_concept": "Trisomy rescue -> UPD (trisomy 15; confined placental mosaicism 7)",
+   "stem": "ทารกชายอายุ 10 เดือน ตัวอ่อนปวกเปียกตั้งแต่แรกเกิดและดูดนมไม่ดี methylation test ที่ 15q11-q13 พบเฉพาะรูปแบบจากแม่ ตรวจไม่พบ deletion และการตรวจ DNA marker ของพ่อแม่ลูกพบว่าโครโมโซม 15 ทั้งสองแท่งมาจากแม่ ขณะตั้งครรภ์มารดาอายุ 44 ปี ข้อใดอธิบายความเกี่ยวข้องระหว่างอายุมารดากับโรคของทารกได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ไข่ของแม่อายุมากเกิด nondisjunction บ่อย ตัวอ่อน trisomy 15 จึงทิ้งแท่งจากพ่อ"
+    },
+    {
+     "id": "b",
+     "text": "ไข่ของแม่อายุมากลบ imprint เดิมไม่หมด โครโมโซม 15 จึงยังมีตราจากรุ่นก่อน"
+    },
+    {
+     "id": "c",
+     "text": "ไข่ของแม่อายุมากเกิด deletion 15q11-q13 บ่อย ทารกจึงขาดยีนชุดที่มาจากแม่"
+    },
+    {
+     "id": "d",
+     "text": "ไข่ของแม่อายุมากมี repeat ขยายตัวบ่อย ยีนบริเวณ 15q11-q13 จึงถูกปิดทั้งหมด"
+    },
+    {
+     "id": "e",
+     "text": "ไข่ของแม่อายุมากมี mtDNA ผิดปกติสะสม จนเกินระดับ threshold ในสมองทารก"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Maternal UPD 15 มักเกิดผ่าน trisomy rescue: ไข่มีโครโมโซม 15 เกินจาก nondisjunction → ตัวอ่อน trisomy 15 → ทิ้งแท่งเกินออก ถ้าบังเอิญทิ้งแท่งจากพ่อ จะเหลือสองแท่งจากแม่ → ขาด copy จากพ่อ → PWS สไลด์เน้นว่า UPD พบบ่อยขึ้นเมื่ออายุมารดามาก เพราะ trisomy พบบ่อยขึ้น",
+    "distractor_rationales": {
+     "b": "imprinting defect ไม่ทำให้โครโมโซม 15 ทั้งสองแท่งมาจากแม่ตามผล marker และสไลด์ไม่ได้ผูกกลไกนี้กับอายุมารดา",
+     "c": "ผลตรวจไม่พบ deletion และ deletion บนโครโมโซมจากแม่ทำให้เกิด AS ไม่ใช่ PWS",
+     "d": "15q11-q13 ไม่ใช่โรคจาก repeat expansion และ repeat expansion ไม่ทำให้ได้โครโมโซมจากแม่ทั้งสองแท่ง",
+     "e": "mtDNA ไม่เกี่ยวกับการได้รับโครโมโซม 15 จากฝ่ายเดียว และไม่ทำให้ผล methylation ที่ 15q11-q13 ผิดปกติ"
+    },
+    "citation": "[P20] [P24] [P25]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M15",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Dynamic mutation (repeat expansion)",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Dynamic mutation (repeat expansion)"
+   ],
+   "hot_concept": "Testing for repeat expansions (HD, SCA3; after negative WES)",
+   "stem": "ชาย 34 ปี เดินเซและพูดไม่ชัดมากขึ้นเรื่อยๆ ใน 2 ปี บิดาเริ่มมีอาการแบบเดียวกันเมื่ออายุ 50 ปี และปู่เริ่มมีอาการเมื่ออายุ 66 ปี ผล whole exome sequencing ของผู้ป่วยไม่พบ variant ที่อธิบายโรคได้ ข้อใดเป็นขั้นตอนถัดไปที่เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "สรุปว่าไม่ใช่โรคพันธุกรรม และหาสาเหตุจากสิ่งแวดล้อมแทน"
+    },
+    {
+     "id": "b",
+     "text": "ส่งตรวจ repeat sizing ของยีน SCA เพราะ pedigree มี anticipation"
+    },
+    {
+     "id": "c",
+     "text": "ส่งตรวจ mtDNA เพราะสมองเป็นอวัยวะที่ใช้พลังงานมากที่สุด"
+    },
+    {
+     "id": "d",
+     "text": "ส่ง methylation test ที่ 15q11-q13 เพราะอาการต่างกันในแต่ละรุ่น"
+    },
+    {
+     "id": "e",
+     "text": "ให้ empiric risk แก่ลูกของผู้ป่วยเพราะเป็นโรคหลายปัจจัย"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ป่วยทุกรุ่นคล้าย AD แต่รุ่นหลังเริ่มเร็วขึ้น (66 → 50 → 34 ปี) = anticipation → นึกถึงโรคขยายซ้ำของเบส ซึ่งอาการเดินเซพูดไม่ชัดเข้ากับ spinocerebellar ataxia (CAG) สไลด์แนะนำให้สั่ง repeat sizing เมื่อเห็น anticipation การที่ exome ไม่พบคำตอบไม่ได้ตัดโรคกลุ่มนี้ออก",
+    "distractor_rationales": {
+     "a": "pedigree ป่วยสามรุ่นติดกันพร้อม anticipation ชี้ว่าเป็นโรคพันธุกรรม ผล exome ปกติไม่ได้ตัดโรค repeat expansion",
+     "c": "โรคถ่ายทอดจากปู่สู่พ่อสู่ลูกชาย ผู้ชายไม่ส่งต่อ mtDNA จึงไม่เข้ากับ mitochondrial inheritance",
+     "d": "methylation test ใช้กับ imprinting disorder ที่อาการขึ้นกับว่ามาจากพ่อหรือแม่ ไม่ใช่ anticipation",
+     "e": "pedigree มีรูปแบบชัด (ทุกรุ่น + anticipation) ไม่ใช่โรคหลายปัจจัยที่ไม่มีรูปแบบการถ่ายทอด"
+    },
+    "citation": "[P35] [P39] [P58]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "สไลด์บอกให้สั่ง repeat sizing เมื่อเห็น anticipation แต่ไม่ได้อธิบายว่า exome sequencing มักตรวจ repeat expansion ไม่พบ (short-read ครอบคลุมช่วง repeat ยาวไม่ได้) ซึ่งเป็นความรู้จากบทเทคนิคการตรวจ/ตำรามาตรฐาน"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M16",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Mitochondrial inheritance",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Mitochondrial inheritance"
+   ],
+   "hot_concept": "Mitochondrial inheritance: LHON pedigree & offspring risk",
+   "stem": "ครอบครัวหนึ่งมีผู้ป่วยตามัวลงเฉียบพลันทั้งสองข้างในวัยหนุ่มสาวหลายคน ผู้ป่วยมีทั้งชายและหญิงในทุกรุ่น และหญิงที่ป่วยมีลูกป่วยทั้งชายและหญิง แพทย์ลังเลระหว่าง mitochondrial inheritance กับ X-linked dominant ข้อมูลเพิ่มเติมข้อใดสนับสนุน mitochondrial inheritance และช่วยแยกจาก X-linked dominant ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ชายที่ป่วยมีลูกสาวสามคนและลูกชายสองคน ซึ่งปกติทุกคน"
+    },
+    {
+     "id": "b",
+     "text": "ชายที่ป่วยมีลูกสาวป่วยทุกคน ส่วนลูกชายของเขาปกติทุกคน"
+    },
+    {
+     "id": "c",
+     "text": "หญิงที่ป่วยมีลูกป่วยราวครึ่งหนึ่ง ทั้งลูกชายและลูกสาว"
+    },
+    {
+     "id": "d",
+     "text": "จำนวนผู้ป่วยหญิงในครอบครัวมากกว่าผู้ป่วยชายราวสองเท่า"
+    },
+    {
+     "id": "e",
+     "text": "ผู้ป่วยรุ่นหลังเริ่มมีอาการเร็วกว่าและหนักกว่ารุ่นแรก"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ตัวแยกที่ดีที่สุดอยู่ที่ลูกของผู้ชายที่ป่วย: ใน mitochondrial inheritance ไมโทคอนเดรียของตัวอ่อนมาจากไข่ พ่อที่ป่วยจึงไม่ส่งต่อให้ลูกคนใดเลย ขณะที่ใน X-linked dominant พ่อที่ป่วยจะส่ง X ให้ลูกสาวทุกคน ลูกสาวทุกคนจะป่วย",
+    "distractor_rationales": {
+     "b": "พ่อป่วย → ลูกสาวป่วยทุกคน ลูกชายปกติ คือรูปแบบของ X-linked dominant ไม่ใช่ mitochondrial",
+     "c": "แม่ป่วยมีลูกป่วยครึ่งหนึ่งเข้ากับ XLD หรือ AD; ใน mitochondrial แม่ส่ง mtDNA ให้ลูกทุกคน",
+     "d": "ผู้หญิงป่วยมากกว่าเป็นลักษณะของ XLD ส่วนโรคไมโทคอนเดรียทั้งสองเพศเป็นได้เท่ากัน",
+     "e": "anticipation เป็นเบาะแสของโรคขยายซ้ำของเบส ไม่ได้ช่วยแยก mitochondrial กับ XLD"
+    },
+    "citation": "[P27] [P30] [P31] [P58]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "รูปแบบของ X-linked dominant (พ่อป่วย → ลูกสาวป่วยทุกคน ลูกชายปกติ; แม่ป่วย → ลูกป่วยครึ่งหนึ่ง) มาจากบทการถ่ายทอดแบบเมนเดล ไม่ได้อยู่ใน lecture 06"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M17",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Dynamic mutation (repeat expansion)",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Dynamic mutation (repeat expansion)"
+   ],
+   "hot_concept": "Anticipation & parent-of-origin bias (DM1, HD CAG)",
+   "stem": "ครอบครัวหนึ่งเป็น Huntington disease หญิงรุ่นที่ 1 เริ่มมีอาการ chorea เมื่ออายุ 58 ปี มีลูกที่ป่วย 2 คน คือลูกสาวเริ่มอาการเมื่ออายุ 55 ปี และลูกชายเริ่มอาการเมื่ออายุ 42 ปี บุตรของลูกสาวเริ่มอาการเมื่ออายุ 51 ปี ส่วนบุตรของลูกชายเริ่มอาการตั้งแต่อายุ 13 ปี ข้อใดอธิบายความแตกต่างระหว่างสองสายนี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "CAG ใน HTT ขยายตัวมากเมื่อถ่ายทอดผ่านอสุจิของพ่อ"
+    },
+    {
+     "id": "b",
+     "text": "CAG ใน HTT ขยายตัวมากเมื่อถ่ายทอดผ่านไข่ของแม่"
+    },
+    {
+     "id": "c",
+     "text": "CTG ใน DMPK ขยายตัวมากเมื่อถ่ายทอดผ่านไข่ของแม่"
+    },
+    {
+     "id": "d",
+     "text": "HTT ชุดที่ได้จากแม่ถูกปิดด้วย methylation (imprinting)"
+    },
+    {
+     "id": "e",
+     "text": "mtDNA ผิดปกติจากพ่อสะสมในสมองของหลานสายลูกชาย"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "HD เป็น CAG repeat ใน HTT ซึ่งขยายตัวมากเมื่อถ่ายทอดจากพ่อ ยิ่ง repeat มากยิ่งเริ่มอาการเร็ว สายที่ผ่านลูกชาย (พ่อ) จึงเกิด juvenile-onset (13 ปี) ส่วนสายที่ผ่านลูกสาว (แม่) อายุเริ่มอาการเปลี่ยนไม่มาก (Take-home: CTG และ CGG มาจากแม่ · CAG มาจากพ่อ)",
+    "distractor_rationales": {
+     "b": "การขยายตัวมากเมื่อผ่านแม่เป็นลักษณะของ CTG (DM1) และ CGG (FXS) ไม่ใช่ CAG ของ HD และไม่เข้ากับข้อมูลที่สายแม่เปลี่ยนน้อย",
+     "c": "CTG ใน DMPK คือ myotonic dystrophy type 1 ไม่ใช่ Huntington disease",
+     "d": "HD ไม่ใช่ imprinting disorder ผู้ป่วยได้รับ allele ที่ขยายจากแม่ก็ป่วยได้ (ลูกสาวและหลานสายลูกสาวป่วย)",
+     "e": "พ่อไม่ส่งต่อ mtDNA และ HD เป็นโรคของยีนบนนิวเคลียส"
+    },
+    "citation": "[P35] [P36] [P61]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M18",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Dynamic mutation (repeat expansion)",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Dynamic mutation (repeat expansion)"
+   ],
+   "hot_concept": "Anticipation & parent-of-origin bias (DM1, HD CAG)",
+   "stem": "หญิง 26 ปี ตั้งครรภ์ 12 สัปดาห์ ตรวจพบว่าเป็น myotonic dystrophy type 1 (CTG ใน DMPK ขยาย) มีเพียงต้อกระจกและกำมือแล้วคลายช้าเล็กน้อย พี่ชายของเธอเป็น DM1 ความรุนแรงระดับเดียวกัน และภรรยาของพี่ชาย (ไม่ป่วย) ก็กำลังตั้งครรภ์ ข้อใดถูกต้องที่สุดเกี่ยวกับทารกในสองครอบครัวนี้",
+   "options": [
+    {
+     "id": "a",
+     "text": "มีโอกาสได้รับ allele ผิดปกติ 50% เท่ากัน แต่ DM1 แต่กำเนิดเสี่ยงกว่าในครรภ์ของเธอ"
+    },
+    {
+     "id": "b",
+     "text": "มีโอกาสได้รับ allele ผิดปกติ 50% เท่ากัน แต่ DM1 แต่กำเนิดเสี่ยงกว่าในครรภ์ของพี่สะใภ้"
+    },
+    {
+     "id": "c",
+     "text": "ทารกในครรภ์ของเธอได้ allele ผิดปกติแน่นอน ส่วนทารกของพี่ชายไม่มีความเสี่ยง"
+    },
+    {
+     "id": "d",
+     "text": "มีความเสี่ยง 25% เท่ากัน เพราะต้องได้ allele ผิดปกติจากทั้งพ่อและแม่ของทารก"
+    },
+    {
+     "id": "e",
+     "text": "มีความเสี่ยงเท่ากันทุกด้าน เพราะ DM1 เป็น AD จึงไม่ขึ้นกับเพศของผู้ถ่ายทอด"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "DM1 เป็น AD ผู้ป่วยทั้งชายและหญิงส่ง allele ให้ลูกได้ 50% แต่ CTG ขยายตัวมากเมื่อถ่ายทอดจากแม่ และรูปแบบแต่กำเนิดที่รุนแรงมาก (หายใจเองไม่ได้ ดูดกลืนลำบาก) ได้จากแม่ ครรภ์ของผู้หญิงที่ป่วยจึงเสี่ยง congenital DM1 มากกว่าครรภ์ที่พ่อเป็นผู้ป่วย",
+    "distractor_rationales": {
+     "b": "กลับทิศ: CTG ของ DM1 ขยายมากเมื่อผ่านแม่ ไม่ใช่ผ่านพ่อ (การขยายเมื่อผ่านพ่อเป็นลักษณะของ CAG ใน HD)",
+     "c": "DM1 เป็น AD ไม่ใช่ mitochondrial แม่จึงส่ง allele ผิดปกติให้ลูกเพียงครึ่งหนึ่ง และพ่อที่ป่วยก็ส่งต่อได้",
+     "d": "DM1 เป็น AD ได้ allele ผิดปกติจากพ่อหรือแม่เพียงฝ่ายเดียวก็ป่วย",
+     "e": "โอกาสรับ allele เท่ากัน แต่ขนาดการขยายของ repeat ขึ้นกับเพศของผู้ถ่ายทอด (parent-of-origin effect)"
+    },
+    "citation": "[P35] [P39] [P61]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M19",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Digenic inheritance",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Digenic inheritance"
+   ],
+   "hot_concept": "Digenic / oligogenic inheritance (DJ1+PINK1, RP, Bardet-Biedl)",
+   "stem": "ครอบครัวหนึ่งมีบุตรเป็น Bardet-Biedl syndrome (อ้วนตั้งแต่เด็ก จอประสาทตาเสื่อม นิ้วเกิน) ผลตรวจในครอบครัวนี้เข้าได้กับ digenic triallelic ของยีน BBS2 (chr 16) และ BBS6 (chr 20) แพทย์ตรวจพี่น้องอีก 5 คน พี่น้องที่มี genotype ใดต่อไปนี้น่าจะมีอาการของ BBS",
+   "options": [
+    {
+     "id": "a",
+     "text": "BBS2 heterozygous ร่วมกับ BBS6 heterozygous"
+    },
+    {
+     "id": "b",
+     "text": "BBS2 homozygous ร่วมกับ BBS6 heterozygous"
+    },
+    {
+     "id": "c",
+     "text": "BBS2 heterozygous ร่วมกับ BBS6 ปกติทั้งคู่"
+    },
+    {
+     "id": "d",
+     "text": "BBS2 ปกติทั้งคู่ ร่วมกับ BBS6 heterozygous"
+    },
+    {
+     "id": "e",
+     "text": "BBS2 ปกติทั้งคู่ ร่วมกับ BBS6 ปกติทั้งคู่"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Digenic triallelic ต้องมีอัลลีลกลายพันธุ์รวม 3 อัลลีลในสองยีน คือ homozygous ในยีนหนึ่ง (BBS2 2 อัลลีล) ร่วมกับ heterozygous ในอีกยีน (BBS6 1 อัลลีล) จึงแสดงอาการ",
+    "distractor_rationales": {
+     "a": "2 อัลลีลใน 2 ยีน (double heterozygote) เป็นแบบ digenic diallelic เช่น RP แต่ในรูป BBS ของบทเรียน 2 อัลลีลใน 2 loci ไม่แสดงอาการ",
+     "c": "มีอัลลีลกลายพันธุ์เพียง 1 อัลลีล ไม่พอทั้งแบบ diallelic และ triallelic",
+     "d": "มีอัลลีลกลายพันธุ์เพียง 1 อัลลีล ไม่พอทั้งแบบ diallelic และ triallelic",
+     "e": "ไม่มีอัลลีลกลายพันธุ์เลย จึงไม่เป็นโรค"
+    },
+    "citation": "[P41] [P43]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M20",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Multifactorial inheritance",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Multifactorial inheritance"
+   ],
+   "hot_concept": "Multifactorial inheritance: threshold, Carter effect, empiric risk",
+   "stem": "คู่สามีภรรยาเป็นลูกพี่ลูกน้องกัน ทั้งสองครอบครัวไม่มีใครเป็นโรคพันธุกรรม มาถามว่าการแต่งงานในเครือญาติจะเพิ่มความเสี่ยงที่ลูกจะเป็นโรค AR และเป็นปากแหว่งเพดานโหว่ (โรคหลายปัจจัย) อย่างไร ข้อใดถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "เพิ่มความเสี่ยงโรค AR มาก แต่เพิ่มความเสี่ยงปากแหว่งเพียงเล็กน้อย"
+    },
+    {
+     "id": "b",
+     "text": "เพิ่มความเสี่ยงปากแหว่งมาก แต่เพิ่มความเสี่ยงโรค AR เพียงเล็กน้อย"
+    },
+    {
+     "id": "c",
+     "text": "เพิ่มความเสี่ยงทั้งโรค AR และปากแหว่งในระดับที่ใกล้เคียงกัน"
+    },
+    {
+     "id": "d",
+     "text": "ไม่เพิ่มความเสี่ยงโรคใด เพราะทั้งสองครอบครัวไม่มีญาติที่ป่วย"
+    },
+    {
+     "id": "e",
+     "text": "เพิ่มความเสี่ยงโรค mtDNA เป็นหลัก เพราะได้ mtDNA จากสายเดียวกัน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "สไลด์ระบุว่าการแต่งงานในเครือญาติเพิ่มความเสี่ยงของโรคหลายปัจจัยเพียงเล็กน้อย ต่างจากโรค AR ที่เพิ่มมาก เพราะญาติมีโอกาสเป็นพาหะของ allele เดียวกันสูงขึ้น",
+    "distractor_rationales": {
+     "b": "กลับด้านกับที่สไลด์สอน: โรค AR เพิ่มมาก ส่วนโรคหลายปัจจัยเพิ่มเล็กน้อย",
+     "c": "ขนาดของผลต่างกัน AR เพิ่มมากกว่าโรคหลายปัจจัยชัดเจน",
+     "d": "แม้ไม่มีญาติป่วย ญาติกันก็มีโอกาสเป็นพาหะ allele เดียวกันมากขึ้น ความเสี่ยง AR จึงเพิ่ม",
+     "e": "ลูกได้ mtDNA จากแม่เพียงคนเดียวเสมอ การแต่งงานในเครือญาติไม่เปลี่ยนการถ่ายทอด mtDNA"
+    },
+    "citation": "[P51]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M21",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Multifactorial inheritance",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Multifactorial inheritance"
+   ],
+   "hot_concept": "Multifactorial inheritance: threshold, Carter effect, empiric risk",
+   "stem": "การศึกษาแฝดของโรคหนึ่งพบว่า ถ้าแฝดคนหนึ่งป่วย แฝดอีกคนจะป่วยด้วย (concordance) ร้อยละ 45 ในแฝดเหมือน (MZ) และร้อยละ 6 ในแฝดต่าง (DZ) ข้อสรุปใดถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "มีองค์ประกอบทางพันธุกรรม และมีสิ่งแวดล้อมหรือโอกาสร่วมด้วย"
+    },
+    {
+     "id": "b",
+     "text": "เป็นโรคยีนเดี่ยว เพราะแฝดเหมือนป่วยร่วมกันมากกว่าแฝดต่าง"
+    },
+    {
+     "id": "c",
+     "text": "ไม่มีองค์ประกอบทางพันธุกรรม เพราะแฝดเหมือนป่วยร่วมไม่ถึง 100%"
+    },
+    {
+     "id": "d",
+     "text": "เกิดจากสิ่งแวดล้อมล้วน เพราะแฝดต่างป่วยร่วมกันในสัดส่วนน้อย"
+    },
+    {
+     "id": "e",
+     "text": "เป็นโรคไมโทคอนเดรีย เพราะแฝดทั้งสองแบบได้ mtDNA จากแม่คนเดียว"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "concordance MZ > DZ → มีองค์ประกอบทางพันธุกรรม และ MZ < 100% → มีองค์ประกอบของสิ่งแวดล้อมและโอกาส เข้ากับโรคหลายปัจจัย (เทียบ type 1 diabetes MZ ~40% กับ sickle cell disease MZ 100%)",
+    "distractor_rationales": {
+     "b": "โรคยีนเดี่ยวจะมี MZ concordance ใกล้ 100% เช่น sickle cell disease ไม่ใช่ 45%",
+     "c": "MZ มากกว่า DZ ชัดเจน (45% vs 6%) แสดงว่ามีองค์ประกอบทางพันธุกรรม",
+     "d": "ถ้าเป็นสิ่งแวดล้อมล้วน MZ กับ DZ ที่เติบโตในสิ่งแวดล้อมคล้ายกันควรมี concordance ใกล้เคียงกัน",
+     "e": "ถ้าเป็นโรค mtDNA แฝดทั้งสองแบบได้ mtDNA จากแม่เหมือนกัน concordance ของ MZ กับ DZ ไม่ควรต่างกันมากขนาดนี้ และการศึกษาแฝดไม่ได้ใช้แยกโรคไมโทคอนเดรีย"
+    },
+    "citation": "[P49] [P50]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-M22",
+   "lecture_id": "gen388-L06",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Dynamic mutation (repeat expansion)",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Dynamic mutation (repeat expansion)"
+   ],
+   "hot_concept": "Fragile X transmission: premutation/affected father -> daughters premutation, ~0% affected children",
+   "stem": "ชาย 68 ปี มีอาการสั่นและเดินเซ ตรวจพบ FMR1 CGG 65 ซ้ำ วินิจฉัยเป็น FXTAS ลูกสาวคนเดียวของเขากำลังตั้งครรภ์ทารกเพศชายและยังไม่ได้ตรวจ FMR1 กำหนดให้ repeat ที่ลูกสาวได้รับจากพ่อมีขนาดใกล้เคียงเดิม (60–69 ซ้ำ) และแม่ที่มี premutation 60–69 ซ้ำมีโอกาสที่ repeat ขยายเป็น full mutation ระหว่าง oogenesis ร้อยละ 20 โอกาสที่ทารกในครรภ์จะได้รับ full mutation ใกล้เคียงข้อใดที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ประมาณร้อยละ 0"
+    },
+    {
+     "id": "b",
+     "text": "ประมาณร้อยละ 5"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณร้อยละ 10"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณร้อยละ 20"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณร้อยละ 50"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "พ่อส่ง X แท่งเดียวของเขาให้ลูกสาวทุกคน ลูกสาวจึงเป็น premutation carrier แน่นอน (โอกาส 1) และ repeat ไม่ขยายเป็น full mutation เมื่อผ่านพ่อ จากนั้นลูกสาวส่ง X ที่มี premutation ให้ลูก 0.5 × โอกาสขยายใน oogenesis 0.20 → 1 × 0.5 × 0.20 = 0.10 หรือประมาณร้อยละ 10",
+    "distractor_rationales": {
+     "a": "ร้อยละ 0 ใช้กับลูกของผู้ชาย premutation โดยตรง (ไม่ได้ full mutation ผ่านพ่อ) แต่ทารกนี้เป็นหลานที่รับ X ผ่านแม่ซึ่ง repeat ขยายได้",
+     "b": "0.5 × 0.5 × 0.20 = 5% คิดผิดว่าลูกสาวมีโอกาสได้ X ที่มี premutation จากพ่อเพียงครึ่งหนึ่ง",
+     "d": "20% คือโอกาสขยายเมื่อ X แท่งนั้นถูกส่งต่อแล้ว ลืมคูณโอกาส 0.5 ที่แม่ส่ง X แท่งนั้น",
+     "e": "50% คือโอกาสได้รับ X แท่งที่มี premutation โดยยังไม่คูณโอกาสที่ขยายเป็น full mutation"
+    },
+    "citation": "[P35] [P37] [P38]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "สไลด์ระบุว่า CGG ขยายมากเมื่อถ่ายทอดจากแม่ และให้วิธีคำนวณ 0.5 × โอกาสขยาย แต่ไม่ได้สอนตรงๆ ว่าพ่อส่ง X ให้ลูกสาวทุกคน และ premutation ผ่านพ่อโดยไม่กลายเป็น full mutation (หลักการถ่ายทอด X-linked และตำรามาตรฐาน) โจทย์กำหนดให้ขนาด repeat ของลูกสาวใกล้เคียงของพ่อเพื่อใช้ตัวเลข 20%"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L06-K02",
+   "lecture_id": "gen388-L06",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Mitochondrial inheritance",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Complex & Non-Mendelian Inheritance",
+    "Mitochondrial inheritance"
+   ],
+   "hot_concept": "Mitochondrial inheritance: LHON pedigree & offspring risk",
+   "stem": "นางสาวพิมพ์ อายุ 17 ปี มีอาการกล้ามเนื้อกระตุกเป็นพักๆ (myoclonus) ชัก และเดินเซมากขึ้นในช่วง 2 ปี ไม่เคยมีอาการคล้ายโรคหลอดเลือดสมอง ผลชิ้นเนื้อกล้ามเนื้อพบ ragged-red fibers มารดาอายุ 45 ปี มีเพียงหูตึงเล็กน้อย น้าชาย (พี่ชายของมารดา) มีกล้ามเนื้ออ่อนแรงและเหนื่อยง่าย ส่วนลูกทั้งสามคนของน้าชายปกติ ผู้ป่วยมีพี่สาวอายุ 22 ปี และน้องชายอายุ 14 ปี ซึ่งทั้งคู่ไม่มีอาการ บิดาปกติ ผลตรวจ mtDNA จากกล้ามเนื้อของผู้ป่วยพบ pathogenic variant ในสัดส่วนราวร้อยละ 90",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "การวินิจฉัยที่เหมาะสมที่สุดของนางสาวพิมพ์คือข้อใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "MERRF (myoclonic epilepsy with ragged-red fibers)"
+      },
+      {
+       "id": "b",
+       "text": "MELAS (lactic acidosis with stroke-like episodes)"
+      },
+      {
+       "id": "c",
+       "text": "LHON (Leber hereditary optic neuropathy)"
+      },
+      {
+       "id": "d",
+       "text": "Kearns-Sayre syndrome (ptosis, ophthalmoplegia)"
+      },
+      {
+       "id": "e",
+       "text": "Friedreich ataxia (GAA repeat ใน intron ของ FXN)"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "myoclonus + ชัก + ataxia ร่วมกับ ragged-red fibers และพบ mtDNA variant ในครอบครัวที่ถ่ายทอดทางแม่ เข้ากับ MERRF",
+      "distractor_rationales": {
+       "b": "MELAS เด่นที่อาการคล้ายโรคหลอดเลือดสมองซ้ำๆ ร่วมกับ lactic acidosis ซึ่งผู้ป่วยไม่เคยมี",
+       "c": "LHON เด่นที่ตามัวเฉียบพลันสองข้างในวัยหนุ่มสาว ไม่ใช่ myoclonus และชัก",
+       "d": "Kearns-Sayre เด่นที่หนังตาตก กลอกตาไม่ได้ จอตาเสื่อม และ arrhythmia",
+       "e": "Friedreich ataxia เป็นโรค AR จาก GAA repeat ในยีนบนนิวเคลียส ไม่ใช่ mtDNA variant"
+      },
+      "citation": "[P31]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "น้องชายอายุ 14 ปีตรวจพบ variant เดียวกันในสัดส่วนราวร้อยละ 15 และไม่มีอาการ ข้อใดอธิบายความแตกต่างระหว่างผู้ป่วยกับน้องชายได้ดีที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "ไข่แต่ละใบของแม่ได้สัดส่วน mtDNA ผิดปกติต่างกัน (bottleneck)"
+      },
+      {
+       "id": "b",
+       "text": "น้องชายได้รับ mtDNA ปกติจากพ่อมาช่วยเจือจาง variant จากแม่"
+      },
+      {
+       "id": "c",
+       "text": "repeat ในยีนของน้องชายหดสั้นลงระหว่างการถ่ายทอดจากแม่"
+      },
+      {
+       "id": "d",
+       "text": "imprint ของน้องชายถูกลบและตั้งใหม่ตามเพศชายของเจ้าตัว"
+      },
+      {
+       "id": "e",
+       "text": "น้องชายเป็นเพศชาย จึงไม่แสดงอาการตามรูปแบบ X-linked"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "Heteroplasmy + bottleneck: ไข่แต่ละใบได้ mtDNA ไปเพียงส่วนน้อย สัดส่วน mtDNA ผิดปกติในลูกแต่ละคนจึงต่างกันมาก ผู้ป่วย ~90% เกิน threshold ส่วนน้องชาย ~15% ยังไม่ถึง threshold จึงไม่มีอาการ",
+      "distractor_rationales": {
+       "b": "โดยทั่วไปไม่พบ mtDNA ของอสุจิในไซโกต mtDNA ของลูกมาจากไข่",
+       "c": "โรคนี้เกิดจาก mtDNA variant ไม่ใช่ repeat expansion",
+       "d": "การ reset imprint เป็นกลไกของยีน imprinted บนนิวเคลียส ไม่ใช่ mtDNA",
+       "e": "โรค mtDNA ทั้งสองเพศเป็นได้เท่ากัน และไม่ได้อยู่บนโครโมโซม X"
+      },
+      "citation": "[P28] [P29] [P30]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ลูกสาวคนหนึ่งของน้าชาย (ปกติ) กำลังจะแต่งงาน ถามว่าลูกของเธอในอนาคตมีโอกาสได้รับ mtDNA variant ของครอบครัวนี้เท่าใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "ประมาณร้อยละ 0 เพราะเธอไม่ได้ mtDNA จากพ่อ"
+      },
+      {
+       "id": "b",
+       "text": "ประมาณร้อยละ 50 เพราะเธอเป็นพาหะแบบ AD"
+      },
+      {
+       "id": "c",
+       "text": "ประมาณร้อยละ 25 เพราะต้องรับจากพ่อและแม่"
+      },
+      {
+       "id": "d",
+       "text": "ร้อยละ 100 เพราะแม่ส่ง mtDNA ให้ลูกทุกคน"
+      },
+      {
+       "id": "e",
+       "text": "บอกไม่ได้ เพราะ heteroplasmy ทำนายยาก"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "น้าชายเป็นผู้ชาย ไม่ส่ง mtDNA ให้ลูกคนใด ลูกสาวของเขาได้ mtDNA จากแม่ของเธอ (ภรรยาของน้า) จึงไม่มี variant นี้ ลูกของเธอจึงไม่ได้รับเช่นกัน (ไล่ตามสายแม่เท่านั้น)",
+      "distractor_rationales": {
+       "b": "ไม่ใช่การถ่ายทอดแบบ AD และเธอไม่ได้รับ variant จากพ่อ",
+       "c": "โรค mtDNA ไม่ได้ต้องรับจากพ่อและแม่ ตัวเลข 25% เป็นของ AR",
+       "d": "แม่ส่ง mtDNA ให้ลูกทุกคนจริง แต่ตัวเธอเองไม่มี variant เพราะได้ mtDNA จากแม่ของเธอซึ่งไม่ได้อยู่ในสายที่ป่วย",
+       "e": "heteroplasmy ทำให้ทำนายความรุนแรงยากเฉพาะคนที่มี variant ส่วนคนนี้ไม่ได้อยู่ในสายแม่ที่มี variant"
+      },
+      "citation": "[P27] [P30] [P58]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "4",
+     "prompt": "พี่สาวอายุ 22 ปีของผู้ป่วย (ไม่มีอาการ) ถามเรื่องความเสี่ยงของลูกในอนาคต คำปรึกษาข้อใดเหมาะสมที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "ลูกไม่มีความเสี่ยง เพราะตัวเธอไม่มีอาการจึงไม่มี variant"
+      },
+      {
+       "id": "b",
+       "text": "ลูกทุกคนอาจได้รับ variant แต่ทำนายความรุนแรงแน่นอนไม่ได้"
+      },
+      {
+       "id": "c",
+       "text": "ลูกชายเสี่ยงร้อยละ 50 ส่วนลูกสาวจะเป็นพาหะที่ไม่มีอาการ"
+      },
+      {
+       "id": "d",
+       "text": "ลูกเสี่ยงร้อยละ 25 เฉพาะเมื่อสามีมี variant เดียวกันด้วย"
+      },
+      {
+       "id": "e",
+       "text": "ลูกทุกคนจะป่วยรุนแรงเท่ากับน้องสาวที่มีสัดส่วนร้อยละ 90"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "พี่สาวอยู่ในสายแม่ จึงน่าจะได้รับ variant ในสัดส่วนหนึ่งแม้ไม่มีอาการ ถ้ามี variant เธอส่ง mtDNA ให้ลูกทุกคน แต่เพราะ heteroplasmy และ bottleneck สัดส่วนในลูกแต่ละคนต่างกันมาก จึงบอกตัวเลขความรุนแรงที่แน่นอนไม่ได้ (ควรตรวจ mtDNA ของเธอประกอบการให้คำปรึกษา)",
+      "distractor_rationales": {
+       "a": "การไม่มีอาการอาจเป็นเพราะสัดส่วน variant ต่ำกว่า threshold ไม่ได้แปลว่าไม่มี variant",
+       "c": "เป็นตัวเลขของ X-linked recessive โรค mtDNA ทั้งสองเพศได้รับจากแม่เท่ากัน",
+       "d": "พ่อไม่ส่ง mtDNA ให้ลูก ตัวเลข 25% จากพ่อแม่เป็นพาหะเป็นของ AR",
+       "e": "แม่คนเดียวกันมีลูกที่ความรุนแรงต่างกันมากได้ สัดส่วนของน้องสาวไม่ได้ทำนายสัดส่วนในลูกของพี่สาว"
+      },
+      "citation": "[P27] [P28] [P61]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  }
+ ]
+}

@@ -1,0 +1,641 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L07",
+  "display_name": "07 Pedigree Analysis",
+  "folder_id": "fld-gen388",
+  "sort_order": 7,
+  "source_file_ref": "Genome/Lectures/07 Pedigree Analysis/_notes.md",
+  "blueprint_tags": [
+   "Pedigree Analysis"
+  ],
+  "subtopics": [
+   "Pedigree construction & notation",
+   "Inheritance pattern recognition",
+   "Penetrance & atypical pedigrees",
+   "Recurrence risk calculation"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L07-M01",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Pedigree construction & notation",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Pedigree construction & notation"
+   ],
+   "hot_concept": "KF: draw a standard pedigree from a family story & give recurrence risk",
+   "stem": "หญิงอายุ 28 ปี สุขภาพดี มาขอคำปรึกษาก่อนมีบุตร เพราะน้องชายอายุ 16 ปีของเธอเป็น Duchenne muscular dystrophy ซึ่งเป็นคนแรกในครอบครัวที่ได้รับการวินิจฉัยและเป็นเหตุให้ครอบครัวมาพบแพทย์ ตามสัญลักษณ์มาตรฐานของ pedigree ควรกำกับสัญลักษณ์ของเธอและน้องชายอย่างไร",
+   "options": [
+    {
+     "id": "a",
+     "text": "เธอ: ลูกศร + P · น้องชาย: สี่เหลี่ยมทึบ ไม่มีลูกศร"
+    },
+    {
+     "id": "b",
+     "text": "เธอ: ลูกศร + C · น้องชาย: สี่เหลี่ยมทึบ มีลูกศร + P"
+    },
+    {
+     "id": "c",
+     "text": "เธอ: วงกลมมีจุดกลาง · น้องชาย: สี่เหลี่ยมทึบ ลูกศร + C"
+    },
+    {
+     "id": "d",
+     "text": "เธอ: วงกลมทึบครึ่งซีก · น้องชาย: สี่เหลี่ยมทึบ ลูกศร + P"
+    },
+    {
+     "id": "e",
+     "text": "เธอ: ไม่มีลูกศร · น้องชาย: สี่เหลี่ยมทึบ มีลูกศร + C"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ผู้ที่มาขอคำปรึกษาคือ consultand ใช้ลูกศร + C และไม่จำเป็นต้องป่วย ส่วนน้องชายซึ่งเป็นผู้ป่วยที่ทำให้ครอบครัวมาพบแพทย์คือ proband ใช้ลูกศร + P และระบายทึบเพราะป่วย [P10] ขั้นตอนเขียน pedigree ก็เริ่มจาก proband แล้วใส่ลูกศรกำกับ [P11]",
+    "distractor_rationales": {
+     "a": "สลับบทบาทกัน เธอไม่ป่วยและเป็นคนมาขอคำปรึกษาจึงเป็น consultand (C) ส่วน proband ต้องมีลูกศรกำกับเสมอ",
+     "c": "จุดกลางวงกลมใช้กับผู้ที่ทราบแล้วว่าเป็นพาหะของโรค recessive แต่เธอยังไม่ได้ตรวจ และ C ใช้กับผู้มาปรึกษา ไม่ใช่ผู้ป่วยที่เป็นจุดเริ่มต้น",
+     "d": "การระบายครึ่งซีกใช้แสดงพาหะหรือ phenotype หลายส่วน ไม่ใช่สัญลักษณ์ของผู้มาปรึกษา และเธอยังไม่ทราบสถานะพาหะ อีกทั้งยังขาดลูกศร C",
+     "e": "consultand ต้องมีลูกศร + C กำกับ ส่วนผู้ป่วยที่เป็นจุดเริ่มต้นใช้ P ไม่ใช่ C"
+    },
+    "citation": "[LP1]; โน้ต 05 [P10], [P11]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "นิยาม proband ว่าเป็นผู้ป่วยคนแรกที่ทำให้ครอบครัวมาพบแพทย์มาจากหัวข้อ [เสริม] ของโน้ต 05 (นอกสไลด์) ส่วนสไลด์ P10 ระบุสัญลักษณ์ลูกศร + P และลูกศร + C ไว้แล้ว"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M02",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Pedigree construction & notation",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Pedigree construction & notation"
+   ],
+   "hot_concept": "KF: draw a standard pedigree from a family story & give recurrence risk",
+   "stem": "นักศึกษาแพทย์ซักประวัติครอบครัวของเด็กชายอายุ 2 ปีที่มีพัฒนาการช้าและสงสัยว่าเป็นโรคทางพันธุกรรม แล้วเริ่มเขียน pedigree ข้อใดเป็นการปฏิบัติที่ถูกต้องตามขั้นตอนมาตรฐาน",
+   "options": [
+    {
+     "id": "a",
+     "text": "เรียงพี่น้องจากซ้ายไปขวาตามอายุ ให้คนที่อายุมากที่สุดอยู่ซ้ายสุด"
+    },
+    {
+     "id": "b",
+     "text": "เริ่มวาดจากรุ่นปู่ย่าตายายก่อน แล้วจึงหาตำแหน่งของ proband ภายหลัง"
+    },
+    {
+     "id": "c",
+     "text": "ซักเฉพาะญาติฝั่งที่มีผู้ป่วย เพื่อให้ pedigree กระชับและอ่านง่ายขึ้น"
+    },
+    {
+     "id": "d",
+     "text": "เขียนเพียง 2 รุ่นคือพ่อแม่และพี่น้อง เพราะผู้ป่วยยังเป็นเด็กเล็กอยู่"
+    },
+    {
+     "id": "e",
+     "text": "ใช้เลขอารบิกระบุรุ่น และใช้เลขโรมันระบุลำดับของคนในแต่ละรุ่น"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ขั้นตอนมาตรฐานกำหนดให้เรียงพี่น้องจากซ้ายไปขวาตามอายุจากมากไปน้อย [P11] ซึ่งช่วยให้คนอ่าน pedigree เข้าใจลำดับในครอบครัวได้ตรงกัน",
+    "distractor_rationales": {
+     "b": "ขั้นตอนแรกคือเริ่มจาก proband แล้วใส่ลูกศรกำกับ จากนั้นจึงขยายไปยังญาติรุ่นอื่น [P11]",
+     "c": "ต้องถามทั้งฝั่งพ่อและฝั่งแม่เสมอ [P11] การตัดฝั่งใดฝั่งหนึ่งทิ้งอาจทำให้พลาดพาหะหรือผู้ป่วยในฝั่งนั้น",
+     "d": "ต้องเขียนอย่างน้อย 3 รุ่น โดยให้รุ่นปู่ย่าตายายอยู่บนและรุ่นลูกหลานอยู่ล่าง ไม่ว่าผู้ป่วยจะอายุเท่าไร [P11]",
+     "e": "สลับกัน: รุ่นใช้เลขโรมัน (I, II, III) ส่วนคนในแต่ละรุ่นใช้เลขอารบิกเรียงจากซ้ายไปขวา [P12]"
+    },
+    "citation": "[LP1]; โน้ต 05 [P11], [P12]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M03",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Inheritance pattern recognition",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Inheritance pattern recognition"
+   ],
+   "hot_concept": "Identify the inheritance mode / disease from a pedigree",
+   "stem": "ครอบครัวหนึ่งมีโรคทางพันธุกรรมที่ penetrance สมบูรณ์ pedigree เป็นดังนี้: I-1 (ชาย, ปกติ) แต่งงานกับ I-2 (หญิง, ป่วย) มีลูก 3 คน คือ II-1 (ชาย, ปกติ), II-2 (หญิง, ป่วย) และ II-3 (ชาย, ป่วย) · II-2 แต่งงานกับชายปกติ มีลูกสาว III-1 ป่วย และลูกชาย III-2 ปกติ ข้อสรุปใดถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "ตัด X-linked recessive ได้ เพราะแม่ที่ป่วยมีลูกชายที่ปกติ"
+    },
+    {
+     "id": "b",
+     "text": "ตัด autosomal dominant ได้ เพราะ II-1 ปกติทั้งที่แม่ป่วย"
+    },
+    {
+     "id": "c",
+     "text": "ตัด X-linked dominant ได้ เพราะแม่ที่ป่วยมีลูกชายที่ป่วยด้วย"
+    },
+    {
+     "id": "d",
+     "text": "ตัด autosomal recessive ได้ เพราะพ่อ I-1 ไม่ได้ป่วยเป็นโรคนี้"
+    },
+    {
+     "id": "e",
+     "text": "ตัด autosomal dominant ได้ เพราะไม่มีพ่อถ่ายทอดสู่ลูกชาย"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ถ้าเป็น XLR หญิงที่ป่วยต้องมีอัลลีลก่อโรคบน X ทั้งสองแท่ง และลูกชายทุกคนได้ X จากแม่ ลูกชายทุกคนจึงต้องป่วย แต่ I-2 มีลูกชาย II-1 ปกติ และ II-2 มีลูกชาย III-2 ปกติ จึงตัด XLR ได้เมื่อ penetrance สมบูรณ์ (กฎ 'แม่ป่วย แต่ลูกชายปกติ → ✕ XLR')",
+    "distractor_rationales": {
+     "b": "AD: ผู้ป่วย (Aa) × คู่ปกติ (aa) ลูกแต่ละคนมีโอกาสปกติ 50% ลูกปกติจึงเข้ากับ AD ได้ [P16], [P17]",
+     "c": "XLD: แม่ที่ป่วยถ่ายทอดให้ลูกได้ทั้งสองเพศ เพศละ 50% ลูกชายป่วยจึงไม่ขัดกับ XLD [P49]",
+     "d": "AR ยังเป็นไปได้ถ้า I-1 เป็นพาหะที่แต่งเข้ามา (ต้องเพิ่มสมมติฐาน แต่ไม่ถึงกับตัดได้) พ่อแม่ไม่จำเป็นต้องป่วยทั้งคู่ [P26]",
+     "e": "การมีพ่อถ่ายทอดสู่ลูกชายใช้ตัด X-linked ได้ แต่การไม่พบไม่ได้ตัด AD เพราะ pedigree นี้ไม่มีพ่อที่ป่วยให้ดูเลย [P14], [P61]"
+    },
+    "citation": "[LP1]; โน้ต 05 [P14], [P41], [P49], [P61]; โน้ต 07 หัวข้อ 5 (กฎตัดตัวเลือก)",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M04",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Inheritance pattern recognition",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Inheritance pattern recognition"
+   ],
+   "hot_concept": "Identify the inheritance mode / disease from a pedigree",
+   "stem": "Pedigree ครอบครัวหนึ่ง: II-1 (ชาย, ปกติ) และ II-2 (หญิง, ปกติ) เป็นลูกพี่ลูกน้องกัน (เชื่อมด้วยเส้นคู่) มีลูก 4 คน คือ III-1 (หญิง, ป่วย), III-2 (ชาย, ปกติ), III-3 (ชาย, ป่วย) และ III-4 (หญิง, ปกติ) · ไม่มีผู้ป่วยในรุ่น I และรุ่น II ทั้งฝั่งพ่อและฝั่งแม่ โรคใดต่อไปนี้เข้ากับ pedigree นี้มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Xeroderma pigmentosum"
+    },
+    {
+     "id": "b",
+     "text": "Lesch-Nyhan syndrome"
+    },
+    {
+     "id": "c",
+     "text": "Tuberous sclerosis"
+    },
+    {
+     "id": "d",
+     "text": "Alport syndrome (X-linked)"
+    },
+    {
+     "id": "e",
+     "text": "Hunter syndrome (MPS II)"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Pedigree เป็นแนวนอน ผู้ป่วยอยู่รุ่นเดียว พ่อแม่ปกติและเป็นญาติกัน (consanguinity) และป่วยได้ทั้งชายและหญิง ซึ่งตรงกับ AR [P26], [P61] และ xeroderma pigmentosum ถ่ายทอดแบบ AR [P33]",
+    "distractor_rationales": {
+     "b": "Lesch-Nyhan เป็น XLR [P48] แต่ลูกสาว III-1 ป่วยทั้งที่พ่อ II-1 ปกติ จึงไม่เข้ากับ XLR",
+     "c": "Tuberous sclerosis เป็น AD [P24] ถ้าเป็น AD ต้องมีพ่อหรือแม่ป่วย ส่วนกรณีพ่อแม่ปกติแต่ลูกป่วย 2 คน ต้องอ้าง de novo หรือ germline mosaicism ซึ่งเข้ากันได้น้อยกว่า AR",
+     "d": "Alport แบบ X-linked เป็น XLD [P50] ถ้า penetrance สมบูรณ์ ผู้ป่วยต้องมีพ่อหรือแม่ป่วย แต่ III-1 และ III-3 มีพ่อแม่ปกติ",
+     "e": "Hunter syndrome เป็น XLR [P48] และตัดได้ด้วยเหตุผลเดียวกับ Lesch-Nyhan คือหญิงป่วยทั้งที่พ่อปกติ"
+    },
+    "citation": "[LP1]; โน้ต 05 [P24], [P26], [P33], [P48], [P50], [P61]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M05",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Inheritance pattern recognition",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Inheritance pattern recognition"
+   ],
+   "hot_concept": "Identify the inheritance mode / disease from a pedigree",
+   "stem": "Pedigree ของโรคชนิดหนึ่ง (penetrance สมบูรณ์) มีดังนี้: I-1 (ชาย, ป่วย) แต่งงานกับ I-2 (หญิง, ปกติ) มีลูก 3 คน คือ II-2 (ชาย, ป่วย), II-3 (หญิง, ปกติ) และ II-4 (หญิง, ป่วย) · II-2 แต่งงานกับ II-1 (หญิงปกติจากนอกครอบครัว) มีลูกชาย III-1 ป่วย และลูกสาว III-2 ปกติ · II-4 แต่งงานกับ II-5 (ชายปกติจากนอกครอบครัว) มีลูกสาว III-3 ป่วย และลูกชาย III-4 ปกติ ข้อใดสรุปได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "AD เข้ากันได้ดีที่สุด · ถ้าจะอธิบายด้วย AR ต้องให้ I-2, II-1 และ II-5 เป็นพาหะ"
+    },
+    {
+     "id": "b",
+     "text": "AD เข้ากันได้ดีที่สุด · ถ้าจะอธิบายด้วย AR ต้องให้เพียง II-1 และ II-5 เป็นพาหะ"
+    },
+    {
+     "id": "c",
+     "text": "AR เข้ากันได้ดีที่สุด · เพราะต้องมีพาหะแต่งเข้ามาในครอบครัวเพียงคนเดียว"
+    },
+    {
+     "id": "d",
+     "text": "XLD เข้ากันได้ดีที่สุด · เพราะพบผู้ป่วยทั้งหญิงและชายต่อเนื่องในทุกรุ่น"
+    },
+    {
+     "id": "e",
+     "text": "XLR เข้ากันได้ดีที่สุด · เพราะ I-1 ป่วยและถ่ายทอดผ่านลูกสาว II-4 ไปสู่ III-3"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "พบผู้ป่วยทุกรุ่น ทั้งชายและหญิง และมีพ่อถ่ายทอดสู่ลูกชาย (I-1 → II-2 และ II-2 → III-1) จึงตัด X-linked ได้และเข้ากับ AD มากที่สุด [P16], [P61] ถ้าจะอธิบายด้วย AR ทุกคนที่ป่วยต้องเป็น aa: II-2 และ II-4 (aa) ต้องได้อัลลีล a จาก I-2 ด้วย · III-1 (aa) ต้องได้ a จาก II-1 · III-3 (aa) ต้องได้ a จาก II-5 จึงต้องสมมติให้คู่สมรสที่แต่งเข้ามาทั้ง 3 คนเป็นพาหะ ยิ่งต้องสมมติมาก AR ยิ่งมีโอกาสเป็นไปได้น้อย",
+    "distractor_rationales": {
+     "b": "ลืม I-2: ถ้า I-1 เป็น aa ลูก II-2 และ II-4 จะเป็น aa ได้ก็ต่อเมื่อแม่ I-2 ให้อัลลีล a ด้วย I-2 จึงต้องเป็นพาหะเช่นกัน",
+     "c": "AR ต้องสมมติพาหะที่แต่งเข้ามาถึง 3 คน ไม่ใช่ 1 คน และ AR มักพบผู้ป่วยรุ่นเดียวในแนวนอน ไม่ใช่ทุกรุ่นแบบนี้ [P26]",
+     "d": "ถ้าเป็น XLD พ่อที่ป่วยต้องมีลูกสาวป่วยทุกคน แต่ I-1 มีลูกสาว II-3 ปกติ และ II-2 มีลูกสาว III-2 ปกติ อีกทั้งพ่อ → ลูกชายยังตัด X-linked ได้ [P49]",
+     "e": "XLR: หญิงที่ป่วย III-3 ต้องได้ X ที่มีอัลลีลก่อโรคจากพ่อ แต่พ่อ II-5 ปกติ และพ่อ → ลูกชาย (II-2 → III-1) ยังตัด X-linked ได้ด้วย [P41]"
+    },
+    "citation": "[LP1]; โน้ต 05 [P14], [P16], [P26], [P41], [P49], [P61]; โน้ต 07 หัวข้อ 5 (นับพาหะที่แต่งเข้ามา)",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M06",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Penetrance & atypical pedigrees",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Penetrance & atypical pedigrees"
+   ],
+   "stem": "ชายอายุ 30 ปี (II-3) มือและเท้าปกติ บิดา (I-1) มีนิ้วเกิน (postaxial polydactyly) และพี่สาว (II-2) ก็มีนิ้วเกิน · II-3 แต่งงานกับหญิงปกติที่ไม่มีประวัติครอบครัว มีลูกสาว (III-2) ที่มีนิ้วเกินตั้งแต่กำเนิด · กำหนดให้ภาวะนี้ในครอบครัวนี้ถ่ายทอดแบบ autosomal dominant ข้อใดอธิบายลักษณะของ II-3 ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "II-3 มี variant แบบ heterozygous แต่ไม่แสดงอาการเลย (incomplete penetrance)"
+    },
+    {
+     "id": "b",
+     "text": "II-3 มี variant และแสดงอาการน้อยกว่าพี่สาว (variable expressivity)"
+    },
+    {
+     "id": "c",
+     "text": "II-3 ไม่มี variant และ III-2 มีนิ้วเกินจาก de novo variant ที่เกิดขึ้นใหม่"
+    },
+    {
+     "id": "d",
+     "text": "II-3 ไม่มี variant และ III-2 มีอาการจากปัจจัยสิ่งแวดล้อม (phenocopy)"
+    },
+    {
+     "id": "e",
+     "text": "อาการในรุ่นหลังเกิดเร็วและรุนแรงขึ้นเรื่อย ๆ จากรุ่นสู่รุ่น (anticipation)"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "II-3 อยู่ระหว่างพ่อที่ป่วยกับลูกสาวที่ป่วย จึงน่าจะได้รับ variant จาก I-1 แล้วส่งต่อให้ III-2 แต่ตัวเองไม่แสดงอาการ ทำให้ pedigree ดูเหมือนข้ามรุ่น ซึ่งคือ incomplete (reduced) penetrance และ polydactyly เป็นตัวอย่างที่สไลด์ใช้ [P56] หลักจำคือ penetrance ถามว่า 'เป็นหรือไม่เป็น' [P54]",
+    "distractor_rationales": {
+     "b": "Variable expressivity ถามว่า 'เป็นแค่ไหน' คือมีอาการแต่ความรุนแรงต่างกัน แต่ II-3 ไม่มีอาการเลย จึงเป็นเรื่อง penetrance [P54]",
+     "c": "de novo ใช้อธิบายผู้ป่วยคนเดียวในครอบครัวที่ไม่มีประวัติ [P55] แต่ครอบครัวนี้มีผู้ป่วยหลายคนอยู่แล้ว คำอธิบายที่ง่ายกว่าคือ III-2 ได้ variant ของครอบครัวผ่าน II-3",
+     "d": "Phenocopy คืออาการเหมือนโรคพันธุกรรมแต่เกิดจากสิ่งแวดล้อม [P57] โจทย์ไม่มีปัจจัยสิ่งแวดล้อม และครอบครัวมีผู้ป่วยแบบ AD ชัดเจน",
+     "e": "Anticipation คืออาการเกิดเร็วและรุนแรงขึ้นในรุ่นถัดไป มักพบใน repeat expansion [P57] ไม่ได้อธิบายการที่ II-3 ไม่มีอาการเลย"
+    },
+    "citation": "[LP1]; โน้ต 05 [P54], [P55], [P56], [P57], [P60]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "โน้ตระบุ polydactyly เพียงเป็นตัวอย่าง incomplete penetrance (P56) โดยไม่ระบุรูปแบบการถ่ายทอด โจทย์จึงกำหนดให้เป็น AD ไว้เอง"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M07",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Penetrance & atypical pedigrees",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Penetrance & atypical pedigrees"
+   ],
+   "stem": "เด็กชายอายุ 3 ปีหูหนวกแต่กำเนิด ญาติฝั่งพ่อ (ปู่และอาชาย) หูหนวกแต่กำเนิดแบบ autosomal dominant และตรวจพบ pathogenic variant ในอาชาย ส่วนพ่อของเด็กได้ยินปกติ · ตรวจยีนพ่อไม่พบ variant ของครอบครัว และตรวจชุดยีนหูหนวก (gene panel) ในเด็กไม่พบ variant ใดเลย · ซักประวัติได้ว่ามารดาติดหัดเยอรมันในไตรมาสแรกของการตั้งครรภ์ ข้อใดอธิบายการหูหนวกของเด็กได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Phenocopy: อาการเหมือนโรคพันธุกรรมแต่เกิดจากสิ่งแวดล้อม"
+    },
+    {
+     "id": "b",
+     "text": "Incomplete penetrance: พ่อมี variant แต่ไม่แสดงอาการ"
+    },
+    {
+     "id": "c",
+     "text": "De novo variant: เกิด variant ใหม่ในเซลล์สืบพันธุ์ของพ่อ"
+    },
+    {
+     "id": "d",
+     "text": "Germline mosaicism: มี variant เฉพาะในเซลล์สืบพันธุ์ของพ่อ"
+    },
+    {
+     "id": "e",
+     "text": "Anticipation: อาการเกิดเร็วและรุนแรงขึ้นในรุ่นที่ถัดไป"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "เด็กไม่มี variant ใดเลย แต่มีอาการเหมือนโรคในครอบครัว และมีสาเหตุจากสิ่งแวดล้อมชัดเจน คือการติดหัดเยอรมันระหว่างตั้งครรภ์ จึงเป็น phenocopy ซึ่งสไลด์ยกตัวอย่างหูหนวกจากหัดเยอรมันไว้ตรงตัว [P57] และเป็นปัจจัยหนึ่งที่ทำให้ pedigree ดูไม่เข้ารูปแบบ [P60]",
+    "distractor_rationales": {
+     "b": "ตรวจพ่อแล้วไม่พบ variant ของครอบครัว และเด็กก็ไม่มี variant จึงไม่ใช่การถ่ายทอดผ่านพ่อที่ไม่แสดงอาการ [P56]",
+     "c": "ถ้าเป็น de novo เด็กต้องตรวจพบ variant แต่ gene panel ในเด็กไม่พบ variant ใดเลย [P55]",
+     "d": "Germline mosaicism ในพ่อจะส่ง variant มาให้ลูก ซึ่งต้องตรวจพบในเด็ก แต่ผลตรวจในเด็กเป็นลบ [P53]",
+     "e": "Anticipation ต้องมีการถ่ายทอดยีนที่อาการรุนแรงขึ้นในรุ่นถัดไป เช่น repeat expansion แต่เด็กไม่มี variant [P57]"
+    },
+    "citation": "[LP1]; โน้ต 05 [P53], [P55], [P56], [P57], [P60]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M08",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Recurrence risk calculation",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Recurrence risk calculation"
+   ],
+   "hot_concept": "AD pedigree risk (50%; affected son 25%)",
+   "stem": "หญิงอายุ 30 ปีเป็น autosomal dominant polycystic kidney disease (PKD1, heterozygous) สามีปกติและไม่มีประวัติครอบครัว ทั้งคู่วางแผนจะมีลูก 2 คน และถามว่า \"ถ้ามีลูก 2 คน โอกาสที่จะมีลูกอย่างน้อย 1 คนได้รับ variant นี้เป็นเท่าไร\" คำตอบใดถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/8 (12.5%)"
+    },
+    {
+     "id": "b",
+     "text": "1/4 (25%)"
+    },
+    {
+     "id": "c",
+     "text": "1/2 (50%)"
+    },
+    {
+     "id": "d",
+     "text": "3/4 (75%)"
+    },
+    {
+     "id": "e",
+     "text": "1 (100%)"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Aa × aa: ลูกแต่ละคนได้ variant 1/2 และคิดใหม่ทุกการตั้งครรภ์ [P17] โอกาสที่ลูกทั้ง 2 คนไม่ได้ variant คือ 1/2 × 1/2 = 1/4 ดังนั้นโอกาสมีอย่างน้อย 1 คนได้ variant = 1 − 1/4 = 3/4",
+    "distractor_rationales": {
+     "a": "1/8 = (1/2)³ เป็นค่าของลูก 3 คนที่ได้ variant ทุกคน ไม่ตรงกับคำถาม",
+     "b": "1/4 คือโอกาสที่ลูกทั้ง 2 คนได้ variant (หรือไม่ได้ทั้งคู่) ไม่ใช่ 'อย่างน้อย 1 คน'",
+     "c": "1/2 คือความเสี่ยงต่อการตั้งครรภ์ 1 ครั้ง ยังไม่ได้รวมลูก 2 คน",
+     "e": "คิดผิดว่า '50% แปลว่า 2 คนต้องเป็น 1 คน' ซึ่งสไลด์เตือนว่าความเสี่ยงไม่ได้หมายถึงสัดส่วนของลูกที่มีจริง [P62]"
+    },
+    "citation": "[LP1]; โน้ต 05 [P16], [P17], [P62]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "กฎความน่าจะเป็นแบบ complement (1 − โอกาสที่ไม่เกิดเลย) ไม่ได้สอนตรง ๆ ในโน้ต แต่ใช้ได้เพราะแต่ละการตั้งครรภ์เป็นอิสระต่อกัน (P17)"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M09",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Recurrence risk calculation",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Recurrence risk calculation"
+   ],
+   "hot_concept": "X-linked transmission rules (affected father -> all daughters)",
+   "stem": "ชายอายุ 55 ปีมีภาวะพร่อง G6PD (X-linked recessive) ภรรยาของเขาตรวจแล้วไม่เป็นพาหะ ลูกสาวของเขาสุขภาพดี แต่งงานกับชายที่ไม่มีภาวะพร่อง G6PD และกำลังตั้งครรภ์ ยังไม่ทราบเพศทารก โอกาสที่ทารกในครรภ์นี้จะเป็นเพศชายที่มีภาวะพร่อง G6PD เท่ากับเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "0 (0%)"
+    },
+    {
+     "id": "b",
+     "text": "1/8 (12.5%)"
+    },
+    {
+     "id": "c",
+     "text": "1/4 (25%)"
+    },
+    {
+     "id": "d",
+     "text": "1/2 (50%)"
+    },
+    {
+     "id": "e",
+     "text": "1 (100%)"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "พ่อที่เป็น XLR ให้ X ที่มีอัลลีลก่อโรคแก่ลูกสาวทุกคน ลูกสาวจึงเป็นพาหะแน่นอน (obligate carrier) [P41] พาหะ × ชายปกติ: ลูกชายเป็นโรค 1/2 [P42] และโอกาสที่ทารกเป็นชาย 1/2 → 1 × 1/2 × 1/2 = 1/4",
+    "distractor_rationales": {
+     "a": "เข้าใจผิดว่าชายไม่ถ่ายทอดโรคไปถึงหลาน ที่จริงพ่อไม่ถ่ายทอดสู่ลูกชาย แต่ถ่ายทอดผ่านลูกสาวที่เป็นพาหะไปยังหลานชายได้ [P41]",
+     "b": "ใช้โอกาสที่ลูกสาวเป็นพาหะเป็น 1/2 แทนที่จะเป็น 1 (ลูกสาวของชายที่ป่วยเป็นพาหะทุกคน)",
+     "d": "1/2 เป็นความเสี่ยงเมื่อทราบแล้วว่าทารกเป็นชาย แต่โจทย์ถามทารกที่ยังไม่ทราบเพศ ต้องคูณโอกาสเป็นชายอีก 1/2",
+     "e": "พาหะส่ง X ที่มีอัลลีลก่อโรคให้ลูกเพียงครึ่งหนึ่ง ไม่ใช่ทุกคน [P42]"
+    },
+    "citation": "[LP1]; โน้ต 05 [P41], [P42], [P46]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M10",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Recurrence risk calculation",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Recurrence risk calculation"
+   ],
+   "hot_concept": "AR recurrence risk & consanguinity",
+   "stem": "ชายอายุ 27 ปีสุขภาพดี น้องสาวของเขาเป็น Wilson disease (autosomal recessive) พ่อแม่ปกติ · คู่หมั้นอายุ 25 ปีสุขภาพดี พี่ชายของเธอก็เป็น Wilson disease เช่นกัน พ่อแม่ของเธอปกติ · ทั้งสองครอบครัวไม่ได้เป็นญาติกัน และยังไม่มีใครตรวจพาหะ โอกาสที่ลูกคนแรกของทั้งคู่จะเป็น Wilson disease เท่ากับเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/4 (25%)"
+    },
+    {
+     "id": "b",
+     "text": "1/6 (≈17%)"
+    },
+    {
+     "id": "c",
+     "text": "1/9 (≈11%)"
+    },
+    {
+     "id": "d",
+     "text": "1/16 (≈6%)"
+    },
+    {
+     "id": "e",
+     "text": "4/9 (≈44%)"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "พ่อแม่ของแต่ละฝ่ายเป็นพาหะทั้งคู่ เพราะมีลูกป่วย ทั้งสองคนไม่ป่วย จึงตัด aa ออก เหลือโอกาสเป็นพาหะคนละ 2/3 [P34] ลูกเป็นโรค = 2/3 × 2/3 × 1/4 = 4/36 = 1/9",
+    "distractor_rationales": {
+     "a": "1/4 ใช้ได้เมื่อรู้แน่แล้วว่าทั้งคู่เป็นพาหะ แต่ทั้งสองคนยังไม่ได้ตรวจ [P27]",
+     "b": "1/6 = 2/3 × 1 × 1/4 ใช้เมื่อฝ่ายหนึ่งเป็นพาหะแน่นอน (แบบโจทย์ P35) แต่ในข้อนี้ทั้งสองฝ่ายมีโอกาสเป็นพาหะเพียง 2/3",
+     "d": "1/16 = 1/2 × 1/2 × 1/4 ใช้ 1/2 แทน 2/3 ซึ่งเป็นกับดักที่สไลด์เตือนไว้ [P35], [P64]",
+     "e": "4/9 คือโอกาสที่ทั้งคู่เป็นพาหะ ยังไม่ได้คูณ 1/4 ซึ่งเป็นโอกาสที่ลูกของพาหะ × พาหะจะเป็นโรค"
+    },
+    "citation": "[LP1]; โน้ต 05 [P27], [P33], [P34], [P35], [P64]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M11",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Recurrence risk calculation",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Recurrence risk calculation"
+   ],
+   "hot_concept": "Bayes: X-linked carrier risk reduced by unaffected sons",
+   "stem": "หญิงอายุ 22 ปี (III-1) สุขภาพดี มาปรึกษาก่อนแต่งงาน · น้าชาย 2 คน (II-3, II-4 น้องชายของแม่) เป็น hemophilia A ตา (I-1) และยาย (I-2) ปกติ จึงถือว่ายายเป็นพาหะแน่นอน · แม่ (II-2) สุขภาพดีและไม่เคยตรวจพาหะ แม่มีลูก 3 คน คือ III-1 และน้องชาย 2 คน (III-2, III-3) ซึ่งเป็นผู้ใหญ่แล้ว ปกติ และระดับ factor VIII ปกติ · พ่อ (II-1) ปกติ · สมมติว่าไม่มี new mutation หรือ germline mosaicism เมื่อใช้ Bayes ปรับความเสี่ยงจากน้องชายปกติ 2 คน โอกาสที่ III-1 เป็นพาหะเท่ากับเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/4 (25%)"
+    },
+    {
+     "id": "b",
+     "text": "1/5 (20%)"
+    },
+    {
+     "id": "c",
+     "text": "1/8 (12.5%)"
+    },
+    {
+     "id": "d",
+     "text": "1/10 (10%)"
+    },
+    {
+     "id": "e",
+     "text": "1/20 (5%)"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "ขั้นที่ 1 ใช้ Bayes กับแม่ (II-2): prior เป็นพาหะ 1/2, ไม่เป็น 1/2 · conditional ที่จะมีลูกชายปกติ 2 คน = (1/2)² = 1/4 ถ้าเป็นพาหะ และ 1 ถ้าไม่เป็น · joint = 1/8 กับ 1/2 (= 4/8) · posterior ที่แม่เป็นพาหะ = (1/8) ÷ (5/8) = 1/5 [P65], [P66] ขั้นที่ 2 คือ III-1 ได้ X ที่มีอัลลีลก่อโรคจากแม่ที่เป็นพาหะ 1/2 → 1/5 × 1/2 = 1/10",
+    "distractor_rationales": {
+     "a": "1/4 = 1/2 × 1/2 เป็นค่าตามเมนเดลที่ยังไม่ได้ใช้ข้อมูลน้องชายปกติ 2 คน ต้องปรับด้วย Bayes เพราะมีข้อมูล 'ปกติ' [P65]",
+     "b": "1/5 เป็น posterior ของแม่ (II-2) ยังไม่ได้คูณ 1/2 ที่แม่จะส่งอัลลีลก่อโรคให้ III-1",
+     "c": "1/8 เป็นค่า joint ของสมมติฐาน 'แม่เป็นพาหะ' ยังไม่ได้หารด้วยผลรวม joint (5/8)",
+     "e": "1/20 คือความเสี่ยงที่ลูกชายของ III-1 จะเป็นโรค (1/10 × 1/2) ไม่ใช่โอกาสที่ III-1 เป็นพาหะ"
+    },
+    "citation": "[LP1]; โน้ต 05 [P41], [P42], [P45], [P65], [P66]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L07-M12",
+   "lecture_id": "gen388-L07",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Penetrance & atypical pedigrees",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Pedigree Analysis",
+    "Penetrance & atypical pedigrees"
+   ],
+   "stem": "ชายอายุ 30 ปี (II-2) ตรวจตาปกติและไม่เคยเป็น retinoblastoma มารดา (I-2) เป็น retinoblastoma ทั้งสองตาตั้งแต่เด็ก และพี่ชาย (II-1) ก็เป็นเช่นกัน · กำหนดให้โรคในครอบครัวนี้ถ่ายทอดแบบ autosomal dominant penetrance 80% และผู้มี variant ที่จะเกิดโรคจะแสดงอาการตั้งแต่วัยเด็ก (อายุ 30 ปีแล้วยังปกติจึงถือว่าไม่แสดงอาการแน่นอน) · เขายังไม่ได้ตรวจยีน เมื่อใช้ Bayes โอกาสที่เขามี variant เท่ากับเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/2 (50%)"
+    },
+    {
+     "id": "b",
+     "text": "2/5 (40%)"
+    },
+    {
+     "id": "c",
+     "text": "1/5 (20%)"
+    },
+    {
+     "id": "d",
+     "text": "1/6 (≈17%)"
+    },
+    {
+     "id": "e",
+     "text": "1/10 (10%)"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Prior: มี variant 1/2, ไม่มี 1/2 · conditional ที่จะไม่แสดงอาการ = 1 − 0.8 = 0.2 ถ้ามี variant และ 1 ถ้าไม่มี · joint = 0.1 กับ 0.5 · posterior = 0.1 ÷ (0.1 + 0.5) = 1/6 ข้อมูล 'ปกติ' จึงลดความเสี่ยงจาก 1/2 ลงเหลือ 1/6 [P65] ซึ่งเป็นหลักเดียวกับ Bayes ใน age-dependent penetrance [P67]",
+    "distractor_rationales": {
+     "a": "1/2 เป็น prior ตามเมนเดลที่ยังไม่ได้ใช้ข้อมูลว่าเขาไม่มีอาการ ทั้งที่การไม่แสดงอาการทำให้ความเสี่ยงลดลง [P65]",
+     "b": "2/5 = 1/2 × 0.8 คือความเสี่ยงที่ลูกของผู้มี variant แน่นอนจะป่วย ไม่ใช่โอกาสที่ชายที่ไม่มีอาการคนนี้จะมี variant",
+     "c": "1/5 คือ 1 − penetrance (โอกาสไม่แสดงอาการเมื่อมี variant) เป็นเพียงค่า conditional ไม่ใช่ posterior",
+     "e": "1/10 เป็น joint ของสมมติฐาน 'มี variant' ยังไม่ได้หารด้วยผลรวม joint (0.6)"
+    },
+    "citation": "[LP1]; โน้ต 05 [P56], [P65], [P67]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "โน้ตระบุ hereditary retinoblastoma เพียงเป็นตัวอย่าง incomplete penetrance (P56) ส่วนรูปแบบ AD และค่า penetrance 80% เป็นค่าที่โจทย์กำหนด การใช้ Bayes กับ penetrance เป็นการประยุกต์หลัก P65/P67"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}

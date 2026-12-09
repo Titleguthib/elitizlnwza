@@ -1,0 +1,1400 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L04",
+  "display_name": "04 Gene Variations",
+  "folder_id": "fld-gen388",
+  "sort_order": 4,
+  "source_file_ref": "Genome/Lectures/04 Gene Variations/_notes.md",
+  "blueprint_tags": [
+   "Gene Variations"
+  ],
+  "subtopics": [
+   "Definitions & causes of variation",
+   "Types of gene mutations",
+   "Effects on protein & zygosity",
+   "HGVS nomenclature",
+   "ACMG classification & reporting"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L04-M01",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Definitions & causes of variation",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Definitions & causes of variation"
+   ],
+   "stem": "ชายอายุ 60 ปี หลังใส่ stent หลอดเลือดหัวใจ แพทย์วางแผนให้ยา clopidogrel ผลตรวจ genotype พบ CYP2C19*2/*3 ข้อใดอธิบายผลตรวจนี้ได้ถูกต้องที่สุดตาม lecture",
+   "options": [
+    {
+     "id": "a",
+     "text": "เป็น polymorphism ที่ทำให้เป็น poor metabolizer ของยา clopidogrel"
+    },
+    {
+     "id": "b",
+     "text": "เป็น polymorphism ที่ทำให้เป็น extensive metabolizer ของยา clopidogrel"
+    },
+    {
+     "id": "c",
+     "text": "เป็น polymorphism ที่ทำให้เป็น intermediate metabolizer ของยา clopidogrel"
+    },
+    {
+     "id": "d",
+     "text": "เป็น mutation ที่ก่อโรคชัดเจน จึงจัดเป็น pathogenic variant ของ CYP2C19"
+    },
+    {
+     "id": "e",
+     "text": "เป็น somatic mutation ที่เกิดในเซลล์ตับ จึงไม่ถ่ายทอดไปยังลูกหลาน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Lecture ยก CYP2C19 polymorphism เป็นตัวอย่าง polymorphism ที่มีผลต่อการตอบสนองต่อยา clopidogrel: *1/*1 = extensive, *1/*2 = intermediate, *2/*3 = poor metabolizer",
+    "distractor_rationales": {
+     "b": "Extensive metabolizer คือ CYP2C19*1/*1",
+     "c": "Intermediate metabolizer คือ CYP2C19*1/*2",
+     "d": "Polymorphism ตามนิยาม lecture ต้องไม่ทำให้เกิดโรคอย่างชัดเจน; CYP2C19 variant เป็นตัวอย่างของ polymorphism ด้านการตอบสนองต่อยา ไม่ใช่ mutation ก่อโรค",
+     "e": "Genotype CYP2C19 เป็นความแปรผันที่ถ่ายทอดทางพันธุกรรม ไม่ใช่ somatic mutation เฉพาะเนื้อเยื่อ"
+    },
+    "citation": "[P5] [P6]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M02",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Definitions & causes of variation",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Definitions & causes of variation"
+   ],
+   "stem": "ชายอายุ 58 ปี เป็นมะเร็งลำไส้ใหญ่ ตรวจ DNA จากชิ้นเนื้อมะเร็งพบ variant ในยีนหนึ่ง แต่ตรวจ DNA จากเม็ดเลือดขาวของผู้ป่วยไม่พบ variant นี้ ลูกสาวกังวลว่าจะได้รับ variant นี้ถ่ายทอดมา ข้อใดถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "เป็น somatic mutation พบเฉพาะบางเซลล์ จึงไม่ถ่ายทอดไปยังลูก"
+    },
+    {
+     "id": "b",
+     "text": "เป็น germline mutation พบในทุกเซลล์ ลูกมีโอกาสได้รับร้อยละ 50"
+    },
+    {
+     "id": "c",
+     "text": "เป็น germline mutation แต่ไม่ถ่ายทอด เพราะพบเฉพาะในเนื้อมะเร็ง"
+    },
+    {
+     "id": "d",
+     "text": "เป็น somatic mutation ที่อยู่ใน gamete ทุกตัว จึงถ่ายทอดไปยังลูก"
+    },
+    {
+     "id": "e",
+     "text": "เป็น polymorphism เพราะพบในเนื้อเยื่อบางส่วนและไม่ก่อโรคชัดเจน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Variant ที่พบเฉพาะในเนื้อมะเร็งแต่ไม่พบในเซลล์อื่นของร่างกาย = somatic mutation: occur only in certain cells, cannot be transmitted (no gametes carry mutation)",
+    "distractor_rationales": {
+     "b": "ถ้าเป็น germline จะพบในทุกเซลล์ รวมถึงเม็ดเลือดขาว แต่ผลเลือดไม่พบ variant",
+     "c": "Germline mutation พบในทุกเซลล์และถ่ายทอดได้ ข้อความนี้ขัดกับนิยาม",
+     "d": "Somatic mutation ไม่อยู่ใน gamete (no gametes carry mutation) จึงไม่ถ่ายทอด",
+     "e": "Polymorphism ต้องมีความถี่แอลลีลในประชากร >1% และไม่ก่อโรค ไม่ได้นิยามจากการพบในบางเนื้อเยื่อ"
+    },
+    "citation": "[P8] [P5]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "การใช้ DNA จากเลือด (เม็ดเลือดขาว) เป็นตัวแทนเซลล์ทั่วร่างกายเพื่อแยก germline กับ somatic เป็นหลักการทั่วไป lecture ไม่ได้กล่าวตรง ๆ"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M03",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Definitions & causes of variation",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Definitions & causes of variation"
+   ],
+   "stem": "เด็กชายอายุ 6 ปี พัฒนาการช้า ตรวจยีน FMR1 พบ CGG repeat ประมาณ 250 ซ้ำ ซึ่งมากกว่าจำนวนซ้ำที่พบในมารดา กลไกระดับ DNA ใดอธิบายการเพิ่มจำนวนซ้ำนี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Replication slippage ทำให้ repeat บนสายใหม่โป่งออก (loop out) แล้วสายใหม่ยาวขึ้น"
+    },
+    {
+     "id": "b",
+     "text": "Unequal crossing over ระหว่าง homologous chromosome ทำให้เกิด deletion และ duplication"
+    },
+    {
+     "id": "c",
+     "text": "Intrachromosomal recombination ระหว่างลำดับที่คล้ายกัน ทำให้เกิด inversion ของยีน"
+    },
+    {
+     "id": "d",
+     "text": "UV ทำให้เกิด pyrimidine dimer แล้ว replication error ทำให้เกิด point mutation"
+    },
+    {
+     "id": "e",
+     "text": "DNA repair error ซ่อม DNA ที่เสียหายไม่ได้ ทำให้เซลล์ที่มี DNA เสียหายเข้าสู่ apoptosis"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Fragile X (CGG >200) เป็น trinucleotide repeat expansion (dynamic mutation) ที่เกิดจาก DNA slippage error / replication slippage: mismatched repeat loops out ทำให้สายใหม่มี repeat เพิ่ม (n+1) และจำนวนซ้ำมักเพิ่มขึ้นเมื่อถ่ายทอดสู่รุ่นลูก",
+    "distractor_rationales": {
+     "b": "Unequal crossing over ทำให้เกิด deletion/duplication ตัวอย่างใน lecture คือ α-thalassemia",
+     "c": "Intrachromosomal recombination (mispairing of similar sequences) ทำให้เกิด inversion ตัวอย่างคือ hemophilia A",
+     "d": "UV ทำให้เกิด pyrimidine dimers (T=T, C=C) สัมพันธ์กับ skin cancer ไม่ใช่ repeat expansion",
+     "e": "DNA repair error ที่ซ่อมไม่ได้นำไปสู่ apoptosis ตัวอย่างคือ xeroderma pigmentosum, Fanconi anemia"
+    },
+    "citation": "[P11] [P12] [P20]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M04",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Types of gene mutations",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Types of gene mutations"
+   ],
+   "stem": "ชายอายุ 42 ปี มีอาการ chorea ตรวจยีน HTT พบ CAG repeat 44 ซ้ำ ข้อใดแปลผลได้ถูกต้องตาม lecture",
+   "options": [
+    {
+     "id": "a",
+     "text": "อยู่ในช่วงผู้ป่วย (>40 ซ้ำ) และ repeat ที่เพิ่มขึ้นเติมสาย glutamine ในโปรตีน"
+    },
+    {
+     "id": "b",
+     "text": "ยังไม่ถึงเกณฑ์ผู้ป่วย เพราะเกณฑ์ของ Huntington disease คือมากกว่า 200 ซ้ำ"
+    },
+    {
+     "id": "c",
+     "text": "อยู่ในช่วงผู้ป่วย (>40 ซ้ำ) และ repeat ที่เพิ่มขึ้นเติมสาย glycine ในโปรตีน"
+    },
+    {
+     "id": "d",
+     "text": "อยู่ในช่วงผู้ป่วย และจำนวนซ้ำมักลดลงเมื่อถ่ายทอดไปยังรุ่นลูกเป็นส่วนใหญ่"
+    },
+    {
+     "id": "e",
+     "text": "จัดเป็น frameshift mutation เพราะ CAG ที่เพิ่มเข้ามาทำให้ reading frame เลื่อน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Huntington disease: คนปกติ CAG ≤26 ซ้ำ ผู้ป่วย >40 ซ้ำ; CAG = glutamine และ lecture ระบุว่า repeated trinucleotide adds a string of glutamines (Gln) to the protein",
+    "distractor_rationales": {
+     "b": ">200 ซ้ำเป็นเกณฑ์ของ Fragile X syndrome (CGG) ไม่ใช่ Huntington disease",
+     "c": "CAG แปลเป็น Gln (glutamine) ไม่ใช่ Gly",
+     "d": "Dynamic mutation ไม่เสถียรและมักเพิ่มจำนวนซ้ำเมื่อถ่ายทอดสู่รุ่นลูก ไม่ใช่ลดลง",
+     "e": "Repeat เพิ่มเป็นชุดละ 3 เบส (multiple of three) จึงไม่ทำให้ reading frame เลื่อน; frameshift คือ indel ที่ไม่ใช่ multiples of three"
+    },
+    "citation": "[P20] [P12] [P17]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M05",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Types of gene mutations",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Types of gene mutations"
+   ],
+   "stem": "ลำดับ coding strand ของคนปกติคือ 5′-ATG AAA CTG GAT-3′ (Met-Lys-Leu-Asp) ส่วนผู้ป่วยมีลำดับ 5′-ATG AAA CTG CTG GAT-3′ การเปลี่ยนแปลงนี้จัดเป็นชนิดใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Duplication แบบ in-frame (non-frameshift) ได้ Leu เพิ่ม 1 ตัว"
+    },
+    {
+     "id": "b",
+     "text": "Insertion แบบ frameshift ทำให้กรดอะมิโนถัดไปเปลี่ยนทั้งหมด"
+    },
+    {
+     "id": "c",
+     "text": "Duplication แบบ frameshift ทำให้ reading frame เลื่อนทั้งสาย"
+    },
+    {
+     "id": "d",
+     "text": "Missense substitution เปลี่ยน Asp เป็น Leu ที่ตำแหน่งเดิม"
+    },
+    {
+     "id": "e",
+     "text": "Deletion แบบ in-frame ทำให้กรดอะมิโน Asp หายไป 1 ตัว"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "CTG ปรากฏซ้ำสองครั้งติดกัน = duplication (เบสเดิมถูก copy ซ้ำ ไม่ใช่เบสใหม่); เพิ่ม 3 เบส (multiple of three) จึงเป็น non-frameshift (in-frame) ได้ Met-Lys-Leu-Leu-Asp กรดอะมิโนที่เหลือคงเดิม",
+    "distractor_rationales": {
+     "b": "ลำดับที่เพิ่มเหมือนลำดับข้างเคียง จึงเป็น duplication และเพิ่ม 3 เบส จึงไม่เกิด frameshift",
+     "c": "Frameshift ต้องเป็นการเพิ่ม/ลดเบสที่ไม่ใช่ multiples of three",
+     "d": "ไม่มีการแทนที่เบส Asp (GAT) ยังอยู่ครบหลัง Leu ที่เพิ่มมา",
+     "e": "ผู้ป่วยมีเบสมากขึ้น ไม่ได้หายไป และ GAT (Asp) ยังอยู่"
+    },
+    "citation": "[P17] [P18] [P19]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M06",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Effects on protein & zygosity",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Effects on protein & zygosity"
+   ],
+   "stem": "ทารกแรกเกิดมีกระดูกหักหลายตำแหน่ง อาการรุนแรง วินิจฉัย osteogenesis imperfecta type II และตรวจพบ heterozygous missense variant ใน COL1A1 ข้อใดอธิบายกลไกและผลต่อ type I collagen ได้ถูกต้องตาม lecture",
+   "options": [
+    {
+     "id": "a",
+     "text": "Dominant negative effect: normal collagen ลดลง 75% และมี procollagen ผิดปกติ 25%"
+    },
+    {
+     "id": "b",
+     "text": "Loss of function จาก nonsense: normal collagen ลดลง 50% แต่คุณภาพยังปกติ"
+    },
+    {
+     "id": "c",
+     "text": "Dominant negative effect: normal collagen ลดลง 50% และคุณภาพ collagen ปกติ"
+    },
+    {
+     "id": "d",
+     "text": "Gain of function: สร้าง normal collagen มากเกิน จนรบกวนการสร้างกระดูก"
+    },
+    {
+     "id": "e",
+     "text": "Loss of function แบบ recessive: ต้องมี variant ทั้ง 2 allele จึงจะมีอาการ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Missense ของ COL1A1 → OI type II (severe) ผ่าน dominant negative effect: mutant proα1 เข้าไปรวมกับ chain ปกติ ทำให้ normal type I collagen ลดลง 75% และมี abnormal procollagen 25%; quality ผิดปกติรุนแรง",
+    "distractor_rationales": {
+     "b": "เป็นคำอธิบายของ OI type I (mild) จาก nonsense → loss of function: collagen ลดลง 50% คุณภาพปกติ ไม่ใช่ type II จาก missense",
+     "c": "ตัวเลข 50% และคุณภาพปกติเป็นของ type I; dominant negative ทำให้ลดลง 75% และคุณภาพผิดปกติ",
+     "d": "Lecture ไม่ได้อธิบาย OI ว่าเป็น gain of function และ normal collagen ลดลง ไม่ได้เพิ่มขึ้น",
+     "e": "ผู้ป่วยเป็น heterozygous แต่มีอาการ และ dominant negative ทำให้ variant บน allele เดียวก็ก่อโรคได้"
+    },
+    "citation": "[P26] [P25]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L04-M07",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Effects on protein & zygosity",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Effects on protein & zygosity"
+   ],
+   "stem": "รายงานผลตรวจยีนของผู้ป่วยรายหนึ่งระบุว่าพบ variant ในยีน X เขียนแบบ HGVS ว่า c.[245G>A;812C>T] การเขียนแบบนี้บอกอะไร และจัดเป็น zygosity แบบใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "2 variants อยู่บนโครโมโซมเดียวกัน = compound heterozygous (cis)"
+    },
+    {
+     "id": "b",
+     "text": "2 variants อยู่คนละโครโมโซมของคู่ = compound heterozygous (trans)"
+    },
+    {
+     "id": "c",
+     "text": "variant เดียวกันอยู่บนทั้ง 2 allele ของยีน = homozygous variant"
+    },
+    {
+     "id": "d",
+     "text": "2 variants อยู่ในยีนที่ต่างกัน 2 ยีน = double heterozygous variant"
+    },
+    {
+     "id": "e",
+     "text": "เป็นการลบและแทรกเบสช่วง c.245 ถึง c.812 = deletion/insertion"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "HGVS ใช้ c.[variant1;variant2] สำหรับ two variants on one chromosome; สอง variant ในยีนเดียวกันบน copy เดียวกันคือ compound heterozygous (cis)",
+    "distractor_rationales": {
+     "b": "Compound heterozygous (trans) คือ variant ต่างกันอยู่คนละ copy ของยีน ซึ่งไม่ได้เขียนรวมในวงเล็บเดียวแบบนี้",
+     "c": "Homozygous คือ same gene, same locus ทั้งสอง allele; ที่นี่เป็นคนละตำแหน่ง (c.245 และ c.812)",
+     "d": "Double heterozygous คือ variant อยู่ในยีนต่างกัน แต่ทั้งสองอยู่ในยีน X",
+     "e": "deletion/insertion เขียนด้วย delins เช่น c.112_117delinsTG ไม่ใช่วงเล็บ [ ; ]"
+    },
+    "citation": "[P33] [P22]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M08",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Effects on protein & zygosity",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Effects on protein & zygosity"
+   ],
+   "stem": "ผู้ป่วยมี heterozygous deletion ของยีน Y ทั้งยีนบน allele หนึ่ง จึงไม่มีโปรตีนผิดปกติถูกสร้างขึ้นเลย แต่ระดับโปรตีนเหลือประมาณ 50% ของปกติ ผู้ป่วยมีอาการและโรคถ่ายทอดแบบ dominant กลไกใดอธิบายได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Haploinsufficiency: โปรตีน 50% ของปกติไม่เพียงพอต่อการทำงาน"
+    },
+    {
+     "id": "b",
+     "text": "Dominant negative effect: โปรตีนผิดปกติไปยับยั้งโปรตีนปกติ"
+    },
+    {
+     "id": "c",
+     "text": "Gain of function: สร้างโปรตีนมากเกินหรือมีหน้าที่ใหม่ที่ผิดปกติ"
+    },
+    {
+     "id": "d",
+     "text": "Loss of function แบบ recessive: ต้องเสียทั้ง 2 allele จึงมีอาการ"
+    },
+    {
+     "id": "e",
+     "text": "Silent variant: ไม่เปลี่ยนกรดอะมิโน จึงไม่กระทบระดับโปรตีน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Haploinsufficiency: สำหรับ gene product บางชนิด ระดับ 50% ของปกติไม่พอต่อการทำงาน จึงเกิด abnormal phenotype และถ่ายทอดแบบ dominant",
+    "distractor_rationales": {
+     "b": "Dominant negative ต้องมี mutant protein ไปรบกวน wild-type protein แต่ whole-gene deletion ไม่สร้างโปรตีนผิดปกติเลย",
+     "c": "Gain of function ทำให้โปรตีนเพิ่มขึ้นหรือมีหน้าที่ใหม่ ไม่ใช่ระดับลดลงเหลือ 50%",
+     "d": "Loss of function ทั่วไปพบใน recessive แต่ผู้ป่วยรายนี้มีอาการทั้งที่เสีย allele เดียว",
+     "e": "Deletion ทั้งยีนไม่ใช่ silent variant และทำให้ระดับโปรตีนลดลง"
+    },
+    "citation": "[P27] [P25]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L04-M09",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "HGVS nomenclature",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Variations",
+    "HGVS nomenclature"
+   ],
+   "stem": "ผลตรวจยีนของผู้ป่วยพบ variant c.1418G>A ซึ่งทำให้ codon TGG เปลี่ยนเป็น TAG การเขียน variant นี้ในระดับโปรตีน (p.) ตาม HGVS ข้อใดถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "p.Trp472Ter"
+    },
+    {
+     "id": "b",
+     "text": "p.Trp473Ter"
+    },
+    {
+     "id": "c",
+     "text": "p.Trp473Cys"
+    },
+    {
+     "id": "d",
+     "text": "p.Ter473Trp"
+    },
+    {
+     "id": "e",
+     "text": "p.Trp473="
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "1418/3 = 472.67 → ทศนิยมให้ปัดขึ้นเสมอ = codon 473; เศษ .66 = เบสลำดับที่ 2 ของ codon (TGG: G ตัวที่ 2 → A = TAG); TGG = Trp, TAG = stop → p.Trp473Ter (หรือ p.Trp473*) = nonsense",
+    "distractor_rationales": {
+     "a": "ลืมปัดขึ้น: 472.67 ต้องปัดขึ้นเป็น 473",
+     "c": "TAG เป็น stop codon ไม่ใช่ Cys (Cys = TGT/TGC)",
+     "d": "เขียนสลับ: ต้องเป็น reference amino acid + ตำแหน่ง + amino acid ใหม่",
+     "e": "สัญลักษณ์ = ใช้กับ silent variant ที่กรดอะมิโนไม่เปลี่ยน"
+    },
+    "citation": "[P38] [P35] [P36] [P40]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L04-M10",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "HGVS nomenclature",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Variations",
+    "HGVS nomenclature"
+   ],
+   "stem": "ผู้ป่วยมี variant c.1062C>G ซึ่งทำให้ codon AAC เปลี่ยนเป็น AAG ข้อใดเขียนชื่อ variant ในระดับโปรตีนและระบุชนิดได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "p.Asn355Lys — missense"
+    },
+    {
+     "id": "b",
+     "text": "p.Lys354Asn — missense"
+    },
+    {
+     "id": "c",
+     "text": "p.Asn354Lys — missense"
+    },
+    {
+     "id": "d",
+     "text": "p.Asn354= — silent"
+    },
+    {
+     "id": "e",
+     "text": "p.Asn354Ter — nonsense"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "1062/3 = 354.00 → ลงตัว = เบสลำดับที่ 3 ของ codon 354 (ไม่ต้องบวกเพิ่ม); AAC (Asn) → AAG (Lys) = กรดอะมิโนเปลี่ยน → missense p.Asn354Lys",
+    "distractor_rationales": {
+     "a": "เมื่อหารลงตัว (.00) codon คือ 354 เอง ไม่ใช่ codon ถัดไป",
+     "b": "เขียนสลับ reference กับกรดอะมิโนใหม่; reference คือ Asn",
+     "d": "AAG = Lys ต่างจาก Asn จึงไม่ใช่ silent",
+     "e": "AAG ไม่ใช่ stop codon (stop = UAA, UAG, UGA)"
+    },
+    "citation": "[P38] [P34] [P36] [P41]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M11",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "ACMG classification & reporting",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Variations",
+    "ACMG classification & reporting"
+   ],
+   "stem": "เด็กหญิงรายหนึ่งตรวจพบ heterozygous nonsense variant ในยีน Z ซึ่งทราบแล้วว่า loss of function เป็นกลไกก่อโรค variant นี้ไม่พบในฐานข้อมูลประชากร (gnomAD) และยังไม่มีข้อมูลอื่น (ไม่มี segregation, functional study, in silico หรือ phenotype ที่จำเพาะ) ตาม ACMG/AMP 2015 (Table 5) ควรจัด variant นี้เป็นกลุ่มใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pathogenic เพราะ PVS1 เพียงข้อเดียวก็เพียงพอ"
+    },
+    {
+     "id": "b",
+     "text": "Likely pathogenic จาก PVS1 ร่วมกับ 1 Moderate"
+    },
+    {
+     "id": "c",
+     "text": "Pathogenic จาก PVS1 ร่วมกับ PM2 ระดับ Strong"
+    },
+    {
+     "id": "d",
+     "text": "VUS เพราะยังไม่มีข้อมูล segregation ในครอบครัว"
+    },
+    {
+     "id": "e",
+     "text": "Likely benign เพราะไม่มี functional study ยืนยัน"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Nonsense ในยีนที่ LOF เป็นกลไกก่อโรค = PVS1 (Very strong); absent in population databases = PM2 (Moderate) → Table 5 Likely pathogenic (i): 1 Very strong AND 1 Moderate; ยังไม่ถึง Pathogenic ซึ่งต้องมี PVS1 ร่วมกับ ≥1 Strong, ≥2 Moderate, 1 Moderate + 1 Supporting หรือ ≥2 Supporting",
+    "distractor_rationales": {
+     "a": "Table 5 ไม่มีกฎที่ใช้ PVS1 ข้อเดียวจัดเป็น Pathogenic ต้องมีหลักฐานอื่นร่วมด้วย",
+     "c": "PM2 เป็นหลักฐานระดับ Moderate ไม่ใช่ Strong",
+     "d": "VUS ใช้เมื่อไม่เข้าเกณฑ์อื่นหรือหลักฐานขัดแย้ง แต่ที่นี่เข้าเกณฑ์ Likely pathogenic แล้ว การไม่มี segregation ไม่ใช่หลักฐานฝั่ง benign",
+     "e": "ไม่มีหลักฐานฝั่ง benign (BS/BP) เลย การขาด functional study ไม่ใช่หลักฐาน benign"
+    },
+    "citation": "[P47] [P48] [P50]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M12",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "ACMG classification & reporting",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Variations",
+    "ACMG classification & reporting"
+   ],
+   "stem": "Missense variant ที่พบในผู้ป่วยรายหนึ่งมีหลักฐานดังนี้: well-established functional study พบว่าไม่มีผลเสียต่อโปรตีน (BS3) และโปรแกรม in silico หลายโปรแกรมทำนายว่าไม่กระทบโปรตีน (BP4) ไม่มีหลักฐานฝั่ง pathogenic ควรจัดกลุ่มและปฏิบัติอย่างไรตาม lecture",
+   "options": [
+    {
+     "id": "a",
+     "text": "Benign (≥2 Strong ฝั่ง benign); ไม่ใช่สาเหตุของโรคในผู้ป่วย"
+    },
+    {
+     "id": "b",
+     "text": "Likely benign (1 Strong + 1 Supporting); ไม่ใช่สาเหตุของโรค"
+    },
+    {
+     "id": "c",
+     "text": "VUS (หลักฐานยังไม่ครบ); ติดตามอาการและประเมินใหม่ทุกปี"
+    },
+    {
+     "id": "d",
+     "text": "Likely pathogenic (เป็น missense); ใช้ตรวจญาติแบบ predictive"
+    },
+    {
+     "id": "e",
+     "text": "Benign (BS3 เป็น stand-alone); ไม่ใช่สาเหตุของโรคในผู้ป่วย"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "BS3 = Benign Strong, BP4 = Benign Supporting → Table 5 Likely benign (i): 1 Strong (BS1–BS4) and 1 Supporting (BP1–BP7); action ของ benign/likely benign คือ disregard — not the cause of the patient's disorder",
+    "distractor_rationales": {
+     "a": "Benign ต้องมี ≥2 Strong (BS) แต่ BP4 เป็นเพียง Supporting",
+     "c": "VUS ใช้เมื่อไม่เข้าเกณฑ์ใดหรือหลักฐานขัดแย้ง แต่หลักฐานที่นี่ไปทางเดียวกันและเข้าเกณฑ์ Likely benign",
+     "d": "การเป็น missense ไม่ได้ทำให้เป็น pathogenic; หลักฐานทั้งหมดอยู่ฝั่ง benign",
+     "e": "Stand-alone ใน Table 5 คือ BA1 (allele frequency >5%) ไม่ใช่ BS3"
+    },
+    "citation": "[P48] [P46] [P50]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-K01",
+   "lecture_id": "gen388-L04",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "ACMG classification & reporting",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Variations",
+    "ACMG classification & reporting",
+    "HGVS nomenclature"
+   ],
+   "stem": "หญิงไทยอายุ 38 ปี ได้รับการวินิจฉัยมะเร็งเต้านม มารดาเป็นมะเร็งรังไข่ และน้าสาวเป็นมะเร็งเต้านมเมื่ออายุ 40 ปี ผู้ป่วยมีน้องสาวอายุ 33 ปีที่ยังไม่มีอาการ แพทย์ส่งตรวจ germline ยีน BRCA1 จาก DNA ในเลือด พบ heterozygous variant c.2050C>T ซึ่งทำให้ codon CAG เปลี่ยนเป็น TAG ไม่พบ variant นี้ในฐานข้อมูลประชากร (gnomAD) และกำหนดให้ loss of function ของ BRCA1 เป็นกลไกก่อโรคที่ทราบแล้ว (ข้อมูล variant เป็นข้อมูลสมมติเพื่อการฝึก)",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ข้อใดเขียน variant นี้ในระดับโปรตีนและระบุชนิดได้ถูกต้อง",
+     "options": [
+      {
+       "id": "a",
+       "text": "p.Gln683Ter — nonsense"
+      },
+      {
+       "id": "b",
+       "text": "p.Gln684Ter — nonsense"
+      },
+      {
+       "id": "c",
+       "text": "p.Gln684Tyr — missense"
+      },
+      {
+       "id": "d",
+       "text": "p.Gln684= — silent"
+      },
+      {
+       "id": "e",
+       "text": "p.Ter684Gln — nonsense"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "2050/3 = 683.33 → ปัดขึ้นเป็น codon 684; .33 = เบสลำดับที่ 1 ของ codon (C ของ CAG → T = TAG); CAG = Gln, TAG = stop → p.Gln684Ter (หรือ p.Gln684*) = nonsense",
+      "distractor_rationales": {
+       "a": "ลืมปัดขึ้น: 683.33 ต้องปัดขึ้นเป็น 684",
+       "c": "TAG เป็น stop codon ไม่ใช่ Tyr (Tyr = UAU/UAC)",
+       "d": "กรดอะมิโนเปลี่ยนเป็น stop จึงไม่ใช่ silent",
+       "e": "เขียนสลับ: reference amino acid (Gln) ต้องอยู่หน้าตำแหน่ง"
+      },
+      "citation": "[P38] [P40] [P35] [P36]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "จากชนิดของ variant ในข้อ 1 และข้อมูลว่า LOF เป็นกลไกก่อโรคของ BRCA1 หลักฐานข้อนี้ตรงกับ ACMG criterion ใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "PS1 (Strong)"
+      },
+      {
+       "id": "b",
+       "text": "PM4 (Moderate)"
+      },
+      {
+       "id": "c",
+       "text": "PVS1 (Very strong)"
+      },
+      {
+       "id": "d",
+       "text": "PP3 (Supporting)"
+      },
+      {
+       "id": "e",
+       "text": "PM1 (Moderate)"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "PVS1 = null variant (nonsense, frameshift, canonical ±1/2 splice sites, initiation codon, exon deletion) in a gene where LOF is a known mechanism of disease; lecture เน้นว่า nonsense, frameshift, splice site เป็น very strong evidence",
+      "distractor_rationales": {
+       "a": "PS1 = same amino acid change as a previously established pathogenic variant (ใช้กับ missense)",
+       "b": "PM4 = protein length change จาก in-frame indel ใน nonrepeat region หรือ stop-loss",
+       "d": "PP3 = หลักฐานจาก computational prediction หลายโปรแกรม ซึ่งโจทย์ไม่ได้ให้",
+       "e": "PM1 = mutational hot spot หรือ functional domain ซึ่งโจทย์ไม่ได้ให้"
+      },
+      "citation": "[P47] [P48] [P50]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ทีมแปลผลให้หลักฐาน PVS1, PM2 (absent in population databases) และ PP4 (ประวัติครอบครัวและ phenotype จำเพาะกับยีนนี้) ตาม Table 5 ควรจัด variant นี้เป็นกลุ่มใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Likely pathogenic: 1 Very strong + 1 Moderate เท่านั้น"
+      },
+      {
+       "id": "b",
+       "text": "VUS: เพราะยังไม่มี functional study มายืนยันผล"
+      },
+      {
+       "id": "c",
+       "text": "Pathogenic: 1 Very strong + 1 Moderate + 1 Supporting"
+      },
+      {
+       "id": "d",
+       "text": "Likely pathogenic: 1 Moderate ร่วมกับ ≥4 Supporting"
+      },
+      {
+       "id": "e",
+       "text": "Pathogenic: ≥2 Strong เมื่อนับ PVS1 และ PM2"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "Table 5 Pathogenic (i)(c): 1 Very strong (PVS1) AND 1 Moderate (PM2) and 1 Supporting (PP4) → Pathogenic",
+      "distractor_rationales": {
+       "a": "กฎ 1 Very strong + 1 Moderate ใช้เมื่อไม่มีหลักฐานอื่น แต่ที่นี่มี PP4 เพิ่ม จึงเข้าเกณฑ์ Pathogenic ซึ่งสูงกว่า",
+       "b": "VUS ใช้เมื่อไม่เข้าเกณฑ์ใดหรือหลักฐานขัดแย้ง ไม่จำเป็นต้องมี functional study ทุกกรณี",
+       "d": "มี Supporting เพียง 1 ข้อ (PP4) ไม่ใช่ ≥4 และกฎนี้ไม่ได้ใช้ PVS1",
+       "e": "PVS1 เป็น Very strong และ PM2 เป็น Moderate ไม่ใช่ Strong 2 ข้อ"
+      },
+      "citation": "[P48] [P47]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "4",
+     "prompt": "ข้อใดเป็นคำแนะนำที่เหมาะสมที่สุดสำหรับน้องสาวของผู้ป่วย",
+     "options": [
+      {
+       "id": "a",
+       "text": "ไม่ต้องตรวจน้องสาว เพราะ variant ที่พบในเลือดเป็น somatic mutation"
+      },
+      {
+       "id": "b",
+       "text": "ไม่ใช้ผลนี้ตัดสินใจทางคลินิก ติดตามตามอาการ และประเมินใหม่ทุกปี"
+      },
+      {
+       "id": "c",
+       "text": "ไม่ต้องสนใจ variant นี้ เพราะไม่ใช่สาเหตุของโรคในผู้ป่วยรายนี้"
+      },
+      {
+       "id": "d",
+       "text": "ตรวจหา variant นี้แบบเจาะจงในน้องสาว และใช้ผลวางแผนเฝ้าระวัง"
+      },
+      {
+       "id": "e",
+       "text": "รอตรวจน้องสาวเมื่อเริ่มมีอาการ เพราะผลก่อนมีอาการไม่ช่วยวางแผน"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "Pathogenic/Likely pathogenic = Actionable: use for clinical decision making, alter treatment/surveillance, use for predictive family testing; variant เป็น germline (พบใน DNA จากเลือด) จึงถ่ายทอดได้ ญาติสายตรงอาจมี variant เดียวกัน",
+      "distractor_rationales": {
+       "a": "Variant ที่พบใน DNA จากเลือดและเข้าได้กับ cancer family syndrome เป็น germline ซึ่งถ่ายทอดได้",
+       "b": "เป็น action ของ VUS (DO NOT use for clinical decision making, re-evaluate annually) ไม่ใช่ของ pathogenic variant",
+       "c": "Disregard เป็น action ของ benign/likely benign",
+       "e": "Pathogenic variant ใช้ทำ predictive family testing ได้ก่อนมีอาการ เพื่อปรับการเฝ้าระวัง"
+      },
+      "citation": "[P46] [P8]",
+      "relies_on_outside_knowledge": true,
+      "outside_knowledge_note": "การใช้ DNA จากเลือดเป็นตัวแทน germline เป็นหลักการทั่วไป lecture ไม่ได้กล่าวตรง ๆ; ประเด็น action ของ pathogenic variant มาจาก P46"
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L04-M13",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Types of gene mutations",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Types of gene mutations"
+   ],
+   "hot_concept": "Classify point mutation: nonsense / missense / frameshift / silent",
+   "stem": "ผลตรวจยีน Q ของผู้ป่วย 3 ราย (ข้อมูลสมมติ) เป็นดังนี้ ผู้ป่วย 1: c.301_303delGAA; ผู้ป่วย 2: c.455_456delCT; ผู้ป่วย 3: c.612G>A ซึ่งทำให้ codon TGG เปลี่ยนเป็น TGA ข้อใดจำแนกชนิดของ variant ทั้งสามได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "1 = in-frame deletion, 2 = frameshift, 3 = missense"
+    },
+    {
+     "id": "b",
+     "text": "1 = frameshift, 2 = frameshift, 3 = nonsense"
+    },
+    {
+     "id": "c",
+     "text": "1 = in-frame deletion, 2 = frameshift, 3 = nonsense"
+    },
+    {
+     "id": "d",
+     "text": "1 = in-frame deletion, 2 = in-frame deletion, 3 = nonsense"
+    },
+    {
+     "id": "e",
+     "text": "1 = frameshift, 2 = in-frame deletion, 3 = silent"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ผู้ป่วย 1 ลบ 3 เบส (c.301–c.303; 301/3 = 100.33 → เริ่มที่เบสแรกของ codon 101 จึงหายไปทั้ง codon) = multiple of three → non-frameshift (in-frame) deletion; ผู้ป่วย 2 ลบ 2 เบส ไม่ใช่ multiples of three → frameshift; ผู้ป่วย 3: 612/3 = 204.00 = เบสที่ 3 ของ codon 204, TGG (Trp) → TGA (UGA = stop) → nonsense (p.Trp204Ter)",
+    "distractor_rationales": {
+     "a": "TGA (UGA) เป็น stop codon จึงเป็น nonsense ไม่ใช่ missense",
+     "b": "ผู้ป่วย 1 ลบ 3 เบสซึ่งเป็น multiple of three จึงไม่เกิด frameshift (เหมือนตัวอย่าง in-frame ใน P18 และ p.Phe508del ใน P41)",
+     "d": "ผู้ป่วย 2 ลบเพียง 2 เบส (c.455_456) ซึ่งไม่ใช่ multiples of three จึงเป็น frameshift",
+     "e": "สลับชนิดของผู้ป่วย 1 กับ 2 และ TGG → TGA เปลี่ยน Trp เป็น stop จึงไม่ใช่ silent"
+    },
+    "citation": "[P17] [P18] [P33] [P38] [P36] [P41]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M14",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "HGVS nomenclature",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Variations",
+    "HGVS nomenclature"
+   ],
+   "hot_concept": "Classify point mutation: nonsense / missense / frameshift / silent",
+   "stem": "ผลตรวจยีนของผู้ป่วยพบ variant c.1036C>T ซึ่งทำให้ codon CTG เปลี่ยนเป็น TTG นักศึกษาคนหนึ่งสรุปทันทีว่า 'เบสลำดับที่ 1 ของ codon เปลี่ยน จึงต้องเป็น missense' ข้อใดเขียนชื่อ variant ในระดับโปรตีนและระบุชนิดได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "p.Leu346= — silent"
+    },
+    {
+     "id": "b",
+     "text": "p.Leu345= — silent"
+    },
+    {
+     "id": "c",
+     "text": "p.Leu346Phe — missense"
+    },
+    {
+     "id": "d",
+     "text": "p.Leu346Ter — nonsense"
+    },
+    {
+     "id": "e",
+     "text": "p.Leu345Phe — missense"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "1036/3 = 345.33 → ปัดขึ้นเป็น codon 346; .33 = เบสลำดับที่ 1 ของ codon (C ของ CTG → T = TTG); ตาราง genetic code: CUG และ UUG เป็น Leu ทั้งคู่ → กรดอะมิโนไม่เปลี่ยน = silent เขียนว่า p.Leu346= (silent ไม่จำเป็นต้องเกิดที่เบสที่ 3 เสมอ)",
+    "distractor_rationales": {
+     "b": "ลืมปัดขึ้น: 345.33 ต้องปัดขึ้นเป็น codon 346",
+     "c": "UUG = Leu ไม่ใช่ Phe (Phe = UUU/UUC) จึงไม่ใช่ missense",
+     "d": "UUG ไม่ใช่ stop codon (stop = UAA, UAG, UGA)",
+     "e": "ผิดทั้งเลข codon (ไม่ปัดขึ้น) และชนิด เพราะ UUG ยังเป็น Leu"
+    },
+    "citation": "[P38] [P36] [P35] [P16]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M15",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Effects on protein & zygosity",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Effects on protein & zygosity"
+   ],
+   "hot_concept": "Loss of function (hemophilia, DMD dystrophin, NF1)",
+   "stem": "เด็กหญิงอายุ 3 ปี มีอาการของโรคเมตาบอลิกจากการขาดเอนไซม์ E ตรวจพบ homozygous frameshift variant ในยีนของเอนไซม์ E ทำให้ไม่พบเอนไซม์ในเซลล์เลย ส่วนบิดาและมารดาเป็น heterozygous carrier มีระดับเอนไซม์ประมาณครึ่งหนึ่งของปกติแต่ไม่มีอาการ (ข้อมูลสมมติ) ข้อใดอธิบายกลไกและรูปแบบการถ่ายทอดได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Haploinsufficiency; โปรตีน 50% ไม่พอทำงาน จึงถ่ายทอดแบบ dominant"
+    },
+    {
+     "id": "b",
+     "text": "Dominant negative; โปรตีนผิดปกติรบกวนโปรตีนปกติ จึงเป็น dominant"
+    },
+    {
+     "id": "c",
+     "text": "Gain of function; สร้างโปรตีนที่มีหน้าที่ใหม่ จึงถ่ายทอดแบบ dominant"
+    },
+    {
+     "id": "d",
+     "text": "Loss of function; โปรตีน 50% ยังพอทำงาน จึงถ่ายทอดแบบ recessive"
+    },
+    {
+     "id": "e",
+     "text": "Loss of function; ขาดโปรตีนเพียงครึ่งเดียวก็มีอาการ จึงเป็น dominant"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Frameshift มีแนวโน้ม abolish function (P21) → loss of function = reduces or eliminates protein product; carrier ที่มีเอนไซม์ ~50% ไม่มีอาการ แสดงว่า 50% ยังพอ ผู้ป่วยต้องเสียทั้ง 2 allele → loss of function พบใน recessive inheritance (P25)",
+    "distractor_rationales": {
+     "a": "Haploinsufficiency คือ 50% ไม่พอ ทำให้ heterozygote มีอาการ (dominant) แต่บิดามารดาที่มี 50% ไม่มีอาการ",
+     "b": "Dominant negative ต้องมี mutant protein ไปรบกวน wild-type และ heterozygote จะมีอาการ แต่ที่นี่ไม่มีเอนไซม์ผิดปกติถูกสร้าง และ carrier ปกติ",
+     "c": "Gain of function ทำให้โปรตีนมากเกินหรือมีหน้าที่ใหม่ ส่วนใหญ่ถ่ายทอดแบบ dominant แต่ผู้ป่วยไม่มีเอนไซม์เลย",
+     "e": "ถ้าขาดครึ่งเดียวแล้วมีอาการ บิดามารดาซึ่งเป็น heterozygous ต้องมีอาการด้วย ขัดกับข้อมูล"
+    },
+    "citation": "[P25] [P21] [P27] [P26]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M16",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Definitions & causes of variation",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Definitions & causes of variation"
+   ],
+   "hot_concept": "General mutation statements (deletion or point mutation can cause disease; de novo)",
+   "stem": "ข้อความใดเกี่ยวกับ gene variation ถูกต้องตาม lecture",
+   "options": [
+    {
+     "id": "a",
+     "text": "Point mutation ทำให้ reading frame เลื่อน เพราะเปลี่ยนเบสไป 1 ตำแหน่ง"
+    },
+    {
+     "id": "b",
+     "text": "Somatic mutation ในเนื้องอกถ่ายทอดไปยังลูกผ่านครึ่งหนึ่งของ gamete"
+    },
+    {
+     "id": "c",
+     "text": "Variant ใน intron อาจส่งผลต่อการ splicing และการทำงานของโปรตีนได้"
+    },
+    {
+     "id": "d",
+     "text": "Polymorphism คือ variant ที่มีความถี่แอลลีลน้อยกว่าร้อยละ 1 ในประชากร"
+    },
+    {
+     "id": "e",
+     "text": "Mutation ที่มีความสำคัญทางคลินิกราว 85% อยู่ใน intron และ promoter"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "Lecture: mutations in non-coding introns may affect protein function and processing of RNA (P14) และ change in intron มักไม่มีผล but can sometimes affect splicing (P21)",
+    "distractor_rationales": {
+     "a": "Point mutation คือการแทนที่ 1 เบส (substitution) จำนวนเบสไม่เปลี่ยน จึงไม่ทำให้ reading frame เลื่อน; frameshift เกิดจาก indel ที่ไม่ใช่ multiples of three",
+     "b": "Somatic mutation เกิดเฉพาะบางเซลล์ cannot be transmitted (no gametes carry mutation); half of gametes carry mutation เป็นลักษณะของ germline",
+     "d": "Polymorphism ต้องมีความถี่แอลลีลมากกว่าร้อยละ 1 และไม่ก่อโรคอย่างชัดเจน",
+     "e": "Exons contain 85% of the clinically relevant mutations ไม่ใช่ intron/promoter"
+    },
+    "citation": "[P14] [P21] [P16] [P17] [P8] [P5]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M17",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Types of gene mutations",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Types of gene mutations"
+   ],
+   "hot_concept": "KF: sickle cell missense vs CGA->TGA nonsense from sense strand",
+   "stem": "ลำดับ template strand (antisense) ของส่วนต้นของยีนหนึ่งในคนปกติคือ 3′-TAC GTT ACC CTA GGT-5′ ผู้ป่วยมีลำดับ template strand เป็น 3′-TAC GTT ACT CTA GGT-5′ (ต่างกันเพียงเบสเดียว) ข้อใดบอกเปปไทด์ที่ผู้ป่วยสร้างได้และชนิดของ mutation ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "Met-Gln-Trp-Asp-Pro — silent"
+    },
+    {
+     "id": "b",
+     "text": "Tyr-Val-Thr-Leu-Gly — missense"
+    },
+    {
+     "id": "c",
+     "text": "Met-Gln-Cys-Asp-Pro — missense"
+    },
+    {
+     "id": "d",
+     "text": "Met แล้วหยุด — nonsense"
+    },
+    {
+     "id": "e",
+     "text": "Met-Gln แล้วหยุด — nonsense"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "Coding (sense) strand = complement ของ template: ปกติ 5′-ATG CAA TGG GAT CCA-3′ = Met-Gln-Trp-Asp-Pro; ผู้ป่วย ACT บน template → TGA บน coding strand (mRNA UGA) = stop ที่ codon 3 → ได้เพียง Met-Gln = nonsense (ระดับ c. คือ c.9G>A: 9/3 = 3.00 = เบสที่ 3 ของ codon 3, p.Trp3Ter)",
+    "distractor_rationales": {
+     "a": "Codon ที่ 3 เปลี่ยนจาก UGG (Trp) เป็น UGA (stop) กรดอะมิโนเปลี่ยน จึงไม่ใช่ silent",
+     "b": "อ่าน template strand เป็น codon ตรง ๆ โดยไม่ทำ complement; codon ต้องอ่านตาม coding strand/mRNA (T=U)",
+     "c": "UGA เป็น stop codon ไม่ใช่ Cys (Cys = UGU/UGC)",
+     "d": "Codon ที่ 2 (template GTT → coding CAA = Gln) ไม่เปลี่ยน stop เกิดที่ codon 3"
+    },
+    "citation": "[P37] [P36] [P16]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M18",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "HGVS nomenclature",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Variations",
+    "HGVS nomenclature"
+   ],
+   "hot_concept": "Predict the protein after a substitution/insertion in a coding sequence",
+   "stem": "ลำดับ coding DNA ของคนปกติ (เบสแรก A = c.1) คือ 5′-ATG GAG CAT GAC TTC-3′ (Met-Glu-His-Asp-Phe) ส่วนผู้ป่วยมีลำดับ 5′-ATG GAC GCA TGA CTT C-3′ ข้อใดเขียน variant ในระดับ DNA และบอกผลต่อเปปไทด์ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "c.5_6dupC; ได้ Met-Asp-Ala แล้วหยุด (frameshift)"
+    },
+    {
+     "id": "b",
+     "text": "c.5_6insC; ได้ Met-Asp-Ala-Cys-Leu (frameshift)"
+    },
+    {
+     "id": "c",
+     "text": "c.5_6insC; ได้ Met-Glu-Ala-His-Asp-Phe (in-frame)"
+    },
+    {
+     "id": "d",
+     "text": "c.6G>C; ได้ Met-Asp-His-Asp-Phe (missense)"
+    },
+    {
+     "id": "e",
+     "text": "c.5_6insC; ได้ Met-Asp-Ala แล้วหยุด (frameshift)"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "ผู้ป่วยยาวขึ้น 1 เบส: ATGGA|C|GCATGACTTC = มี C ใหม่แทรกระหว่าง c.5 (A) กับ c.6 (G) ซึ่งไม่ซ้ำกับเบสข้างเคียง จึงเป็น insertion เขียน c.5_6insC (รูปแบบเดียวกับ c.7339_7340insTAGG); เพิ่ม 1 เบส (ไม่ใช่ multiple of three) → frameshift: ATG GAC GCA TGA = Met-Asp-Ala-stop",
+    "distractor_rationales": {
+     "a": "Duplication ต้องเป็นลำดับเดิมที่ซ้ำสอง แต่ C ที่เพิ่มมาไม่ตรงกับเบสข้างเคียง (A และ G) จึงเป็น insertion ของเบสใหม่",
+     "b": "UGA เป็น stop codon ไม่ใช่ Cys จึงไม่มีการแปลต่อหลัง Ala",
+     "c": "แทรกเพียง 1 เบส ไม่ใช่ 3 เบส จึงไม่ใช่ in-frame และ reading frame หลังจุดแทรกเลื่อนทั้งหมด",
+     "d": "ลำดับผู้ป่วยยาวกว่าเดิม 1 เบส จึงไม่ใช่ substitution; และถ้าเป็น GAG→GAC จะยาวเท่าเดิม"
+    },
+    "citation": "[P19] [P33] [P17] [P36]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M19",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Types of gene mutations",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Gene Variations",
+    "Types of gene mutations"
+   ],
+   "hot_concept": "Which mutation site in a gene diagram hurts the protein most",
+   "stem": "ยีน G มี 3 exon โดย exon 1 = c.1–c.93 และ exon 2 = c.94–c.210 ตรวจพบ variant 5 ชนิดในผู้ป่วยคนละราย (ข้อมูลสมมติ) ตามตาราง likely effect ใน lecture variant ใดมีแนวโน้มทำให้ยีนสูญเสียหน้าที่ (abolish function) มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "c.93+250T>C ซึ่งอยู่กลาง intron 1 ห่างจากรอยต่อ exon มาก"
+    },
+    {
+     "id": "b",
+     "text": "c.94-1G>C ที่ splice acceptor ซึ่งเป็นเบสสุดท้ายของ intron 1"
+    },
+    {
+     "id": "c",
+     "text": "c.36C>T ใน exon 1 ซึ่งไม่เปลี่ยนกรดอะมิโน (synonymous)"
+    },
+    {
+     "id": "d",
+     "text": "Variant ใน TATA box ของ core promoter ที่ตำแหน่งประมาณ −25"
+    },
+    {
+     "id": "e",
+     "text": "Missense ใน exon 2 ที่เปลี่ยนเป็นกรดอะมิโนคุณสมบัติใกล้เคียง"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "c.94-1 = เบสสุดท้ายของ intron 1 ก่อน c.94 (canonical splice site ตำแหน่ง -1) → splice site mutation: likely to abolish function, ทำให้เกิด exon skipping; ACMG ยังนับ canonical ±1 or 2 splice sites เป็น null variant (PVS1)",
+    "distractor_rationales": {
+     "a": "Change in intron ที่อยู่ลึกเข้าไปใน intron: most likely to have no effect (but can sometimes affect splicing)",
+     "c": "Silent (synonymous): most likely to have no effect — but can sometimes affect splicing",
+     "d": "Change in promoter: may reduce or increase the level of transcription; protein produced may have normal structure and function",
+     "e": "Missense: effect variable ขึ้นกับชนิดและหน้าที่ของกรดอะมิโน การเปลี่ยนเป็นกรดอะมิโนคล้ายกันไม่ใช่ตัวที่น่าจะ abolish function มากที่สุด"
+    },
+    "citation": "[P21] [P32] [P14] [P47] [P13]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-M20",
+   "lecture_id": "gen388-L04",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "ACMG classification & reporting",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Variations",
+    "ACMG classification & reporting"
+   ],
+   "hot_concept": "ACMG classification of a variant",
+   "stem": "Missense variant ในยีน H ของผู้ป่วยรายหนึ่ง (ข้อมูลสมมติ) มีหลักฐานดังนี้: well-established functional study พบว่าโปรตีนเสียหน้าที่ (PS3), อยู่ใน mutational hot spot ที่ไม่มี benign variation (PM1), ไม่พบในฐานข้อมูลประชากร (PM2) และโปรแกรม in silico หลายโปรแกรมทำนายว่าเป็นอันตราย (PP3) ไม่มีหลักฐานฝั่ง benign ตาม Table 5 ควรจัดเป็นกลุ่มใดและใช้ผลอย่างไร",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pathogenic (1 Strong + ≥3 Moderate); ใช้ยืนยันการวินิจฉัยได้"
+    },
+    {
+     "id": "b",
+     "text": "Pathogenic (1 Strong + 2 Moderate + ≥2 Supporting); ยืนยันการวินิจฉัย"
+    },
+    {
+     "id": "c",
+     "text": "Likely pathogenic (1 Strong + 1–2 Moderate); ใช้ตัดสินใจทางคลินิกได้"
+    },
+    {
+     "id": "d",
+     "text": "VUS (ยังไม่มีข้อมูล segregation); ห้ามใช้ตัดสินใจทางคลินิก"
+    },
+    {
+     "id": "e",
+     "text": "Pathogenic (≥2 Strong เมื่อนับ PM1 เป็น Strong); ยืนยันการวินิจฉัย"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "นับหลักฐาน: Strong 1 (PS3), Moderate 2 (PM1, PM2), Supporting 1 (PP3); ไม่ถึง Pathogenic (iii)(a) ≥3 Moderate หรือ (iii)(b) 2 Moderate + ≥2 Supporting → เข้า Likely pathogenic (ii) 1 Strong AND 1–2 Moderate; LP = Actionable: use for clinical decision making",
+    "distractor_rationales": {
+     "a": "มี Moderate เพียง 2 ข้อ (PM1, PM2) ไม่ถึง ≥3",
+     "b": "มี Supporting เพียง 1 ข้อ (PP3) ไม่ถึง ≥2",
+     "d": "VUS ใช้เมื่อไม่เข้าเกณฑ์อื่นหรือหลักฐานขัดแย้ง; การไม่มี segregation ไม่ใช่หลักฐานฝั่ง benign และหลักฐานที่มีเข้าเกณฑ์ LP แล้ว",
+     "e": "PM1 เป็นระดับ Moderate ไม่ใช่ Strong จึงมี Strong เพียง 1 ข้อ (PS3)"
+    },
+    "citation": "[P48] [P47] [P46] [P50]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L04-K02",
+   "lecture_id": "gen388-L04",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "ACMG classification & reporting",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Gene Variations",
+    "ACMG classification & reporting",
+    "HGVS nomenclature"
+   ],
+   "hot_concept": "KF: read Sanger chromatogram -> HGVS c./p. naming -> ACMG (Rett MECP2 / CRYAA)",
+   "stem": "ทารกหญิงอายุ 2 เดือน มีกระดูกหักหลายตำแหน่งตั้งแต่แรกเกิดและกระดูกยาวโก่ง แพทย์สงสัย osteogenesis imperfecta บิดามารดาสุขภาพดี ไม่มีประวัติครอบครัว ส่งตรวจ Sanger sequencing ยีน COL1A1 จาก DNA ในเลือด ช่วงที่แสดงคือ c.1801 ถึง c.1821 (เบสแรกของช่วง = c.1801) Reference (coding strand): 5′-GGT GCT CCT GGC GAA CCA GGT-3′ (Gly-Ala-Pro-Gly-Glu-Pro-Gly) ผู้ป่วย: ทุกตำแหน่งตรงกับ reference ยกเว้นเบสลำดับที่ 11 ของช่วงนี้ ซึ่ง chromatogram มี 2 peak ซ้อนกันสูงใกล้เคียงกัน คือ G และ A หลักฐานเพิ่มเติม: (1) ตรวจบิดาและมารดาไม่พบ variant นี้ และยืนยันความเป็นบิดาและมารดาแล้ว (2) ไม่พบใน gnomAD (3) ตำแหน่งนี้อยู่ใน functional domain ที่ศึกษาดี (Gly-X-Y triple helix) มีรายงาน pathogenic missense จำนวนมากและไม่พบ benign variation (4) โปรแกรม in silico หลายโปรแกรมทำนายว่าเป็นอันตราย (5) phenotype ของผู้ป่วยจำเพาะสูงกับโรคของยีนนี้ ยังไม่มี functional study (ยีนเป็นยีนจริง แต่ variant ตำแหน่ง และหลักฐานทั้งหมดเป็นข้อมูลสมมติเพื่อการฝึก)",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ข้อใดเขียนชื่อ variant ระดับ DNA (c.) และโปรตีน (p.) และระบุชนิดได้ถูกต้อง",
+     "options": [
+      {
+       "id": "a",
+       "text": "c.1811G>A; p.Gly603Asp — missense"
+      },
+      {
+       "id": "b",
+       "text": "c.1810G>A; p.Gly604Ser — missense"
+      },
+      {
+       "id": "c",
+       "text": "c.1811G>A; p.Gly604Asp — missense"
+      },
+      {
+       "id": "d",
+       "text": "c.1811G>A; p.Asp604Gly — missense"
+      },
+      {
+       "id": "e",
+       "text": "c.1811G>A; p.Gly604Glu — missense"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "เบสลำดับที่ 11 ของช่วงที่เริ่ม c.1801 = c.1811 (1801 + 10) ซึ่งใน reference เป็น G (G ตัวที่ 2 ของ GGC) peak ซ้อน G/A = heterozygous c.1811G>A; 1811/3 = 603.67 → ปัดขึ้นเป็น codon 604 และ .66 = เบสลำดับที่ 2 → GGC (Gly) → GAC (Asp) = p.Gly604Asp, missense",
+      "distractor_rationales": {
+       "a": "ลืมปัดขึ้น: 603.67 ต้องปัดขึ้นเป็น codon 604",
+       "b": "นับตำแหน่งผิดไป 1 เบส: c.1810 คือ G ตัวแรกของ GGC (เบสลำดับที่ 10) ไม่ใช่ตำแหน่งที่มี peak ซ้อน",
+       "d": "เขียนสลับ: reference amino acid (Gly) ต้องอยู่หน้าตำแหน่ง ตามด้วยกรดอะมิโนใหม่",
+       "e": "GAC เป็น Asp ไม่ใช่ Glu (Glu = GAA/GAG)"
+      },
+      "citation": "[P38] [P39] [P36] [P34] [P30]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "จากหลักฐาน (1)–(5) ข้อใดให้รหัส ACMG criteria ได้ถูกต้องครบถ้วน",
+     "options": [
+      {
+       "id": "a",
+       "text": "PM6, PM1, PM2, PP3, PP4"
+      },
+      {
+       "id": "b",
+       "text": "PVS1, PM1, PM2, PP3, PP4"
+      },
+      {
+       "id": "c",
+       "text": "PS2, PS3, PM2, PP3, PP4"
+      },
+      {
+       "id": "d",
+       "text": "PS2, PM1, PS4, PP3, PP4"
+      },
+      {
+       "id": "e",
+       "text": "PS2, PM1, PM2, PP3, PP4"
+      }
+     ],
+     "correct_answer": "e",
+     "explanation": {
+      "correct_rationale": "(1) de novo โดยยืนยัน maternity และ paternity = PS2 (Strong); (2) absent in population databases = PM2 (Moderate); (3) well-studied functional domain without benign variation = PM1 (Moderate); (4) multiple lines of computational evidence = PP3 (Supporting); (5) phenotype highly specific for gene = PP4 (Supporting)",
+      "distractor_rationales": {
+       "a": "PM6 ใช้กับ de novo ที่ไม่ได้ยืนยัน paternity/maternity แต่โจทย์ยืนยันแล้วจึงเป็น PS2",
+       "b": "PVS1 ใช้กับ null variant (nonsense, frameshift, canonical splice site, initiation codon, exon deletion) ไม่ใช่ missense",
+       "c": "PS3 ต้องมี well-established functional study ซึ่งโจทย์ระบุว่ายังไม่มี และขาด PM1",
+       "d": "PS4 คือความชุกในผู้ป่วยสูงกว่ากลุ่มควบคุมอย่างมีนัยสำคัญ ส่วนการไม่พบใน gnomAD คือ PM2"
+      },
+      "citation": "[P48] [P47] [P50]",
+      "relies_on_outside_knowledge": true,
+      "outside_knowledge_note": "ชื่อ Gly-X-Y triple helix ของ collagen ไม่อยู่ใน lecture นี้ แต่โจทย์ให้ข้อมูลที่ต้องใช้ (functional domain ที่ไม่มี benign variation) ครบสำหรับการให้ PM1"
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "จากรหัสในข้อ 2 ตาม Table 5 (Rules for combining criteria) ควรจัด variant นี้เป็นกลุ่มใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Pathogenic: 1 Strong + 2 Moderate + ≥2 Supporting"
+      },
+      {
+       "id": "b",
+       "text": "Likely pathogenic: 1 Strong + 1–2 Moderate เท่านั้น"
+      },
+      {
+       "id": "c",
+       "text": "Pathogenic: ≥2 Strong เมื่อนับ PM1 เป็นระดับ Strong"
+      },
+      {
+       "id": "d",
+       "text": "Likely pathogenic: ≥3 Moderate เมื่อนับ PS2 รวมไปด้วย"
+      },
+      {
+       "id": "e",
+       "text": "VUS: ยังไม่มี functional study และข้อมูล segregation"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "PS2 = 1 Strong; PM1 + PM2 = 2 Moderate; PP3 + PP4 = 2 Supporting → Table 5 Pathogenic (iii)(b): 1 Strong AND 2 Moderate AND ≥2 Supporting; เมื่อเข้าเกณฑ์ Pathogenic แล้วให้จัดเป็น Pathogenic",
+      "distractor_rationales": {
+       "b": "กฎ LP (ii) ถูกเข้าเกณฑ์ก็จริง แต่หลักฐาน Supporting 2 ข้อทำให้เข้าเกณฑ์ Pathogenic (iii)(b) ซึ่งสูงกว่า",
+       "c": "PM1 เป็นระดับ Moderate จึงมี Strong เพียง 1 ข้อ (PS2)",
+       "d": "PS2 เป็น Strong ไม่ใช่ Moderate และกฎ ≥3 Moderate ให้ผลต่ำกว่าเกณฑ์ที่เข้าได้จริง",
+       "e": "VUS ใช้เมื่อไม่เข้าเกณฑ์ใดหรือหลักฐานขัดแย้ง ไม่จำเป็นต้องมีครบทุกประเภทหลักฐาน และที่นี่ไม่มีหลักฐานฝั่ง benign"
+      },
+      "citation": "[P48] [P50]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "4",
+     "prompt": "สมมติภายหลังห้องปฏิบัติการแจ้งว่ายังไม่ได้ยืนยันความเป็นบิดามารดา (variant ยังเป็น de novo แต่ไม่ยืนยัน maternity/paternity) หลักฐานอื่นเหมือนเดิม ข้อใดถูกต้องที่สุดเรื่อง classification และการนำผลไปใช้",
+     "options": [
+      {
+       "id": "a",
+       "text": "Pathogenic เหมือนเดิม เพราะ de novo ยังนับเป็น Strong; ยืนยันการวินิจฉัย"
+      },
+      {
+       "id": "b",
+       "text": "VUS เพราะ de novo ไม่ยืนยัน; ห้ามใช้ตัดสินใจทางคลินิก ประเมินใหม่ทุกปี"
+      },
+      {
+       "id": "c",
+       "text": "Likely benign เพราะไม่เหลือหลักฐาน Strong; ไม่ใช่สาเหตุของโรค"
+      },
+      {
+       "id": "d",
+       "text": "Likely pathogenic (≥3 Moderate); ยังใช้ประกอบการตัดสินใจทางคลินิกได้"
+      },
+      {
+       "id": "e",
+       "text": "VUS เพราะหลักฐานขัดแย้งกัน; ตรวจญาติเพื่อดู segregation ก่อนใช้ผล"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "De novo ที่ไม่ยืนยัน paternity/maternity = PM6 (Moderate) แทน PS2 → Moderate 3 ข้อ (PM1, PM2, PM6) + Supporting 2 ข้อ (PP3, PP4) ไม่มี Very strong/Strong จึงไม่ถึง Pathogenic → Likely pathogenic (iv) ≥3 Moderate (และเข้า (v) 2 Moderate + ≥2 Supporting ด้วย); LP = Actionable: use for clinical decision making",
+      "distractor_rationales": {
+       "a": "De novo ที่ไม่ยืนยันความเป็นบิดามารดาลดเป็น PM6 (Moderate) จึงไม่เหลือ Strong และกฎ Pathogenic ทุกข้อต้องมี Very strong หรือ Strong",
+       "b": "หลักฐานที่เหลือยังเข้าเกณฑ์ LP (≥3 Moderate) จึงไม่ใช่ VUS; action ของ VUS ใช้ไม่ได้ที่นี่",
+       "c": "Likely benign ต้องมีหลักฐานฝั่ง benign (BS/BP) ซึ่งไม่มีเลย",
+       "e": "หลักฐานทั้งหมดอยู่ฝั่ง pathogenic ไม่ได้ขัดแย้งกับฝั่ง benign และเข้าเกณฑ์ LP แล้ว"
+      },
+      "citation": "[P48] [P50] [P46] [P45]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  }
+ ]
+}

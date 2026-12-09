@@ -1,0 +1,1120 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L01",
+  "display_name": "01 Structure of Human Genome",
+  "folder_id": "fld-gen388",
+  "sort_order": 1,
+  "source_file_ref": "Genome/Lectures/01 Structure of Human Genome/_notes.md",
+  "blueprint_tags": [
+   "Structure of Human Genome"
+  ],
+  "subtopics": [
+   "DNA structure & chromatin packaging",
+   "Gene structure, genetic code & mutation",
+   "Cell cycle & DNA replication",
+   "DNA damage & repair",
+   "Epigenetics",
+   "Genetic recombination & bacterial gene exchange"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L01-M01",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "DNA structure & chromatin packaging",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "DNA structure & chromatin packaging"
+   ],
+   "stem": "นักศึกษาแพทย์ดูภาพ electron micrograph ของ chromatin ที่คลายตัวในระยะ interphase พบลักษณะ 'beads on a string' ข้อใดอธิบายองค์ประกอบของ 'bead' แต่ละเม็ด (nucleosome) ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "DNA พันรอบ histone octamer (H2A, H2B, H3, H4 อย่างละ 2) ราว 1.8 รอบ"
+    },
+    {
+     "id": "b",
+     "text": "DNA พันรอบ histone H1 จำนวน 8 โมเลกุลราว 1.8 รอบ โดยมี H3 จับ linker"
+    },
+    {
+     "id": "c",
+     "text": "DNA พันรอบ histone 4 โมเลกุล (H2A, H2B, H3, H4 อย่างละ 1) ราว 1 รอบ"
+    },
+    {
+     "id": "d",
+     "text": "DNA พันรอบโปรตีน non-histone แบบเดียวกับ nucleoid ของแบคทีเรียราว 2 รอบ"
+    },
+    {
+     "id": "e",
+     "text": "RNA พันรอบ histone octamer (H1, H2A, H3, H4 อย่างละ 2) ราว 1.8 รอบ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Nucleosome เกิดจาก DNA double helix พันรอบ histone 8 โมเลกุล คือ H2A, H2B, H3, H4 อย่างละ 2 (2H2A, 2H2B, 2H3, 2H4) ประมาณ 1.8 รอบ (core DNA 1.8 turns) ส่วน H1 จับที่ linker DNA และดึง nucleosome เข้าหากันเพื่อขดต่อเป็น 30-nm fiber",
+    "distractor_rationales": {
+     "b": "H1 ไม่ได้เป็นแกน octamer แต่จับ linker DNA; H3 เป็นส่วนหนึ่งของ octamer ไม่ใช่ตัวจับ linker",
+     "c": "แกนมี histone 8 โมเลกุล (อย่างละ 2) ไม่ใช่ 4 และ DNA พันราว 1.8 รอบ ไม่ใช่ 1 รอบ",
+     "d": "Nucleoid เป็นลักษณะของ bacterial chromosome ที่จับโปรตีนคล้าย histone; nucleosome ของ eukaryote ใช้ histone octamer",
+     "e": "สิ่งที่พันรอบ histone คือ DNA ไม่ใช่ RNA และ H1 ไม่อยู่ใน octamer (octamer ไม่มี H2B ในตัวเลือกนี้ด้วย)"
+    },
+    "citation": "[S10], [H3–H4]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M02",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "DNA structure & chromatin packaging",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "DNA structure & chromatin packaging"
+   ],
+   "stem": "ในการทดลองหนึ่ง บริเวณ DNA ที่มี cytosine ถูก methylate หนาแน่น เมื่ออยู่ในสารละลายที่มี ionic concentration สูง เปลี่ยนเป็นเกลียวที่บิดไปทางซ้าย (left-handed helix) รูปแบบ DNA นี้คือข้อใด และมีความหมายตามบทเรียนอย่างไร",
+   "options": [
+    {
+     "id": "a",
+     "text": "Z-form; เป็นรูปแบบหนึ่งของ epigenetic modification ของ DNA"
+    },
+    {
+     "id": "b",
+     "text": "B-form; เป็นรูปแบบหลักของ DNA ส่วนใหญ่ในเซลล์ตาม Watson-Crick"
+    },
+    {
+     "id": "c",
+     "text": "A-form; เกิดเมื่อความชื้นสัมพัทธ์ต่ำกว่า 75% และจับ histone ไม่ได้"
+    },
+    {
+     "id": "d",
+     "text": "A-form; เป็นรูปแบบที่พบเป็นส่วนใหญ่ในบริเวณ polypurine ของจีโนม"
+    },
+    {
+     "id": "e",
+     "text": "Z-form; เป็นรูปแบบหลักของ DNA ส่วนใหญ่ในเซลล์ที่มีชีวิต"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "สไลด์ alternative forms of DNA: Z-form เป็น left-handed helix เกิดได้ดีที่ high ionic concentration และถูกเหนี่ยวนำโดย methylation of cytosine จึงจัดเป็นรูปแบบหนึ่งของ epigenetic modification ของ DNA (และรูปแบบ DNA ทางเลือกอาจช่วยควบคุม gene expression)",
+    "distractor_rationales": {
+     "b": "B-form เป็นรูปแบบของ DNA ส่วนใหญ่ (Watson-Crick model) แต่เป็นเกลียวขวา ไม่ใช่เกลียวซ้ายที่เหนี่ยวนำด้วย cytosine methylation",
+     "c": "ลักษณะของ A-form ถูกต้องตามสไลด์ แต่ A-form ไม่ได้เกิดจาก cytosine methylation/high ionic และไม่ใช่เกลียวซ้าย",
+     "d": "A-form สัมพันธ์กับ tracks of polypurine จริง แต่ไม่ใช่รูปแบบส่วนใหญ่ และไม่ใช่ left-handed helix",
+     "e": "Z-form ถูกระบุว่าเป็นรูปแบบที่พบน้อย (RARE) ไม่ใช่รูปแบบหลัก; รูปแบบหลักคือ B-form"
+    },
+    "citation": "[S6]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L01-M03",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene structure, genetic code & mutation",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Gene structure, genetic code & mutation"
+   ],
+   "stem": "นักวิจัยโคลนยีนจากแบคทีเรียที่สร้างเอนไซม์ 2 ชนิดใน metabolic pathway เดียวกัน พบว่าการถอดรหัสได้ mRNA เพียงสายเดียว แต่แปลรหัสได้โปรตีน 2 ชนิด ลักษณะใดของยีนนี้อธิบายผลดังกล่าว และไม่พบในโครงสร้างยีนของ eukaryote ตามบทเรียน",
+   "options": [
+    {
+     "id": "a",
+     "text": "เป็น polycistronic operon โดย mRNA มี RBS หน้าแต่ละ coding region"
+    },
+    {
+     "id": "b",
+     "text": "เป็น interrupted gene ที่มี intron แทรกอยู่ระหว่าง exon แต่ละชุด"
+    },
+    {
+     "id": "c",
+     "text": "mRNA ผ่าน post-transcriptional modification เติม 5' cap และ poly-A"
+    },
+    {
+     "id": "d",
+     "text": "promoter แบ่งเป็น proximal control elements และ core promoter"
+    },
+    {
+     "id": "e",
+     "text": "แต่ละ ORF มี TATA box และ CAAT box ของตัวเองแยกจากกัน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Prokaryotic gene: ยีนที่สร้างโปรตีนใน metabolic pathway เดียวกันมักเรียงติดกันภายใต้ตัวควบคุมชุดเดียว (operon) ถอดรหัสเป็น mRNA เดียวที่มี RBS หน้าแต่ละ coding region → แปลได้โปรตีนหลายชนิด (polycistronic operon)",
+    "distractor_rationales": {
+     "b": "Interrupted gene (exon ถูกแทรกด้วย intron) เป็นลักษณะของ eukaryotic gene",
+     "c": "5' cap และ poly-A tail ได้จาก post-transcriptional modification ของ eukaryotic mRNA",
+     "d": "Proximal control elements (GC box, CAAT box) และ core promoter (TATA box, Inr) เป็นโครงสร้าง promoter ของ eukaryotic gene ในบทเรียน",
+     "e": "ถ้าแต่ละ ORF มี promoter ของตัวเองจะได้ mRNA แยกกัน ไม่ใช่ mRNA สายเดียว; และ TATA/CAAT box เป็นองค์ประกอบของ eukaryotic promoter ตามบทเรียน"
+    },
+    "citation": "[S19], [S20], [S21], [H5]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M04",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene structure, genetic code & mutation",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Gene structure, genetic code & mutation"
+   ],
+   "stem": "เด็กชายอายุ 8 ปี มีอาการซีดและปวดเป็นพัก ๆ ตรวจเลือดพบเม็ดเลือดแดงรูปเคียว การตรวจยีน HBB พบว่า codon ที่ปกติเป็น GAG (บน coding strand) เปลี่ยนเป็น GTG ทำให้ mRNA เปลี่ยนจาก GAG เป็น GUG และ Glu ถูกแทนที่ด้วย Val ข้อใดจำแนกการกลายพันธุ์นี้ได้ถูกต้องทั้งระดับ DNA และระดับโปรตีน",
+   "options": [
+    {
+     "id": "a",
+     "text": "Transition (A→G) ที่ก่อให้เกิด missense mutation"
+    },
+    {
+     "id": "b",
+     "text": "Transversion (A→T) ที่ก่อให้เกิด missense mutation"
+    },
+    {
+     "id": "c",
+     "text": "Transversion (A→T) ที่ก่อให้เกิด nonsense mutation"
+    },
+    {
+     "id": "d",
+     "text": "Transition (A→T) ที่ก่อให้เกิด silent mutation"
+    },
+    {
+     "id": "e",
+     "text": "Insertion ของ T ที่ก่อให้เกิด frameshift mutation"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "GAG→GTG คือ base substitution ที่ A เปลี่ยนเป็น T; handout ให้ตัวอย่างว่าการเปลี่ยนข้ามกลุ่ม (purine A → pyrimidine T) เรียก transversion ส่วนระดับโปรตีน codon เปลี่ยนจาก Glu เป็น Val คือ missense mutation (เปลี่ยนกรดอะมิโนชนิดหนึ่งเป็นอีกชนิดโดยแทนที่ 1 เบส) ซึ่งทำให้ hemoglobin จับกลุ่มและเม็ดเลือดแดงเป็นรูปเคียว",
+    "distractor_rationales": {
+     "a": "เบสเปลี่ยนจาก A เป็น T ไม่ใช่ A เป็น G; transition คือการเปลี่ยนภายในกลุ่มเดียวกัน เช่น A→G",
+     "c": "GUG ไม่ใช่ stop codon (stop codons คือ UAA, UAG, UGA) จึงไม่ใช่ nonsense",
+     "d": "A→T เป็นการเปลี่ยนข้ามกลุ่ม (transversion) และกรดอะมิโนเปลี่ยน จึงไม่ใช่ silent",
+     "e": "จำนวนเบสไม่เปลี่ยน (แทนที่ 1 เบส) reading frame จึงไม่เลื่อน ไม่ใช่ insertion/frameshift"
+    },
+    "citation": "[S25], [S24], [H7–H8], [S22]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L01-M05",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cell cycle & DNA replication",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Cell cycle & DNA replication"
+   ],
+   "stem": "เด็กหญิงอายุ 12 ปี ได้รับการวินิจฉัย Bloom's syndrome หลังพบมะเร็งตั้งแต่อายุน้อย การตรวจเซลล์พบ chromosome breakage จำนวนมาก ตามบทเรียน โรคนี้เกิดจากความบกพร่องของเอนไซม์ใดใน DNA replication และเอนไซม์นั้นทำหน้าที่อะไรตามปกติ",
+   "options": [
+    {
+     "id": "a",
+     "text": "Primase; สังเคราะห์ RNA primer สั้น ๆ ให้ DNA polymerase เริ่มต่อสาย"
+    },
+    {
+     "id": "b",
+     "text": "DNA ligase; สร้าง phosphodiester bond เชื่อม Okazaki fragments"
+    },
+    {
+     "id": "c",
+     "text": "Helicase; แยกเกลียวคู่ที่ replication fork โดยสลายพันธะไฮโดรเจน"
+    },
+    {
+     "id": "d",
+     "text": "Topoisomerase; ตัด DNA หนึ่งสายเพื่อคลายแรงบิดเหนือ replication fork"
+    },
+    {
+     "id": "e",
+     "text": "SSB protein; จับ ssDNA ไม่ให้กลับมาพันกัน และกันการย่อยโดย nuclease"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "สไลด์ clinical correlation: Bloom's syndrome เกิดจาก mutation ที่ทำให้ได้ defective helicase → chromosome breakage มาก → เสี่ยงมะเร็งหลายชนิดตั้งแต่อายุน้อย; helicase ทำหน้าที่ unwind DNA ที่ replication fork โดยสลายพันธะไฮโดรเจนระหว่างคู่เบส (ใช้พลังงานจาก ATP)",
+    "distractor_rationales": {
+     "a": "หน้าที่ของ primase ถูกต้อง แต่ Bloom's syndrome ในบทเรียนสัมพันธ์กับ defective helicase",
+     "b": "หน้าที่ของ ligase ถูกต้อง แต่ไม่ใช่เอนไซม์ที่บกพร่องใน Bloom's syndrome",
+     "d": "หน้าที่ของ topoisomerase/DNA gyrase ถูกต้อง แต่ไม่ใช่สาเหตุของ Bloom's syndrome ตามสไลด์",
+     "e": "หน้าที่ของ SSB ถูกต้อง แต่ SSB ไม่ใช่เอนไซม์ที่ผิดปกติในโรคนี้"
+    },
+    "citation": "[S36], [S34], [H5–H7]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M06",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cell cycle & DNA replication",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Cell cycle & DNA replication"
+   ],
+   "stem": "ชายอายุ 30 ปี ติดเชื้อ HIV แพทย์สั่งยา azidothymidine (AZT) ตามบทเรียน กลไกการออกฤทธิ์ของยานี้คือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "เป็น nucleotide analogue ที่ยับยั้ง DNA ligase ของเซลล์"
+    },
+    {
+     "id": "b",
+     "text": "เป็นสารยับยั้ง helicase ทำให้ DNA ไวรัสแยกสายไม่ได้"
+    },
+    {
+     "id": "c",
+     "text": "เป็นสารยับยั้ง histone deacetylase ของเซลล์เจ้าบ้าน"
+    },
+    {
+     "id": "d",
+     "text": "เป็น nucleotide analogue ที่ยับยั้ง reverse transcriptase"
+    },
+    {
+     "id": "e",
+     "text": "เป็นสารที่ทำให้เกิด thymine dimer ใน DNA ของไวรัส"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "สไลด์ clinical correlation: AZT เป็นยาต้าน AIDS ที่ใช้มากที่สุด เป็น nucleotide analogue ที่ยับยั้ง reverse transcriptase จึงยับยั้งการสังเคราะห์ DNA ของไวรัส",
+    "distractor_rationales": {
+     "a": "เป้าหมายของ AZT คือ reverse transcriptase ของไวรัส ไม่ใช่ DNA ligase ของเซลล์",
+     "b": "AZT ไม่ได้ออกฤทธิ์ที่ helicase; ความผิดปกติของ helicase ในบทเรียนเชื่อมกับ Bloom's syndrome",
+     "c": "HDAC เกี่ยวกับ epigenetics (deacetylation → gene repression) ไม่ใช่กลไกของ AZT",
+     "e": "Thymine dimer เกิดจาก UV และซ่อมด้วย NER ไม่ใช่กลไกของยา"
+    },
+    "citation": "[S36]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L01-M07",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cell cycle & DNA replication",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Cell cycle & DNA replication"
+   ],
+   "stem": "ในการศึกษาการแบ่งเซลล์เพื่อสร้างเซลล์สืบพันธุ์ พบว่า homologous chromosomes เริ่มเข้าคู่กัน (synapsis) จนเกิดเป็น tetrad เหตุการณ์นี้เกิดขึ้นครั้งแรกในระยะใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Metaphase I"
+    },
+    {
+     "id": "b",
+     "text": "Anaphase I"
+    },
+    {
+     "id": "c",
+     "text": "Prophase II"
+    },
+    {
+     "id": "d",
+     "text": "Anaphase II"
+    },
+    {
+     "id": "e",
+     "text": "Prophase I"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "รูป meiosis ในสไลด์ (มีลูกศรแดงชี้): Prophase I — homologous chromosomes pair and exchange segments; synapsis = pairing of homologs to form tetrad (เห็น chiasmata)",
+    "distractor_rationales": {
+     "a": "Metaphase I คือระยะที่ tetrads ที่เกิดขึ้นแล้วมาเรียงตัว (line up) ที่ metaphase plate ไม่ใช่ระยะที่เริ่มเข้าคู่",
+     "b": "Anaphase I คือระยะที่คู่ homologous chromosomes แยกจากกัน โดย sister chromatids ยังติดกัน",
+     "c": "Meiosis II ไม่มีการเข้าคู่ของ homologs เพราะ homologs แยกไปแล้วใน meiosis I",
+     "d": "Anaphase II คือระยะที่ sister chromatids แยกจากกัน"
+    },
+    "citation": "[S15], [S16], [S17], [H11]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L01-M08",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "DNA damage & repair",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "DNA damage & repair"
+   ],
+   "stem": "เซลล์เพาะเลี้ยงชนิดหนึ่งเกิด deamination ของ cytosine กลายเป็น uracil ในสาย DNA ลำดับการทำงานของเอนไซม์ในการซ่อมแซมรอยโรคนี้ข้อใดถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "AP endonuclease → N-glycosylase → DNA polymerase I → DNA ligase"
+    },
+    {
+     "id": "b",
+     "text": "N-glycosylase → DNA ligase → AP endonuclease → DNA polymerase I"
+    },
+    {
+     "id": "c",
+     "text": "Uvr-A/B/C nuclease → DNA helicase → DNA polymerase I → DNA ligase"
+    },
+    {
+     "id": "d",
+     "text": "N-glycosylase → AP endonuclease → DNA polymerase I → DNA ligase"
+    },
+    {
+     "id": "e",
+     "text": "MutS/MutL → MutH → exonuclease → DNA polymerase III → ligase"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Base excision repair ของ deaminated base: (1) N-glycosylase จดจำเบสผิดปกติ (U) และตัดพันธะระหว่างเบสกับน้ำตาล → AP site; (2) AP endonuclease จดจำตำแหน่งที่ไม่มีเบสและตัด backbone ด้าน 5' → nick; (3) DNA polymerase (I) ใช้ 5'→3' exonuclease ตัดส่วนเสียและเติมเบสถูกต้อง; (4) DNA ligase ปิดรอยต่อ",
+    "distractor_rationales": {
+     "a": "AP endonuclease ต้องรอให้ N-glycosylase เอาเบสออกก่อนจึงจะมี AP site ให้จดจำ",
+     "b": "DNA ligase เป็นขั้นตอนสุดท้ายหลัง DNA polymerase เติมช่องว่างแล้ว",
+     "c": "Uvr-A/B/C nuclease + helicase เป็นลำดับของ nucleotide excision repair (เช่น thymine dimer)",
+     "e": "MutS/MutL/MutH เป็นลำดับของ mismatch repair ซึ่งใช้กับเบสจับคู่ผิด ไม่ใช่เบสที่ถูก deaminate"
+    },
+    "citation": "[S42], [S40], [H9]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M09",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "DNA damage & repair",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "DNA damage & repair"
+   ],
+   "stem": "เซลล์เพาะเลี้ยงที่สัมผัส alkylating agent เกิด O6-methylguanine ใน DNA พบว่าเซลล์ซ่อมรอยโรคนี้ได้โดยไม่ต้องตัดเบสหรือนิวคลีโอไทด์ใดออกจากสาย DNA กลไกใดอธิบายได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "DNA photolyase ตัดพันธะระหว่างเบสที่ถูก methylate สองตัวที่ติดกัน"
+    },
+    {
+     "id": "b",
+     "text": "Alkyltransferase ย้ายหมู่ methyl จาก guanine มาไว้ที่ตัวเอง"
+    },
+    {
+     "id": "c",
+     "text": "N-glycosylase ตัดเบส guanine ออก แล้ว AP endonuclease ตัดสาย"
+    },
+    {
+     "id": "d",
+     "text": "Nuclease ตัดสายสองข้างของรอยโรค แล้ว DNA polymerase เติมช่อง"
+    },
+    {
+     "id": "e",
+     "text": "MutH ตัดสายที่ไม่มี methyl แล้ว exonuclease ย่อยสายนั้นออก"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Direct reversal ของ methylated base: alkyltransferase เร่งการย้ายหมู่ methyl จาก O6-methylguanine มาไว้ที่ตัวเอง (–SH ของเอนไซม์กลายเป็น –S–CH3) ได้ guanine ปกติกลับมาโดยไม่ต้องตัดเบสหรือสาย DNA",
+    "distractor_rationales": {
+     "a": "DNA photolyase เป็น direct reversal ของ thymine dimer (ตัดพันธะ 2 พันธะระหว่าง thymine) ไม่ใช่ methylated guanine",
+     "c": "เป็นขั้นตอนของ base excision repair ซึ่งต้องตัดเบสออก ขัดกับข้อมูลในโจทย์",
+     "d": "เป็นหลักการของ nucleotide excision repair ซึ่งต้องตัดชิ้น oligonucleotide ออก",
+     "e": "เป็นกลไก mismatch repair ที่ตัดสายใหม่ซึ่งไม่มี methyl (ใน E. coli) ไม่ใช่การซ่อม O6-methylguanine"
+    },
+    "citation": "[S38], [S39], [H8]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L01-M10",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Epigenetics",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Epigenetics"
+   ],
+   "stem": "นักวิจัยตรวจ chromatin 2 บริเวณในเซลล์ตับ บริเวณ X มียีนที่ถูกถอดรหัสอย่างต่อเนื่อง ส่วนบริเวณ Y เป็น heterochromatin ที่ยีนถูกปิด ตามบทเรียน ชุดลักษณะ epigenetic ใดน่าจะพบที่บริเวณ X",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hypoacetylated histones, H3-K9 methylation, DNA methylation หนาแน่น"
+    },
+    {
+     "id": "b",
+     "text": "Hyperacetylated histones, H4-K20 methylation, DNA methylation หนาแน่น"
+    },
+    {
+     "id": "c",
+     "text": "Hyperacetylated histones, H3-K4 methylation, DNA methylation ต่ำ"
+    },
+    {
+     "id": "d",
+     "text": "Hypoacetylated histones, H3-K4 methylation, DNA methylation ต่ำ"
+    },
+    {
+     "id": "e",
+     "text": "Hyperacetylated histones, H3-K9 methylation, DNA methylation ต่ำ"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ตาราง euchromatin vs heterochromatin ในสไลด์: euchromatin (ยีนทำงาน) = hyperacetylated histones, low DNA methylation, H3-K4 methylation, H4-K16 acetylation; heterochromatin = hypoacetylated histones, dense DNA methylation, H3-K9 methylation, H4-K20 methylation",
+    "distractor_rationales": {
+     "a": "เป็นลักษณะครบชุดของ heterochromatin (บริเวณ Y)",
+     "b": "H4-K20 methylation และ DNA methylation หนาแน่นเป็นลักษณะของ heterochromatin",
+     "d": "Histone ที่ hypoacetylated สัมพันธ์กับ heterochromatin/gene repression",
+     "e": "H3-K9 methylation เป็นเครื่องหมายของ heterochromatin"
+    },
+    "citation": "[S29], [S30], [S31]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M11",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Epigenetics",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Epigenetics"
+   ],
+   "stem": "ในการศึกษาการกระตุ้นยีนของ inflammatory protein พบว่า coactivator ที่มีฤทธิ์ HAT (เช่น CBP, p300) ถูกดึงมาที่ยีนก่อนที่ RNA polymerase II จะเข้าจับ การดัดแปลง histone ในกรณีนี้เกิดที่ใด และเปลี่ยนประจุอย่างไร",
+   "options": [
+    {
+     "id": "a",
+     "text": "Methylation ที่ ε-amino group ของ lysine บน globular core ทำให้ประจุบวกเพิ่มขึ้น"
+    },
+    {
+     "id": "b",
+     "text": "Acetylation ที่ ε-amino group ของ lysine บน N-terminal tail ทำให้ประจุบวกหายไป"
+    },
+    {
+     "id": "c",
+     "text": "Phosphorylation ที่ hydroxyl group ของ lysine บน N-terminal tail ทำให้ประจุบวกเพิ่ม"
+    },
+    {
+     "id": "d",
+     "text": "Acetylation ที่ hydroxyl group ของ serine บน N-terminal tail ทำให้ประจุลบหายไป"
+    },
+    {
+     "id": "e",
+     "text": "Acetylation ที่ cytosine ใน CpG island ของ promoter ทำให้ประจุบวกของ DNA หายไป"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "HATs (CBP, p300, PCAF) ทำหน้าที่เป็น coactivators; histone acetylation เกิดที่ free (ε) amino group ของ lysine บน N-terminal tails (โดยเฉพาะ H3, H4) และ acetylation ทำให้ประจุบวกของ amino group หายไป สัมพันธ์กับ active chromatin และการถอดรหัส",
+    "distractor_rationales": {
+     "a": "HAT เติม acetyl ไม่ใช่ methyl และการเปลี่ยนแปลงหลักที่ทำให้เริ่มเปลี่ยน chromatin เกิดที่ N-terminal tails",
+     "c": "Phosphorylation เกิดที่ hydroxyl group ของ serine/threonine ไม่ใช่ lysine และไม่ใช่งานของ HAT",
+     "d": "Acetylation เกิดที่ ε-amino group ของ lysine; serine เป็นเป้าของ phosphorylation",
+     "e": "การดัดแปลงที่ cytosine ใน CpG island คือ DNA methylation (โดย DNMT) ไม่ใช่ histone acetylation"
+    },
+    "citation": "[S29], [S30]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M12",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Genetic recombination & bacterial gene exchange",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Genetic recombination & bacterial gene exchange"
+   ],
+   "stem": "ในหอผู้ป่วยวิกฤต พบเชื้อแบคทีเรียที่เดิมไวต่อยาปฏิชีวนะกลายเป็นดื้อยา การทดลองในห้องปฏิบัติการพบว่ายีนดื้อยาถ่ายทอดจากเชื้อผู้ให้ไปยังผู้รับได้เฉพาะเมื่อเซลล์ทั้งสองเชื่อมต่อกันโดยตรงผ่าน sex pilus และไม่พบ bacteriophage ในระบบ การแลกเปลี่ยนสารพันธุกรรมนี้คือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Transformation"
+    },
+    {
+     "id": "b",
+     "text": "Transduction"
+    },
+    {
+     "id": "c",
+     "text": "Conjugation"
+    },
+    {
+     "id": "d",
+     "text": "Transposition"
+    },
+    {
+     "id": "e",
+     "text": "Binary fission"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "Conjugation = การถ่ายทอด DNA ผ่าน sexual pilus ซึ่งต้องอาศัย cell-to-cell contact ระหว่างเซลล์มีชีวิต 2 เซลล์ (เช่น ส่ง plasmid ที่มียีนดื้อยา)",
+    "distractor_rationales": {
+     "a": "Transformation คือการรับ naked DNA จากสิ่งแวดล้อม ไม่ต้องสัมผัสเซลล์ผู้ให้",
+     "b": "Transduction ต้องอาศัย bacteriophage เป็นพาหะ ซึ่งไม่พบในระบบนี้",
+     "d": "Transposition คือการย้ายตำแหน่งของ transposable element ภายในจีโนม ไม่ใช่การส่ง DNA ระหว่างเซลล์",
+     "e": "Binary fission (handout ใช้คำว่า binary cell division) ให้เซลล์ลูกที่เหมือนเซลล์แม่ ไม่ใช่การรับยีนจากเซลล์อื่น"
+    },
+    "citation": "[S52], [H11–H13]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-K01",
+   "lecture_id": "gen388-L01",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Gene structure, genetic code & mutation",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Gene structure, genetic code & mutation"
+   ],
+   "stem": "ครอบครัวหนึ่งที่สงสัยโรคทางพันธุกรรม พี่น้อง 3 คน (A, B, C) ได้รับการตรวจลำดับเบสของยีน X ซึ่งเป็น eukaryotic protein-coding gene ลำดับปกติของ coding strand ช่วงต้นของ exon 1 คือ 5'-ATG AAG CAA TGG GTC-3' (codon 1–5 แปลเป็น Met-Lys-Gln-Trp-Val) ผลการตรวจพบ variant ต่างกันในแต่ละคน ดังนี้ — A: เบสเปลี่ยนภายในลำดับ TATAAA ที่ตำแหน่งประมาณ −25 จาก transcription start site (+1); B: codon 3 เปลี่ยนจาก CAA เป็น TAA; C: codon 2 เปลี่ยนจาก AAG เป็น AGG",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "Variant ของคนที่ A น่าจะส่งผลโดยตรงอย่างไรมากที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "เกิด stop codon ก่อนกำหนด ทำให้ได้ truncated protein ที่สั้นลง"
+      },
+      {
+       "id": "b",
+       "text": "ลดการเริ่มถอดรหัส เพราะ core promoter จับ transcription factor ได้ไม่ดี"
+      },
+      {
+       "id": "c",
+       "text": "เปลี่ยน reading frame ของ exon 1 ทำให้กรดอะมิโนถัดไปเปลี่ยนทั้งหมด"
+      },
+      {
+       "id": "d",
+       "text": "รบกวนตำแหน่ง Poly(A) site ที่ปลาย 3' ของ transcript โดยตรง"
+      },
+      {
+       "id": "e",
+       "text": "เปลี่ยนกรดอะมิโนตัวแรกจาก methionine เป็นกรดอะมิโนชนิดอื่น"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "TATAAA ที่ตำแหน่ง −25 คือ TATA box ซึ่งร่วมกับ Inr (+1) เป็น core promoter; promoter อยู่ upstream ของ exon แรกและเป็นที่จับของ transcription factors และ RNA polymerase เพื่อเริ่ม transcription ดังนั้น variant นี้กระทบการเริ่มถอดรหัส ไม่ได้เปลี่ยนลำดับกรดอะมิโน",
+      "distractor_rationales": {
+       "a": "TATA box อยู่ใน regulatory region ก่อน +1 ไม่ถูกแปลรหัส จึงไม่สร้าง stop codon",
+       "c": "Reading frame เริ่มที่ AUG ใน exon; การเปลี่ยนเบสใน promoter ไม่เลื่อน frame",
+       "d": "Poly(A) site อยู่ปลาย 3' ของยีน ไม่ใช่ตำแหน่ง −25",
+       "e": "Start codon AUG อยู่หลัง 5'UTR ใน exon 1 ไม่ใช่ใน TATA box"
+      },
+      "citation": "[S19], [H5]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "Variant ของคนที่ B (CAA → TAA ที่ codon 3) จัดเป็นการกลายพันธุ์ชนิดใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Missense แบบ conservative เพราะได้กรดอะมิโนคล้าย Gln"
+      },
+      {
+       "id": "b",
+       "text": "Silent mutation เพราะ codon ยังมีเบส A สองตัวเหมือนเดิม"
+      },
+      {
+       "id": "c",
+       "text": "Frameshift mutation เพราะเบส C หายไปจากสาย DNA"
+      },
+      {
+       "id": "d",
+       "text": "Nonsense mutation เพราะ mRNA ได้ UAA ซึ่งเป็น stop codon"
+      },
+      {
+       "id": "e",
+       "text": "Missense แบบ non-conservative เพราะ Gln เปลี่ยนเป็น Trp"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "Coding strand มีลำดับเหมือน mRNA (แทน T ด้วย U) ดังนั้น TAA → mRNA UAA ซึ่งเป็น 1 ใน 3 stop codons (UAA, UAG, UGA); base change ที่ทำให้ codon ของกรดอะมิโนกลายเป็น stop codon = nonsense mutation → หยุดแปลรหัสก่อนกำหนด ได้ truncated protein",
+      "distractor_rationales": {
+       "a": "UAA ไม่ได้กำหนดกรดอะมิโนใด จึงไม่ใช่ missense",
+       "b": "Silent คือเปลี่ยนเบสแต่กรดอะมิโนไม่เปลี่ยน ที่นี่ Gln กลายเป็น stop",
+       "c": "เป็นการแทนที่ 1 เบส (C→T) จำนวนเบสคงเดิม ไม่ใช่ deletion/frameshift",
+       "e": "Trp ถูกกำหนดโดย UGG (codon 4) ไม่ใช่ UAA"
+      },
+      "citation": "[S22], [S24], [H4], [H8]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "Variant ของคนที่ C (AAG → AGG ที่ codon 2) จัดเป็นการกลายพันธุ์ชนิดใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Missense แบบ non-conservative: Lys → Thr ซึ่งเป็น polar"
+      },
+      {
+       "id": "b",
+       "text": "Silent mutation: codon ใหม่ยังคงแปลเป็น Lys เหมือนเดิม"
+      },
+      {
+       "id": "c",
+       "text": "Missense แบบ conservative: Lys → Arg ซึ่งเป็น basic เช่นกัน"
+      },
+      {
+       "id": "d",
+       "text": "Nonsense mutation: codon ใหม่กลายเป็น stop codon UAG"
+      },
+      {
+       "id": "e",
+       "text": "Frameshift mutation: reading frame เลื่อนตั้งแต่ codon 2"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "mRNA เปลี่ยนจาก AAG (Lys) เป็น AGG (Arg); ตามตาราง point mutations ในสไลด์ Lys → Arg เป็น missense แบบ conservative เพราะทั้งสองเป็นกรดอะมิโน basic",
+      "distractor_rationales": {
+       "a": "Lys → Thr (ACG) คือตัวอย่าง non-conservative ในสไลด์ แต่ AGG แปลเป็น Arg ไม่ใช่ Thr",
+       "b": "AAA จึงจะเป็น silent (ยังเป็น Lys); AGG เปลี่ยนเป็น Arg",
+       "d": "AGG ไม่ใช่ stop codon (stop = UAA, UAG, UGA)",
+       "e": "เป็นการแทนที่ 1 เบส ไม่มี insertion/deletion reading frame จึงไม่เลื่อน"
+      },
+      "citation": "[S24], [S22]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "4",
+     "prompt": "ถ้าห้องปฏิบัติการรายงาน variant ของคนที่ C บน template strand แทน (เขียนในทิศ 3'→5' ให้ตรงกับ codon) ลำดับปกติ → ลำดับที่กลายพันธุ์ของ codon 2 คือข้อใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "3'-AAG-5' → 3'-AGG-5'"
+      },
+      {
+       "id": "b",
+       "text": "3'-TTC-5' → 3'-TGC-5'"
+      },
+      {
+       "id": "c",
+       "text": "3'-CTT-5' → 3'-CCT-5'"
+      },
+      {
+       "id": "d",
+       "text": "3'-UUC-5' → 3'-UCC-5'"
+      },
+      {
+       "id": "e",
+       "text": "3'-TTC-5' → 3'-TCC-5'"
+      }
+     ],
+     "correct_answer": "e",
+     "explanation": {
+      "correct_rationale": "Template strand เป็นคู่สม (antiparallel) ของ coding strand/mRNA: codon 5'-AAG-3' จับคู่กับ 3'-TTC-5' และ 5'-AGG-3' จับคู่กับ 3'-TCC-5' ซึ่งตรงกับตาราง point mutations ในสไลด์ (DNA TTC → mRNA AAG = Lys; DNA TCC → mRNA AGG = Arg)",
+      "distractor_rationales": {
+       "a": "เป็นลำดับของ coding strand แต่เขียนทิศกลับ ไม่ใช่คู่สม (A คู่ T, G คู่ C)",
+       "b": "3'-TGC-5' ให้ mRNA ACG (Thr) คือตัวอย่าง non-conservative ไม่ใช่ variant ของ C",
+       "c": "เป็นคู่สมที่เรียงกลับทิศผิด (5'-CTT-3' ต่างหากที่ถูก ถ้าเขียน 5'→3')",
+       "d": "DNA ใช้ T ไม่ใช่ U; U พบใน RNA"
+      },
+      "citation": "[S5], [S22], [S24], [H2]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M13",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cell cycle & DNA replication",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Cell cycle & DNA replication"
+   ],
+   "hot_concept": "Replication enzymes: ligase, helicase, SSB, primase, polymerase",
+   "stem": "เซลล์กลายพันธุ์ชนิด temperature-sensitive เมื่อเลี้ยงที่อุณหภูมิที่ไม่อนุญาต พบว่า leading strand ที่สร้างใหม่ยาวต่อเนื่องเกือบปกติ แต่ DNA ที่สร้างบน lagging strand ค้างเป็นชิ้นสั้น ๆ จำนวนมาก ตรวจแล้วพบว่าแต่ละชิ้นไม่มี RNA primer เหลืออยู่และช่องว่างถูกเติมนิวคลีโอไทด์จนเต็มแล้ว เพียงแต่ชิ้นที่อยู่ติดกันยังไม่เชื่อมเป็นสายเดียว ส่วนประกอบใดน่าจะบกพร่องมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "DNA polymerase ส่วน 5'→3' exonuclease ที่ตัด RNA primer ออก"
+    },
+    {
+     "id": "b",
+     "text": "Primase ที่สร้าง RNA primer สั้น ๆ ให้แต่ละชิ้นเริ่มสังเคราะห์"
+    },
+    {
+     "id": "c",
+     "text": "DNA ligase ที่สร้าง phosphodiester bond ปิดรอยต่อระหว่างชิ้น"
+    },
+    {
+     "id": "d",
+     "text": "SSB protein ที่จับสายเดี่ยวไว้ไม่ให้กลับมาจับคู่เป็นเกลียวคู่"
+    },
+    {
+     "id": "e",
+     "text": "Topoisomerase ที่ตัด DNA หนึ่งสายเพื่อคลายแรงบิดหน้า fork"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ชิ้นสั้นบน lagging strand คือ Okazaki fragments; เมื่อ primer ถูกตัดออกและเติมช่องว่างเสร็จแล้ว ขั้นสุดท้ายคือ DNA ligase สร้าง phosphodiester bond ระหว่าง 5'-phosphate กับ 3'-OH เพื่อเชื่อมชิ้นเข้าด้วยกัน — ถ้า ligase บกพร่องจะเหลือชิ้นที่มีรอย nick ค้างอยู่ ขณะที่ leading strand ซึ่งสร้างต่อเนื่องได้รับผลน้อย",
+    "distractor_rationales": {
+     "a": "ถ้า 5'→3' exonuclease บกพร่อง จะยังพบ RNA primer ค้างอยู่ที่ชิ้น แต่โจทย์ระบุว่า primer ถูกตัดออกและเติมช่องว่างแล้ว",
+     "b": "ถ้า primase บกพร่อง DNA polymerase จะเริ่มสังเคราะห์ไม่ได้เลย ทั้ง leading และ lagging strand จะไม่เกิด ไม่ใช่มีชิ้นที่สร้างเสร็จแล้วค้างอยู่",
+     "d": "SSB บกพร่องทำให้สายแม่แบบกลับมาจับคู่กันใหม่ (re-anneal) จนสังเคราะห์สายใหม่ไม่ได้ ไม่ใช่ปัญหาการเชื่อมชิ้นที่สร้างเสร็จแล้ว",
+     "e": "Topoisomerase/gyrase คลายแรงบิดเหนือ fork ถ้าบกพร่องการแยกสายและการเคลื่อนของ fork จะติดขัดทั้งสองสาย ไม่จำเพาะต่อการเชื่อม Okazaki fragments"
+    },
+    "citation": "[S34], [H5–H7] (หน้าที่ DNA ligase, primase, SSB, topoisomerase; การตัด primer ด้วย 5'→3' exonuclease)",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M14",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cell cycle & DNA replication",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Cell cycle & DNA replication"
+   ],
+   "hot_concept": "Replication enzymes: ligase, helicase, SSB, primase, polymerase",
+   "stem": "นักวิจัยใช้ระบบ cell-free ที่สกัดจากเซลล์กลายพันธุ์ ใส่ dsDNA แม่แบบ dNTPs และ ATP พบว่าเกลียวคู่ถูกแยกออกและมีโปรตีนเกาะสายเดี่ยวไว้ตามปกติ แต่ไม่มีการสังเคราะห์สายใหม่เลยทั้ง leading และ lagging strand เมื่อเติม oligonucleotide สั้น ๆ ที่จับคู่สมกับแม่แบบและมีปลาย 3'-OH อิสระ การสังเคราะห์ DNA กลับเกิดขึ้นได้ ส่วนประกอบใดบกพร่อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "SSB protein ซึ่งจับสายเดี่ยวกันการพันกลับและกันการย่อยโดย nuclease"
+    },
+    {
+     "id": "b",
+     "text": "Helicase ซึ่งใช้ ATP สลายพันธะไฮโดรเจนเพื่อแยกเกลียวคู่ออก"
+    },
+    {
+     "id": "c",
+     "text": "DNA polymerase ซึ่งเติม dNTP คู่สมต่อที่ปลาย 3' ในทิศ 5'→3'"
+    },
+    {
+     "id": "d",
+     "text": "DNA ligase ซึ่งเชื่อม 5'-phosphate กับ 3'-OH ของชิ้นที่อยู่ติดกัน"
+    },
+    {
+     "id": "e",
+     "text": "Primase ซึ่งสร้างสาย RNA สั้น ๆ ที่มีปลาย 3'-OH ให้ polymerase"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "DNA polymerase เริ่มสังเคราะห์เองไม่ได้ ต้องมีปลาย 3'-OH ของ primer ที่ primase สร้าง (RNA primer) — การเติม oligonucleotide ที่ให้ปลาย 3'-OH แทน primer แล้วการสังเคราะห์กลับมา แสดงว่าสิ่งที่ขาดคือ primase ส่วน polymerase ยังทำงานได้",
+    "distractor_rationales": {
+     "a": "โจทย์ระบุว่ามีโปรตีนเกาะสายเดี่ยวตามปกติ และการเติม primer ไม่สามารถแก้ปัญหา SSB ได้",
+     "b": "โจทย์ระบุว่าเกลียวคู่ถูกแยกออกตามปกติ แสดงว่า helicase ทำงานได้",
+     "c": "ถ้า DNA polymerase บกพร่อง การเติม primer ก็ไม่ช่วย เพราะไม่มีเอนไซม์เติม dNTP ต่อ; การที่สังเคราะห์ได้หลังเติม oligo แสดงว่า polymerase ปกติ",
+     "d": "Ligase ทำงานหลังสังเคราะห์แล้ว ถ้าบกพร่องจะยังมีชิ้น Okazaki fragments เกิดขึ้น ไม่ใช่ไม่มีการสังเคราะห์เลย"
+    },
+    "citation": "[S33–S34], [H5–H7] (primase สร้าง primer เพราะ DNA polymerase เริ่มสังเคราะห์เองไม่ได้)",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L01-M15",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cell cycle & DNA replication",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Cell cycle & DNA replication"
+   ],
+   "hot_concept": "Replication fork, leading/lagging strand & origins",
+   "stem": "ภาพ replication fork หนึ่งเคลื่อนที่ไปทางขวา สายแม่แบบด้านบนวางตัวจาก 3' (ซ้าย) ไป 5' (ขวา) ส่วนสายแม่แบบด้านล่างวางตัวจาก 5' (ซ้าย) ไป 3' (ขวา) ข้อใดอธิบายการสังเคราะห์สายใหม่ที่ใช้สายแม่แบบ \"ด้านล่าง\" ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "สร้างต่อเนื่องยาวไปทางขวาตามทิศที่ fork เคลื่อน โดยใช้ RNA primer เพียงตัวเดียว"
+    },
+    {
+     "id": "b",
+     "text": "สร้างเป็นช่วงสั้น ๆ ยืดไปทางซ้ายออกห่างจาก fork และแต่ละช่วงเริ่มจาก RNA primer"
+    },
+    {
+     "id": "c",
+     "text": "สร้างเป็นช่วงสั้น ๆ ยืดไปทางขวาเข้าหา fork โดยเติมนิวคลีโอไทด์ที่ปลาย 5' ของสาย"
+    },
+    {
+     "id": "d",
+     "text": "สร้างต่อเนื่องไปทางซ้ายในทิศ 3'→5' จึงไม่ต้องอาศัย RNA primer ในการเริ่มต้นเลย"
+    },
+    {
+     "id": "e",
+     "text": "สร้างเป็นช่วงสั้น ๆ ยืดไปทางขวา แล้วใช้ helicase เชื่อมแต่ละช่วงเข้าด้วยกันภายหลัง"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "สายใหม่ต้อง antiparallel กับแม่แบบ: แม่แบบด้านล่าง 5'(ซ้าย)→3'(ขวา) สายใหม่จึงมีปลาย 3' อยู่ทางซ้าย DNA polymerase เติมได้เฉพาะปลาย 3' (สังเคราะห์ 5'→3') สายนี้จึงยืดไปทางซ้าย สวนทางกับการเคลื่อนของ fork ต้องสร้างเป็น Okazaki fragments แต่ละชิ้นเริ่มจาก RNA primer = lagging strand (ตรงกับ handout: แม่แบบทิศ 5'→3' ต้องสร้างเป็นช่วงสั้น ๆ) ส่วนแม่แบบด้านบน (3'→5' ในทิศที่ fork เคลื่อน) ให้ leading strand",
+    "distractor_rationales": {
+     "a": "เป็นลักษณะของ leading strand ซึ่งเกิดบนแม่แบบด้านบน (3'→5' ในทิศที่ fork เคลื่อน) ไม่ใช่แม่แบบด้านล่าง",
+     "c": "DNA polymerase เติมนิวคลีโอไทด์ที่ปลาย 3' เท่านั้น (สังเคราะห์ 5'→3') ไม่เติมที่ปลาย 5' และสายนี้ยืดไปทางซ้าย",
+     "d": "ไม่มีการสังเคราะห์ DNA ทิศ 3'→5' และ DNA polymerase เริ่มเองไม่ได้ ต้องใช้ RNA primer เสมอ",
+     "e": "Okazaki fragments ถูกเชื่อมด้วย DNA ligase ไม่ใช่ helicase (helicase แยกเกลียวคู่) และชิ้นบนสายนี้ยืดไปทางซ้าย"
+    },
+    "citation": "[S33–S34] (DNA polymerase 5'→3', leading vs lagging, ligase joins Okazaki fragments), [H5–H7] (แม่แบบ 3'→5' = leading, 5'→3' = Okazaki/lagging)",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M16",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "DNA damage & repair",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "DNA damage & repair"
+   ],
+   "hot_concept": "Nucleotide excision repair: UV thymine dimer / XP",
+   "stem": "เด็กชายอายุ 6 ปี มีกระและรอยโรคที่ผิวหนังบริเวณที่โดนแดด และเกิดมะเร็งผิวหนังหลายตำแหน่งแม้โดนแดดเพียงเล็กน้อย เมื่อนำ fibroblast ของผู้ป่วยมาฉาย UV พบว่า thymine dimer ยังค้างอยู่ใน DNA นานกว่าเซลล์ปกติมาก ขั้นตอนใดที่เซลล์ของผู้ป่วยน่าจะทำได้บกพร่อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "Alkyltransferase ย้ายหมู่ methyl ออกจาก O6-methylguanine มาไว้ที่ตัวเอง"
+    },
+    {
+     "id": "b",
+     "text": "N-glycosylase ตัดพันธะระหว่างเบสผิดปกติเพียงตัวเดียวกับน้ำตาล deoxyribose"
+    },
+    {
+     "id": "c",
+     "text": "MutH ตัดสายที่ไม่มี methyl ใกล้ตำแหน่งที่เบสจับคู่ผิดกันหลังการจำลอง DNA"
+    },
+    {
+     "id": "d",
+     "text": "ตัดสาย DNA สองข้างของรอยโรคแล้วดึงชิ้นนิวคลีโอไทด์ที่มีรอยโรคออกทั้งชิ้น"
+    },
+    {
+     "id": "e",
+     "text": "RecA นำปลายสายเดี่ยวไปจับคู่กับ sister chromatid ที่มีลำดับเบสเหมือนกัน"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "ภาพทางคลินิกคือ xeroderma pigmentosum: บกพร่องเอนไซม์ของ excision repair ทำให้ thymine dimer จาก UV ไม่ถูกตัดออก ขั้นตอนของ nucleotide excision repair คือ nuclease ตัดสาย DNA ทั้งสองข้างของรอยโรค → helicase ดึงชิ้น oligonucleotide ที่มี dimer ออก → DNA polymerase เติมช่องว่าง → DNA ligase เชื่อม",
+    "distractor_rationales": {
+     "a": "Alkyltransferase เป็น direct reversal ของ O6-methylguanine จาก alkylating agent ไม่เกี่ยวกับ thymine dimer",
+     "b": "N-glycosylase ตัดเบสผิดปกติตัวเดียว (เช่น uracil จาก deamination) เป็นขั้นแรกของ base excision repair ไม่ใช่ทางที่ซ่อม thymine dimer",
+     "c": "MutH ตัดสายใหม่ที่ไม่มี methyl ใน mismatch repair ซึ่งแก้เบสที่จับคู่ผิดจากการจำลอง DNA ไม่ใช่รอยโรคจาก UV",
+     "e": "RecA ทำ strand exchange ใน homologous recombination ซึ่งใช้ซ่อม double-strand break ไม่ใช่การตัด thymine dimer ออก"
+    },
+    "citation": "[S43], [S46], [H8–H9] (NER ของ pyrimidine/thymine dimer; XP: thymine dimers produced by UV are not excised); ตัวลวงจาก [S39], [S41], [S42], [S45]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M17",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Epigenetics",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "Epigenetics"
+   ],
+   "hot_concept": "Epigenetics: histone acetylation/HDAC & DNA methylation",
+   "stem": "ในเซลล์มะเร็งชนิดหนึ่ง ยีน X ซึ่งปกติแสดงออกในเนื้อเยื่อนี้ไม่ถูกถอดรหัสเลย แต่การหาลำดับเบสของยีนทั้งหมดรวมถึง promoter พบว่าปกติ และสภาวะ \"ปิด\" ของยีนนี้ถูกส่งต่อไปยังเซลล์ลูกทุกครั้งที่เซลล์แบ่งตัว ผลการตรวจใดที่บริเวณยีน X สอดคล้องกับกลไกนี้มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cytosine ใน CpG island ของ promoter ถูกเติม methyl อย่างหนาแน่นโดย DNMT"
+    },
+    {
+     "id": "b",
+     "text": "Lysine บน N-terminal tail ของ H3 และ H4 ถูก acetylate มากขึ้นโดย HAT"
+    },
+    {
+     "id": "c",
+     "text": "CpG island ของ promoter ไม่มี methyl และพบ methylation ที่ H3-K4"
+    },
+    {
+     "id": "d",
+     "text": "Adenine ในลำดับ 5'-GATC-3' ถูกเติม methyl อย่างหนาแน่นโดย Dam methylase"
+    },
+    {
+     "id": "e",
+     "text": "พบ point mutation ใน TATA box จนทำให้ RNA polymerase เข้าจับไม่ได้"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "การปิดยีนที่ถ่ายทอดสู่เซลล์ลูก (mitotically heritable) โดยไม่เปลี่ยนลำดับ DNA คือ epigenetics; DNA methylation ที่ cytosine ใน CpG island ของ promoter (โดย DNA methyltransferases/DNMTs) ยับยั้งการแสดงออกของยีน — CpG islands ที่ promoter ต้องไม่มี methyl ยีนจึงจะแสดงออก",
+    "distractor_rationales": {
+     "b": "Histone acetylation โดย HAT สัมพันธ์กับ active chromatin และการกระตุ้นการถอดรหัส ตรงข้ามกับยีนที่ถูกปิด",
+     "c": "Promoter ที่ไม่มี methyl และ H3-K4 methylation เป็นลักษณะของ euchromatin/ยีนที่ทำงาน",
+     "d": "Dam methylase เติม methyl ที่ A ใน GATC ใน E. coli เพื่อให้ mismatch repair แยกสายแม่กับสายใหม่ ไม่ใช่กลไกปิดยีนในเซลล์มนุษย์",
+     "e": "Point mutation เป็นการเปลี่ยนลำดับเบส ขัดกับผลการหาลำดับเบสที่ปกติ และไม่ใช่ epigenetic change"
+    },
+    "citation": "[S26], [S29], [S31], [H13–H14] (นิยาม epigenetics; promoter CpG methylation → gene silencing; euchromatin vs heterochromatin marks); ตัวลวง d จาก [S40–S41], [H9–H10]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L01-M18",
+   "lecture_id": "gen388-L01",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "DNA structure & chromatin packaging",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Structure of Human Genome",
+    "DNA structure & chromatin packaging"
+   ],
+   "hot_concept": "Base pairing: write complementary strand / probe 5'->3'",
+   "stem": "ห้องปฏิบัติการต้องการสังเคราะห์ DNA probe สายเดี่ยวให้จับคู่สม (antiparallel) กับสาย DNA ของผู้ป่วยซึ่งรายงานมาเป็น 3'-ACGATTCG-5' ข้อใดคือลำดับ probe ที่ถูกต้องเมื่อเขียนในทิศ 5'→3' และจำนวนพันธะไฮโดรเจนทั้งหมดระหว่าง probe กับสายของผู้ป่วยเมื่อจับคู่กันครบทั้ง 8 คู่เบส",
+   "options": [
+    {
+     "id": "a",
+     "text": "5'-GCTTAGCA-3' และมีพันธะไฮโดรเจนรวม 24 พันธะ"
+    },
+    {
+     "id": "b",
+     "text": "5'-CGAATCGT-3' และมีพันธะไฮโดรเจนรวม 20 พันธะ"
+    },
+    {
+     "id": "c",
+     "text": "5'-TGCTAAGC-3' และมีพันธะไฮโดรเจนรวม 16 พันธะ"
+    },
+    {
+     "id": "d",
+     "text": "5'-UGCUAAGC-3' และมีพันธะไฮโดรเจนรวม 20 พันธะ"
+    },
+    {
+     "id": "e",
+     "text": "5'-TGCTAAGC-3' และมีพันธะไฮโดรเจนรวม 20 พันธะ"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "สายผู้ป่วยเขียน 3'→5' อยู่แล้ว จึงเขียนเบสคู่สมทีละตำแหน่ง (A–T, C–G) ได้สายใหม่ที่ปลายซ้ายเป็น 5' ทันที: 3'-A C G A T T C G-5' ↔ 5'-T G C T A A G C-3'. คู่ A–T มี 4 คู่ (A, A, T, T) × 2 = 8 พันธะ; คู่ G–C มี 4 คู่ (C, G, C, G) × 3 = 12 พันธะ; รวม 20 พันธะ",
+    "distractor_rationales": {
+     "a": "GCTTAGCA คือสายของผู้ป่วยเองเมื่อเขียนใหม่ในทิศ 5'→3' (ลำดับเดียวกัน ไม่ใช่คู่สม) และ 24 คือการนับทุกคู่เป็น 3 พันธะ",
+     "b": "เป็นลำดับคู่สมที่ถูกกลับทิศ (CGAATCGT คือ TGCTAAGC อ่านย้อน) — กับดัก antiparallel: สายนี้จะวางขนาน (parallel) กับสายผู้ป่วย จึงจับคู่สมไม่ได้",
+     "c": "ลำดับถูกแต่คิดพันธะไฮโดรเจนผิด: 16 คือการนับทุกคู่เป็น 2 พันธะ แต่ G–C มี 3 พันธะ",
+     "d": "ใช้ U ซึ่งเป็นเบสของ RNA; DNA probe ต้องใช้ T"
+    },
+    "citation": "[S5], [S53], [H2] (antiparallel, A คู่ T ด้วย 2 พันธะ, G คู่ C ด้วย 3 พันธะ, ปลาย 5'/3')",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  }
+ ]
+}
