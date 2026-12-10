@@ -777,6 +777,8 @@ body[data-route=quiz] .koi{display:none}
 }
 </style>
 <script>/* visit counter, friends' site only: GoatCounter, no cookies, no personal data */
+/* opening the site once with ?nocount (or ?count) switches counting off (or back on) for that device */
+try { if (/[?&]nocount\b/.test(location.search)) localStorage.setItem("skipgc", "t"); else if (/[?&]count\b/.test(location.search)) localStorage.removeItem("skipgc"); } catch (e) {}
 if (location.hostname === "titleguthib.github.io") addEventListener("load", () => { const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = "https://nekosensei388.goatcounter.com/count"; document.head.appendChild(s); });</script>
 </head>
 <body>
