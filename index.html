@@ -1183,16 +1183,16 @@ function route() {
   if (ui.S && h !== "quiz" && !ui.S.done) { /* leaving a session keeps it until finished */ }
   if (h.startsWith("lec-") && B.lectures.some(l => l.lecture_id === h.slice(4))) { ui.route = "lec"; if (ui.lec !== h.slice(4)) { ui.lec = h.slice(4); ui.sel = new Set(); } }
   else if (h === "quiz" && ui.S) ui.route = "quiz";
-  else if (["review", "stats", "settings", "dress", "titles", "rival"].includes(h) || (h === "idea" && LOCAL) || (h === "map" && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
+  else if (["review", "stats", "settings", "dress", "titles", "rival"].includes(h) || (h === "idea" && LOCAL) || ((h === "map" || h === "oe") && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
   else ui.route = "home";
-  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.r === (["lec", "quiz"].includes(ui.route) ? "home" : ui.route === "cards" ? "web" : ui.route)));
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.r === (["lec", "quiz"].includes(ui.route) ? "home" : ui.route === "cards" ? "web" : ui.route === "oe" ? "map" : ui.route)));
   render(); window.scrollTo(0, 0);
 }
 function render() {
   if (!U.catalog) return;
   viewTick(); checkTitles(); omiCheck(); applyRw();
   const app = $("#app");
-  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "map" ? vMap() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "idea" ? vIdea() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
+  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "map" ? vMap() : ui.route === "oe" ? vOE() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "idea" ? vIdea() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
   document.body.dataset.route = ui.route;
   if (ui.route === "home" && ui.edit) wireDnD();
   if (ui.route === "web") wireWeb();
@@ -2844,8 +2844,108 @@ function wireWeb() {
 
 /* ---------- views: concept frequency map from old exams ---------- */
 const TOPIC_LEC = { T01: "gen388-L01", T02: "gen388-L02", T03: "gen388-L03", T04: "gen388-L04", T05: "gen388-L05", T06: "gen388-L05", T07: "gen388-L06" };
+/* ---------- old-exam practice: seniors' recalled exams, kept apart from the main bank (own attempts in gen388:oe-att, no titles or stats) ---------- */
+const OE = { data: null, loading: false, err: null, S: null, f: { coh: new Set(), lec: new Set(), type: "mcq", keyed: true, mode: "tutor", only: "all" } };
+const OELEC = { L01: "โครงสร้างจีโนม", L02: "Transcription", L03: "Translation", L04: "Gene variations", L05: "Single gene", L06: "Complex/Non-Mendelian", L07: "Pedigree", L08: "Chromosome", L09: "Conventional testing", L10: "NGS", other: "หัวข้ออื่น" };
+const oeAtt = () => (lsGetJ("oe-att") || {}).items || [];
+function oeLast(id) { const a = oeAtt().filter(x => x.id === id); return a[a.length - 1] || null; }
+async function oeLoad() {
+  if (OE.data || OE.loading) return; OE.loading = true;
+  try { const r = await fetch("data/oldexam.json"); if (!r.ok) throw r.status; OE.data = await r.json(); } catch (e) { OE.err = "โหลดข้อสอบเก่าไม่สำเร็จ ลองรีเฟรช"; }
+  OE.loading = false; if (ui.route === "oe") render();
+}
+const oeCohLabel = c => /q:/.test(c) ? "ควิซท้ายคาบ " + c.split(":")[1] : c.endsWith("f") ? "Formative " + c.slice(0, -1) : "รุ่น " + c;
+function oePool() {
+  const f = OE.f, it = OE.data.items;
+  return it.filter(q => (f.type === "quiz" ? q.type === "quiz" : q.type === f.type) && (!f.coh.size || f.coh.has(q.cohort)) && (!f.lec.size || f.lec.has(q.lecture))
+    && (q.type === "kf" || !f.keyed || q.key != null)
+    && (f.only === "all" || (f.only === "new" ? !oeLast(q.id) : oeLast(q.id) && !oeLast(q.id).ok)));
+}
+function vOE() {
+  if (!OE.data) { oeLoad(); return mapSeg() + `<section class="card msg">${OE.err ? esc(OE.err) : "กำลังโหลดข้อสอบเก่า…"}</section>`; }
+  if (OE.S) return vOEQ();
+  const f = OE.f, it = OE.data.items, typeItems = it.filter(q => q.type === f.type);
+  const cohs = [...new Set(typeItems.map(q => q.cohort))], lecs = Object.keys(OELEC).filter(l => typeItems.some(q => q.lecture === l));
+  const pool = oePool(), att = oeAtt(), seen = new Set(att.map(a => a.id)), okN = it.filter(q => { const l = oeLast(q.id); return l && l.ok; }).length;
+  const chip = (k, v, on, lab, n) => `<button class="chip ${on ? "on" : ""}" data-oef="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(lab)}${n != null ? ` <span class="mut">${n}</span>` : ""}</button>`;
+  return mapSeg() + `<section class="card"><h1 style="font-size:clamp(24px,4vw,34px)">ฝึกข้อสอบเก่าล้วน</h1>
+    <p class="warn" style="margin:8px 0 0">ข้อสอบเก่าเป็นข้อที่รุ่นพี่จำมาเขียน บางข้อตัวเลือกไม่ครบหรือถ้อยคำไม่ตรงต้นฉบับ เฉลยทางการมาจากไฟล์เฉลยของรุ่นพี่ ข้อที่ติดป้าย “พี่เฉลยเอง” เฉลยโดยอิงสไลด์ปีนี้ ไม่ใช่เฉลยทางการ</p>
+    <p class="mut small" style="margin:8px 0 0">โหมดนี้แยกจากคลังหลัก คะแนนไม่นับเข้าสถิติ ตราประทับ หรือฉายา · ทำไปแล้ว ${seen.size} จาก ${it.length} ข้อ · ถูกล่าสุด ${okN} ข้อ</p></section>
+   <section class="card"><div class="seg">${[["mcq", "MCQ"], ["kf", "KF"], ["quiz", "ควิซท้ายคาบ"]].filter(([k]) => it.some(q => q.type === k)).map(([k, l]) => `<button data-oetype="${k}" class="${f.type === k ? "on" : ""}">${l} <span class="mut">${it.filter(q => q.type === k).length}</span></button>`).join("")}</div>
+    <h3 style="margin-top:14px">รุ่น</h3><div class="row" style="flex-wrap:wrap;gap:6px">${chip("coh", "", !f.coh.size, "ทุกรุ่น")}${cohs.map(c => chip("coh", c, f.coh.has(c), oeCohLabel(c), typeItems.filter(q => q.cohort === c).length)).join("")}</div>
+    <h3 style="margin-top:14px">บท</h3><div class="row" style="flex-wrap:wrap;gap:6px">${chip("lec", "", !f.lec.size, "ทุกบท")}${lecs.map(l => chip("lec", l, f.lec.has(l), (l === "other" ? "" : l + " ") + OELEC[l], typeItems.filter(q => q.lecture === l).length)).join("")}</div>
+    <h3 style="margin-top:14px">ตัวเลือก</h3><div class="row" style="flex-wrap:wrap;gap:6px">
+     ${f.type !== "kf" ? chip("keyed", "", f.keyed, "เฉพาะข้อที่มีเฉลย") : ""}${chip("only", "all", f.only === "all", "ทุกข้อ")}${chip("only", "new", f.only === "new", "ยังไม่เคยทำ")}${chip("only", "bad", f.only === "bad", "ข้อที่ผิดล่าสุด")}</div>
+    ${f.type !== "kf" ? `<div class="row" style="margin-top:14px"><div class="seg"><button data-oemode="tutor" class="${f.mode === "tutor" ? "on" : ""}">โหมดติว (เฉลยทันที)</button><button data-oemode="exam" class="${f.mode === "exam" ? "on" : ""}">โหมดสอบ (เฉลยตอนส่ง)</button></div></div>` : ""}
+    <div class="row" style="margin-top:16px"><span class="mut">${pool.length} ข้อตรงเงื่อนไข</span><span class="sp"></span>
+     <button class="btn" data-oego="shuffle" ${pool.length ? "" : "disabled"}>สุ่มลำดับ</button><button class="btn pri" data-oego="start" ${pool.length ? "" : "disabled"}>เริ่มทำ ${pool.length} ข้อ</button></div></section>`;
+}
+function oeStart(shuffle) {
+  let ids = oePool().map(q => q.id); if (shuffle) ids = ids.map(i => [i, Math.random()]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  const mode = OE.f.type === "kf" ? "tutor" : OE.f.mode;
+  if (mode === "exam") return askBox("เริ่มทำแบบโหมดสอบ?", `${ids.length} ข้อ · เฉลยจะแสดงหลังกดส่ง · ข้อที่ไม่ได้ตอบจะไม่ถูกบันทึก`, [{ label: "ยกเลิก" }, { label: "เริ่มสอบ", cls: "pri", fn: () => { OE.S = { ids, idx: 0, mode, ans: {}, kf: {}, chk: {}, done: false }; render(); } }]);
+  OE.S = { ids, idx: 0, mode, ans: {}, kf: {}, chk: {}, done: false }; render(); window.scrollTo(0, 0);
+}
+const oeQ = id => OE.data.items.find(q => q.id === id);
+/* pick-all items keep a sorted list of chosen indices; they count only when the set matches the key exactly */
+const oeOk = (q, a) => q.key != null && a != null && (q.multi ? JSON.stringify([...a].sort()) === JSON.stringify(q.key) : a === q.key);
+const oeIsKey = (q, i) => q.key != null && (q.multi ? q.key.includes(i) : q.key === i);
+const oePicked = (q, a, i) => a != null && (q.multi ? a.includes(i) : a === i);
+function oeRec(id, sel, ok) { const a = oeAtt(); a.push({ id, sel, ok, at: Date.now(), mode: OE.S.mode }); lsPut("oe-att", { items: a.slice(-4000) }); }
+function vOEQ() {
+  const S = OE.S, q = oeQ(S.ids[S.idx]), last = S.idx === S.ids.length - 1;
+  const open = S.done || (S.mode === "tutor" && S.ans[q.id] != null && (!q.multi || S.chk[q.id])) || (q.type === "kf");
+  const right = S.done && S.mode === "exam" ? S.ids.filter(id => oeOk(oeQ(id), S.ans[id])).length : 0;
+  let h = `<div class="qbar"><div class="in"><button class="btn sm ghost icon" data-oego="leave" aria-label="ออก">${ic("x")}</button>
+    <div class="qpos"><b>ข้อ ${S.idx + 1}<small> / ${S.ids.length}</small></b><span class="meter"><i style="width:${(100 * (S.idx + 1) / S.ids.length).toFixed(1)}%"></i></span></div><span class="sp"></span></div></div>`;
+  if (S.done && S.mode === "exam" && S.idx === 0) h += `<section class="card"><div class="row"><div><div class="mut small">ผลสอบข้อสอบเก่า</div><div class="big">${right}/${S.ids.length}</div></div><div class="sp"></div><div class="big">${Math.round(100 * right / S.ids.length)}%</div></div></section>`;
+  h += `<section class="card qcard"><div class="qmeta">${esc(oeCohLabel(q.cohort))} ข้อ ${q.n} <span>/</span> ${esc((q.lecture === "other" ? "" : q.lecture + " ") + OELEC[q.lecture])}</div>
+    <div class="small mut" style="margin-bottom:6px">ข้อที่รุ่นพี่จำมา อาจไม่ครบหรือไม่ตรงต้นฉบับ</div>`;
+  if (q.fig_desc) h += `<div class="basis"><b>รูปประกอบในต้นฉบับ:</b> ${esc(q.fig_desc)}</div>`;
+  if (q.type === "kf") {
+    h += `<div class="case">${esc(q.stem)}</div>` + q.parts.map((p, i) => { const sh = S.kf[q.id + "|" + i];
+      return `<div class="part"><div class="stem">${/^\s*\d/.test(p.q) ? "" : `<b>${i + 1}.</b> `}${esc(p.q)}</div>${sh ? `<div class="ex">${p.src === "slides" ? `<b style="color:var(--pine)">คำตอบ:</b> ${esc(p.answer)} <span class="chip on" style="font-size:12px">พี่เฉลยเอง (อิงสไลด์) ไม่ใช่เฉลยทางการ</span>${p.why ? `<div class="mut small">${esc(p.why)}</div>` : ""}` : p.answer ? `<b style="color:var(--pine)">คำตอบจากเฉลยรุ่นพี่:</b> ${esc(p.answer)}` : `<span class="warn">ไม่มีเฉลยส่วนนี้</span>`}${p.doubt ? `<div class="basis"><b>หมายเหตุจากพี่:</b> ${esc(p.doubt.answer)} · ${esc(p.doubt.why)}</div>` : ""}</div>` : `<div class="row"><span class="sp"></span><button class="btn sm" data-oekf="${i}">ดูคำตอบ</button></div>`}</div>`; }).join("");
+  } else {
+    const a = S.ans[q.id];
+    h += `<div class="stem">${esc(q.stem)}</div>${q.multi ? `<div class="small hotl" style="margin:6px 0">เลือกทุกข้อที่ถูก (อาจมีมากกว่า 1 ข้อ)</div>` : ""}<div class="opts">` + q.opts.map((t, i) => { const cls = open ? (oeIsKey(q, i) ? "right" : oePicked(q, a, i) ? "wrong" : "") : (oePicked(q, a, i) ? "pick" : "");
+      return `<div class="optw"><button class="opt ${cls}" data-oeopt="${i}" ${open ? "disabled" : ""}><span class="L">${q.letters[i]}</span><span>${esc(t)}</span></button></div>`; }).join("") + `</div>`;
+    if (q.multi && !open && S.mode === "tutor") h += `<div class="row" style="margin-top:8px"><span class="sp"></span><button class="btn sm pri" data-oego="check" ${a && a.length ? "" : "disabled"}>ตรวจคำตอบ</button></div>`;
+    if (open) h += `<div class="ex">${q.key != null ? `<div><b style="color:var(--pine)">ตอบ ${q.multi ? q.key.map(i => q.letters[i]).join(", ") : q.letters[q.key]}</b>${q.key_src === "slides" ? ` <span class="chip on" style="font-size:12px">พี่เฉลยเอง (อิงสไลด์) ไม่ใช่เฉลยทางการ</span>` : ` <span class="mut small">เฉลยจากไฟล์รุ่นพี่</span>`}</div>` : `<div class="warn">ข้อนี้ไม่มีเฉลย ใช้ฝึกคิดอย่างเดียว</div>`}
+      ${q.unsure ? `<div class="warn" style="margin-top:6px">รุ่นพี่เองก็ไม่แน่ใจเฉลยข้อนี้</div>` : ""}${q.doubt ? `<div class="basis"><b>หมายเหตุจากพี่:</b> สไลด์ปีนี้ชี้ไปที่ข้อ ${esc(q.doubt.key)} ไม่ตรงกับเฉลยรุ่นพี่ · ${esc(q.doubt.why)}</div>` : ""}${q.pnote ? `<div class="basis"><b>หมายเหตุจากพี่:</b> ${esc(q.pnote)}</div>` : ""}${q.note ? `<div style="margin-top:6px"><span class="mut small">โน้ตรุ่นพี่:</span> ${esc(q.note)}</div>` : ""}${q.key_note ? `<div class="basis"><b>เหตุผลจากสไลด์:</b> ${esc(q.key_note)}</div>` : ""}</div>`;
+  }
+  h += `</section><div class="dock qdock">${S.idx > 0 ? `<button class="btn" data-oego="prev">${ic("back")}<span class="hide-s">ก่อนหน้า</span></button>` : `<span></span>`}<span class="sp"></span>
+    ${!last ? `<button class="btn pri" data-oego="next">ถัดไป ${ic("chev")}</button>` : S.done || S.mode === "tutor" ? `<button class="btn pri" data-oego="leave">เสร็จ</button>`
+      : `<button class="btn pri" data-oego="submit">ส่งข้อสอบ ${Object.keys(S.ans).length}/${S.ids.length}</button>`}</div>`;
+  return h;
+}
+function oeSubmit() {
+  const S = OE.S; S.ids.forEach(id => { if (S.ans[id] != null) { const q = oeQ(id); oeRec(id, S.ans[id], oeOk(q, S.ans[id])); } });
+  S.done = true; S.idx = 0; render(); window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => {
+  if (ui.route !== "oe") return;
+  const t = e.target.closest("[data-oef],[data-oetype],[data-oemode],[data-oego],[data-oeopt],[data-oekf]"); if (!t) return;
+  const f = OE.f, d = t.dataset, S = OE.S;
+  if (d.oetype) { f.type = d.oetype; f.coh.clear(); f.lec.clear(); }
+  else if (d.oemode) f.mode = d.oemode;
+  else if (d.oef === "coh" || d.oef === "lec") { const s = f[d.oef]; if (!d.v) s.clear(); else s.has(d.v) ? s.delete(d.v) : s.add(d.v); }
+  else if (d.oef === "keyed") f.keyed = !f.keyed;
+  else if (d.oef === "only") f.only = d.v;
+  else if (d.oeopt != null && S && !S.done) { const q = oeQ(S.ids[S.idx]), i = +d.oeopt;
+    if (q.multi) { if (S.chk[q.id]) return; const cur = S.ans[q.id] || []; S.ans[q.id] = cur.includes(i) ? cur.filter(x => x !== i) : [...cur, i].sort(); if (!S.ans[q.id].length) delete S.ans[q.id]; }
+    else { if (S.mode === "tutor" && S.ans[q.id] != null) return; S.ans[q.id] = i; if (S.mode === "tutor") oeRec(q.id, i, oeOk(q, i)); } }
+  else if (d.oego === "check" && S) { const q = oeQ(S.ids[S.idx]); S.chk[q.id] = 1; oeRec(q.id, S.ans[q.id], oeOk(q, S.ans[q.id])); }
+  else if (d.oekf != null && S) { S.kf[S.ids[S.idx] + "|" + d.oekf] = 1; const q = oeQ(S.ids[S.idx]); if (q.parts.every((p, i) => S.kf[q.id + "|" + i])) oeRec(q.id, null, true); }
+  else if (d.oego === "start" || d.oego === "shuffle") return oeStart(d.oego === "shuffle");
+  else if (d.oego === "next") { S.idx++; render(); return window.scrollTo(0, 0); }
+  else if (d.oego === "prev") { S.idx--; render(); return window.scrollTo(0, 0); }
+  else if (d.oego === "submit") { const blank = S.ids.length - Object.keys(S.ans).length; return blank ? askBox("ส่งข้อสอบเลยไหม?", `ยังไม่ได้ตอบ ${blank} ข้อ ข้อที่ไม่ได้ตอบจะไม่ถูกบันทึก`, [{ label: "กลับไปทำต่อ" }, { label: "ส่งเลย", cls: "pri", fn: oeSubmit }]) : oeSubmit(); }
+  else if (d.oego === "leave") { if (S && !S.done && S.mode === "exam" && Object.keys(S.ans).length) return askBox("ออกจากชุดนี้?", "คำตอบที่เลือกไว้ยังไม่ถูกส่ง ออกตอนนี้จะไม่บันทึกอะไรเลย", [{ label: "ออกโดยไม่บันทึก", fn: () => { OE.S = null; render(); } }, { label: "ทำต่อ", cls: "pri" }]); OE.S = null; }
+  render();
+});
+
 let CM = null, OS = null, PUB = null;
-const mapSeg = () => `<section class="card row"><div class="seg"><button data-mapview="stats" class="${ui.mapView !== "map" ? "on" : ""}">${ic("chart")} สถิติข้อสอบเก่า</button><button data-mapview="map" class="${ui.mapView === "map" ? "on" : ""}">${ic("map")} แผนที่แนวคิด</button></div><span class="sp"></span><span class="mut small">เพื่อนเห็นแค่สถิติแบบย่อ (ตัวเลขรวม · ต่อรุ่น · สัดส่วนหัวข้อ) · แนวคิด แนวโน้ม และแผนที่เห็นเฉพาะเจ้าของ</span></section>`;
+const mapSeg = () => `<section class="card row"><div class="seg"><button data-mapview="stats" class="${ui.mapView !== "map" && ui.route !== "oe" ? "on" : ""}">${ic("chart")} สถิติข้อสอบเก่า</button><button data-mapview="map" class="${ui.mapView === "map" && ui.route !== "oe" ? "on" : ""}">${ic("map")} แผนที่แนวคิด</button><button data-mapview="oe" class="${ui.route === "oe" ? "on" : ""}">${ic("pen")} ฝึกข้อสอบเก่า</button></div><span class="sp"></span><span class="mut small">เพื่อนเห็นแค่สถิติแบบย่อ (ตัวเลขรวม · ต่อรุ่น · สัดส่วนหัวข้อ) · แนวคิด แนวโน้ม และแผนที่เห็นเฉพาะเจ้าของ · ฝึกข้อสอบเก่าเห็นทุกคน</span></section>`;
 function vOldStats() {
   if (!OWNER) return vOldStatsShort();
   if (OS === null) return mapSeg() + `<section class="card msg">กำลังโหลดสถิติ…</section>`;
@@ -2950,7 +3050,7 @@ document.addEventListener("click", e => {
   if (t.dataset.mode) { ui.mode = t.dataset.mode; return render(); }
   if (t.dataset.wlec) return webLec(t.dataset.wlec);
   if (t.dataset.wnode != null) { const id = t.dataset.wnode; webSelect(id, true); if (id) $("#webwrap").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" }); return; }
-  if (t.dataset.mapview) { ui.mapView = t.dataset.mapview; return render(); }
+  if (t.dataset.mapview) { if (t.dataset.mapview === "oe") return go("oe"); ui.mapView = t.dataset.mapview; return ui.route === "oe" ? go("map") : render(); }
   if (t.dataset.maptopic) { ui.mapTopic = t.dataset.maptopic; return render(); }
   if (t.dataset.pick) { const id = t.dataset.pick; ui.sel.has(id) ? ui.sel.delete(id) : ui.sel.add(id); return render(); }
   if (t.dataset.themeSet) { const v = t.dataset.themeSet; lsPut("prefs", { ...(lsGetJ("prefs") || {}), theme: v }); applyTheme(); return render(); }
