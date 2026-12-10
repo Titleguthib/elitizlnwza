@@ -2945,7 +2945,7 @@ document.addEventListener("click", e => {
 });
 
 let CM = null, OS = null, PUB = null;
-const mapSeg = () => `<section class="card row"><div class="seg"><button data-mapview="stats" class="${ui.mapView !== "map" && ui.route !== "oe" ? "on" : ""}">${ic("chart")} สถิติข้อสอบเก่า</button><button data-mapview="map" class="${ui.mapView === "map" && ui.route !== "oe" ? "on" : ""}">${ic("map")} แผนที่แนวคิด</button><button data-mapview="oe" class="${ui.route === "oe" ? "on" : ""}">${ic("pen")} ฝึกข้อสอบเก่า</button></div><span class="sp"></span><span class="mut small">เพื่อนเห็นแค่สถิติแบบย่อ (ตัวเลขรวม · ต่อรุ่น · สัดส่วนหัวข้อ) · แนวคิด แนวโน้ม และแผนที่เห็นเฉพาะเจ้าของ · ฝึกข้อสอบเก่าเห็นทุกคน</span></section>`;
+const mapSeg = () => `<section class="card row"><div class="seg"><button data-mapview="stats" class="${ui.mapView !== "map" && ui.route !== "oe" ? "on" : ""}">${ic("chart")} สถิติข้อสอบเก่า</button>${OWNER ? `<button data-mapview="map" class="${ui.mapView === "map" && ui.route !== "oe" ? "on" : ""}">${ic("map")} แผนที่แนวคิด</button>` : ""}<button data-mapview="oe" class="${ui.route === "oe" ? "on" : ""}">${ic("pen")} ฝึกข้อสอบเก่า</button></div><span class="sp"></span>${OWNER ? `<span class="mut small">เพื่อนเห็นแค่สถิติแบบย่อ (ตัวเลขรวม · ต่อรุ่น · สัดส่วนหัวข้อ) · แนวคิด แนวโน้ม และแผนที่เห็นเฉพาะเจ้าของ · ฝึกข้อสอบเก่าเห็นทุกคน</span>` : ""}</section>`;
 function vOldStats() {
   if (!OWNER) return vOldStatsShort();
   if (OS === null) return mapSeg() + `<section class="card msg">กำลังโหลดสถิติ…</section>`;
@@ -2955,7 +2955,7 @@ function vOldStats() {
 /* friends: totals, items per cohort and share per topic only */
 function vOldStatsShort() {
   if (!PUB) return `<section class="card msg">ยังไม่มีข้อมูลสถิติ</section>`;
-  return oldStatsBody(PUB, false);
+  return mapSeg() + oldStatsBody(PUB, false);
 }
 function oldStatsBody(OS, full) {
   const T = OS.totals, pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;
