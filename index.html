@@ -71,6 +71,11 @@
 .ctban-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.ctban-t b{display:inline-flex;align-items:center;gap:6px;color:light-dark(#9E2A47,#F7A3B5)}.ctban-t small{color:var(--mut)}
 .ctban-av svg{display:block}.ctban .ctx{padding:4px 9px}
 @media (max-width:480px){.ctban-av{display:none}.ctban{flex-wrap:wrap}.ctban-t{flex-basis:calc(100% - 56px);order:1}.ctban .ctx{order:2}.ctban>.btn:not(.ctx){order:3}}
+.ctround{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--sub)}.ctround span{color:var(--mut);font-size:.86rem}
+.cthall{margin-top:12px}.cth-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin-bottom:8px}.cth-h b{display:inline-flex;gap:6px;align-items:center}
+.cthall-l{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.cthw{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line)}
+.cthw.last{border-color:#E9B949;background:light-dark(#FFF8E6,#3A3220)}.cthw-c{display:flex;gap:6px}.cthw-cat{position:relative;display:flex;flex-direction:column;align-items:center}.cthw-cat b{font-size:.8rem}
+.cthw-cat .ctme{top:-4px;right:-6px}.ctcrown{position:absolute;top:2px;right:8px;font-style:normal;font-size:1.1rem}.ctcat.own .ctcrown{right:auto;left:8px;top:28px}
 .ctnm{display:flex;flex-direction:column;gap:4px;margin-top:8px}.ctnm .row{gap:8px;flex-wrap:nowrap}.ctnm input{flex:1;min-width:0;font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .cterr{color:light-dark(#B0304E,#F7A3B5)}.ctcat small{font-size:.72rem;margin-top:-2px}
 .ctme{right:6px;background:var(--ai);color:var(--ai-ink)}
@@ -2017,22 +2022,32 @@ function ctDemo() { // sample rows for a local preview (?ctdemo): never sent any
   const looks = ["agouti.tabby.teal.gold.mirror.none.teal", "white.calico.red.gold.sakura.none.teal", "gray.tabby.indigo.silver.beanie.none.none", "black.plain.purple.gold.leaf.sun.gold",
     "cream.ginger.pink.gold.bow.glasses.pink", "white.tux.teal.silver.cap.plaster.teal", "ginger.tabby.red.gold.santa.none.teal", "gray.gray.indigo.gold.none.mask.gold"];
   const R = [["Timestamp", "kind", "id", "look", "voter"]]; ids.forEach((id, i) => R.push(["", "entry", id, looks[i], id]));
-  [[0, 5], [1, 3], [2, 6], [3, 1], [4, 2], [5, 0], [6, 4], [7, 1]].forEach(([e, k]) => { for (let j = 0; j < k; j++) R.push(["", "vote", ids[e], "", ids[(e + j + 1) % 8]]); });
+  const w = ctWeek(), add = (wk, pl) => pl.forEach(([e, k]) => { for (let j = 0; j < k; j++) R.push(["", "vote", ids[e], "w" + wk, ids[(e + j + 1) % 8]]); });
+  add(w - 2, [[1, 4], [0, 2]]); add(w - 1, [[4, 6], [2, 3], [0, 1]]); add(w, [[0, 5], [1, 3], [2, 6], [3, 1], [4, 2], [5, 0], [6, 4], [7, 1]]);
   return R; }
+const CT_DAY = 864e5, ctWeek = (t = Date.now()) => Math.floor((t + 7 * 36e5 - 4 * CT_DAY) / (7 * CT_DAY));
+const ctWkStart = w => w * 7 * CT_DAY + 4 * CT_DAY - 7 * 36e5; // Monday 00:00 Thai time, as a UTC timestamp
+function ctWkLabel(w) { const f = t => new Date(t).toLocaleDateString("th-TH", { day: "numeric", month: "short", timeZone: "Asia/Bangkok" }); return `${f(ctWkStart(w))} – ${f(ctWkStart(w) + 6 * CT_DAY)}`; }
+function ctLeft() { const ms = ctWkStart(ctWeek() + 1) - Date.now(), d = Math.floor(ms / CT_DAY), h = Math.floor(ms % CT_DAY / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return d ? `${d} วัน ${h} ชม.` : h ? `${h} ชม. ${m} นาที` : `${m} นาที`; }
+function ctLocal() { const cur = ctWeek(), o = lsGetJ("ctvotes"); return o && o.w === cur && o.v ? o.v : {}; } // my not-yet-seen taps, this week only
 let CTD = null, ctBusy = false;
 async function ctLoad(force) {
   if (!ctOn() || ctBusy || (CTD && !force && Date.now() - CTD.at < 60000)) return;
   ctBusy = true; let rows;
-  try { rows = CT.csv ? csvRows(await (await fetch(CT.csv + (CT.csv.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })).text()) : ctDemo(); }
+  try { rows = CT.csv && !ctDemoOn() ? csvRows(await (await fetch(CT.csv + (CT.csv.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })).text()) : ctDemo(); }
   catch (e) { CTD = { cats: [], votes: new Map(), at: Date.now(), err: true }; ctBusy = false; if (ui.route === "contest") render(); return; }
   const h = (rows.shift() || []).map(x => x.trim().toLowerCase()), [iK, iI, iL, iV] = ["kind", "id", "look", "voter"].map(k => h.indexOf(k));
-  const ents = new Map(), votes = new Map(); let n = 0;
+  const ents = new Map(), votes = new Map(), cur = ctWeek(); let n = 0;
   rows.forEach(r => { const k = (r[iK] || "").trim(), id = (r[iI] || "").trim(), v = (r[iV] || "").trim(); if (!CT_ID.test(id) || !CT_ID.test(v)) return;
     if (k === "entry" && v === id) { const P = ctSplit(r[iL]); if (P) ents.set(id, { id, look: P.L, name: P.name, n: ents.has(id) ? ents.get(id).n : ++n }); }
-    else if ((k === "vote" || k === "unvote") && v !== id) votes.set(v + ":" + id, k === "vote"); });
-  const hearts = {}; votes.forEach((on, key) => { if (on) { const id = key.slice(11); hearts[id] = (hearts[id] || 0) + 1; } });
-  CTD = { cats: [...ents.values()].map(e => ({ ...e, hearts: hearts[e.id] || 0 })), votes, at: Date.now() }; ctBusy = false;
-  if (ui.route === "contest") render();
+    else if ((k === "vote" || k === "unvote") && v !== id) { const m = /^w(\d{3,6})$/.exec((r[iL] || "").trim()); if (m && +m[1] <= cur) votes.set(m[1] + ":" + v + ":" + id, k === "vote"); } });
+  const byWk = {}; votes.forEach((on, key) => { if (!on) return; const [w, , id] = key.split(":"); if (!ents.has(id)) return; (byWk[w] = byWk[w] || {})[id] = (byWk[w][id] || 0) + 1; });
+  const champs = Object.keys(byWk).map(Number).filter(w => w < cur).sort((a, b) => b - a).slice(0, 6).map(w => { const H = byWk[w], top = Math.max(...Object.values(H));
+    return { w, top, ids: Object.keys(H).filter(id => H[id] === top).sort((a, b) => ents.get(a).n - ents.get(b).n) }; });
+  const hearts = byWk[cur] || {};
+  CTD = { cats: [...ents.values()].map(e => ({ ...e, hearts: hearts[e.id] || 0 })), votes, champs, ents, at: Date.now() }; ctBusy = false;
+  if (ui.route === "contest" || (ui.route === "home" && ctChampNew())) render();
 }
 async function ctSend(kind, id, look) {
   if (ctDemoOn() || !CT.form) return true;
@@ -2046,9 +2061,10 @@ function vContest() {
   if (!ctOn()) return head + `<section class="card"><p>ยังไม่เปิดประกวด รอเปิดเร็วๆ นี้</p></section>`;
   if (!CTD) { setTimeout(ctLoad); return head + `<section class="card"><p class="mut">กำลังโหลดแมวของทุกคน…</p></section>`; }
   setTimeout(ctLoad);
-  const me = ctMe(), lv = lsGetJ("ctvotes") || {}, sent = lsGetJ("ctmine"), A = av(), myName = lsGetJ("ctname") || "", now = ctLook(A) + (myName ? "|" + myName : "");
+  const cur = ctWeek(); if (CTD.champs && CTD.champs[0] && CTD.champs[0].w === cur - 1) lsPut("ctchamp", cur - 1);
+  const me = ctMe(), lv = ctLocal(), sent = lsGetJ("ctmine"), A = av(), myName = lsGetJ("ctname") || "", now = ctLook(A) + (myName ? "|" + myName : "");
   const mine = CTD.cats.find(c => c.id === me), srvPack = mine && ctPack(mine.look, mine.name), pend = sent && sent !== srvPack && ctSplit(sent);
-  let cats = CTD.cats.map(c => { const srv = !!CTD.votes.get(me + ":" + c.id), on = c.id in lv ? lv[c.id] : srv;
+  let cats = CTD.cats.map(c => { const srv = !!CTD.votes.get(cur + ":" + me + ":" + c.id), on = c.id in lv ? lv[c.id] : srv;
     return { ...c, on, own: c.id === me, hearts: c.hearts + (on && !srv ? 1 : 0) - (!on && srv ? 1 : 0) }; });
   if (pend) { cats = cats.filter(c => !c.own); cats.push({ id: me, look: pend.L, name: pend.name, n: mine ? mine.n : CTD.cats.length + 1, hearts: mine ? mine.hearts : 0, own: true, wait: true }); }
   const rank = {}; cats.slice().sort((a, b) => b.hearts - a.hearts || a.n - b.n).forEach((c, i) => { if (i < 3 && c.hearts > 0) rank[c.id] = i + 1; });
@@ -2058,12 +2074,20 @@ function vContest() {
       <div class="row"><input id="ctname" maxlength="${CT_NAME_MAX + 4}" autocomplete="off" value="${esc(myName)}" placeholder="${esc(autoNm)}" oninput="ctNameIn(this)" data-sent="${esc(inSent)}" data-look="${esc(ctLook(A))}">
       <button class="btn" data-a="ctsend" ${inSent && inSent === now ? "disabled" : ""}>${!inSent ? "ส่งเข้าประกวด" : "อัปเดตชื่อ/ชุด"}</button></div>
       <small class="mut" id="ctnmhint">${ui.ctErr ? `<b class="cterr">${esc(ui.ctErr)}</b>` : inSent && inSent === now ? "ส่งแล้ว · เปลี่ยนชุดหรือชื่อแล้วกดอัปเดตได้" : `ไม่เกิน ${CT_NAME_MAX} ตัวอักษร · ห้ามใส่ชื่อจริง เบอร์โทร หรือไอดี`}</small></form>`;
+  const last = CTD.champs && CTD.champs[0] && CTD.champs[0].w === cur - 1 ? CTD.champs[0] : null, crown = new Set(last ? last.ids : []);
+  const cname = id => { const e = CTD.ents.get(id); return ctName(e.look, e.n, e.name); };
+  const hall = (CTD.champs || []).length ? `<section class="card cthall"><div class="cth-h"><b>👑 แชมป์ประจำสัปดาห์</b><span class="mut small">ตัดสินทุกคืนวันอาทิตย์ 24:00 น.</span></div>
+      <div class="cthall-l">${CTD.champs.map((c, i) => `<div class="cthw${i ? "" : " last"}"><small class="mut">${i ? "" : "สัปดาห์ที่แล้ว · "}${ctWkLabel(c.w)}</small>
+        <div class="cthw-c">${c.ids.slice(0, 3).map(id => `<span class="cthw-cat">${neko("happy", i ? 54 : 78, av(CTD.ents.get(id).look))}<b>${esc(cname(id))}</b>${id === me ? `<i class="ctme">ของฉัน</i>` : ""}</span>`).join("")}</div>
+        <small class="cth">${ctHeart(13)} ${c.top}${c.ids.length > 1 ? ` · เสมอ ${c.ids.length} ตัว` : ""}</small></div>`).join("")}</div></section>` : "";
   const card = c => { const nm = ctName(c.look, c.n, c.name), lab = c.own ? `${nm} แมวของฉัน ${c.hearts} หัวใจ` : `${c.on ? "ถอนหัวใจจาก" : "ให้หัวใจ"} ${nm} ตอนนี้ ${c.hearts} หัวใจ`;
     return `<button class="ctcat${c.on ? " on" : ""}${c.own ? " own" : ""}" ${c.own ? "disabled" : `data-ctv="${c.id}"`} aria-pressed="${!!c.on}" aria-label="${esc(lab)}">
-      ${rank[c.id] ? `<i class="ctrk r${rank[c.id]}">อันดับ ${rank[c.id]}</i>` : ""}${c.own ? `<i class="ctme">${c.wait ? "กำลังขึ้น…" : "ของฉัน"}</i>` : ""}
+      ${rank[c.id] ? `<i class="ctrk r${rank[c.id]}">อันดับ ${rank[c.id]}</i>` : ""}${crown.has(c.id) ? `<i class="ctcrown" title="แชมป์สัปดาห์ที่แล้ว">👑</i>` : ""}${c.own ? `<i class="ctme">${c.wait ? "กำลังขึ้น…" : "ของฉัน"}</i>` : ""}
       ${neko("happy", 92, av(c.look))}<b>${esc(nm)}</b>${c.name ? `<small class="mut">#${c.n}</small>` : ""}<span class="cth">${ctHeart(15)} ${c.hearts}</span></button>`; };
   return head + `<section class="card ctop"><div class="ctme-av">${neko("happy", 70, A)}</div><div class="ctop-t"><b>แตะแมวของเพื่อนเพื่อให้หัวใจ</b>
-      <small class="mut">แตะอีกครั้งเพื่อถอน · ให้ได้ตัวละ 1 หัวใจ</small>${btn}</div></section>
+      <small class="mut">แตะอีกครั้งเพื่อถอน · ให้ได้ตัวละ 1 หัวใจต่อสัปดาห์</small>${btn}</div></section>
+    <div class="ctround" role="status"><b>รอบนี้ ${ctWkLabel(cur)}</b><span>ตัดสินในอีก ${ctLeft()} · หัวใจเริ่มนับใหม่ทุกวันจันทร์</span></div>
+    ${hall}
     <div class="row ctbar"><div class="seg" role="group" aria-label="เรียงลำดับ">${[["top", "หัวใจมากสุด"], ["new", "มาใหม่"]].map(([k, l]) => `<button data-ctsort="${k}" class="${sort === k ? "on" : ""}" aria-pressed="${sort === k}">${l}</button>`).join("")}</div>
       <span class="sp"></span><span class="mut small">${cats.length} ตัว</span><button class="btn sm ghost" data-a="ctref">รีเฟรช</button></div>
     ${CTD.err ? `<p class="mut small">โหลดไม่สำเร็จ ลองกดรีเฟรชอีกครั้ง</p>` : ""}
@@ -2075,19 +2099,26 @@ function ctNameIn(el) { const v = ctClean(el.value), b = el.form.querySelector("
   const pack = el.dataset.look + (v ? "|" + v : ""); b.disabled = !!el.dataset.sent && el.dataset.sent === pack;
   h.textContent = b.disabled ? "ส่งแล้ว · เปลี่ยนชุดหรือชื่อแล้วกดอัปเดตได้" : `ไม่เกิน ${CT_NAME_MAX} ตัวอักษร · ห้ามใส่ชื่อจริง เบอร์โทร หรือไอดี`; }
 /* home notice while the contest is open; gone for good once closed or the contest page is visited */
+function ctChampNew() { const c = CTD && CTD.champs && CTD.champs[0]; return !!(c && c.w === ctWeek() - 1 && lsGetJ("ctchamp") !== c.w); }
 function ctBanner() {
-  if (!ctOn() || !(LOCAL || ctDemoOn()) || lsGetJ("ctnote")) return "";
+  if (!ctOn() || !(LOCAL || ctDemoOn())) return "";
+  setTimeout(ctLoad);
+  if (ctChampNew()) { const c = CTD.champs[0], e = CTD.ents.get(c.ids[0]), mine = c.ids.includes(ctMe());
+    return `<section class="ctban" role="status"><span class="ctban-av" aria-hidden="true">${neko("happy", 54, av(e.look))}</span>
+    <span class="ctban-t"><b>👑 ${mine ? "แมวของคุณได้แชมป์ประจำสัปดาห์!" : `แชมป์แมวประจำสัปดาห์: ${esc(ctName(e.look, e.n, e.name))}${c.ids.length > 1 ? ` และอีก ${c.ids.length - 1} ตัว` : ""}`}</b><small>${ctWkLabel(c.w)} · ${c.top} หัวใจ · รอบใหม่เริ่มแล้ว ไปโหวตกันต่อ</small></span>
+    <button class="btn sm" data-a="ctgo">ไปดู</button><button class="btn sm ghost ctx" data-a="ctnote" aria-label="ปิดแจ้งเตือนประกวดแมว">✕</button></section>`; }
+  if (lsGetJ("ctnote")) return "";
   return `<section class="ctban" role="status"><span class="ctban-av" aria-hidden="true">${neko("wow", 54, av())}</span>
-    <span class="ctban-t"><b>${ctHeart(15)} ประกวดแมวเปิดแล้ว!</b><small>แต่งตัวเนโกะ ตั้งชื่อ แล้วส่งเข้าประกวด · แตะแมวของเพื่อนเพื่อให้หัวใจ</small></span>
+    <span class="ctban-t"><b>${ctHeart(15)} ประกวดแมวเปิดแล้ว!</b><small>แต่งตัวเนโกะ ตั้งชื่อ แล้วส่งเข้าประกวด · แตะแมวของเพื่อนเพื่อให้หัวใจ · ตัดสินทุกสัปดาห์</small></span>
     <button class="btn sm" data-a="ctgo">ไปดู</button><button class="btn sm ghost ctx" data-a="ctnote" aria-label="ปิดแจ้งเตือนประกวดแมว">✕</button></section>`;
 }
 const ctLast = {};
 async function ctVote(id) {
   if (!CT_ID.test(id) || id === ctMe() || Date.now() - (ctLast[id] || 0) < 1200) return; ctLast[id] = Date.now();
-  const lv = lsGetJ("ctvotes") || {}, srv = !!(CTD && CTD.votes.get(ctMe() + ":" + id)), on = !(id in lv ? lv[id] : srv);
-  lv[id] = on; lsPut("ctvotes", lv); sfx(on ? "ok" : "tap"); render();
+  const w = ctWeek(), lv = ctLocal(), srv = !!(CTD && CTD.votes.get(w + ":" + ctMe() + ":" + id)), on = !(id in lv ? lv[id] : srv);
+  lv[id] = on; lsPut("ctvotes", { w, v: lv }); sfx(on ? "ok" : "tap"); render();
   const el = document.querySelector(`[data-ctv="${id}"]`); if (el && on) el.classList.add("pop");
-  ctSend(on ? "vote" : "unvote", id);
+  ctSend(on ? "vote" : "unvote", id, "w" + w);
 }
 function avSet(k, v) {
   const lk = AVLOCK[k], p = lsGetJ("prefs") || {}, a = { ...(p.av || {}) }, m = { ...(p.rw || {}) };
@@ -3342,7 +3373,7 @@ document.addEventListener("click", e => {
       lsPut("ctname", nm); const L = ctLook(av()) + (nm ? "|" + nm : ""); lsPut("ctmine", L); sfx("combo"); render(); ctSend("entry", ctMe(), L).then(ok => { if (!ok) { lsPut("ctmine", null); ui.ctErr = "ส่งไม่สำเร็จ ลองกดอีกครั้ง"; render(); } }); return; }
     case "ctref": { ctLoad(true); return; }
     case "ctgo": { lsPut("ctnote", 1); location.hash = "#contest"; return; }
-    case "ctnote": { lsPut("ctnote", 1); sfx("tap"); return render(); }
+    case "ctnote": { lsPut("ctnote", 1); if (ctChampNew()) lsPut("ctchamp", CTD.champs[0].w); sfx("tap"); return render(); }
     case "avrand": { DSL[ui.dch || "neko"].forEach(([k]) => { const opts = AVO[k].filter(o => !(AVLOCK[k] && AVLOCK[k][0] === o[0]) || avUnlocked(k)); avSet(k, opts[Math.floor(Math.random() * opts.length)][0]); }); applyRw(); sfx("tap"); return render(); }
     case "avreset": { DSL[ui.dch || "neko"].forEach(([k]) => avSet(k, AVDEF[k])); applyRw(); return render(); }
     case "startall": return startSession(allIds(), null);
