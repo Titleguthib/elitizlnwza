@@ -71,11 +71,11 @@
 .ctban-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.ctban-t b{display:inline-flex;align-items:center;gap:6px;color:light-dark(#9E2A47,#F7A3B5)}.ctban-t small{color:var(--mut)}
 .ctban-av svg{display:block}.ctban .ctx{padding:4px 9px}
 @media (max-width:480px){.ctban-av{display:none}.ctban{flex-wrap:wrap}.ctban-t{flex-basis:calc(100% - 56px);order:1}.ctban .ctx{order:2}.ctban>.btn:not(.ctx){order:3}}
-.ctround{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--sub)}.ctround span{color:var(--mut);font-size:.86rem}
+.ctround{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--sub)}.ctround span{color:var(--mut);font-size:.86rem}.ctround .ctprize{flex-basis:100%;color:var(--ink)}
 .cthall{margin-top:12px}.cth-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin-bottom:8px}.cth-h b{display:inline-flex;gap:6px;align-items:center}
 .cthall-l{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.cthw{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line)}
 .cthw.last{border-color:#E9B949;background:light-dark(#FFF8E6,#3A3220)}.cthw-c{display:flex;gap:6px}.cthw-cat{position:relative;display:flex;flex-direction:column;align-items:center}.cthw-cat b{font-size:.8rem}
-.cthw-cat .ctme{top:-4px;right:-6px}.ctcrown{position:absolute;top:2px;right:8px;font-style:normal;font-size:1.1rem}.ctcat.own .ctcrown{right:auto;left:8px;top:28px}
+.cthw-cat .ctme{top:auto;bottom:20px;right:-12px}.ctcrown{position:absolute;top:2px;right:8px;font-style:normal;font-size:1.1rem}.ctcat.own .ctcrown{right:auto;left:8px;top:28px}
 .ctnm{display:flex;flex-direction:column;gap:4px;margin-top:8px}.ctnm .row{gap:8px;flex-wrap:nowrap}.ctnm input{flex:1;min-width:0;font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .cterr{color:light-dark(#B0304E,#F7A3B5)}.ctcat small{font-size:.72rem;margin-top:-2px}
 .ctme{right:6px;background:var(--ai);color:var(--ai-ink)}
@@ -465,6 +465,7 @@ a.brand{color:inherit;text-decoration:none}
 .rvval{white-space:nowrap;font-size:13px;color:var(--mut)}.rvval b{font-size:18px;color:var(--ink)}
 .rvdel{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
 @media(max-width:600px){.rvcard{flex-basis:100%}.rvgo b{display:none}}
+.ctgo svg{color:#F28AA0}.ctgo small{display:none}@media(max-width:600px){.ctgo small{display:block;font-size:11px;font-weight:700;line-height:1}}
 .omirow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px}.omirow .omi{margin:0}
 .fire{display:inline-flex;align-items:center;gap:4px;padding:6px 10px 6px 8px;border-radius:999px;border:1px solid var(--band-line);background:rgba(255,255,255,.06);color:var(--band-ink);font-size:14px;cursor:default}
 .fire svg{transform:scale(var(--fs));transform-origin:50% 90%}.fire .fo{fill:#F08A2E}.fire .fi{fill:#FFD66B}
@@ -869,21 +870,26 @@ const OL = 'stroke="#2B2622" stroke-width="3" stroke-linejoin="round" stroke-lin
 const AVO = {
   fur: [["white", "ขาว", "#FFFDF8"], ["cream", "ครีม", "#F7E6C8"], ["gray", "เทา", "#D6D1CB"], ["ginger", "ส้มอ่อน", "#F6C690"], ["agouti", "น้ำตาลเทา", "#CDBDA3"], ["black", "ดำ", "#4A403B"]],
   coat: [["calico", "สามสี", "#E9A24B", "#3A3330"], ["ginger", "ลายส้ม", "#E9A24B", "#E9A24B"], ["tux", "ลายดำ", "#3A3330", "#3A3330"], ["gray", "ลายเทา", "#8E8781", "#8E8781"], ["tabby", "ลายสลิด", "#5E4F43", "#5E4F43"], ["plain", "ไม่มีลาย", "", ""]],
-  collar: [["red", "แดง", "#C8402F"], ["indigo", "คราม", "#2D4E8A"], ["teal", "เขียวหัวเป็ด", "#2C6E7A"], ["pink", "ชมพู", "#E07A86"], ["purple", "ม่วง", "#7B5EA7"]],
+  collar: [["red", "แดง", "#C8402F"], ["indigo", "คราม", "#2D4E8A"], ["teal", "เขียวหัวเป็ด", "#2C6E7A"], ["pink", "ชมพู", "#E07A86"], ["purple", "ม่วง", "#7B5EA7"], ["silver", "เงินแชมป์", "#AEB4BD"], ["bronze", "ทองแดงแชมป์", "#B5703C"]],
   bell: [["gold", "ทอง", "#E9B949"], ["silver", "เงิน", "#C9CDD3"]],
-  hat: [["none", "ไม่ใส่"], ["sakura", "ดอกซากุระ"], ["bow", "โบว์"], ["cap", "หมวกรับปริญญา"], ["santa", "หมวกคริสต์มาส"], ["beanie", "หมวกไหมพรม"], ["mirror", "กระจกส่องหน้าผาก"], ["leaf", "ใบไม้บนหัว"], ["hachi", "ผ้าคาด 必勝"]],
+  hat: [["none", "ไม่ใส่"], ["sakura", "ดอกซากุระ"], ["bow", "โบว์"], ["cap", "หมวกรับปริญญา"], ["santa", "หมวกคริสต์มาส"], ["beanie", "หมวกไหมพรม"], ["mirror", "กระจกส่องหน้าผาก"], ["leaf", "ใบไม้บนหัว"], ["crown", "มงกุฎแชมป์"], ["hachi", "ผ้าคาด 必勝"]],
   face: [["none", "ไม่ใส่"], ["glasses", "แว่นกลม"], ["sun", "แว่นกันแดด"], ["mask", "ผ้าปิดปาก"], ["plaster", "พลาสเตอร์แปะแก้ม"]],
   scope: [["teal", "เขียวหัวเป็ด", "#2C6E7A", "#9FC9CF"], ["pink", "ชมพู", "#C25A78", "#F5B9C6"], ["gold", "ทอง", "#A57A1C", "#F3D27A"], ["none", "ไม่ใส่", "", ""]],
   dar: [["red", "แดง", "#C8402F", "#F3D27A"], ["indigo", "คราม", "#2D4E8A", "#F3D27A"], ["pink", "ชมพู", "#E98FA0", "#8E2A1E"], ["white", "ขาว", "#F6F1E6", "#C8402F"], ["black", "ดำ", "#3A3330", "#E9B949"], ["gold", "ทองคำ", "#D9A520", "#7A2416"]],
   kit: [["orange", "ส้ม", "#E8893A"], ["white", "ขาว", "#F3EEE6"], ["silver", "เงิน", "#B9BCC4"], ["gold", "ทอง", "#E3B04B"]]
 };
 const AVLOCK = { hat: ["hachi", "hachi"], dar: ["gold", "gold"] }; // slot: [item, reward id]
+/* contest prizes: best weekly place this device's cat has reached (gen388:ctwon = { w<week>: place }) */
+const CTLOCK = { hat: { crown: 1 }, collar: { silver: 2, bronze: 3 } }, CTPLACE = ["", "อันดับ 1", "อันดับ 2", "อันดับ 3"];
+function ctBest() { const v = Object.values(lsGetJ("ctwon") || {}).filter(x => x >= 1 && x <= 3); return v.length ? Math.min(...v) : 9; }
+const ctHas = (k, v) => !(CTLOCK[k] && CTLOCK[k][v]) || ctBest() <= CTLOCK[k][v];
 const AVDEF = { fur: "white", coat: "calico", collar: "red", bell: "gold", hat: "none", face: "none", scope: "teal", dar: "red", kit: "orange" };
 function av(over) {
   const a = { ...((lsGetJ("prefs") || {}).av || {}), ...(over || {}) }, o = {};
   for (const k in AVO) {
     const lk = AVLOCK[k];
     if (lk && !(over && over[k])) { if (rw(lk[1])) { o[k] = AVO[k].find(x => x[0] === lk[0]); continue; } if (a[k] === lk[0]) a[k] = AVDEF[k]; }
+    if (!(over && over[k]) && !ctHas(k, a[k])) a[k] = AVDEF[k];
     o[k] = AVO[k].find(x => x[0] === a[k]) || AVO[k].find(x => x[0] === AVDEF[k]);
   }
   return o;
@@ -907,6 +913,7 @@ function neko(mood = "happy", size = 110, A = av()) {
     beanie: `<path d="M27 37 C27 9 93 9 93 37 Z" fill="${col}" ${OL}/><path d="M44 17 v16 M60 13 v20 M76 17 v16" stroke="rgba(0,0,0,.18)" stroke-width="2"/><rect x="24" y="31" width="72" height="10" rx="5" fill="${col}" ${OL}/><path d="M30 36 h60" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="60" cy="9" r="6.5" fill="#FFFDF8" ${OL}/>`,
     mirror: `<path d="M27 40 Q60 26 93 40" fill="none" stroke="#5A504A" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="29" r="9.5" fill="#DDE7EE" stroke="#5A504A" stroke-width="2.6"/><circle cx="60" cy="29" r="2.4" fill="#5A504A"/><path d="M54 25 l4 -2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
     leaf: `<g transform="translate(63 26) rotate(-18)"><path d="M0 0 C-3 -14 10 -21 17 -19 C17 -8 9 0 0 0 Z" fill="#7FB069" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0 C5 -6 10 -12 15 -17" stroke="#2B2622" stroke-width="1.2" fill="none"/></g>`,
+    crown: `<path d="M37 33 L33 11 L47 22 L60 6 L73 22 L87 11 L83 33 Z" fill="#F0C24A" ${OL} stroke-linejoin="round"/><rect x="35" y="29" width="50" height="8" rx="3" fill="#D9A520" ${OL}/><circle cx="60" cy="6" r="3.4" fill="#C8402F" stroke="#2B2622" stroke-width="1.4"/><circle cx="33" cy="11" r="2.6" fill="#FFFDF8" stroke="#2B2622" stroke-width="1.2"/><circle cx="87" cy="11" r="2.6" fill="#FFFDF8" stroke="#2B2622" stroke-width="1.2"/><circle cx="48" cy="33" r="2.2" fill="#2C6E7A"/><circle cx="60" cy="33" r="2.6" fill="#C8402F"/><circle cx="72" cy="33" r="2.2" fill="#2C6E7A"/><path d="M45 25 l4 -3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`,
     santa: `<path d="M30 28 C32 10 50 2 68 4 C86 6 98 14 104 22 L94 30 Z" fill="#C8402F" ${OL}/><rect x="26" y="24" width="72" height="11" rx="5.5" fill="#FFFDF8" ${OL}/><circle cx="104" cy="21" r="6" fill="#FFFDF8" ${OL}/>`
   };
   const faces = {
@@ -1286,7 +1293,7 @@ function vHome() {
   else if (nextL) { const left = nextL.qids.filter(q => status(q) === "new").length; eyebrow = "ทำต่อ"; title = esc(lecMeta(nextL.lecture_id).display_name); sub = `เหลืออีก ${left} ข้อในบทนี้`; cta = `<button class="btn pri lg" data-a="next-lec" data-id="${esc(nextL.lecture_id)}">ทำต่อ</button>`; }
   else { eyebrow = "ครบทุกข้อแล้ว"; title = "ลองสอบเสมือนจริง"; sub = "80 ข้อ 2 ชั่วโมง สุ่มตามสัดส่วนข้อสอบจริง"; cta = `<button class="btn pri lg" data-a="mock" data-n="80">เริ่มสอบ</button>`; }
   let h = ctBanner() + `<section class="hero">${rw("fuji") ? FUJI : ""}${rw("torii") ? TORII : ""}<div class="in">
-    <div class="today"><div class="tl"><div class="omirow">${vOmi()}${vFire()}<button class="fire rvgo" data-go="rival" aria-label="การ์ดประลองกับเพื่อน">${TROPHY}<b>ประลอง</b></button></div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1><p class="lede">${sub}</p><div class="cta">${cta}</div></div>
+    <div class="today"><div class="tl"><div class="omirow">${vOmi()}${vFire()}<button class="fire rvgo" data-go="rival" aria-label="การ์ดประลองกับเพื่อน">${TROPHY}<b>ประลอง</b></button>${ctOn() && (LOCAL || ctDemoOn()) ? `<button class="fire rvgo ctgo" data-go="contest" aria-label="ประกวดแมว รอบนี้ตัดสินในอีก ${ctLeft()}">${ctHeart(16)}<b>ประกวดแมว</b><small>ประกวด</small></button>` : ""}</div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1><p class="lede">${sub}</p><div class="cta">${cta}</div></div>
       ${vKake()}<div class="side"><button class="dressgo" data-go="dress" aria-label="แต่งตัวเนโกะเซนเซ">${pal(neko(due || nextL || !done ? "happy" : "wow"), due ? "ทวนก่อนนะ เหมียว" : !done ? "เริ่มกันเลย!" : nextL ? "อีกนิดเดียว!" : "เก่งมาก!")}<span class="dtag">${ic("pen")} แต่งตัว</span></button><div class="count" aria-label="อีก ${days} วันถึงวันสอบ"><b>${days >= 0 ? days : 0}</b><span>วันถึงสอบ<br>25 ธ.ค.</span></div></div></div>
     ${done ? `<div class="prog"><span><b>${done}</b> จาก ${all} ข้อ</span><span>ตอบถูก <b>${Math.round(100 * ok / done)}%</b></span><span class="meter"><i style="width:${(100 * done / all).toFixed(1)}%"></i></span></div>` : ""}
     <div class="karyo">${lecs.map(chrom).join("")}</div>
@@ -1436,6 +1443,7 @@ TT.push(
   { id: "c-daikichi", g: "cute", c: "le", k: "大吉さん", r: "ไดคิจิซัง", m: "คนดวงดีแห่งศาลเจ้า", how: "เขย่าเซียมซีได้ 大吉", fact: "大吉 คือระดับดีที่สุดของเซียมซี (おみくじ) ที่ศาลเจ้าญี่ปุ่น ถ้าได้ใบไม่ดี คนญี่ปุ่นนิยมผูกใบเซียมซีไว้ที่ราวในศาลเจ้า ให้เคราะห์ร้ายอยู่ที่นั่นแทนที่จะติดตัวกลับบ้าน", q: f => [f.daikichi, 1] },
   { id: "c-omamori", g: "cute", c: "la", k: "お守り集め", r: "โอมาโมริ อัตสึเมะ", m: "นักสะสมเครื่องราง", how: "ทำภารกิจเซียมซีสำเร็จ 5 วัน", fact: "โอมาโมริมีหลายแบบตามเรื่องที่ขอ เช่น 学業成就 ให้การเรียนสำเร็จ หรือ 合格 ให้สอบผ่าน ไม่ควรแกะถุงดูข้างใน และนิยมนำไปคืนศาลเจ้าแล้วรับอันใหม่ปีละครั้ง", q: f => [f.charms, 5] },
   { id: "c-oshare", g: "cute", c: "sk", k: "おしゃれ猫", r: "โอชาเระ เนโกะ", m: "เนโกะแฟชั่นนิสต้า", how: "แต่งตัวในห้องแต่งตัวต่างจากชุดเริ่มต้น 3 ชิ้น", fact: "おしゃれ แปลว่าแต่งตัวเก๋ ปลอกคอแดงกับกระดิ่งของแมวกวัก (招き猫) ว่ากันว่ามาจากแมวเลี้ยงสมัยเอโดะ ที่เจ้าของผูกปลอกคอผ้าสีแดงพร้อมกระดิ่งให้", q: f => [f.dress, 3] },
+  { id: "c-ouja", g: "cute", c: "le", k: "猫の王者", r: "เนโกะ โนะ โอจะ", m: "แชมป์แมวประจำสัปดาห์", how: "แมวของเราได้อันดับ 1 ในประกวดแมวประจำสัปดาห์", fact: "แมวกวัก (招き猫) ที่ยกมือขวา ว่ากันว่าเรียกเงินทอง ส่วนตัวที่ยกมือซ้ายเรียกผู้คนและลูกค้า แมวที่เพื่อนๆ ให้หัวใจมากที่สุดของสัปดาห์ ก็คือแมวที่เรียกคนได้เก่งที่สุดในสำนัก", q: f => [f.ctWin, 1] },
   { id: "c-nakama", g: "cute", c: "pk", k: "仲間", r: "นาคามะ", m: "เพื่อนร่วมสำนัก", how: "เพิ่มเพื่อนในตารางประลองครบ 3 คน", fact: "仲間 มาจาก 仲 (ความสนิท) กับ 間 (ระหว่าง) หมายถึงพวกพ้องที่ไปทางเดียวกัน การติวกับเพื่อนแล้วผลัดกันอธิบายช่วยให้จำได้ดีขึ้น เพราะต้องเรียบเรียงความรู้ให้คนอื่นเข้าใจ", q: f => [f.rivals, 3] }
 );
 function cuteFacts() {
@@ -1447,7 +1455,7 @@ function cuteFacts() {
   return { bestRun, morn: all.filter(a => hr(a) >= 4 && hr(a) < 8).length, night: all.filter(a => hr(a) >= 22 || hr(a) < 4).length,
     wkend: days.filter(d => d.getDay() % 6 === 0).length, fixed: fixed.size, lecAll: B.lectures.length, lecTried: B.lectures.filter(l => l.qids.some(q => tried.has(q))).length,
     daikichi: om.some(o => o && o.f === 0) ? 1 : 0, charms: om.filter(o => o && o.done).length,
-    dress: Object.keys(AVDEF).filter(k => A[k] && A[k][0] !== AVDEF[k]).length, rivals: Object.keys(rvAll()).length };
+    dress: Object.keys(AVDEF).filter(k => A[k] && A[k][0] !== AVDEF[k]).length, rivals: Object.keys(rvAll()).length, ctWin: Object.values(lsGetJ("ctwon") || {}).filter(r => r === 1).length };
 }
 const ttProg = (t, f) => { const [a, b] = t.q(f); return [Math.min(a, b), b]; };
 function ttNeed(t, s) { return t.tier === 1 ? Math.max(1, Math.ceil(s.total / 4)) : t.tier === 2 ? Math.ceil(s.total / 2) : s.total; }
@@ -1541,6 +1549,7 @@ const TTI = {
   "c-daikichi": '<rect x="19" y="8" width="26" height="48" rx="3"/><path d="M19 15h26M19 49h26" stroke-width="1.8"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor" stroke="none" font-family="serif">大吉</text>',
   "c-omamori": '<path d="M20 22h24v28a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4Z"/><path d="M20 22l12-10 12 10"/><circle cx="32" cy="12" r="2.4" fill="currentColor"/><path d="M26 32h12M26 39h12M26 46h8" stroke-width="2"/>',
   "c-oshare": '<path d="M32 33 12 21v24Z"/><path d="M32 33 52 21v24Z"/><rect x="27" y="28" width="10" height="10" rx="3" fill="currentColor"/><path d="M14 10l1.4 3L18 14l-2.6 1.2L14 18l-1.4-2.8L10 14l2.6-1Z M50 48l1.4 3 2.6 1-2.6 1.2L50 56l-1.4-2.8L46 52l2.6-1Z" fill="currentColor" stroke="none"/>',
+  "c-ouja": '<path d="M14 44 10 19l12 10 10-16 10 16 12-10-4 25Z"/><path d="M14 51h36" stroke-width="3.4"/><circle cx="32" cy="36" r="3" fill="currentColor"/>',
   "c-nakama": '<circle cx="22" cy="21" r="7"/><circle cx="42" cy="21" r="7"/><path d="M9 52c0-11 6-17 13-17s13 6 13 17M29 52c0-11 6-17 13-17s13 6 13 17"/><path d="M28 42h8" stroke-width="3"/>',
   "s-kaiden": '<path d="M18 24h28v16H18Z"/><circle cx="18" cy="32" r="8"/><circle cx="46" cy="32" r="8"/><path d="M24 29h14M24 35h10" stroke-width="2"/><circle cx="43" cy="44" r="5.4" fill="#F0606B" stroke="none"/><path d="M32 6v6M32 52v6M8 32H4M60 32h-4M14 14l4 4M50 14l-4 4M14 50l4-4M50 50l-4-4" stroke-width="2"/>'
 };
@@ -1973,11 +1982,13 @@ function vDress() {
   const A = av(), ch = ui.dch || "neko", mood = ui.dmood || "happy";
   const stage = ch === "neko" ? neko(mood, 190, A) : ch === "daruma" ? daruma(true, 150, A) : kitsune(160, "", A);
   const slot = ([k, label, sw]) => {
-    const lk = AVLOCK[k], open = avUnlocked(k), r = lk && RW.find(x => x.id === lk[1]);
-    return `<div class="dgrp"><div class="dk">${label}</div><div class="dopts" role="group" aria-label="${label}">${AVO[k].map(o => {
-      const locked = lk && lk[0] === o[0] && !open, on = A[k][0] === o[0], dis = locked ? " disabled" : "";
+    const lk = AVLOCK[k], open = avUnlocked(k), r = lk && RW.find(x => x.id === lk[1]), ctShow = ctOn() && (LOCAL || ctDemoOn());
+    const opts = AVO[k].filter(o => ctHas(k, o[0]) || ctShow), ctl = Object.keys(CTLOCK[k] || {}).filter(v => !ctHas(k, v) && ctShow);
+    return `<div class="dgrp"><div class="dk">${label}</div><div class="dopts" role="group" aria-label="${label}">${opts.map(o => {
+      const locked = (lk && lk[0] === o[0] && !open) || !ctHas(k, o[0]), on = A[k][0] === o[0], dis = locked ? " disabled" : "";
       return sw ? `<button class="dsw${on ? " on" : ""}" data-av="${k}" data-v="${o[0]}" aria-pressed="${on}"${dis} aria-label="${label} ${o[1]}${locked ? " ยังล็อกอยู่" : ""}"><i style="${swStyle(k, o)}">${locked ? ic("lock") : ""}</i><span>${o[1]}</span></button>`
         : `<button class="chip${on ? " on" : ""}" data-av="${k}" data-v="${o[0]}" aria-pressed="${on}"${dis}>${locked ? ic("lock") + " " : ""}${o[1]}</button>`; }).join("")}</div>
+      ${ctl.map(v => `<div class="dlock">${ic("lock")} ${AVO[k].find(o => o[0] === v)[1]} ปลดล็อกเมื่อแมวของเราได้${CTPLACE[CTLOCK[k][v]]}${CTLOCK[k][v] > 1 ? " ขึ้นไป" : ""} ในประกวดแมวประจำสัปดาห์</div>`).join("")}
       ${lk && !open ? `<div class="dlock">${ic("lock")} ${AVO[k].find(o => o[0] === lk[0])[1]} ปลดล็อกจากของรางวัล “${r.name}” (${r.t === "q" ? `ทำครบ 20 ข้อ 済 ครบ ${r.need} วัน` : `เช็คอิน 出 ครบ ${r.need} วัน`})</div>` : ""}</div>`; };
   return `<div class="sec-h"><h1 class="pg">ห้องแต่งตัว</h1><span class="sp"></span><span class="mut small">เลือกแล้วบันทึกให้ทันที</span></div>
    <section class="card dress"><div class="dstage"><div class="dstage-in">${stage}</div><div class="dname">${DNAME[ch]}</div>
@@ -2024,6 +2035,8 @@ function ctDemo() { // sample rows for a local preview (?ctdemo): never sent any
   const R = [["Timestamp", "kind", "id", "look", "voter"]]; ids.forEach((id, i) => R.push(["", "entry", id, looks[i], id]));
   const w = ctWeek(), add = (wk, pl) => pl.forEach(([e, k]) => { for (let j = 0; j < k; j++) R.push(["", "vote", ids[e], "w" + wk, ids[(e + j + 1) % 8]]); });
   add(w - 2, [[1, 4], [0, 2]]); add(w - 1, [[4, 6], [2, 3], [0, 1]]); add(w, [[0, 5], [1, 3], [2, 6], [3, 1], [4, 2], [5, 0], [6, 4], [7, 1]]);
+  if (/[?&]ctwin\b/.test(location.search)) { const me = ctMe(); R.push(["", "entry", me, "agouti.tabby.teal.gold.crown.none.teal|เจ้าส้มจี๊ด", me]);
+    for (let j = 0; j < 7; j++) R.push(["", "vote", me, "w" + (w - 1), ids[j]]); for (let j = 0; j < 3; j++) R.push(["", "vote", me, "w" + (w - 2), ids[j]]); }
   return R; }
 const CT_DAY = 864e5, ctWeek = (t = Date.now()) => Math.floor((t + 7 * 36e5 - 4 * CT_DAY) / (7 * CT_DAY));
 const ctWkStart = w => w * 7 * CT_DAY + 4 * CT_DAY - 7 * 36e5; // Monday 00:00 Thai time, as a UTC timestamp
@@ -2045,9 +2058,15 @@ async function ctLoad(force) {
   const byWk = {}; votes.forEach((on, key) => { if (!on) return; const [w, , id] = key.split(":"); if (!ents.has(id)) return; (byWk[w] = byWk[w] || {})[id] = (byWk[w][id] || 0) + 1; });
   const champs = Object.keys(byWk).map(Number).filter(w => w < cur).sort((a, b) => b - a).slice(0, 6).map(w => { const H = byWk[w], top = Math.max(...Object.values(H));
     return { w, top, ids: Object.keys(H).filter(id => H[id] === top).sort((a, b) => ents.get(a).n - ents.get(b).n) }; });
+  const place = {}; Object.keys(byWk).map(Number).filter(w => w < cur).forEach(w => { const H = byWk[w];
+    Object.keys(H).forEach(id => { const r = 1 + Object.values(H).filter(x => x > H[id]).length; if (r <= 3) (place[id] = place[id] || {})["w" + w] = r; }); });
+  ents.forEach(e => { const best = Math.min(9, ...Object.values(place[e.id] || {})); CT_KEYS.forEach(k => { const need = CTLOCK[k] && CTLOCK[k][e.look[k]]; if (need && best > need) e.look = { ...e.look, [k]: AVDEF[k] }; }); });
+  const me = ctMe(), won = lsGetJ("ctwon") || {}; let grew = false;
+  Object.entries(place[me] || {}).forEach(([w, r]) => { if (!won[w] || r < won[w]) { won[w] = r; grew = true; } });
+  if (grew) { lsPut("ctwon", won); setTimeout(checkTitles); }
   const hearts = byWk[cur] || {};
-  CTD = { cats: [...ents.values()].map(e => ({ ...e, hearts: hearts[e.id] || 0 })), votes, champs, ents, at: Date.now() }; ctBusy = false;
-  if (ui.route === "contest" || (ui.route === "home" && ctChampNew())) render();
+  CTD = { place, cats: [...ents.values()].map(e => ({ ...e, hearts: hearts[e.id] || 0 })), votes, champs, ents, at: Date.now() }; ctBusy = false;
+  if (ui.route === "contest" || (ui.route === "home" && ctChampNew()) || (grew && ui.route === "dress")) render();
 }
 async function ctSend(kind, id, look) {
   if (ctDemoOn() || !CT.form) return true;
@@ -2086,7 +2105,8 @@ function vContest() {
       ${neko("happy", 92, av(c.look))}<b>${esc(nm)}</b>${c.name ? `<small class="mut">#${c.n}</small>` : ""}<span class="cth">${ctHeart(15)} ${c.hearts}</span></button>`; };
   return head + `<section class="card ctop"><div class="ctme-av">${neko("happy", 70, A)}</div><div class="ctop-t"><b>แตะแมวของเพื่อนเพื่อให้หัวใจ</b>
       <small class="mut">แตะอีกครั้งเพื่อถอน · ให้ได้ตัวละ 1 หัวใจต่อสัปดาห์</small>${btn}</div></section>
-    <div class="ctround" role="status"><b>รอบนี้ ${ctWkLabel(cur)}</b><span>ตัดสินในอีก ${ctLeft()} · หัวใจเริ่มนับใหม่ทุกวันจันทร์</span></div>
+    <div class="ctround" role="status"><b>รอบนี้ ${ctWkLabel(cur)}</b><span>ตัดสินในอีก ${ctLeft()} · หัวใจเริ่มนับใหม่ทุกวันจันทร์</span>
+      <span class="ctprize"><b>รางวัล</b> อันดับ 1: มงกุฎแชมป์ + ฉายา 猫の王者 · อันดับ 2: ปลอกคอเงินแชมป์ · อันดับ 3: ปลอกคอทองแดงแชมป์</span></div>
     ${hall}
     <div class="row ctbar"><div class="seg" role="group" aria-label="เรียงลำดับ">${[["top", "หัวใจมากสุด"], ["new", "มาใหม่"]].map(([k, l]) => `<button data-ctsort="${k}" class="${sort === k ? "on" : ""}" aria-pressed="${sort === k}">${l}</button>`).join("")}</div>
       <span class="sp"></span><span class="mut small">${cats.length} ตัว</span><button class="btn sm ghost" data-a="ctref">รีเฟรช</button></div>
@@ -2103,7 +2123,10 @@ function ctChampNew() { const c = CTD && CTD.champs && CTD.champs[0]; return !!(
 function ctBanner() {
   if (!ctOn() || !(LOCAL || ctDemoOn())) return "";
   setTimeout(ctLoad);
-  if (ctChampNew()) { const c = CTD.champs[0], e = CTD.ents.get(c.ids[0]), mine = c.ids.includes(ctMe());
+  if (ctChampNew()) { const c = CTD.champs[0], e = CTD.ents.get(c.ids[0]), mine = c.ids.includes(ctMe()), my = ((CTD.place || {})[ctMe()] || {})["w" + c.w];
+    if (my) return `<section class="ctban" role="status"><span class="ctban-av" aria-hidden="true">${neko("happy", 54, av())}</span>
+    <span class="ctban-t"><b>👑 แมวของคุณได้${CTPLACE[my]} ประจำสัปดาห์!</b><small>${ctWkLabel(c.w)} · ปลดล็อก${my === 1 ? "มงกุฎแชมป์ ปลอกคอเงินแชมป์ ปลอกคอทองแดงแชมป์ และฉายา 猫の王者" : my === 2 ? "ปลอกคอเงินแชมป์ และปลอกคอทองแดงแชมป์" : "ปลอกคอทองแดงแชมป์"} ไปใส่ได้ที่ห้องแต่งตัว</small></span>
+    <button class="btn sm" data-go="dress">แต่งตัว</button><button class="btn sm ghost ctx" data-a="ctnote" aria-label="ปิดแจ้งเตือนประกวดแมว">✕</button></section>`;
     return `<section class="ctban" role="status"><span class="ctban-av" aria-hidden="true">${neko("happy", 54, av(e.look))}</span>
     <span class="ctban-t"><b>👑 ${mine ? "แมวของคุณได้แชมป์ประจำสัปดาห์!" : `แชมป์แมวประจำสัปดาห์: ${esc(ctName(e.look, e.n, e.name))}${c.ids.length > 1 ? ` และอีก ${c.ids.length - 1} ตัว` : ""}`}</b><small>${ctWkLabel(c.w)} · ${c.top} หัวใจ · รอบใหม่เริ่มแล้ว ไปโหวตกันต่อ</small></span>
     <button class="btn sm" data-a="ctgo">ไปดู</button><button class="btn sm ghost ctx" data-a="ctnote" aria-label="ปิดแจ้งเตือนประกวดแมว">✕</button></section>`; }
@@ -2122,7 +2145,7 @@ async function ctVote(id) {
 }
 function avSet(k, v) {
   const lk = AVLOCK[k], p = lsGetJ("prefs") || {}, a = { ...(p.av || {}) }, m = { ...(p.rw || {}) };
-  if (!AVO[k] || !AVO[k].some(o => o[0] === v)) return;
+  if (!AVO[k] || !AVO[k].some(o => o[0] === v) || !ctHas(k, v)) return;
   if (lk && v === lk[0]) { if (!avUnlocked(k)) return; m[lk[1]] = true; }
   else { if (lk) m[lk[1]] = false; a[k] = v; }
   lsPut("prefs", { ...p, av: a, rw: m });
@@ -2185,7 +2208,7 @@ function resetBox(fixed) {
 }
 /* backup / restore code for progress kept in the browser */
 function backupCode() {
-  const data = { v: 3, flags: U.flags, mistakes: U.mistakes, att: U.att, checkin: lsGetJ("checkin") || {}, stamp20: lsGetJ("stamp20") || {}, firefix: lsGetJ("firefix") || {}, firefree: fireFree(), rw: (lsGetJ("prefs") || {}).rw || {}, av: (lsGetJ("prefs") || {}).av || {}, pal: (lsGetJ("prefs") || {}).pal || null, titles: ttGot(), omikuji: omiAll() };
+  const data = { v: 3, flags: U.flags, mistakes: U.mistakes, att: U.att, checkin: lsGetJ("checkin") || {}, stamp20: lsGetJ("stamp20") || {}, firefix: lsGetJ("firefix") || {}, firefree: fireFree(), rw: (lsGetJ("prefs") || {}).rw || {}, av: (lsGetJ("prefs") || {}).av || {}, pal: (lsGetJ("prefs") || {}).pal || null, titles: ttGot(), omikuji: omiAll(), ctwon: lsGetJ("ctwon") || {}, ctme: lsGetJ("ctme") || null };
   const b = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
   return "G388-" + b + "~" + h53(SIGK + b);
 }
@@ -2224,6 +2247,8 @@ function restoreCode(code) {
   if (signed && d.omikuji && typeof d.omikuji === "object") { const cur = omiAll(); Object.entries(d.omikuji).forEach(([k, v]) => { if (day(k) && v && typeof v.f === "number" && OMF[v.f] && (!cur[k] || (v.done && !cur[k].done))) cur[k] = v; }); lsPut("omikuji", cur); }
   /* titles travel only in a signed code; everything is then re-checked against the answers */
   if (signed && d.titles && typeof d.titles === "object") { const cur = ttGot(); TT.forEach(t => { const v = d.titles[t.id]; if (typeof v === "number" && v <= lim) cur[t.id] = cur[t.id] ? Math.min(cur[t.id], v) : v; }); lsPut("titles", cur); }
+  if (signed && d.ctwon && typeof d.ctwon === "object") { const cur = lsGetJ("ctwon") || {}; Object.entries(d.ctwon).forEach(([w, r]) => { if (/^w\d{3,6}$/.test(w) && [1, 2, 3].includes(r) && (!cur[w] || r < cur[w])) cur[w] = r; }); lsPut("ctwon", cur); }
+  if (signed && typeof d.ctme === "string" && /^[a-z0-9]{10}$/.test(d.ctme) && !lsGetJ("ctmine")) lsPut("ctme", d.ctme);
   if (d.av && typeof d.av === "object" && !(lsGetJ("prefs") || {}).av) { const a = {}; Object.keys(AVO).forEach(k => { if (typeof d.av[k] === "string" && AVO[k].some(o => o[0] === d.av[k])) a[k] = d.av[k]; }); lsPut("prefs", { ...(lsGetJ("prefs") || {}), av: a }); }
   if (typeof d.pal === "string" && PALS.some(x => x[0] === d.pal) && !(lsGetJ("prefs") || {}).pal) { lsPut("prefs", { ...(lsGetJ("prefs") || {}), pal: d.pal }); applyTheme(); }
   /* rewards switch on only if this device has really unlocked them */
@@ -3374,7 +3399,7 @@ document.addEventListener("click", e => {
     case "ctref": { ctLoad(true); return; }
     case "ctgo": { lsPut("ctnote", 1); location.hash = "#contest"; return; }
     case "ctnote": { lsPut("ctnote", 1); if (ctChampNew()) lsPut("ctchamp", CTD.champs[0].w); sfx("tap"); return render(); }
-    case "avrand": { DSL[ui.dch || "neko"].forEach(([k]) => { const opts = AVO[k].filter(o => !(AVLOCK[k] && AVLOCK[k][0] === o[0]) || avUnlocked(k)); avSet(k, opts[Math.floor(Math.random() * opts.length)][0]); }); applyRw(); sfx("tap"); return render(); }
+    case "avrand": { DSL[ui.dch || "neko"].forEach(([k]) => { const opts = AVO[k].filter(o => (!(AVLOCK[k] && AVLOCK[k][0] === o[0]) || avUnlocked(k)) && ctHas(k, o[0])); avSet(k, opts[Math.floor(Math.random() * opts.length)][0]); }); applyRw(); sfx("tap"); return render(); }
     case "avreset": { DSL[ui.dch || "neko"].forEach(([k]) => avSet(k, AVDEF[k])); applyRw(); return render(); }
     case "startall": return startSession(allIds(), null);
     case "mock": return startSession(mockPick(+t.dataset.n), null, { kind: "mock", mode: "exam" });
