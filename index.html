@@ -24,6 +24,16 @@
    COLOUR navy band, cool-grey app ground, white sheets; one app blue for actions, carmine wrong/flags, green correct
    TYPE   Anuphan (Cadson Demak) for all Thai and Latin text, Inter for figures; weight carries hierarchy, not a second face
    LAYOUT top bar with icon tabs on laptop, bottom tab bar on phones; 1080px column; sheets with soft edges */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+.tcard{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font:inherit;position:relative;min-height:120px}
+.tcard:hover{border-color:var(--ai)}.tcard b{font-size:17px;padding-right:30px}.tcard span{font-size:13.5px;color:var(--mut);line-height:1.45}.tcard small{margin-top:auto;font-size:12px;color:var(--ai);font-weight:600}
+.tcard .tno{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--ai-soft);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:13px}
+.toolcard .tag{font-size:12px;color:var(--ai);font-weight:600}#toolhost{margin-top:10px}
+.srsrow{display:flex;gap:8px;margin:10px 0 4px}.srsrow .btn{flex:1}
+.shl h2{font-size:18px;margin:0 0 8px}.shi{border-top:1px solid var(--line);padding:10px 0}.shh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.shx{font-size:12px;color:var(--shu);background:var(--shu-soft);border-radius:8px;padding:1px 7px}.shp{margin-top:5px}.sha{color:var(--pine);font-weight:600;line-height:1.5}.shr{font-size:13.5px;line-height:1.55;color:var(--ink);opacity:.85}
+.printonly{display:none}
+@media print{body{background:#fff!important;color:#000}body>*:not(main),.noprint,.tabs,nav,header{display:none!important}.printonly{display:block;font-size:18px}.card{box-shadow:none!important;border:0!important;background:#fff!important;padding:4px 0!important}.shi{break-inside:avoid}.sha{color:#1b5e20}}
 :root{color-scheme:light dark;
  --bg:light-dark(#EEF0E1,#121612);--paper:light-dark(#FBFBF4,#1A1F1A);--sub:light-dark(#E5E9D8,#232A23);
  --ink:light-dark(#1D2118,#E9ECE0);--mut:light-dark(#5F6656,#A3AB98);--line:light-dark(#D9DEC8,#2D352C);
@@ -788,6 +798,7 @@ if (location.hostname === "titleguthib.github.io") addEventListener("load", () =
   <button class="tab" data-r="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>วันนี้</span></button>
   <button class="tab" data-r="review"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg><span>ทวนข้อผิด</span></button>
   <button class="tab" data-r="stats"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>สถิติ</span></button>
+  <button class="tab" data-r="tools"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5.2 5.2L4 16v4h4l5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>เครื่องมือ</span></button>
   <button class="tab" data-r="web" id="tabweb" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/><path d="M11 7.1 6.2 15.9M13 7.1l4.8 8.8M7.3 18h9.4"/></svg><span>ใยความรู้</span></button>
   <button class="tab" data-r="map" id="tabmap" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span>ข้อสอบเก่า</span></button>
   <button class="tab" data-r="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>ตั้งค่า</span></button>
@@ -1187,7 +1198,7 @@ function route() {
   if (ui.S && h !== "quiz" && !ui.S.done) { /* leaving a session keeps it until finished */ }
   if (h.startsWith("lec-") && B.lectures.some(l => l.lecture_id === h.slice(4))) { ui.route = "lec"; if (ui.lec !== h.slice(4)) { ui.lec = h.slice(4); ui.sel = new Set(); } }
   else if (h === "quiz" && ui.S) ui.route = "quiz";
-  else if (["review", "stats", "settings", "dress", "titles", "rival"].includes(h) || (h === "idea" && LOCAL) || ((h === "map" || h === "oe") && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
+  else if (["review", "stats", "tools", "settings", "dress", "titles", "rival"].includes(h) || (h === "idea" && LOCAL) || ((h === "map" || h === "oe") && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
   else ui.route = "home";
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.r === (["lec", "quiz"].includes(ui.route) ? "home" : ui.route === "cards" ? "web" : ui.route === "oe" ? "map" : ui.route)));
   render(); window.scrollTo(0, 0);
@@ -1196,10 +1207,11 @@ function render() {
   if (!U.catalog) return;
   viewTick(); checkTitles(); omiCheck(); applyRw();
   const app = $("#app");
-  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "map" ? vMap() : ui.route === "oe" ? vOE() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "idea" ? vIdea() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
+  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "tools" ? vTools() : ui.route === "map" ? vMap() : ui.route === "oe" ? vOE() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "idea" ? vIdea() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
   document.body.dataset.route = ui.route;
   if (ui.route === "home" && ui.edit) wireDnD();
   if (ui.route === "web") wireWeb();
+  if (ui.route === "tools") mountTool();
   fxReveal();
 }
 
@@ -2259,6 +2271,62 @@ function vReview() {
   return h;
 }
 
+/* ---------- study tools: each lives in tools/<id>.js and is loaded only when opened ---------- */
+const TOOLV = "1";
+const TOOLS = [
+  ["calc", "โจทย์คำนวณไม่จำกัด", "Hardy-Weinberg · Bayes · ความเสี่ยงในครอบครัว สุ่มตัวเลขใหม่ทุกข้อ พร้อมวิธีทำ", "L05 · L07"],
+  ["pedigree", "ฝึกอ่านผังเครือญาติ", "สุ่มผังใหม่ทุกครั้ง หาแบบการถ่ายทอดและความน่าจะเป็น", "L05 · L07"],
+  ["testpick", "เลือกวิธีตรวจให้ถูกเคส", "karyotype · FISH · MLPA · microarray · NGS · Southern blot", "L09 · L10"],
+  ["karyo", "อ่านคาริโอไทป์และ ISCN", "อ่านสัญกรณ์โครโมโซม แล้วบอกโรคและกลไก", "L08"],
+  ["variant", "ถอดรหัส variant", "อ่าน HGVS และจัดชั้นแบบ ACMG", "L04"],
+  ["sheet", "ชีทสรุปจากข้อที่ผิด", "รวมข้อที่เคยผิดเป็นหน้าเดียว อ่านคืนก่อนสอบหรือสั่งพิมพ์", "ทุกบท"],
+  ["cards", "บัตรคำทวนตามรอบ", "จำได้แล้วเว้นนานขึ้น จำไม่ได้กลับมาเร็ว", "ทุกบท"]
+];
+const TL = {}; // id -> { p: load promise, el: mounted element kept between renders }
+function toolLoad(id) {
+  if (!TL[id]) TL[id] = { p: new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = `tools/${id}.js?v=${TOOLV}`; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }) };
+  return TL[id].p;
+}
+function toolApi(id) {
+  const k = "tool-" + id;
+  return { load: n => (lsGetJ(k) || {})[n], save: (n, v) => { const o = lsGetJ(k) || {}; o[n] = v; lsPut(k, o); }, esc, sfx: n => sfx(n === "ok" || n === "bad" ? n : "tap") };
+}
+function mountTool() {
+  const id = ui.tool, host = $("#toolhost"); if (!host || !id) return;
+  if (TL[id] && TL[id].el) { host.replaceChildren(TL[id].el); return; }
+  toolLoad(id).then(() => {
+    const m = (window.STUDY_TOOLS || {})[id]; if (!m) throw new Error("no module");
+    if (!TL[id].el) { const el = document.createElement("div"); el.className = "toolroot"; m.mount(el, toolApi(id)); TL[id].el = el; }
+    const h = $("#toolhost"); if (h && ui.tool === id) h.replaceChildren(TL[id].el);
+  }).catch(() => { delete TL[id]; const h = $("#toolhost"); if (h) h.innerHTML = `<p class="msg">โหลดเครื่องมือไม่สำเร็จ ลองเปิดใหม่อีกครั้ง</p>`; });
+}
+function vTools() {
+  const t = TOOLS.find(x => x[0] === ui.tool);
+  if (!t) return `<section class="card"><p class="eyebrow">Study tools</p><h1>เครื่องมือฝึก</h1><p class="mut small">ฝึกทักษะที่ข้อสอบชอบออก ทุกอย่างสร้างจากสไลด์ปีนี้ ความคืบหน้าเก็บไว้ในเครื่องนี้</p></section>
+    <div class="tgrid">${TOOLS.filter(x => x[0] !== "cards" || GW).map((x, i) => `<button class="tcard" data-tool="${x[0]}"><span class="tno">${i + 1}</span><b>${x[1]}</b><span>${x[2]}</span><small>${x[3]}</small></button>`).join("")}</div>`;
+  const head = `<div class="sec-h noprint"><button class="btn sm ghost back" data-tool="">${ic("back")} เครื่องมือทั้งหมด</button></div>`;
+  return head + (t[0] === "sheet" ? vSheet() : `<section class="card toolcard"><div class="row"><h1 style="font-size:24px">${t[1]}</h1><span class="sp"></span><span class="tag">${t[3]}</span></div><div id="toolhost"><p class="msg">กำลังโหลด…</p></div></section>`);
+}
+/* one-page summary of everything the student got wrong, revealed or flagged: the right answer and why */
+function vSheet() {
+  const ms = Object.entries(U.mistakes).filter(([id]) => B.q[id]);
+  if (!ms.length) return `<section class="card msg">${pal(daruma(true, 90), "ยังไม่มีข้อผิด")}<h2>ยังไม่มีข้อให้สรุป</h2><p>ข้อที่ตอบผิด กดดูเฉลย หรือติดธงไว้ จะถูกรวมเป็นชีทสรุปที่นี่</p><button class="btn pri" data-go="home">ไปทำข้อสอบ</button></section>`;
+  const ok = (p, q) => { const o = (p.options || []).find(o => o.id === p.correct_answer); return o ? o.text : ""; };
+  const item = ([id, m]) => {
+    const q = B.q[id], miss = m.times_missed ? `<span class="shx">ผิด ${m.times_missed} ครั้ง</span>` : "";
+    const parts = q.format === "kf" ? q.parts : [q];
+    return `<div class="shi"><div class="shh"><b>${q.format === "kf" ? "KF" : "ข้อ " + qNo(id)}</b> <span class="mut">${esc(q.subtopic || "")}</span>${miss}${U.flags[id] ? `<span class="flagged">${ic("flag")}</span>` : ""}</div>` +
+      parts.map(p => { const e = p.explanation || {}; return `<div class="shp">${q.format === "kf" && p.prompt ? `<div class="mut small">${esc(p.prompt)}</div>` : ""}<div class="sha">✓ ${esc(ok(p))}</div>${e.correct_rationale ? `<div class="shr">${esc(e.correct_rationale)}</div>` : ""}</div>`; }).join("") + `</div>`;
+  };
+  let h = `<section class="card row noprint"><div><h1 style="font-size:26px">ชีทสรุปจากข้อที่ผิด</h1><div class="mut small">${ms.length} ข้อ เรียงตามบท ข้อที่ผิดบ่อยขึ้นก่อน · มีแค่คำตอบที่ถูกและเหตุผล ไม่มีโจทย์</div></div><span class="sp"></span><button class="btn" data-a="sheetprint">พิมพ์ / บันทึก PDF</button></section><div class="sheet"><h1 class="printonly">ชีทสรุปจากข้อที่ผิด · Genome 388-131</h1>`;
+  for (const L of B.lectures) {
+    const rows = ms.filter(([id]) => qLec(id) === L.lecture_id); if (!rows.length) continue;
+    rows.sort((a, b) => (b[1].times_missed || 0) - (a[1].times_missed || 0) || String(B.q[a[0]].subtopic).localeCompare(String(B.q[b[0]].subtopic)));
+    h += `<section class="card shl"><h2>${esc(lecMeta(L.lecture_id).display_name)} <span class="mut small">${rows.length} ข้อ</span></h2>${rows.map(item).join("")}</section>`;
+  }
+  return h + `</div>`;
+}
+
 /* ---------- views: analytics ---------- */
 /* predicted MCQ score: own accuracy per lecture (latest attempt) weighted by the Table of specification */
 function vPredict() {
@@ -2371,7 +2439,9 @@ const wName = n => { const m = B.lectures.find(l => l.lecture_id === wPad(n)); r
 /* flashcards from the knowledge web: front = concept, back = summary + diagram */
 const CS = { lec: "all", i: 0, flip: false, ord: null };
 function cardList() {
-  let ns = GW.nodes.slice(); if (CS.lec !== "all") ns = ns.filter(n => n.lid === CS.lec);
+  let ns = GW.nodes.slice();
+  if (CS.lec === "due") { const S = lsGetJ("cardsrs") || {}, now = Date.now(); ns = ns.filter(n => S[n.id] && S[n.id].d <= now); }
+  else if (CS.lec !== "all") ns = ns.filter(n => n.lid === CS.lec);
   if (CS.ord) { const r = new Map(CS.ord.map((id, i) => [id, i])); ns.sort((a, b) => (r.get(a.id) ?? 0) - (r.get(b.id) ?? 0)); }
   else ns.sort((a, b) => a.ln - b.ln || String(a.label).localeCompare(String(b.label)));
   return ns;
@@ -2382,10 +2452,11 @@ function vCards() {
   const n = ns[CS.i], lecs = [...new Set(GW.nodes.map(x => x.ln))].sort((a, b) => a - b);
   const qs = n ? (n.qids || []).filter(q => B.q[q]) : [];
   return `<section class="card webhead"><div><p class="eyebrow">Flashcards</p><h1>บัตรคำ</h1><p class="mut small">${N} ใบ จากใยความรู้ · แตะบัตรหรือกด Space เพื่อพลิก · ลูกศรซ้ายขวาเพื่อเปลี่ยนใบ</p><button class="btn sm ghost" data-go="web" style="margin-top:6px">${ic("back")} กลับไปใยความรู้</button></div>
-    <div class="wchips"><button class="chip ${CS.lec === "all" ? "on" : ""}" data-clec="all">ทุกบท</button>${lecs.map(k => `<button class="chip ${CS.lec === wPad(k) ? "on" : ""}" data-clec="${wPad(k)}"><span class="lg"><i style="background:${wCol(k)}">${k}</i>${esc(wName(k))}</span></button>`).join("")}</div></section>
+    <div class="wchips"><button class="chip ${CS.lec === "due" ? "on" : ""}" data-clec="due">ถึงรอบทวน (${(() => { const S = lsGetJ("cardsrs") || {}, now = Date.now(); return Object.values(S).filter(r => r.d <= now).length; })()})</button><button class="chip ${CS.lec === "all" ? "on" : ""}" data-clec="all">ทุกบท</button>${lecs.map(k => `<button class="chip ${CS.lec === wPad(k) ? "on" : ""}" data-clec="${wPad(k)}"><span class="lg"><i style="background:${wCol(k)}">${k}</i>${esc(wName(k))}</span></button>`).join("")}</div></section>
   ${n ? `<div class="fcard ${CS.flip ? "back" : "front"}" data-cflip role="button" tabindex="0" aria-label="${CS.flip ? "พลิกกลับด้านหน้า" : "พลิกดูคำอธิบาย"}" style="--c:${wCol(n.ln)}">
-     ${CS.flip ? `<div class="fc-in"><span class="tag">${esc(wName(n.ln))}</span><div class="fc-l">${esc(n.label)}</div><p class="wsum">${esc(n.summary || "")}</p>${dgFig(n.id)}${qs.length ? `<button class="btn sm" data-a="webq" data-ids="${esc(qs.join(","))}">ทำข้อที่เกี่ยวข้อง (${qs.length})</button>` : ""}</div>`
-       : `<div class="fc-in"><span class="tag">${esc(wName(n.ln))}${n.kind ? " · " + esc(n.kind) : ""}</span><div class="fc-t">${esc(n.label)}</div>${n.thai ? `<div class="fc-th">${esc(n.thai)}</div>` : ""}<div class="mut small fc-h">นึกคำอธิบายในใจก่อน แล้วแตะเพื่อพลิก</div></div>`}</div>`
+     ${CS.flip ? `<div class="fc-in"><span class="tag">${esc(wName(n.ln))}</span><div class="fc-l">${esc(n.label)}</div><p class="wsum">${esc(n.summary || "")}</p>${dgFig(n.id)}${qs.length ? `<button class="btn sm" data-a="webq" data-ids="${esc(qs.join(","))}">ทำข้อที่เกี่ยวข้อง (${qs.length})</button>` : ""}
+       <div class="srsrow"><button class="btn" data-a="cagain">ยังจำไม่ได้</button><button class="btn pri" data-a="cgood">จำได้แล้ว</button></div>${(() => { const r = (lsGetJ("cardsrs") || {})[n.id]; return r ? `<div class="mut small">${r.d > Date.now() ? "รอบทวนถัดไป " + new Date(r.d).toLocaleDateString("th-TH", { day: "numeric", month: "short" }) : "ถึงรอบทวนแล้ว"}</div>` : ""; })()}</div>`
+       : `<div class="fc-in"><span class="tag">${esc(wName(n.ln))}${n.kind ? " · " + esc(n.kind) : ""}</span><div class="fc-t">${esc(n.label)}</div>${n.thai ? `<div class="fc-th">${esc(n.thai)}</div>` : ""}<div class="mut small fc-h">นึกคำอธิบายในใจก่อน แล้วแตะเพื่อพลิก แล้วบอกว่าจำได้ไหม</div></div>`}</div>`
     : `<p class="msg">ไม่มีบัตรในบทนี้</p>`}
   <div class="dock"><button class="btn" data-a="cprev" ${CS.i > 0 ? "" : "disabled"}>${ic("back")}<span class="hide-s">ก่อนหน้า</span></button><span class="sp"></span><span class="num">${N ? CS.i + 1 : 0} / ${N}</span>
     <button class="btn ghost" data-a="cshuf" aria-pressed="${!!CS.ord}">${CS.ord ? "เรียงตามบท" : "สุ่มลำดับ"}</button><span class="sp"></span><button class="btn pri" data-a="cnext" ${CS.i < N - 1 ? "" : "disabled"}>ถัดไป ${ic("chev")}</button></div>`;
@@ -3022,6 +3093,9 @@ function vMap() {
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
+  if (e.target.closest("#toolhost")) return; // study tools handle their own clicks
+  const tp = e.target.closest("[data-tool]");
+  if (tp) { const id = tp.dataset.tool; if (id === "cards") { location.hash = "cards"; return; } ui.tool = id || null; sfx("tap"); render(); window.scrollTo(0, 0); return; }
   const mk = e.target.closest("mark[data-hl]");
   if (mk && ui.S) { const q = mk.closest(".hlable").dataset.hlq; (ui.S.hl[q] || []).splice(+mk.dataset.hl, 1); return render(); }
   const fc = e.target.closest("[data-cflip]");
@@ -3076,6 +3150,10 @@ document.addEventListener("click", e => {
     case "hl": ui.hlOn = !ui.hlOn; return render();
     case "hint": { const q = ui.S.items[ui.S.idx]; (ui.S.hint = ui.S.hint || {})[q] = !ui.S.hint[q]; return render(); }
     case "sound": { const p = lsGetJ("prefs") || {}; lsPut("prefs", { ...p, sound: !p.sound }); if (!p.sound) sfx("ok"); return render(); }
+    case "sheetprint": window.print(); return;
+    case "cgood": case "cagain": { const n = cardList()[CS.i]; if (!n) return; const S = lsGetJ("cardsrs") || {}, r = S[n.id] || { b: 0 };
+      r.b = t.dataset.a === "cgood" ? Math.min(r.b + 1, 5) : 0; r.d = Date.now() + (t.dataset.a === "cgood" ? [1, 2, 4, 7, 14, 30][r.b] * DAY : 6e5); S[n.id] = r; lsPut("cardsrs", S);
+      sfx(t.dataset.a === "cgood" ? "ok" : "tap"); CS.flip = false; if (CS.lec !== "due" && CS.i < cardList().length - 1) CS.i++; return render(); }
     case "cnext": CS.i++; CS.flip = false; sfx("tap"); return render();
     case "cprev": CS.i--; CS.flip = false; sfx("tap"); return render();
     case "cshuf": { if (CS.ord) CS.ord = null; else { const ids = GW.nodes.map(n => n.id); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } CS.ord = ids; } CS.i = 0; CS.flip = false; return render(); }
