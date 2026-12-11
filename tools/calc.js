@@ -1,6 +1,6 @@
 /* Study tool: calc — โจทย์คำนวณไม่จำกัด (Hardy-Weinberg / recurrence risk / Bayes)
    Content source: Genome Lectures 05 Single Gene Disorders (_notes.md 3.3–3.6, 3.11, ตารางหัวข้อ 5),
-   07 Pedigree Analysis (Assignment 3 ข้อ 4, 7, 8, 9), 06 Complex & Non-Mendelian (Fragile X P38). */
+   07 Pedigree Analysis (เนื้อหาอยู่ในสไลด์ L05), 06 Complex & Non-Mendelian (Fragile X P38). */
 (function () {
   "use strict";
   var T = (window.STUDY_TOOLS = window.STUDY_TOOLS || {});
@@ -140,7 +140,7 @@
     return r;
   };
 
-  // AR recurrence (L05 P27, P34, P35; L07 ข้อ 7)
+  // AR recurrence (L05 P27, P34, P35)
   G.ar = function (o) {
     var dz = opt(o, "dz", AR_DZ);
     var v = opt(o, "v", ["cxc", "cxcC", "sib", "sibC", "sibC", "sibS", "affC", "childAff", "next"]);
@@ -150,7 +150,7 @@
       r.q = "สามีภรรยาเป็นพาหะ " + dz + " (autosomal recessive) ทั้งคู่ ลูกแต่ละคนมีโอกาส<b>เป็นโรค</b>เท่าไร?";
       r.accept = [0.25]; r.ansText = show(F(1, 4)); r.mc = MC_STD; r.steps = [pun, "เป็นโรค (aa) = <b>1/4</b> ทุกการตั้งครรภ์"];
     } else if (v === "cxcC") {
-      r.q = "สามีภรรยาเป็นพาหะ " + dz + " ทั้งคู่ ลูกแต่ละคนมีโอกาส<b>เป็นพาหะ</b> (ไม่ป่วย) เท่าไร?";
+      r.q = "สามีภรรยาเป็นพาหะ " + dz + " ทั้งคู่ ลูกแต่ละคน (ยังไม่รู้ว่าป่วยหรือไม่) มีโอกาส<b>เป็นพาหะ (Aa)</b> เท่าไร?";
       r.accept = [0.5]; r.ansText = show(F(1, 2)); r.mc = MC_STD; r.steps = [pun, "พาหะ (Aa) = 2/4 = <b>1/2</b> (ยังไม่รู้ว่าลูกป่วยหรือไม่)"];
       r.traps = [{ v: 2 / 3, m: "2/3 ใช้เมื่อรู้แล้วว่าลูกคนนั้น<b>ไม่ป่วย</b> — ข้อนี้ยังไม่รู้" }];
     } else if (v === "sib") {
@@ -176,7 +176,7 @@
       r.accept = [0.5]; r.ansText = show(F(1, 2)); r.mc = MC_STD;
       r.steps = ["Punnett aa × Aa → Aa 1/2 · aa 1/2", "ลูกเป็นโรค (aa) = <b>1/2</b> · ลูกที่ไม่ป่วยเป็นพาหะทุกคน"];
     } else if (v === "childAff") {
-      r.lec = "L07 ข้อ 7"; r.q = "แม่เป็นผู้ป่วย " + dz + " (aa) พ่อปกติ ลูกชายที่สุขภาพดีมีโอกาส<b>เป็นพาหะ</b>เท่าไร?";
+      r.lec = "L05 P27"; r.q = "แม่เป็นผู้ป่วย " + dz + " (aa) พ่อปกติ ลูกชายที่สุขภาพดีมีโอกาส<b>เป็นพาหะ</b>เท่าไร?";
       r.accept = [1]; r.ansText = "1 (100% — obligate carrier)"; r.mc = MC_STD;
       r.steps = ["แม่เป็น aa → ให้อัลลีล a กับลูกทุกคน", "ลูกไม่ป่วย → ต้องได้ A จากพ่อ → เป็น Aa แน่นอน = <b>1</b>"];
       r.traps = [{ v: 2 / 3, m: "2/3 ใช้กับพี่น้องของผู้ป่วยที่พ่อแม่เป็นพาหะ — ข้อนี้แม่เป็น aa ลูกจึงได้ a แน่นอน" }];
@@ -190,13 +190,13 @@
     return r;
   };
 
-  // AD (L05 P16–P17, P56; L07 ข้อ 4, 8)
+  // AD (L05 P16–P17, P56)
   G.ad = function (o) {
     var v = opt(o, "v", ["basic", "pen", "pen", "two", "two", "unaff"]);
     var r = { topic: "ad", lec: "L05 P17", traps: [] };
     if (v === "basic") {
       var dz = opt(o, "dz", AD_FULL);
-      r.lec = "L05 P17 · L07 ข้อ 8";
+      r.lec = "L05 P17";
       r.q = "ชายเป็น " + dz + " (autosomal dominant, Aa) แต่งงานกับหญิงปกติ มีลูกเป็นโรคแล้ว 2 คน ลูกคนถัดไปจะเป็นโรคเท่าไร?";
       r.accept = [0.5]; r.ansText = show(F(1, 2)); r.mc = MC_STD;
       r.steps = ["Punnett Aa × aa → Aa 2/4 (เป็นโรค) · aa 2/4 (ปกติ)", "ลูกแต่ละคน = <b>1/2</b> ทุกการตั้งครรภ์ ไม่ขึ้นกับลูกคนก่อน"];
@@ -212,7 +212,7 @@
       r.traps = [{ v: 0.5, m: "1/2 คือโอกาสได้ variant — ต้องคูณ penetrance ด้วยจึงเป็นโอกาสแสดงอาการ" }, { v: P, m: "ลืมคูณ 1/2 (โอกาสที่ลูกได้ variant)" }];
     } else if (v === "two") {
       var ask = opt(o, "ask", ["aff", "norm"]);
-      r.lec = "L07 ข้อ 4.3";
+      r.lec = "L05 P16–P17";
       r.q = "พ่อและแม่เป็นโรค autosomal dominant ทั้งคู่ (heterozygous Aa ทั้งคู่) ลูกแต่ละคนมีโอกาส" + (ask === "aff" ? "<b>เป็นโรค</b>" : "<b>ปกติ</b>") + "เท่าไร?";
       r.accept = [ask === "aff" ? 0.75 : 0.25]; r.ansText = show(ask === "aff" ? F(3, 4) : F(1, 4)); r.mc = MC_STD;
       r.steps = ["Punnett Aa × Aa → AA, Aa, Aa, aa", "อัลลีลเด่นตัวเดียวก็เป็นโรค → AA + Aa = 3/4 เป็นโรค · aa = 1/4 ปกติ", "คำตอบ = <b>" + (ask === "aff" ? "3/4" : "1/4") + "</b>"];
@@ -228,7 +228,7 @@
     return r;
   };
 
-  // X-linked (L05 P41–P42, P49; L07 ข้อ 9; Fragile X from L06 P38)
+  // X-linked (L05 P41–P42, P49; Fragile X from L06 P38)
   var FX = [["56–59", 0.14], ["60–69", 0.20], ["70–79", 0.58], ["80–89", 0.72], ["90–99", 0.94]];
   G.xl = function (o) {
     var v = opt(o, "v", ["son", "dau", "any", "dadR", "dadD", "momD", "sis", "sis", "fx"]);
@@ -252,7 +252,7 @@
       r.traps = [{ v: 0.5, m: "พ่อมี X แท่งเดียว — ให้ลูกสาวทุกคน ไม่ใช่ครึ่งหนึ่ง" }];
     } else if (v === "dadD") {
       var d3 = opt(o, "dz", XLD_DZ), a3 = opt(o, "ask", ["dau", "son"]);
-      r.lec = "L05 P49 · L07 ข้อ 9";
+      r.lec = "L05 P49";
       r.q = "ชายเป็น " + d3 + " (X-linked dominant) ภรรยาปกติ " + (a3 === "dau" ? "ลูกสาว" : "ลูกชาย") + "จะ<b>เป็นโรค</b>เท่าไร?";
       r.accept = [a3 === "dau" ? 1 : 0]; r.ansText = a3 === "dau" ? "1 (100%)" : "0 (0%)"; r.mc = MC_STD;
       r.steps = ["พ่อ XᴬY × แม่ XᵃXᵃ → ลูกสาว XᴬXᵃ ทุกคน · ลูกชาย XᵃY ทุกคน", "อัลลีลเด่นตัวเดียวก็เป็นโรค → ลูกสาวเป็นโรค 100% · ลูกชาย 0%", "คำตอบ = <b>" + (a3 === "dau" ? "1" : "0") + "</b>"];
@@ -377,7 +377,7 @@
     ["Hardy-Weinberg", "p + q = 1 · p² + 2pq + q² = 1 · ผู้ป่วย AR = q² → q = √(ความถี่โรค) · พาหะ = 2pq ≈ 2q เมื่อ q เล็ก (p ≈ 1)", "L05 P37–P38"],
     ["HW X-linked", "ความถี่ในชาย = q · หญิงป่วย = q² · หญิงพาหะ = 2pq", "L05 P69"],
     ["AR", "Aa × Aa → ป่วย 1/4 · พาหะ 1/2 · พี่น้องที่<b>ไม่ป่วย</b>เป็นพาหะ 2/3 · ความเสี่ยงหลายขั้น = คูณกัน (เช่น 2/3 × 1 × 1/4 = 1/6)", "L05 P27, P34–P35"],
-    ["AD", "Aa × aa → 1/2 ทุกการตั้งครรภ์ · แสดงอาการ = 1/2 × penetrance · Aa × Aa → ป่วย 3/4", "L05 P17, P56 · L07 ข้อ 4"],
+    ["AD", "Aa × aa → 1/2 ทุกการตั้งครรภ์ · แสดงอาการ = 1/2 × penetrance · Aa × Aa → ป่วย 3/4", "L05 P17, P56"],
     ["X-linked", "XLR แม่พาหะ → ลูกชายป่วย 1/2 · ลูกสาวพาหะ 1/2 · พ่อป่วย → ลูกสาวพาหะทุกคน ลูกชาย 0 · XLD พ่อป่วย → ลูกสาวป่วยทุกคน ลูกชาย 0 · XLD แม่ป่วย → 1/2 ทุกเพศ", "L05 P41–P42, P49"],
     ["Fragile X", "ความเสี่ยงลูก = 0.5 × โอกาสขยายเป็น full mutation (ตามขนาด premutation ของแม่)", "L06 P38"],
     ["Bayes", "Joint = Prior × Conditional · Posterior = Joint ÷ ผลรวม Joint ทุกสมมติฐาน · ใช้เมื่อมีข้อมูล \"ปกติ\" เช่น ลูกชายปกติหลายคน หรืออายุมากแล้วยังไม่มีอาการ", "L05 P65–P67"]

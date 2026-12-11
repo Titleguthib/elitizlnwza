@@ -76,7 +76,7 @@
       d: "Marker chromosome ที่ไม่ทราบที่มา", k: "ส่วนเกินที่ต้องระบุที่มา", o: ["cma", "sanger", "qfpcr", "nipt"], a: "cma",
       w: "สไลด์ให้ระบุที่มาของ marker ด้วย FISH/CMA — CMA เห็นว่าส่วนไหนของ genome มี copy เกิน (gain)",
       n: { sanger: "อ่านลำดับเบสในบริเวณที่รู้ ไม่บอกว่าชิ้นโครโมโซมมาจากไหน", qfpcr: "ดู STR เฉพาะ chr 13/18/21/X/Y เท่านั้น", nipt: "เป็นการคัดกรองก่อนคลอดจากเลือดแม่" } },
-    { id: "pncma", l: "L08 P49, P52 · L09 P5, P9", s: "ตั้งครรภ์ 20 สัปดาห์ อัลตราซาวด์พบความผิดปกติหลายระบบ เจาะน้ำคร่ำแล้ว ต้องการหา microdeletion/duplication ทั่ว genome จาก DNA ที่สกัดได้",
+    { id: "pncma", l: "L08 P49, P52–P53 · L09 P5 · L10 P56", s: "ตั้งครรภ์ 20 สัปดาห์ อัลตราซาวด์พบความผิดปกติหลายระบบ เจาะน้ำคร่ำแล้ว ต้องการหา microdeletion/duplication ทั่ว genome จาก DNA ที่สกัดได้",
       d: "Fetal CNV ที่ไม่รู้ตำแหน่ง", k: "Copy number ทั้ง genome (prenatal)", o: ["cma", "qfpcr", "karyo", "nipt"], a: "cma",
       w: "Prenatal CMA ใช้ DNA (EDTA/น้ำคร่ำ) วัด copy number ทั่ว genome ระดับ kb",
       n: { qfpcr: "เร็ว แต่ดูได้แค่ 13, 18, 21, X, Y — ตรวจโครโมโซมอื่นไม่ได้", karyo: "เห็นทั้ง genome แต่ไม่เห็นสิ่งที่เล็กกว่า 5–10 Mb", nipt: "เป็น screening จากเลือดแม่ ไม่ใช่ diagnosis จากน้ำคร่ำ" } },
@@ -204,9 +204,9 @@
       d: "Protein expression", k: "Protein", o: ["western", "northern", "southern", "rtpcr"], a: "western",
       w: "Western blot: แยกโปรตีนตาม MW → membrane → labeled antibody จำเพาะ",
       n: { northern: "ตรวจ RNA ไม่ใช่โปรตีน", southern: "ตรวจ DNA fragment ไม่ใช่โปรตีน", rtpcr: "ตรวจ RNA (มี/ไม่มี) ไม่ใช่โปรตีน" } },
-    { id: "qpcr", l: "L09 P11, P27", s: "หลัง sequencing ไม่พบ variant ต้องการวัด copy number ของ exon หนึ่ง (deletion/duplication analysis) ด้วยการวัด fluorescence ระหว่างปฏิกิริยาจาก DNA",
+    { id: "qpcr", l: "L09 P27", s: "หลัง sequencing ไม่พบ variant ต้องการวัด copy number ของ exon หนึ่ง (deletion/duplication analysis) ด้วยการวัด fluorescence ระหว่างปฏิกิริยาจาก DNA",
       d: "Exon deletion/duplication", k: "Del/dup เชิงปริมาณจาก DNA", o: ["qpcr", "rtpcr", "aspcr", "sanger"], a: "qpcr",
-      w: "Real-time PCR (qPCR) ใช้ DNA วัดปริมาณ product ทุก cycle → ตรวจ deletions/duplications (GeneReviews ยกเป็นวิธี del/dup analysis)",
+      w: "Real-time PCR (qPCR) ใช้ DNA วัดปริมาณ product ทุก cycle → ตรวจ deletions/duplications, point mutation และ viral load ได้",
       n: { rtpcr: "ใช้ RNA และให้ผลแค่ มี/ไม่มี", aspcr: "ตาราง P46: ✗ large/small del/dup", sanger: "เพิ่งทำแล้วไม่พบ และตรวจ large del/dup ได้ยาก" } }
   ];
 

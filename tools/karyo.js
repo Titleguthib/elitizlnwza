@@ -26,15 +26,15 @@ const B = [
 { id: "t21f", s: "47,XX,+21", n: 47, sex: "F", g: "num", name: "Down syndrome", mean: "trisomy 21 → Down syndrome", desc: "ทารกหญิง Down syndrome ชนิด free trisomy 21", ab: "+21 = โครโมโซม 21 เกินมา 1 แท่ง (trisomy 21)", pg: "P14, P57", ideo: [G("21", [N("21"), N("21"), X("21")])],
 qs: [DOWN_MECH] },
 { id: "t18", s: "47,XX,+18", n: 47, sex: "F", g: "num", name: "Edwards syndrome", mean: "trisomy 18 → Edwards syndrome", desc: "ทารกหญิง Edwards syndrome (trisomy 18)", ab: "+18 = โครโมโซม 18 เกิน 1 แท่ง", pg: "P61", ideo: [G("18", [N("18"), N("18"), X("18")])],
-qs: [{ q: "ลักษณะใดเข้ากับทารกที่มี karyotype นี้มากที่สุด", o: ["ตัวเกร็ง (hypertonia) มือกำนิ้วซ้อนกัน rocker-bottom feet", "Holoprosencephaly ปากแหว่งเพดานโหว่ นิ้วเกิน", "ตัวอ่อนปวกเปียก หน้าแบน single palmar crease", "เสียงร้องแหลมคล้ายแมว"], w: "Edwards (≈1/6,000–8,000): LBW เลี้ยงไม่โต hypertonia clenched hand with overlapping fingers, rocker-bottom feet หัวใจพิการรุนแรง ส่วนใหญ่เสียชีวิตใน 1 ปีแรก", pg: "P61" }] },
+qs: [{ q: "ลักษณะใดเข้ากับทารกที่มี karyotype นี้มากที่สุด", o: ["น้ำหนักแรกเกิดน้อย ตัวเกร็ง (hypertonia) หัวใจพิการรุนแรง", "Holoprosencephaly ร่วมกับความผิดปกติของตา", "ตัวอ่อนปวกเปียก หน้าแบน single palmar crease", "เสียงร้องแหลมคล้ายแมว"], w: "Edwards (≈1/6,000–8,000): LBW เลี้ยงไม่โต hypertonia หัวใจพิการรุนแรง ส่วนใหญ่เสียชีวิตใน 1 ปีแรก", pg: "P61" }] },
 { id: "t13", s: "47,XY,+13", n: 47, sex: "M", g: "num", name: "Patau syndrome", mean: "trisomy 13 → Patau syndrome", desc: "ทารกชาย Patau syndrome (trisomy 13)", ab: "+13 = โครโมโซม 13 เกิน 1 แท่ง", pg: "P62", ideo: [G("13", [N("13"), N("13"), X("13")])],
-qs: [{ q: "ลักษณะใดเข้ากับทารกที่มี karyotype นี้มากที่สุด", o: ["Holoprosencephaly ปากแหว่งเพดานโหว่ นิ้วเกิน ตาเล็ก/ไม่มีตา", "มือกำนิ้วซ้อนกัน hypertonia", "Cystic hygroma คอเป็นปีก", "เป็นมิตรเกินปกติ + supravalvular aortic stenosis"], w: "Patau (≈1/12,000–20,000): ความผิดปกติของตา สมองพิการรุนแรง (holoprosencephaly) cleft lip/palate polydactyly omphalocele aplasia cutis · ส่วนใหญ่เสียชีวิตใน 1 ปีแรก", pg: "P62" }] },
+qs: [{ q: "ลักษณะใดเข้ากับทารกที่มี karyotype นี้มากที่สุด", o: ["Holoprosencephaly ร่วมกับความผิดปกติของตา", "น้ำหนักแรกเกิดน้อย ตัวเกร็ง (hypertonia)", "Cystic hygroma คอเป็นปีก", "เป็นมิตรเกินปกติ + supravalvular aortic stenosis"], w: "Patau (≈1/12,000–20,000): ความผิดปกติของตา สมองพิการรุนแรง (holoprosencephaly) · ส่วนใหญ่เสียชีวิตใน 1 ปีแรก", pg: "P62" }] },
 { id: "tx", s: "45,X", n: 45, sex: "F", g: "sexc", name: "Turner syndrome", mean: "X แท่งเดียว → Turner syndrome", desc: "เด็กหญิง Turner syndrome ชนิดที่พบบ่อยที่สุด (monosomy X)", ab: "ไม่มีโครโมโซมเพศแท่งที่สอง (monosomy X)", pg: "P11, P68", ideo: [G("X", [N("X"), M("X")])],
 qs: [{ q: "ข้อใดถูกเกี่ยวกับผู้ที่มี karyotype นี้", o: ["สติปัญญาส่วนใหญ่ปกติ แต่ตัวเตี้ย ไม่มีประจำเดือน อาจมี coarctation of aorta", "สติปัญญาบกพร่องรุนแรง ส่วนใหญ่เสียชีวิตใน 1 ปีแรก", "ตัวสูง มีบุตรได้ตามปกติ", "อาการน้อยมากเพราะไม่มี X ถูกปิด"], w: "Turner (≈1/2,500 ทารกหญิง): cystic hygroma มือเท้าบวม ไม่มีลักษณะเพศทุติยภูมิ coarctation of aorta horseshoe kidney สติปัญญาส่วนใหญ่ปกติ · \"เด็กหญิงตัวเตี้ย + ไม่มีประจำเดือน → ตรวจโครโมโซม\"", pg: "P68" },
 { q: "45,X พบเป็นสัดส่วนราวเท่าใดของผู้ป่วย Turner syndrome", o: ["≈50% (ที่เหลือเป็น mosaic / i(Xq) / del(Xp) / r(X))", "≈95%", "≈80%", "≈5%"], w: "Turner: 45,X ≈50% · อื่นๆ (mosaic, i(Xq), del(Xp), r(X)) ≈50%", pg: "P68" }] },
 { id: "xxy", s: "47,XXY", n: 47, sex: "M", g: "sexc", name: "Klinefelter syndrome", mean: "X เกิน 1 แท่ง → Klinefelter syndrome", desc: "ชาย Klinefelter syndrome ชนิดที่พบบ่อยที่สุด", ab: "โครโมโซมเพศ XXY = มี Y จึงเป็นชาย และมี X เกิน 1 แท่ง", pg: "P69", ideo: [G("X", [N("X"), X("X")]), G("Y", [N("Y")])],
 qs: [{ q: "ทำไม X ที่เกินมาจึงทำให้อาการน้อยกว่า autosomal trisomy", o: ["X ที่เกินถูกปิดเป็น Barr body (XIST) แต่ยีนที่หนีการปิด (escape genes) ยังเกิน จึงยังมีอาการ", "X ที่เกินถูกขับออกจากเซลล์", "ยีนบน X ไม่มีผลต่อร่างกาย", "Y ยับยั้ง X ทั้งแท่ง"], w: "เซลล์ใช้ X ได้ 1 แท่ง ที่เหลือถูกปิดโดย XIST → อาการน้อย · แต่ escape genes ขาด/เกินจึงยังมีอาการ (Turner, Klinefelter)", pg: "P67" },
-{ q: "ผู้ชายที่มี karyotype นี้มักมาพบแพทย์ด้วยเรื่องใด", o: ["ตัวสูง อัณฑะเล็ก มีบุตรยาก — มักวินิจฉัยช้าในวัยรุ่น/ผู้ใหญ่", "ตัวเตี้ย คอเป็นปีก", "ชักและหัวเราะง่าย", "นอนไม่หลับ ทำร้ายตัวเอง"], w: "Klinefelter (≈1/600 ทารกชาย, 47,XXY ≈80%): tall, gynecomastia, small firm testes, azoospermia · \"ชายตัวสูง + อัณฑะเล็ก + มีบุตรยาก → นึกถึง XXY\"", pg: "P69" }] },
+{ q: "ผู้ชายที่มี karyotype นี้มักมาพบแพทย์ด้วยเรื่องใด", o: ["ตัวสูง อัณฑะเล็ก มีบุตรยาก — มักวินิจฉัยช้าในวัยรุ่น/ผู้ใหญ่", "ตัวเตี้ย คอเป็นปีก", "ชักและหัวเราะง่าย", "นอนไม่หลับ ทำร้ายตัวเอง"], w: "Klinefelter (≈1/600 ทารกชาย, 47,XXY ≈80%): ตัวสูง อัณฑะเล็ก มีบุตรยาก · \"ชายตัวสูง + อัณฑะเล็ก + มีบุตรยาก → นึกถึง XXY\"", pg: "P69" }] },
 { id: "xyy", s: "47,XYY", n: 47, sex: "M", g: "sexc", name: "Jacobs syndrome (47,XYY)", mean: "Y เกิน 1 แท่ง → 47,XYY (Jacobs)", desc: "ชายที่มี Y เกินมา 1 แท่ง (Jacobs syndrome)", ab: "XYY = Y เกิน 1 แท่ง", pg: "P70", ideo: [G("X", [N("X")]), G("Y", [N("Y"), X("Y")])],
 qs: [{ q: "ข้อใดเข้ากับผู้ที่มี karyotype นี้", o: ["ตัวสูงกว่าเฉลี่ย มีบุตรได้ อาจพูดช้า/มีปัญหาการเรียน ส่วนใหญ่ไม่ได้รับการวินิจฉัย", "อัณฑะเล็ก azoospermia ทุกราย", "สติปัญญาบกพร่องรุนแรง", "ส่วนใหญ่แท้งในครรภ์"], w: "47,XYY: มักอาการน้อยหรือไม่มีอาการ", pg: "P70" }] },
 { id: "xxx", s: "47,XXX", n: 47, sex: "F", g: "sexc", name: "Triple X", mean: "X เกิน 1 แท่ง → Triple X", desc: "หญิงที่มี X 3 แท่ง (Triple X)", ab: "XXX = X เกิน 1 แท่ง", pg: "P70", ideo: [G("X", [N("X"), N("X"), X("X")])] },
@@ -256,11 +256,11 @@ if (n === 49) return "49 = เกิน 3 แท่ง";
 if (n === 69) return "69 = 3 × 23 (3n) → polyploidy";
 return String(n);
 }
-function sexTxt(sx) {
+function sexTxt(sx, n) {
 const x = (sx.match(/X/g) || []).length, y = (sx.match(/Y/g) || []).length;
 if (sx === "XX") return "XX = หญิง";
 if (sx === "XY") return "XY = ชาย";
-if (sx === "X") return "X ตัวเดียว = หญิง (ไม่มี Y)";
+if (sx === "X") return n === 46 ? "X ปกติ 1 แท่ง + X ที่โครงสร้างผิดปกติอีก 1 แท่ง (เขียนไว้ในส่วนความผิดปกติ) · ไม่มี Y → หญิง (Turner variant)" : "X ตัวเดียว = หญิง (ไม่มี Y)";
 return sx + " = " + (y ? "มี Y → ชาย" : "ไม่มี Y → หญิง") + " · X " + x + " แท่ง" + (y ? " · Y " + y + " แท่ง" : "");
 }
 function steps(it, esc) {
@@ -270,7 +270,7 @@ let h = '<ol class="k-steps">';
 P.lines.forEach((L, i) => {
 const pre = P.lines.length > 1 ? "<b>cell line " + (i + 1) + (L.cells ? " [" + L.cells + " เซลล์" + (P.pct ? " = " + P.pct[i] + "%" : "") + "]" : "") + ":</b> " : "";
 h += "<li>" + pre + "จำนวน: <code>" + L.n + "</code> → " + esc(countTxt(L.n, it)) + "</li>";
-h += "<li>" + pre + "โครโมโซมเพศ: <code>" + esc(L.sx) + "</code> → " + esc(sexTxt(L.sx)) + "</li>";
+h += "<li>" + pre + "โครโมโซมเพศ: <code>" + esc(L.sx) + "</code> → " + esc(sexTxt(L.sx, L.n)) + "</li>";
 });
 h += "<li>ความผิดปกติ: " + esc(it.ab) + "</li>";
 h += "<li><b>สรุป:</b> " + esc(it.name) + "</li></ol>";

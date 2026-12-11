@@ -1,4 +1,4 @@
-/* study tool: ฝึกอ่านผังเครือญาติ (pedigree) — อิงโน้ต L05 Single gene disorders, L06 (mito), L07 Pedigree analysis */
+/* study tool: ฝึกอ่านผังเครือญาติ (pedigree) — อิงโน้ต L05 Single gene disorders, L06 (mito), L07 Pedigree analysis (สอนด้วยสไลด์ L05) */
 (function () {
   const T = (window.STUDY_TOOLS = window.STUDY_TOOLS || {});
   const MODES = ['AD', 'AR', 'XLD', 'XLR', 'MT', 'Y'];
@@ -186,7 +186,7 @@
         if (p.aff) [f, mo].forEach(x => { if (!P[x].aff && P[x].mi) out.push(['△', `${L(i)} ป่วย ต้องได้ a จากทั้งพ่อและแม่ → ต้องสมมติว่า ${L(x)} (แต่งเข้ามา ไม่มีประวัติครอบครัว) เป็นพาหะ`, [i, x]]); });
       }
       if (m === 'XLR') {
-        if (p.sex === 'F' && p.aff && !fp.aff) out.push(['✕', `ลูกสาว ${L(i)} ป่วย แต่พ่อ ${L(f)} ปกติ → หญิงจะป่วยแบบ XLR ต้องได้ X ผิดปกติจากพ่อ (พ่อต้องป่วย)`, [i, f]]);
+        if (p.sex === 'F' && p.aff && !fp.aff) out.push(['✕', `ลูกสาว ${L(i)} ป่วย แต่พ่อ ${L(f)} ปกติ → หญิงจะป่วยแบบ XLR ต้องได้ X ผิดปกติจากพ่อ (พ่อต้องป่วย) · ยกเว้นพาหะหญิงที่มีอาการจาก skewed X-inactivation ซึ่งพบน้อย (L05 P43)`, [i, f]]);
         if (p.sex === 'M' && !p.aff && mp.aff) out.push(['✕', `แม่ ${L(mo)} ป่วย (X ผิดปกติทั้ง 2 แท่ง) แต่ลูกชาย ${L(i)} ปกติ → ลูกชายได้ X จากแม่ ต้องป่วยทุกคน`, [mo, i]]);
         if (p.aff && !mp.aff && mp.mi) {
           if (p.sex === 'M' && fp.aff) out.push(['△', `พ่อ ${L(f)} → ลูกชาย ${L(i)} ป่วยทั้งคู่ (ชายสู่ชาย) แต่ลูกชายได้ Y จากพ่อ ได้ X จากแม่ → ต้องสมมติว่าแม่ ${L(mo)} (แต่งเข้ามา) เป็นพาหะ · หลัก P14: เห็นพ่อ→ลูกชาย ตัด X-linked`, [f, i, mo]]);
@@ -199,7 +199,7 @@
       }
       if (m === 'MT') {
         if (p.aff && !mp.aff) out.push(['✕', fp.aff ? `${L(i)} ป่วย แม่ ${L(mo)} ปกติ — ดูเหมือนได้จากพ่อ ${L(f)} แต่ผู้ชายไม่ส่ง mtDNA ให้ลูก` : `${L(i)} ป่วย แต่แม่ ${L(mo)} ปกติ → mtDNA มาจากแม่เท่านั้น`, [i, mo, f]]);
-        if (!p.aff && mp.aff) out.push(['✕', `แม่ ${L(mo)} ป่วย แต่ลูก ${L(i)} ปกติ → แม่ส่ง mtDNA ให้ลูกทุกคน`, [mo, i]]);
+        if (!p.aff && mp.aff) out.push(['✕', `แม่ ${L(mo)} ป่วย แต่ลูก ${L(i)} ปกติ → แม่ส่ง mtDNA ให้ลูกทุกคน (ถ้าสมมติว่าไม่มี heteroplasmy/threshold effect ซึ่งทำให้ลูกบางคนอาการน้อยหรือไม่มีอาการได้, L06 P28–P29)`, [mo, i]]);
       }
       if (m === 'Y') {
         if (p.sex === 'M' && p.aff && !fp.aff) out.push(['✕', `${L(i)} ป่วย แต่พ่อ ${L(f)} ปกติ → Y ต้องมาจากพ่อ`, [i, f]]);
@@ -259,7 +259,7 @@
       const o = { L, L0, mark: '', text: '', hl: [], hl2: [] };
       if (m === best) {
         const sp = support(P, C, m); o.mark = '✓'; o.text = sp.text.join(' · '); o.hl2 = sp.hl;
-        if (L0 === 0) { const k = Math.round(Math.log10(lik(P, m, 1e-3) / lik(P, m, 1e-4))); o.text += ` · (ต้องมีพาหะแต่งเข้ามา ${k} คน แต่ทุกแบบอื่นแย่กว่า — คล้ายข้อ 7 ใน Assignment 3)`; }
+        if (L0 === 0) { const k = Math.round(Math.log10(lik(P, m, 1e-3) / lik(P, m, 1e-4))); o.text += ` · (ต้องมีพาหะแต่งเข้ามา ${k} คน แต่ทุกแบบอื่นแย่กว่า)`; }
       } else if (L === 0) {
         const w = rl.find(x => x[0] === '✕') || rl[0];
         o.mark = '✕'; o.text = w ? w[1] : 'ไล่ genotype ทุกแบบแล้ว อธิบายผังนี้ไม่ได้'; o.hl = w ? w[2] : [];
@@ -338,8 +338,8 @@
       });
     } else if (m === 'XLD') {
       idx.filter(i => P[i].aff && P[i].sex === 'M').forEach(i => {
-        add(`ถ้า ${L(i)} มีลูกสาวอีกคน${spWord(i)} โอกาสที่ลูกสาวจะเป็นโรคเท่าไร?`, fr(1, 1), [`${L(i)} ป่วย (XᴬY) · คู่ครองปกติ (XᵃXᵃ)`, 'ลูกสาวทุกคนได้ Xᴬ จากพ่อ → เป็นโรค 100% (Assignment ข้อ 9, P49)'], [i], () => pChild(P, m, i, spArg(i, 0), 'F', 0));
-        add(`ถ้า ${L(i)} มีลูกชายอีกคน${spWord(i)} โอกาสที่ลูกชายจะเป็นโรคเท่าไร?`, fr(0, 1), [`${L(i)} ป่วย (XᴬY) · คู่ครองปกติ`, 'ลูกชายได้ Y จากพ่อ และ Xᵃ จากแม่ → 0% (Assignment ข้อ 9)'], [i], () => pChild(P, m, i, spArg(i, 0), 'M', 0));
+        add(`ถ้า ${L(i)} มีลูกสาวอีกคน${spWord(i)} โอกาสที่ลูกสาวจะเป็นโรคเท่าไร?`, fr(1, 1), [`${L(i)} ป่วย (XᴬY) · คู่ครองปกติ (XᵃXᵃ)`, 'ลูกสาวทุกคนได้ Xᴬ จากพ่อ → เป็นโรค 100% (P49)'], [i], () => pChild(P, m, i, spArg(i, 0), 'F', 0));
+        add(`ถ้า ${L(i)} มีลูกชายอีกคน${spWord(i)} โอกาสที่ลูกชายจะเป็นโรคเท่าไร?`, fr(0, 1), [`${L(i)} ป่วย (XᴬY) · คู่ครองปกติ`, 'ลูกชายได้ Y จากพ่อ และ Xᵃ จากแม่ → 0% (P49)'], [i], () => pChild(P, m, i, spArg(i, 0), 'M', 0));
       });
       idx.filter(i => P[i].aff && P[i].sex === 'F' && !P[i].mi && (P[i].fa < 0 || !P[P[i].fa].aff || !P[P[i].mo].aff)).forEach(i => {
         add(`ถ้า ${L(i)} มีลูกชายอีกคน${spWord(i)} โอกาสที่ลูกจะเป็นโรคเท่าไร?`, fr(1, 2), [`${L(i)} ป่วยและ${P[i].fa < 0 ? 'เป็นคนรุ่นแรก' : 'มีพ่อหรือแม่ปกติ'} → XᴬXᵃ`, 'แม่ที่ป่วย → ลูกทุกคนเสี่ยง 1/2 ไม่ว่าเพศใด (P49)'], [i], () => pChild(P, m, i, spArg(i, 0), 'M', 0));
@@ -526,7 +526,7 @@
           const right = q.kind === 'mode' ? q.opts[S.pick] === ped.mode : q.opts[S.pick] === q.c.ans.s;
           h += `<div style="margin-top:12px"><div class="pg-res ${right ? 'ok' : 'bad'}">${right ? '✓ ถูกต้อง' : '✗ ยังไม่ถูก'} — คำตอบ: ${q.kind === 'mode' ? MNAME[ped.mode] : q.c.ans.s}</div>`;
           if (q.kind === 'mode') {
-            h += '<div class="small mut">ไล่ทุกรูปแบบแบบเฉลย Assignment 3: ✓ เข้าได้ดีที่สุด · △ ต้องสมมติเพิ่ม · ✕ ตัดได้ · ↓ ไม่ขัดแต่โอกาสต่ำกว่ามาก — กด "ดูในผัง" เพื่อไฮไลต์คน</div>';
+            h += '<div class="small mut">ไล่ทุกรูปแบบการถ่ายทอด: ✓ เข้าได้ดีที่สุด · △ ต้องสมมติเพิ่ม · ✕ ตัดได้ · ↓ ไม่ขัดแต่โอกาสต่ำกว่ามาก — กด "ดูในผัง" เพื่อไฮไลต์คน</div>';
             [ped.mode].concat(MODES.filter(m => m !== ped.mode)).forEach(m => {
               const o = S.an[m], mc = o.mark === '✓' ? 'm-ok' : o.mark === '✕' ? 'm-x' : '';
               h += `<div class="pg-row${S.sel === m ? ' on' : ''}"><div class="pg-mk ${mc}">${o.mark}</div><div class="pg-tx"><b>${MNAME[m]}</b> — ${esc(o.text)} <span class="mut small">(${MSRC[m]})</span></div>${(o.hl.length || o.hl2.length) ? `<button class="btn sm ghost" data-act="hl" data-m="${m}">ดูในผัง</button>` : ''}</div>`;
@@ -535,7 +535,7 @@
           } else {
             h += `<div class="pg-h">วิธีคิดทีละขั้น</div><ol class="pg-steps">${q.c.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
           }
-          h += `<div class="small mut" style="margin-top:8px">อิงสไลด์ L05 (P14, P16–P17, P26–P27, P34–P35, P41–P42, P49, P51, P61, P66) · L06 P30 (mitochondrial) · L07 เฉลย Assignment 3 (✓/△/✕, ข้อ 3–9)</div></div>`;
+          h += `<div class="small mut" style="margin-top:8px">อิงสไลด์ L05 (P14, P16–P17, P26–P27, P34–P35, P41–P42, P49, P51, P61, P66) · L06 P28–P30 (mitochondrial)</div></div>`;
         }
         h += `<button class="btn ${done ? 'pri ' : ''}pg-next" data-act="next">${done ? 'ข้อถัดไป →' : 'ข้าม / สุ่มผังใหม่'}</button></div></div>`;
         el.innerHTML = h;

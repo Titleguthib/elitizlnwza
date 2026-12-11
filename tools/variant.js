@@ -357,7 +357,7 @@
     [() => itemSub("syn"), 2], [() => itemSub("mis"), 3], [() => itemSub("non"), 3],
     [() => itemIndel("del", true), 2], [() => itemIndel("del", false), 1.5], [() => itemIndel("dup", true), 1.5], [() => itemIndel("dup", false), 1],
     [() => itemIndel("ins", true), 1.5], [() => itemIndel("ins", false), 1], [() => itemIndel("delins", true), 1], [() => itemIndel("delins", false), 0.7],
-    [itemSplice, 2], [itemNC, 2], [itemP, 2.5], [itemG, 1]
+    [itemSplice, 2], [itemP, 2.5], [itemG, 1]
   ];
   function genHGVS() {
     const tot = HG.reduce((a, x) => a + x[1], 0);
@@ -436,7 +436,7 @@
   const ACT = [
     "Actionable — ใช้ตัดสินใจทางคลินิก ปรับการรักษา/เฝ้าระวัง ตรวจญาติ (cascade) + genetic counseling",
     "ห้ามใช้ตัดสินใจทางคลินิก — ดูแลตามอาการ ตรวจ segregation ในพ่อแม่/ครอบครัว และ re-evaluate เป็นระยะ",
-    "Disregard — ไม่ใช่สาเหตุของโรค (อาจไม่ถูกใส่ในรายงาน)"
+    "Disregard — ไม่ใช่สาเหตุของโรค"
   ];
   const actOf = c => (c === "P" || c === "LP" ? 0 : c === "VUS" ? 1 : 2);
 
@@ -507,7 +507,7 @@
       h += "</tr>";
     }
     return `<div class="vt-tbl"><table class="vt-ct">${h}</table></div><p class="small mut">แถว = เบสที่ 1, คอลัมน์ = เบสที่ 2 (เขียนแบบ DNA coding strand, T แทน U) · ATG = Met (start, p.1) [P36–P38]</p>
-<p class="small">สูตรหา codon: ตำแหน่ง c. ÷ 3 → ปัดขึ้นเสมอ; .33 = เบสที่ 1, .66 = เบสที่ 2, .00 = เบสที่ 3 [P38]<br>Frameshift = จำนวนเบสที่เพิ่ม/ลด หาร 3 ไม่ลงตัว [P17]<br>c.− = 5′UTR · c.* = 3′UTR · c.93+1 / c.94−1 = intron [P32]</p>`;
+<p class="small">สูตรหา codon: ตำแหน่ง c. ÷ 3 → ปัดขึ้นเสมอ; .33 = เบสที่ 1, .66 = เบสที่ 2, .00 = เบสที่ 3 [P38]<br>Frameshift = จำนวนเบสที่เพิ่ม/ลด หาร 3 ไม่ลงตัว [P17]<br>c.93+1 = intron (หลังเบส c.93 ไป 1 เบส) [P32]</p>`;
   }
 
   // ---------------- CSS ----------------
