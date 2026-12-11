@@ -57,6 +57,26 @@
 :root[data-pal=fuji]{--bg:light-dark(#F0EEF6,#15111F);--paper:light-dark(#FBFAFD,#1D1829);--sub:light-dark(#E6E2F0,#25212E);--ink:light-dark(#1E1A27,#EAE6F1);--mut:light-dark(#625C70,#A7A0B5);--line:light-dark(#D9D3E8,#312B3D);--ai:light-dark(#5B3F9A,#B9A3EE);--ai-soft:light-dark(#E8E1F6,#262036);--band:light-dark(#3B2D63,#2C2150);--ai-ink:light-dark(#FFFFFF,#15111F);--edge:light-dark(rgba(0,0,0,.08),#312B3D)}
 :root[data-pal=sumi]{--bg:light-dark(#EEEEEC,#121212);--paper:light-dark(#FAFAF8,#1A1A1A);--sub:light-dark(#E4E4E1,#232323);--ink:light-dark(#1C1C1B,#ECECEA);--mut:light-dark(#5E5E5A,#A3A3A0);--line:light-dark(#D6D6D2,#2E2E2E);--ai:light-dark(#404B57,#B8C2CC);--ai-soft:light-dark(#E3E6EA,#22262B);--band:light-dark(#2B2B2B,#262626);--ai-ink:light-dark(#FFFFFF,#121212);--edge:light-dark(rgba(0,0,0,.08),#2E2E2E)}
 :root[data-pal] .top,:root[data-pal] .hero{background-blend-mode:luminosity} /* the wave pattern has the green baked in: keep its shading, take the colour set's hue */
+.ctop{display:flex;gap:14px;align-items:center}.ctop-t{display:flex;flex-direction:column;gap:2px}
+.ctbar{margin:14px 0 4px;align-items:center;gap:8px}
+.ctgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.ctcat{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 10px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+.ctcat:hover:not(.own){transform:translateY(-2px)}.ctcat:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.ctcat b{font-size:.88rem}.cth{display:inline-flex;gap:5px;align-items:center;font-weight:800;color:var(--mut)}
+.ctcat.on{border-color:light-dark(#C2415D,#F28AA0);background:light-dark(#FDF0F3,#3A2129)}.ctcat.on .cth{color:light-dark(#B0304E,#F7A3B5)}
+.ctcat.own{cursor:default;background:var(--sub);opacity:1}
+.ctrk,.ctme{position:absolute;top:6px;font-style:normal;font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 8px}
+.ctrk{left:6px;background:#E9B949;color:#3A2A00}.ctrk.r2{background:#C9CDD3;color:#2B2622}.ctrk.r3{background:#D9A273;color:#3A2210}
+.ctban{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px;border-radius:16px;background:light-dark(#FDF0F3,#3A2129);border:1.5px solid light-dark(#E8A3B3,#7A3A4C);color:var(--ink)}
+.ctban-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.ctban-t b{display:inline-flex;align-items:center;gap:6px;color:light-dark(#9E2A47,#F7A3B5)}.ctban-t small{color:var(--mut)}
+.ctban-av svg{display:block}.ctban .ctx{padding:4px 9px}
+@media (max-width:480px){.ctban-av{display:none}.ctban{flex-wrap:wrap}.ctban-t{flex-basis:calc(100% - 56px);order:1}.ctban .ctx{order:2}.ctban>.btn:not(.ctx){order:3}}
+.ctnm{display:flex;flex-direction:column;gap:4px;margin-top:8px}.ctnm .row{gap:8px;flex-wrap:nowrap}.ctnm input{flex:1;min-width:0;font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.cterr{color:light-dark(#B0304E,#F7A3B5)}.ctcat small{font-size:.72rem;margin-top:-2px}
+.ctme{right:6px;background:var(--ai);color:var(--ai-ink)}
+.ctcat.pop .cth{animation:ctpop .5s}@keyframes ctpop{40%{transform:scale(1.6)}}
+@media (max-width:480px){.ctgrid{grid-template-columns:repeat(2,1fr)}.ctop .ctme-av{display:none}}
+@media (prefers-reduced-motion:reduce){.ctcat,.ctcat.pop .cth{transition:none;animation:none}}
 .palrow{display:flex;flex-wrap:wrap;gap:8px}.palb{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:40px}.palb.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.palb i{width:26px;height:26px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.12)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--t2);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -842,12 +862,12 @@ IC.fox = '<path d="M4 3.5 8.5 8h7L20 3.5l-.8 8.5L12 20l-7.2-8z"/><path d="M9.3 1
 const OL = 'stroke="#2B2622" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
 /* dress-up: each character's look lives in prefs.av; the 必勝 headband and the gold daruma stay tied to their rewards (prefs.rw) */
 const AVO = {
-  fur: [["white", "ขาว", "#FFFDF8"], ["cream", "ครีม", "#F7E6C8"], ["gray", "เทา", "#D6D1CB"], ["ginger", "ส้มอ่อน", "#F6C690"], ["black", "ดำ", "#4A403B"]],
-  coat: [["calico", "สามสี", "#E9A24B", "#3A3330"], ["ginger", "ลายส้ม", "#E9A24B", "#E9A24B"], ["tux", "ลายดำ", "#3A3330", "#3A3330"], ["gray", "ลายเทา", "#8E8781", "#8E8781"], ["plain", "ไม่มีลาย", "", ""]],
+  fur: [["white", "ขาว", "#FFFDF8"], ["cream", "ครีม", "#F7E6C8"], ["gray", "เทา", "#D6D1CB"], ["ginger", "ส้มอ่อน", "#F6C690"], ["agouti", "น้ำตาลเทา", "#CDBDA3"], ["black", "ดำ", "#4A403B"]],
+  coat: [["calico", "สามสี", "#E9A24B", "#3A3330"], ["ginger", "ลายส้ม", "#E9A24B", "#E9A24B"], ["tux", "ลายดำ", "#3A3330", "#3A3330"], ["gray", "ลายเทา", "#8E8781", "#8E8781"], ["tabby", "ลายสลิด", "#5E4F43", "#5E4F43"], ["plain", "ไม่มีลาย", "", ""]],
   collar: [["red", "แดง", "#C8402F"], ["indigo", "คราม", "#2D4E8A"], ["teal", "เขียวหัวเป็ด", "#2C6E7A"], ["pink", "ชมพู", "#E07A86"], ["purple", "ม่วง", "#7B5EA7"]],
   bell: [["gold", "ทอง", "#E9B949"], ["silver", "เงิน", "#C9CDD3"]],
-  hat: [["none", "ไม่ใส่"], ["sakura", "ดอกซากุระ"], ["bow", "โบว์"], ["cap", "หมวกรับปริญญา"], ["santa", "หมวกคริสต์มาส"], ["hachi", "ผ้าคาด 必勝"]],
-  face: [["none", "ไม่ใส่"], ["glasses", "แว่นกลม"], ["mask", "ผ้าปิดปาก"]],
+  hat: [["none", "ไม่ใส่"], ["sakura", "ดอกซากุระ"], ["bow", "โบว์"], ["cap", "หมวกรับปริญญา"], ["santa", "หมวกคริสต์มาส"], ["beanie", "หมวกไหมพรม"], ["mirror", "กระจกส่องหน้าผาก"], ["leaf", "ใบไม้บนหัว"], ["hachi", "ผ้าคาด 必勝"]],
+  face: [["none", "ไม่ใส่"], ["glasses", "แว่นกลม"], ["sun", "แว่นกันแดด"], ["mask", "ผ้าปิดปาก"], ["plaster", "พลาสเตอร์แปะแก้ม"]],
   scope: [["teal", "เขียวหัวเป็ด", "#2C6E7A", "#9FC9CF"], ["pink", "ชมพู", "#C25A78", "#F5B9C6"], ["gold", "ทอง", "#A57A1C", "#F3D27A"], ["none", "ไม่ใส่", "", ""]],
   dar: [["red", "แดง", "#C8402F", "#F3D27A"], ["indigo", "คราม", "#2D4E8A", "#F3D27A"], ["pink", "ชมพู", "#E98FA0", "#8E2A1E"], ["white", "ขาว", "#F6F1E6", "#C8402F"], ["black", "ดำ", "#3A3330", "#E9B949"], ["gold", "ทองคำ", "#D9A520", "#7A2416"]],
   kit: [["orange", "ส้ม", "#E8893A"], ["white", "ขาว", "#F3EEE6"], ["silver", "เงิน", "#B9BCC4"], ["gold", "ทอง", "#E3B04B"]]
@@ -871,25 +891,32 @@ function neko(mood = "happy", size = 110, A = av()) {
     : `<path d="M41 57 q6 -8 12 0 M67 57 q6 -8 12 0" fill="none" ${OI}/>`;
   const paw = mood === "sad" ? `<ellipse cx="94" cy="92" rx="10" ry="8" fill="${F}" ${OL}/>`
     : `<g class="${mood === "wow" ? "" : "wave"}"><rect x="86" y="34" width="20" height="34" rx="10" fill="${F}" ${OL}/><ellipse cx="96" cy="44" rx="5" ry="4" fill="#F4A7B1"/></g>`;
-  const col = A.collar[2], hat = A.hat[0], face = A.face[0];
+  const col = A.collar[2], hat = A.hat[0], face = A.face[0], tabby = A.coat[0] === "tabby", sc = dark ? "#1E1916" : A.coat[2];
+  const tabHead = tabby ? `<g fill="none" stroke="${sc}" stroke-width="3" stroke-linecap="round"><path d="M52 23 l2 9 M60 21 v10 M68 23 l-2 9"/><path d="M27 50 l8 2 M27 56 l8 1 M93 50 l-8 2 M93 56 l-8 1"/></g>` : "";
+  const tabBody = tabby ? `<g fill="none" stroke="${sc}" stroke-width="3.2" stroke-linecap="round"><path d="M29 95 q8 1 10 8 M28 105 q8 0 10 7 M91 95 q-8 1 -10 8 M92 105 q-8 0 -10 7"/></g>` : "";
   const hats = {
     hachi: `<path d="M27 39 Q60 26 93 39 L92 47 Q60 34 28 47 Z" fill="#FFFDF8" stroke="#2B2622" stroke-width="2"/><circle cx="60" cy="37" r="4" fill="#C8402F"/><path d="M28 43 l-12 -6 M28 45 l-13 4" stroke="#C8402F" stroke-width="4" stroke-linecap="round"/>`,
     sakura: `<g transform="translate(37 27)">${[0, 72, 144, 216, 288].map(r => `<ellipse cx="0" cy="-6" rx="4.2" ry="6.2" fill="#F5B9C6" stroke="#2B2622" stroke-width="1.4" transform="rotate(${r})"/>`).join("")}<circle r="2.8" fill="#E9B949" stroke="#2B2622" stroke-width="1"/></g>`,
     bow: `<g transform="translate(81 25) rotate(18)"><path d="M0 0 L-14 -9 L-14 9 Z M0 0 L14 -9 L14 9 Z" fill="${col}" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/><circle r="3.8" fill="${col}" stroke="#2B2622" stroke-width="2"/></g>`,
     cap: `<path d="M38 27 Q60 19 82 27 L82 33 Q60 27 38 33 Z" fill="#2B2622" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/><path d="M60 6 L101 18 L60 30 L19 18 Z" fill="#2B2622" stroke="#5A504A" stroke-width="1.5" stroke-linejoin="round"/><path d="M60 18 L93 23 L93 37" fill="none" stroke="#E9B949" stroke-width="2.4" stroke-linecap="round"/><circle cx="93" cy="39" r="3.2" fill="#E9B949"/>`,
+    beanie: `<path d="M27 37 C27 9 93 9 93 37 Z" fill="${col}" ${OL}/><path d="M44 17 v16 M60 13 v20 M76 17 v16" stroke="rgba(0,0,0,.18)" stroke-width="2"/><rect x="24" y="31" width="72" height="10" rx="5" fill="${col}" ${OL}/><path d="M30 36 h60" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="60" cy="9" r="6.5" fill="#FFFDF8" ${OL}/>`,
+    mirror: `<path d="M27 40 Q60 26 93 40" fill="none" stroke="#5A504A" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="29" r="9.5" fill="#DDE7EE" stroke="#5A504A" stroke-width="2.6"/><circle cx="60" cy="29" r="2.4" fill="#5A504A"/><path d="M54 25 l4 -2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+    leaf: `<g transform="translate(63 26) rotate(-18)"><path d="M0 0 C-3 -14 10 -21 17 -19 C17 -8 9 0 0 0 Z" fill="#7FB069" stroke="#2B2622" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0 C5 -6 10 -12 15 -17" stroke="#2B2622" stroke-width="1.2" fill="none"/></g>`,
     santa: `<path d="M30 28 C32 10 50 2 68 4 C86 6 98 14 104 22 L94 30 Z" fill="#C8402F" ${OL}/><rect x="26" y="24" width="72" height="11" rx="5.5" fill="#FFFDF8" ${OL}/><circle cx="104" cy="21" r="6" fill="#FFFDF8" ${OL}/>`
   };
   const faces = {
     glasses: `<g fill="rgba(255,255,255,.2)" stroke="#7A5230" stroke-width="2.4"><circle cx="47" cy="55" r="9.5"/><circle cx="73" cy="55" r="9.5"/></g><path d="M56.5 54 q3.5 -3 7 0 M37.5 53 l-9 -3 M82.5 53 l9 -3" fill="none" stroke="#7A5230" stroke-width="2.2" stroke-linecap="round"/>`,
+    sun: `<g fill="#2B2622" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"><rect x="36" y="48" width="21" height="13" rx="5.5"/><rect x="63" y="48" width="21" height="13" rx="5.5"/></g><path d="M57 52 h6 M36 52 l-8 -3 M84 52 l8 -3" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/><path d="M40 52 l6 -1.5 M67 52 l6 -1.5" stroke="#fff" stroke-width="1.6" opacity=".65" stroke-linecap="round"/>`,
+    plaster: `<g transform="translate(38 69) rotate(-22)"><rect x="-10" y="-4" width="20" height="8" rx="4" fill="#F2C9A0" stroke="#2B2622" stroke-width="1.4"/><rect x="-3.5" y="-4" width="7" height="8" fill="#E2B07F"/><path d="M-7 -1 h1 M-7 1.5 h1 M6 -1 h1 M6 1.5 h1" stroke="#B98656" stroke-width="1"/></g>`,
     mask: `<path d="M27 57 L44 62 M93 57 L76 62" stroke="#9FC9CF" stroke-width="1.8" stroke-linecap="round"/><path d="M43 60 Q60 56 77 60 L75 73 Q60 79 45 73 Z" fill="#DDEFF1" stroke="#2B2622" stroke-width="2" stroke-linejoin="round"/><path d="M47 65 h26 M48 69 h24" stroke="#9FC9CF" stroke-width="1.4"/>`
   };
   return `<svg class="mascot neko" width="${size}" height="${size * 130 / 120}" viewBox="0 0 120 130" aria-hidden="true">
-    <path d="M90 116 q26 -4 18 -32" fill="none" stroke="#2B2622" stroke-width="13" stroke-linecap="round"/><path d="M90 116 q26 -4 18 -32" fill="none" stroke="${p2 || F}" stroke-width="7" stroke-linecap="round"/>
-    <ellipse cx="60" cy="100" rx="34" ry="26" fill="${F}" ${OL}/>
-    <path d="M30 40 L28 10 L54 24 Z" fill="${F}" ${OL}/><path d="M90 40 L92 10 L66 24 Z" fill="${p2 || F}" ${OL}/><path d="M33 33 L32 17 L46 25 Z" fill="#F4A7B1"/>${p2 ? "" : `<path d="M87 33 L88 17 L74 25 Z" fill="#F4A7B1"/>`}
+    <path d="M90 116 q26 -4 18 -32" fill="none" stroke="#2B2622" stroke-width="13" stroke-linecap="round"/><path d="M90 116 q26 -4 18 -32" fill="none" stroke="${tabby ? F : p2 || F}" stroke-width="7" stroke-linecap="round"/>${tabby ? `<path d="M90 116 q26 -4 18 -32" fill="none" stroke="${sc}" stroke-width="7" stroke-dasharray="4 5"/>` : ""}
+    <ellipse cx="60" cy="100" rx="34" ry="26" fill="${F}" ${OL}/>${tabBody}
+    <path d="M30 40 L28 10 L54 24 Z" fill="${F}" ${OL}/><path d="M90 40 L92 10 L66 24 Z" fill="${tabby ? F : p2 || F}" ${OL}/><path d="M33 33 L32 17 L46 25 Z" fill="#F4A7B1"/>${p2 && !tabby ? "" : `<path d="M87 33 L88 17 L74 25 Z" fill="#F4A7B1"/>`}
     ${mood === "wow" ? `<g class="wave"><rect x="14" y="34" width="20" height="34" rx="10" fill="${F}" ${OL}/></g>` : ""}
     <circle cx="60" cy="54" r="34" fill="${F}" ${OL}/>
-    ${p1 ? `<path d="M30 42 C32 28 48 22 58 24 C54 34 44 40 30 46 Z" fill="${p1}"/><path d="M76 24 C86 26 92 34 93 44 C86 40 80 34 76 24 Z" fill="${p2}"/>` : ""}
+    ${tabHead}${p1 && !tabby ? `<path d="M30 42 C32 28 48 22 58 24 C54 34 44 40 30 46 Z" fill="${p1}"/><path d="M76 24 C86 26 92 34 93 44 C86 40 80 34 76 24 Z" fill="${p2}"/>` : ""}
     ${hat === "hachi" ? hats.hachi : ""}
     ${eyes}<ellipse cx="40" cy="66" rx="6" ry="3.5" fill="#F4A7B1" opacity=".8"/><ellipse cx="80" cy="66" rx="6" ry="3.5" fill="#F4A7B1" opacity=".8"/>
     <path d="M57 62 h6 l-3 3 z" fill="#E07A86"/><path d="M54 67 q3 4 6 0 q3 4 6 0" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
@@ -1217,7 +1244,7 @@ function route() {
   if (ui.S && h !== "quiz" && !ui.S.done) { /* leaving a session keeps it until finished */ }
   if (h.startsWith("lec-") && B.lectures.some(l => l.lecture_id === h.slice(4))) { ui.route = "lec"; if (ui.lec !== h.slice(4)) { ui.lec = h.slice(4); ui.sel = new Set(); } }
   else if (h === "quiz" && ui.S) ui.route = "quiz";
-  else if (["review", "stats", "tools", "settings", "dress", "titles", "rival"].includes(h) || (h === "idea" && LOCAL) || ((h === "map" || h === "oe") && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
+  else if (["review", "stats", "tools", "settings", "dress", "titles", "rival"].includes(h) || (h === "idea" && LOCAL) || (h === "contest" && (LOCAL || ctDemoOn())) || ((h === "map" || h === "oe") && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
   else ui.route = "home";
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.r === (["lec", "quiz"].includes(ui.route) ? "home" : ui.route === "cards" ? "web" : ui.route === "oe" ? "map" : ui.route)));
   render(); window.scrollTo(0, 0);
@@ -1226,7 +1253,7 @@ function render() {
   if (!U.catalog) return;
   viewTick(); checkTitles(); omiCheck(); applyRw();
   const app = $("#app");
-  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "tools" ? vTools() : ui.route === "map" ? vMap() : ui.route === "oe" ? vOE() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "idea" ? vIdea() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
+  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "tools" ? vTools() : ui.route === "map" ? vMap() : ui.route === "oe" ? vOE() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "idea" ? vIdea() : ui.route === "contest" ? vContest() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
   document.body.dataset.route = ui.route;
   if (ui.route === "home" && ui.edit) wireDnD();
   if (ui.route === "web") wireWeb();
@@ -1253,7 +1280,7 @@ function vHome() {
   else if (!done) { eyebrow = "เริ่มต้น"; title = "เริ่มข้อแรกกันเลย"; sub = `${esc(lecMeta(lecs[0].lecture_id).display_name)} มี ${lecs[0].qids.length} ข้อ เฉลยขึ้นทันทีหลังตอบ`; cta = `<button class="btn pri lg" data-a="next-lec" data-id="${esc(lecs[0].lecture_id)}">เริ่มทำ</button>`; }
   else if (nextL) { const left = nextL.qids.filter(q => status(q) === "new").length; eyebrow = "ทำต่อ"; title = esc(lecMeta(nextL.lecture_id).display_name); sub = `เหลืออีก ${left} ข้อในบทนี้`; cta = `<button class="btn pri lg" data-a="next-lec" data-id="${esc(nextL.lecture_id)}">ทำต่อ</button>`; }
   else { eyebrow = "ครบทุกข้อแล้ว"; title = "ลองสอบเสมือนจริง"; sub = "80 ข้อ 2 ชั่วโมง สุ่มตามสัดส่วนข้อสอบจริง"; cta = `<button class="btn pri lg" data-a="mock" data-n="80">เริ่มสอบ</button>`; }
-  let h = `<section class="hero">${rw("fuji") ? FUJI : ""}${rw("torii") ? TORII : ""}<div class="in">
+  let h = ctBanner() + `<section class="hero">${rw("fuji") ? FUJI : ""}${rw("torii") ? TORII : ""}<div class="in">
     <div class="today"><div class="tl"><div class="omirow">${vOmi()}${vFire()}<button class="fire rvgo" data-go="rival" aria-label="การ์ดประลองกับเพื่อน">${TROPHY}<b>ประลอง</b></button></div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1><p class="lede">${sub}</p><div class="cta">${cta}</div></div>
       ${vKake()}<div class="side"><button class="dressgo" data-go="dress" aria-label="แต่งตัวเนโกะเซนเซ">${pal(neko(due || nextL || !done ? "happy" : "wow"), due ? "ทวนก่อนนะ เหมียว" : !done ? "เริ่มกันเลย!" : nextL ? "อีกนิดเดียว!" : "เก่งมาก!")}<span class="dtag">${ic("pen")} แต่งตัว</span></button><div class="count" aria-label="อีก ${days} วันถึงวันสอบ"><b>${days >= 0 ? days : 0}</b><span>วันถึงสอบ<br>25 ธ.ค.</span></div></div></div>
     ${done ? `<div class="prog"><span><b>${done}</b> จาก ${all} ข้อ</span><span>ตอบถูก <b>${Math.round(100 * ok / done)}%</b></span><span class="meter"><i style="width:${(100 * done / all).toFixed(1)}%"></i></span></div>` : ""}
@@ -1932,6 +1959,7 @@ const DNAME = { neko: "เนโกะเซนเซ", daruma: "ดารุม
 function avUnlocked(k) { const lk = AVLOCK[k]; if (!lk) return true; const r = RW.find(x => x.id === lk[1]); return rwHave(r.t, stampDays()) >= r.need; }
 function swStyle(k, o) {
   const none = "background:repeating-linear-gradient(135deg,var(--paper) 0 5px,var(--sub) 5px 10px)";
+  if (k === "coat" && o[0] === "tabby") return `background:repeating-linear-gradient(90deg,${o[2]} 0 3px,#D9CBB5 3px 7px)`;
   if (k === "coat") return o[2] ? `background:linear-gradient(90deg,${o[2]} 50%,${o[3]} 50%)` : none;
   if (k === "scope") return o[2] ? `background:radial-gradient(circle,${o[3]} 0 34%,${o[2]} 36%)` : none;
   return `background:${o[2]}`;
@@ -1949,10 +1977,117 @@ function vDress() {
   return `<div class="sec-h"><h1 class="pg">ห้องแต่งตัว</h1><span class="sp"></span><span class="mut small">เลือกแล้วบันทึกให้ทันที</span></div>
    <section class="card dress"><div class="dstage"><div class="dstage-in">${stage}</div><div class="dname">${DNAME[ch]}</div>
       ${ch === "neko" ? `<div class="seg dmood" role="group" aria-label="ลองสีหน้า">${[["happy", "ยิ้ม"], ["wow", "ว้าว"], ["sad", "เศร้า"]].map(([k, l]) => `<button data-dmood="${k}" class="${mood === k ? "on" : ""}" aria-pressed="${mood === k}">${l}</button>`).join("")}</div>` : ""}
-      <div class="row dact"><button class="btn sm" data-a="avrand">สุ่มชุด</button><button class="btn sm ghost" data-a="avreset">ชุดเริ่มต้น</button></div></div>
+      <div class="row dact"><button class="btn sm" data-a="avrand">สุ่มชุด</button><button class="btn sm ghost" data-a="avreset">ชุดเริ่มต้น</button></div>
+      ${ch === "neko" && ctOn() && (LOCAL || ctDemoOn()) ? `<div class="row dact"><button class="btn sm" data-go="contest">${ctHeart(14)} ประกวดแมว</button></div>` : ""}</div>
     <div class="dpanel"><div class="seg dch" role="group" aria-label="เลือกตัวละคร">${Object.keys(DSL).map(k => `<button data-dch="${k}" class="${ch === k ? "on" : ""}" aria-pressed="${ch === k}">${DNAME[k].split(" ")[0]}</button>`).join("")}</div>
       ${DSL[ch].map(slot).join("")}</div></section>
    <p class="mut small about">ชุดที่แต่งใช้กับตัวละครทุกที่ในเว็บ เก็บไว้ในเบราว์เซอร์นี้ ย้ายไปเครื่องอื่นได้ด้วยรหัสสำรองในหน้าตั้งค่า</p>`;
+}
+/* cat contest (friends' site): entries and hearts are sent to a Google Form; everyone reads that form's published CSV.
+   No free text anywhere: a cat is only its outfit code, shown with an automatic name. One heart per device per cat. */
+const CT = { form: "https://docs.google.com/forms/d/e/1FAIpQLScLZiBR2pMBQ7740w47MtBAg5OAy9bPWqQyQ2BhFwvuEg3eSg/", f: { kind: "entry.1282428699", id: "entry.1085708562", look: "entry.544165097", voter: "entry.1698976102" }, csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS65c5cu47e9oUzLmMnwcJYYrxqMOx2HvAASkVjiyUA_OS2CglHTPh3LRyovD9U-sueg007PrBpNDwj/pub?output=csv" }; // form = ".../forms/d/e/<id>/", f = entry.NNN ids
+const CT_KEYS = ["fur", "coat", "collar", "bell", "hat", "face", "scope"], CT_ID = /^[a-z0-9]{10}$/;
+const ctDemoOn = () => /[?&]ctdemo\b/.test(location.search);
+const ctOn = () => !!(CT.form && CT.csv && CT.f.kind) || ctDemoOn();
+function ctMe() { let m = lsGetJ("ctme"); if (!CT_ID.test(m || "")) { m = Array.from(crypto.getRandomValues(new Uint8Array(10)), b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join(""); lsPut("ctme", m); } return m; }
+const ctLook = A => CT_KEYS.map(k => A[k][0]).join(".");
+function ctParse(s) { const v = String(s || "").trim().split("."); if (v.length !== CT_KEYS.length) return null; const o = {};
+  for (let i = 0; i < v.length; i++) { if (!AVO[CT_KEYS[i]].some(x => x[0] === v[i])) return null; o[CT_KEYS[i]] = v[i]; } return o; }
+function ctAuto(L, n) { const c = AVO.coat.find(x => x[0] === L.coat), f = AVO.fur.find(x => x[0] === L.fur); return `แมว${L.coat === "plain" ? "สี" + f[1] : c[1]} #${n}`; }
+/* owner-chosen names: 20 characters, no rude words, nothing that looks like contact details; shown escaped.
+   The site owner can still remove any entry by deleting its row in the response sheet. */
+const CT_NAME_MAX = 20, CT_BAD = ["เหี้ย", "ควย", "เย็ด", "สัส", "สัด", "ระยำ", "แตด", "จัญไร", "fuck", "shit", "bitch", "cunt", "dick", "porn", "sex", "nigg"];
+function ctClean(raw) { // -> "" (no name), a cleaned name, or null (not allowed)
+  const t = Array.from(String(raw || "").normalize("NFC").replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u206F|<>]/g, "").replace(/\s+/g, " ").trim());
+  if (!t.length) return ""; if (t.length > CT_NAME_MAX) return null;
+  const n = t.join(""), low = n.toLowerCase().replace(/[\s._\-*]/g, "");
+  if (CT_BAD.some(w => low.includes(w)) || /\d[\d\s-]{7,}/.test(n) || /@|https?:|www\.|\.(com|net|co|me|th)\b/i.test(n)) return null;
+  return n; }
+function ctSplit(v) { const s = String(v || ""), i = s.indexOf("|"), L = ctParse(i < 0 ? s : s.slice(0, i)); if (!L) return null; const nm = i < 0 ? "" : ctClean(s.slice(i + 1)); return { L, name: nm || "" }; }
+const ctPack = (L, name) => ctLook(av(L)) + (name ? "|" + name : "");
+function ctName(L, n, name) { return name || ctAuto(L, n); }
+function csvRows(t) { const R = []; let r = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ",") { r.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; r.push(f); R.push(r); r = []; f = ""; } else f += c; }
+  if (f || r.length) { r.push(f); R.push(r); } return R; }
+function ctDemo() { // sample rows for a local preview (?ctdemo): never sent anywhere
+  const ids = ["demoaaaaa1", "demobbbbb2", "democcccc3", "demoddddd4", "demoeeeee5", "demofffff6", "demoggggg7", "demohhhhh8"];
+  const looks = ["agouti.tabby.teal.gold.mirror.none.teal", "white.calico.red.gold.sakura.none.teal", "gray.tabby.indigo.silver.beanie.none.none", "black.plain.purple.gold.leaf.sun.gold",
+    "cream.ginger.pink.gold.bow.glasses.pink", "white.tux.teal.silver.cap.plaster.teal", "ginger.tabby.red.gold.santa.none.teal", "gray.gray.indigo.gold.none.mask.gold"];
+  const R = [["Timestamp", "kind", "id", "look", "voter"]]; ids.forEach((id, i) => R.push(["", "entry", id, looks[i], id]));
+  [[0, 5], [1, 3], [2, 6], [3, 1], [4, 2], [5, 0], [6, 4], [7, 1]].forEach(([e, k]) => { for (let j = 0; j < k; j++) R.push(["", "vote", ids[e], "", ids[(e + j + 1) % 8]]); });
+  return R; }
+let CTD = null, ctBusy = false;
+async function ctLoad(force) {
+  if (!ctOn() || ctBusy || (CTD && !force && Date.now() - CTD.at < 60000)) return;
+  ctBusy = true; let rows;
+  try { rows = CT.csv ? csvRows(await (await fetch(CT.csv + (CT.csv.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })).text()) : ctDemo(); }
+  catch (e) { CTD = { cats: [], votes: new Map(), at: Date.now(), err: true }; ctBusy = false; if (ui.route === "contest") render(); return; }
+  const h = (rows.shift() || []).map(x => x.trim().toLowerCase()), [iK, iI, iL, iV] = ["kind", "id", "look", "voter"].map(k => h.indexOf(k));
+  const ents = new Map(), votes = new Map(); let n = 0;
+  rows.forEach(r => { const k = (r[iK] || "").trim(), id = (r[iI] || "").trim(), v = (r[iV] || "").trim(); if (!CT_ID.test(id) || !CT_ID.test(v)) return;
+    if (k === "entry" && v === id) { const P = ctSplit(r[iL]); if (P) ents.set(id, { id, look: P.L, name: P.name, n: ents.has(id) ? ents.get(id).n : ++n }); }
+    else if ((k === "vote" || k === "unvote") && v !== id) votes.set(v + ":" + id, k === "vote"); });
+  const hearts = {}; votes.forEach((on, key) => { if (on) { const id = key.slice(11); hearts[id] = (hearts[id] || 0) + 1; } });
+  CTD = { cats: [...ents.values()].map(e => ({ ...e, hearts: hearts[e.id] || 0 })), votes, at: Date.now() }; ctBusy = false;
+  if (ui.route === "contest") render();
+}
+async function ctSend(kind, id, look) {
+  if (ctDemoOn() || !CT.form) return true;
+  const q = new URLSearchParams({ [CT.f.kind]: kind, [CT.f.id]: id, [CT.f.look]: look || "", [CT.f.voter]: ctMe() });
+  try { await fetch(CT.form + "formResponse", { method: "POST", mode: "no-cors", body: q }); return true; } catch (e) { return false; }
+}
+const ctHeart = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-9.4-8.9A5.3 5.3 0 0 1 12 6.3a5.3 5.3 0 0 1 9.4 5.3c-2.2 4.5-9.4 8.9-9.4 8.9Z" fill="currentColor"/></svg>`;
+function vContest() {
+  const head = `<div class="sec-h"><button class="btn sm ghost back" data-go="dress">${ic("back")} ห้องแต่งตัว</button><h1 class="pg">ประกวดแมว</h1></div>`;
+  if (ctOn() && !lsGetJ("ctnote")) lsPut("ctnote", 1);
+  if (!ctOn()) return head + `<section class="card"><p>ยังไม่เปิดประกวด รอเปิดเร็วๆ นี้</p></section>`;
+  if (!CTD) { setTimeout(ctLoad); return head + `<section class="card"><p class="mut">กำลังโหลดแมวของทุกคน…</p></section>`; }
+  setTimeout(ctLoad);
+  const me = ctMe(), lv = lsGetJ("ctvotes") || {}, sent = lsGetJ("ctmine"), A = av(), myName = lsGetJ("ctname") || "", now = ctLook(A) + (myName ? "|" + myName : "");
+  const mine = CTD.cats.find(c => c.id === me), srvPack = mine && ctPack(mine.look, mine.name), pend = sent && sent !== srvPack && ctSplit(sent);
+  let cats = CTD.cats.map(c => { const srv = !!CTD.votes.get(me + ":" + c.id), on = c.id in lv ? lv[c.id] : srv;
+    return { ...c, on, own: c.id === me, hearts: c.hearts + (on && !srv ? 1 : 0) - (!on && srv ? 1 : 0) }; });
+  if (pend) { cats = cats.filter(c => !c.own); cats.push({ id: me, look: pend.L, name: pend.name, n: mine ? mine.n : CTD.cats.length + 1, hearts: mine ? mine.hearts : 0, own: true, wait: true }); }
+  const rank = {}; cats.slice().sort((a, b) => b.hearts - a.hearts || a.n - b.n).forEach((c, i) => { if (i < 3 && c.hearts > 0) rank[c.id] = i + 1; });
+  const sort = ui.ctSort || "top"; cats.sort(sort === "top" ? (a, b) => b.hearts - a.hearts || a.n - b.n : (a, b) => b.n - a.n);
+  const inSent = sent || srvPack || "", autoNm = ctAuto(ctParse(ctLook(A)), mine ? mine.n : CTD.cats.length + 1);
+  const btn = `<form class="ctnm" data-ctform="1" onsubmit="return false"><label class="small" for="ctname">ชื่อแมว (ไม่ใส่ก็ได้)</label>
+      <div class="row"><input id="ctname" maxlength="${CT_NAME_MAX + 4}" autocomplete="off" value="${esc(myName)}" placeholder="${esc(autoNm)}" oninput="ctNameIn(this)" data-sent="${esc(inSent)}" data-look="${esc(ctLook(A))}">
+      <button class="btn" data-a="ctsend" ${inSent && inSent === now ? "disabled" : ""}>${!inSent ? "ส่งเข้าประกวด" : "อัปเดตชื่อ/ชุด"}</button></div>
+      <small class="mut" id="ctnmhint">${ui.ctErr ? `<b class="cterr">${esc(ui.ctErr)}</b>` : inSent && inSent === now ? "ส่งแล้ว · เปลี่ยนชุดหรือชื่อแล้วกดอัปเดตได้" : `ไม่เกิน ${CT_NAME_MAX} ตัวอักษร · ห้ามใส่ชื่อจริง เบอร์โทร หรือไอดี`}</small></form>`;
+  const card = c => { const nm = ctName(c.look, c.n, c.name), lab = c.own ? `${nm} แมวของฉัน ${c.hearts} หัวใจ` : `${c.on ? "ถอนหัวใจจาก" : "ให้หัวใจ"} ${nm} ตอนนี้ ${c.hearts} หัวใจ`;
+    return `<button class="ctcat${c.on ? " on" : ""}${c.own ? " own" : ""}" ${c.own ? "disabled" : `data-ctv="${c.id}"`} aria-pressed="${!!c.on}" aria-label="${esc(lab)}">
+      ${rank[c.id] ? `<i class="ctrk r${rank[c.id]}">อันดับ ${rank[c.id]}</i>` : ""}${c.own ? `<i class="ctme">${c.wait ? "กำลังขึ้น…" : "ของฉัน"}</i>` : ""}
+      ${neko("happy", 92, av(c.look))}<b>${esc(nm)}</b>${c.name ? `<small class="mut">#${c.n}</small>` : ""}<span class="cth">${ctHeart(15)} ${c.hearts}</span></button>`; };
+  return head + `<section class="card ctop"><div class="ctme-av">${neko("happy", 70, A)}</div><div class="ctop-t"><b>แตะแมวของเพื่อนเพื่อให้หัวใจ</b>
+      <small class="mut">แตะอีกครั้งเพื่อถอน · ให้ได้ตัวละ 1 หัวใจ</small>${btn}</div></section>
+    <div class="row ctbar"><div class="seg" role="group" aria-label="เรียงลำดับ">${[["top", "หัวใจมากสุด"], ["new", "มาใหม่"]].map(([k, l]) => `<button data-ctsort="${k}" class="${sort === k ? "on" : ""}" aria-pressed="${sort === k}">${l}</button>`).join("")}</div>
+      <span class="sp"></span><span class="mut small">${cats.length} ตัว</span><button class="btn sm ghost" data-a="ctref">รีเฟรช</button></div>
+    ${CTD.err ? `<p class="mut small">โหลดไม่สำเร็จ ลองกดรีเฟรชอีกครั้ง</p>` : ""}
+    ${cats.length ? `<div class="ctgrid">${cats.map(card).join("")}</div>` : `<section class="card"><p class="mut">ยังไม่มีใครส่งแมวเข้าประกวด เป็นคนแรกเลย</p></section>`}
+    <p class="mut small about">หัวใจและแมวที่เพิ่งส่งอาจใช้เวลา 1–5 นาทีกว่าทุกคนจะเห็น</p>`;
+}
+function ctNameIn(el) { const v = ctClean(el.value), b = el.form.querySelector("[data-a=ctsend]"), h = document.getElementById("ctnmhint");
+  if (v === null) { b.disabled = true; h.innerHTML = `<b class="cterr">${Array.from(el.value.trim()).length > CT_NAME_MAX ? `ยาวเกิน ${CT_NAME_MAX} ตัวอักษร` : "ชื่อนี้ใช้ไม่ได้ ลองชื่ออื่น"}</b>`; return; }
+  const pack = el.dataset.look + (v ? "|" + v : ""); b.disabled = !!el.dataset.sent && el.dataset.sent === pack;
+  h.textContent = b.disabled ? "ส่งแล้ว · เปลี่ยนชุดหรือชื่อแล้วกดอัปเดตได้" : `ไม่เกิน ${CT_NAME_MAX} ตัวอักษร · ห้ามใส่ชื่อจริง เบอร์โทร หรือไอดี`; }
+/* home notice while the contest is open; gone for good once closed or the contest page is visited */
+function ctBanner() {
+  if (!ctOn() || !(LOCAL || ctDemoOn()) || lsGetJ("ctnote")) return "";
+  return `<section class="ctban" role="status"><span class="ctban-av" aria-hidden="true">${neko("wow", 54, av())}</span>
+    <span class="ctban-t"><b>${ctHeart(15)} ประกวดแมวเปิดแล้ว!</b><small>แต่งตัวเนโกะ ตั้งชื่อ แล้วส่งเข้าประกวด · แตะแมวของเพื่อนเพื่อให้หัวใจ</small></span>
+    <button class="btn sm" data-a="ctgo">ไปดู</button><button class="btn sm ghost ctx" data-a="ctnote" aria-label="ปิดแจ้งเตือนประกวดแมว">✕</button></section>`;
+}
+const ctLast = {};
+async function ctVote(id) {
+  if (!CT_ID.test(id) || id === ctMe() || Date.now() - (ctLast[id] || 0) < 1200) return; ctLast[id] = Date.now();
+  const lv = lsGetJ("ctvotes") || {}, srv = !!(CTD && CTD.votes.get(ctMe() + ":" + id)), on = !(id in lv ? lv[id] : srv);
+  lv[id] = on; lsPut("ctvotes", lv); sfx(on ? "ok" : "tap"); render();
+  const el = document.querySelector(`[data-ctv="${id}"]`); if (el && on) el.classList.add("pop");
+  ctSend(on ? "vote" : "unvote", id);
 }
 function avSet(k, v) {
   const lk = AVLOCK[k], p = lsGetJ("prefs") || {}, a = { ...(p.av || {}) }, m = { ...(p.rw || {}) };
@@ -3180,6 +3315,8 @@ document.addEventListener("click", e => {
   if (t.dataset.title) { const p = lsGetJ("prefs") || {}, id = t.dataset.title; if (!ttGot()[id]) return; lsPut("prefs", { ...p, title: p.title === id ? null : id }); applyRw(); sfx("tap"); return render(); }
   if (t.dataset.av) { avSet(t.dataset.av, t.dataset.v); applyRw(); sfx("tap"); return render(); }
   if (t.dataset.dch) { ui.dch = t.dataset.dch; return render(); }
+  if (t.dataset.ctv) return ctVote(t.dataset.ctv);
+  if (t.dataset.ctsort) { ui.ctSort = t.dataset.ctsort; return render(); }
   if (t.dataset.dmood) { ui.dmood = t.dataset.dmood; return render(); }
   if (t.dataset.stamp) { const p = lsGetJ("stamp20") || {}; p[t.dataset.stamp] = Date.now(); lsPut("stamp20", p); ui.justStamp = t.dataset.stamp; sfx("combo"); render(); ui.justStamp = null; return; }
   if (t.dataset.clec) { CS.lec = t.dataset.clec; CS.i = 0; CS.flip = false; return render(); }
@@ -3200,6 +3337,12 @@ document.addEventListener("click", e => {
   const a = t.dataset.a, id = t.dataset.id, L = B.lectures.find(l => l.lecture_id === ui.lec);
   const allIds = () => B.lectures.slice().sort((x, y) => lecMeta(x.lecture_id).sort_order - lecMeta(y.lecture_id).sort_order).flatMap(l => l.qids);
   switch (a) {
+    case "ctsend": { ui.ctErr = 0; const inp = document.getElementById("ctname"), nm = ctClean(inp ? inp.value : lsGetJ("ctname"));
+      if (nm === null) { ui.ctErr = "ชื่อนี้ใช้ไม่ได้ ลองชื่ออื่น"; return render(); }
+      lsPut("ctname", nm); const L = ctLook(av()) + (nm ? "|" + nm : ""); lsPut("ctmine", L); sfx("combo"); render(); ctSend("entry", ctMe(), L).then(ok => { if (!ok) { lsPut("ctmine", null); ui.ctErr = "ส่งไม่สำเร็จ ลองกดอีกครั้ง"; render(); } }); return; }
+    case "ctref": { ctLoad(true); return; }
+    case "ctgo": { lsPut("ctnote", 1); location.hash = "#contest"; return; }
+    case "ctnote": { lsPut("ctnote", 1); sfx("tap"); return render(); }
     case "avrand": { DSL[ui.dch || "neko"].forEach(([k]) => { const opts = AVO[k].filter(o => !(AVLOCK[k] && AVLOCK[k][0] === o[0]) || avUnlocked(k)); avSet(k, opts[Math.floor(Math.random() * opts.length)][0]); }); applyRw(); sfx("tap"); return render(); }
     case "avreset": { DSL[ui.dch || "neko"].forEach(([k]) => avSet(k, AVDEF[k])); applyRw(); return render(); }
     case "startall": return startSession(allIds(), null);
