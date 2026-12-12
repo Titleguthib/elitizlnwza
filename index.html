@@ -2082,7 +2082,7 @@ async function ctSend(kind, id, look) {
 const ctHeart = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-9.4-8.9A5.3 5.3 0 0 1 12 6.3a5.3 5.3 0 0 1 9.4 5.3c-2.2 4.5-9.4 8.9-9.4 8.9Z" fill="currentColor"/></svg>`;
 /* 3D plush neko: tools/cat3d.js (plain WebGL), dressed from the dressing-room look */
 let C3 = null;
-function c3Look() { const A = av(); return { fur: A.fur[2], coat: [A.coat[0], A.coat[2], A.coat[3]], collar: A.collar[2], bell: A.bell[2], dark: A.fur[0] === "black" }; }
+function c3Look() { const A = av(); return { fur: A.fur[2], coat: [A.coat[0], A.coat[2], A.coat[3]], collar: A.collar[2], bell: A.bell[2], dark: A.fur[0] === "black", hat: A.hat[0], face: A.face[0], scope: A.scope[2] ? [A.scope[2], A.scope[3]] : null }; }
 function vPlay() {
   return `<div class="sec-h"><button class="btn sm ghost back" data-go="dress">${ic("back")} ห้องแต่งตัว</button></div>
     <section class="card c3card"><div class="row"><h1 style="font-size:24px">เล่นกับเนโกะเซนเซ</h1><span class="sp"></span><span class="tag">3 มิติ · ทดลอง</span></div>
@@ -2553,7 +2553,7 @@ function vReview() {
 }
 
 /* ---------- study tools: each lives in tools/<id>.js and is loaded only when opened ---------- */
-const TOOLV = "5";
+const TOOLV = "6";
 const TOOLS = [
   ["calc", "โจทย์คำนวณไม่จำกัด", "Hardy-Weinberg · Bayes · ความเสี่ยงในครอบครัว สุ่มตัวเลขใหม่ทุกข้อ พร้อมวิธีทำ", "L05 · L07"],
   ["pedigree", "ฝึกอ่านผังเครือญาติ", "สุ่มผังใหม่ทุกครั้ง หาแบบการถ่ายทอดและความน่าจะเป็น", "L05 · L07"],
