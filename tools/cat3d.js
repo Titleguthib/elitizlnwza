@@ -69,6 +69,7 @@ attribute vec3 aPos, aNor, aPat;
 uniform mat4 uProj, uView, uModel;
 uniform vec4 uDent[4];
 uniform vec3 uSquash;
+uniform vec4 uRad;
 uniform float uShell, uDentK, uLayer, uTime, uFaceK;
 varying vec3 vN, vW, vPat;
 void main() {
@@ -84,7 +85,8 @@ void main() {
     w.xyz += tang * len * 0.95 * h;
     w.xyz += vec3(sin(uTime * 1.7 + aPat.y * 7.0 + aPat.x * 3.0), 0.0, cos(uTime * 1.3 + aPat.x * 6.0)) * 0.005 * h;
   }
-  for (int i = 0; i < 4; i++) { vec3 d = w.xyz - uDent[i].xyz; w.xyz -= n * uDent[i].w * exp(-dot(d, d) / 0.09) * 0.2 * uDentK; }
+  vec3 dn = uRad.w > 0.5 ? normalize(w.xyz - uRad.xyz) : n;
+  for (int i = 0; i < 4; i++) { vec3 d = w.xyz - uDent[i].xyz; w.xyz -= dn * uDent[i].w * exp(-dot(d, d) / 0.09) * 0.2 * uDentK; }
   w.xyz *= uSquash;
   vW = w.xyz; vN = n; vPat = aPat;
   gl_Position = uProj * uView * w;
@@ -178,7 +180,7 @@ void main() {
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
     const A = { pos: gl.getAttribLocation(pr, "aPos"), nor: gl.getAttribLocation(pr, "aNor"), pat: gl.getAttribLocation(pr, "aPat") };
-    const U = {}; ["uProj", "uView", "uModel", "uDent", "uSquash", "uShell", "uDentK", "uTime", "uFaceK", "uA2C", "uDark", "uColor", "uP1", "uP2", "uCam", "uCoat", "uLayer", "uFur", "uGloss", "uMode", "uPatOn"].forEach(k => (U[k] = gl.getUniformLocation(pr, k)));
+    const U = {}; ["uProj", "uView", "uModel", "uDent", "uSquash", "uRad", "uShell", "uDentK", "uTime", "uFaceK", "uA2C", "uDark", "uColor", "uP1", "uP2", "uCam", "uCoat", "uLayer", "uFur", "uGloss", "uMode", "uPatOn"].forEach(k => (U[k] = gl.getUniformLocation(pr, k)));
 
     /* ---------- the look ---------- */
     let L;
@@ -301,7 +303,7 @@ void main() {
     const accOn = t => { const [k, v] = t.split(":"); return k === "scope" ? !!L.scope : L[k] === v; };
 
     // collar + bell
-    part("collar", torus(0.47, 0.055), { rest: M.mul(M.tr(0, 0.9, 0.0), M.rx(-0.16)), col: () => L.collar, gloss: 0.25 });
+    part("collar", torus(0.47, 0.055), { rest: M.mul(M.tr(0, 0.9, 0.0), M.rx(-0.16)), col: () => L.collar, gloss: 0.25, radC: [0, 0.9, 0] });
     part("bell", ell(0.075, 0.075, 0.075, 0.5), { rest: M.tr(0, 0.86, 0.42), col: () => L.bell, gloss: 1.2, swing: true });
     // soft shadow disc
     const sg = { P: [], I: [] }; for (let i = 0; i <= 32; i++) { const a = i / 32 * Math.PI * 2; sg.P.push([Math.cos(a), 0, Math.sin(a)]); } sg.P.push([0, 0, 0]); for (let i = 0; i < 32; i++) sg.I.push(33, i + 1, i);
@@ -535,11 +537,14 @@ void main() {
       gl.uniform3fv(U.uP1, L.p1); gl.uniform3fv(U.uP2, L.p2); gl.uniform1f(U.uCoat, L.coat); gl.uniform1f(U.uTime, reduce ? 0 : S.t); gl.uniform1f(U.uA2C, A2C ? 1 : 0); gl.uniform1f(U.uDark, L.dark ? 1 : 0);
       // shadow first, blended, no depth write; it shrinks while the cat is in the air
       const sh = Math.max(0.55, 1 - S.lift * 0.9);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.uniform1f(U.uDentK, 1);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.uniform1f(U.uDentK, 1); gl.uniform4fv(U.uRad, [0, 0, 0, 0]);
       bind(shadow); gl.uniform1f(U.uMode, 1); gl.uniform1f(U.uShell, 0); gl.uniform3fv(U.uSquash, [S.sqx * sh, 1, S.sqx * sh]);
       gl.uniformMatrix4fv(U.uModel, false, shadow.rest); gl.drawElements(gl.TRIANGLES, shadow.n, gl.UNSIGNED_SHORT, 0);
       gl.disable(gl.BLEND); gl.depthMask(true); gl.uniform1f(U.uMode, 0); gl.uniform3fv(U.uSquash, [S.sqx, S.sq, S.sqx]);
       const mats = new Map();
+      const hm = matOf(head, T0), HC = [hm[12], hm[13], hm[14], 1], NORAD = [0, 0, 0, 0];
+      const onHead = P => P === head || P.parent === head;
+      const radOf = P => onHead(P) ? HC : P.radC ? [...M.pt(ROOT, P.radC), 1] : NORAD;
       for (const P of parts) {
         if (P.shadow || (P.acc && !accOn(P.acc))) continue;
         let m = matOf(P, T0);
@@ -556,7 +561,8 @@ void main() {
         bind(P);
         gl.uniformMatrix4fv(U.uModel, false, m);
         gl.uniform3fv(U.uColor, P.col()); gl.uniform1f(U.uGloss, P.gloss); gl.uniform1f(U.uPatOn, P.pat && L.coat ? 1 : 0); gl.uniform1f(U.uFur, P.fur ? 1 : 0);
-        gl.uniform1f(U.uDentK, P.swing || P.acc ? 0 : 1); gl.uniform1f(U.uLayer, 0); gl.uniform1f(U.uShell, 0); gl.uniform1f(U.uFaceK, 0); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_SHORT, 0);
+        gl.uniform4fv(U.uRad, radOf(P));
+        gl.uniform1f(U.uDentK, P.swing || (P.acc && !onHead(P)) ? 0 : 1); gl.uniform1f(U.uLayer, 0); gl.uniform1f(U.uShell, 0); gl.uniform1f(U.uFaceK, 0); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_SHORT, 0);
       }
       // fur shells (alpha-tested strands, outer layers thinner); the tail puffs up when grumpy
       gl.uniform1f(U.uDentK, 1);
@@ -565,7 +571,7 @@ void main() {
         gl.uniform1f(U.uLayer, i / SHELLS);
         for (const P of parts) {
           if (!P.fur || !mats.has(P)) continue;
-          gl.uniform1f(U.uFaceK, P.name === "head" ? 1 : 0);
+          gl.uniform1f(U.uFaceK, P.name === "head" ? 1 : 0); gl.uniform4fv(U.uRad, radOf(P));
           gl.uniform1f(U.uShell, FURLEN * i / SHELLS * (furK[P.name] || 1) * (P.fluffy ? S.fluff : P.name === "body" ? 1 + (S.fluff - 1) * 0.25 : 1));
           bind(P); gl.uniformMatrix4fv(U.uModel, false, mats.get(P));
           gl.uniform3fv(U.uColor, P.col()); gl.uniform1f(U.uGloss, 0); gl.uniform1f(U.uPatOn, P.pat && L.coat ? 1 : 0); gl.uniform1f(U.uFur, 1);
@@ -579,7 +585,7 @@ void main() {
     document.addEventListener("visibilitychange", vis);
     raf = requestAnimationFrame(frame);
     return {
-      el: cv, setLook, pick, quality: () => ({ level: qi, shells: SHELLS, dpr: QL[qi][1] }), perfTick, poke: (part, hold) => (hold && (S.hold = { part }), poke({ part, side: 1, p: M.pt(ROOT, part === "head" ? [0, 1.5, 0.5] : part === "paw" ? [0.22, 0.12, 0.6] : [0, 0.6, 0.5]) }, !!hold)), release,
+      el: cv, setLook, pick, quality: () => ({ level: qi, shells: SHELLS, dpr: QL[qi][1] }), perfTick, poke: (part, hold, at) => (hold && (S.hold = { part }), poke({ part, side: 1, p: M.pt(ROOT, at ? at : part === "head" ? [0, 1.5, 0.5] : part === "paw" ? [0.22, 0.12, 0.6] : [0, 0.6, 0.5]) }, !!hold)), release,
       destroy() { alive = false; cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", vis); const x = gl.getExtension("WEBGL_lose_context"); x && x.loseContext(); cv.remove(); fx.remove(); try { AC && AC.close(); } catch (e) {} }
     };
   }
