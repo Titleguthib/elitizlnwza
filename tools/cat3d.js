@@ -188,7 +188,7 @@ void main() {
       let p1 = hex(lk.coat[1] || lk.fur), p2 = hex(lk.coat[2] || lk.coat[1] || lk.fur);
       if (coatId === "tabby" && dark) p1 = hex("#1E1916");
       if (coatId === "tabby" && !dark) p1 = hex(lk.coat[1]).map(c => c * 0.95);
-      L = { fur: dark ? hex("#2A2422") : fur, dark, coat, p1, p2, collar: hex(lk.collar), bell: hex(lk.bell), ink: dark ? hex("#E9E1D6") : hex("#2B2622"), whisk: dark ? hex("#E9E1D6") : hex("#2B2622"), eye: dark ? hex("#E3B04B") : hex("#2B2622"), pupil: hex("#1E1916") };
+      L = { fur: dark ? hex("#2A2422") : fur, dark, coat, p1, p2, collar: hex(lk.collar), bell: hex(lk.bell), ink: dark ? hex("#E9E1D6") : hex("#2B2622"), whisk: dark ? hex("#E9E1D6") : hex("#2B2622"), eye: dark ? hex("#E3B04B") : hex("#2B2622"), pupil: hex("#1E1916"), hat: lk.hat || "none", face: lk.face || "none", scope: lk.scope && lk.scope[0] ? [hex(lk.scope[0]), hex(lk.scope[1])] : null };
     }
     setLook(look);
 
@@ -228,6 +228,78 @@ void main() {
     });
     part("omouth", ell(0.06, 0.055, 0.025, 0.4), Object.assign(hk(0, -0.175, 0.465), { col: () => hex("#9A3B4A") }));
     part("nose", ell(0.045, 0.03, 0.03, 0.4), Object.assign(hk(0, -0.08, 0.5), { col: () => hex("#E07A86"), gloss: 0.3 }));
+    /* ---------- dress-up items: hats, face items, stethoscope; each part shows only when the look has it ---------- */
+    const dome = (rx, ry, rz) => sphere(16, 30, p => [p[0] * rx, Math.max(p[1], 0) * ry, p[2] * rz]);
+    const box = (x, y, z) => sphere(14, 24, p => p.map((v, i) => Math.sign(v) * Math.pow(Math.abs(v), 0.3) * [x, y, z][i]));
+    function ring(rx, rz, r, a = 48, b = 10) {
+      const P = [], I = [];
+      for (let i = 0; i <= a; i++) { const u = i / a * Math.PI * 2; for (let j = 0; j <= b; j++) { const v = j / b * Math.PI * 2; P.push([(rx + r * Math.cos(v)) * Math.cos(u), r * Math.sin(v), (rz + r * Math.cos(v)) * Math.sin(u)]); } }
+      for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) { const q = i * (b + 1) + j, w = q + b + 1; I.push(q, w, q + 1, w, w + 1, q + 1); }
+      return { P, I };
+    }
+    const C = h => () => hex(h);
+    const acc = (tag, g, at, o) => part("acc", g, Object.assign(at, { acc: tag }, o));
+    const UP = M.rx(Math.PI / 2); // turns a ring from lying flat to facing forward
+    // crown
+    acc("hat:crown", ring(0.29, 0.29, 0.04), hk(0, 0.47, 0), { col: C("#D9A520"), gloss: 0.8 });
+    for (let k = 0; k < 5; k++) {
+      const a = k / 5 * Math.PI * 2, x = Math.sin(a) * 0.29, z = Math.cos(a) * 0.29;
+      acc("hat:crown", ear(0.075, 0.11, 0.075), hk(x, 0.58, z), { col: C("#F0C24A"), gloss: 0.8 });
+      acc("hat:crown", ell(0.03, 0.03, 0.03, 0.4), hk(x, 0.69, z), { col: C(k ? "#FFFDF8" : "#C8402F"), gloss: 0.6 });
+    }
+    [[-0.11, "#2C6E7A"], [0, "#C8402F"], [0.11, "#2C6E7A"]].forEach(([x, c]) => acc("hat:crown", ell(0.026, 0.026, 0.015, 0.4), hk(x, 0.47, Math.sqrt(0.29 * 0.29 - x * x) + 0.04), { col: C(c), gloss: 0.9 }));
+    // knitted beanie in the collar colour (ears poke out), white pompom
+    acc("hat:beanie", dome(0.58, 0.44, 0.56), hk(0, 0.2, 0.01), { col: () => L.collar });
+    acc("hat:beanie", ring(0.585, 0.565, 0.06), hk(0, 0.21, 0.01), { col: () => L.collar.map(c => c * 0.82) });
+    acc("hat:beanie", ell(0.085, 0.085, 0.085, 0.5), hk(0, 0.67, 0), { col: C("#FFFDF8"), fur: true });
+    // Christmas hat
+    const santa = bezier([0, 0.2, 0], [0, 0.62, -0.02], [0.12, 0.86, -0.12], [0.42, 0.78, -0.28], 18);
+    acc("hat:santa", tube(santa, 0.55, 0.035, 22), hk(0, 0, 0.01), { col: C("#C8402F") });
+    acc("hat:santa", ring(0.6, 0.58, 0.075), hk(0, 0.21, 0.01), { col: C("#FFFDF8"), fur: true });
+    acc("hat:santa", ell(0.08, 0.08, 0.08, 0.5), hk(...santa[17]), { col: C("#FFFDF8"), fur: true });
+    // graduation cap
+    acc("hat:cap", dome(0.47, 0.22, 0.45), hk(0, 0.36, 0), { col: C("#2B2622") });
+    acc("hat:cap", box(0.37, 0.022, 0.37), hk(0, 0.58, 0, M.ry(Math.PI / 4)), { col: C("#2B2622"), gloss: 0.15 });
+    acc("hat:cap", ell(0.03, 0.02, 0.03, 0.4), hk(0, 0.61, 0), { col: C("#E9B949"), gloss: 0.6 });
+    acc("hat:cap", tube([[0, 0.61, 0], [0.17, 0.615, 0.15], [0.33, 0.6, 0.27], [0.35, 0.5, 0.29], [0.35, 0.42, 0.29]], 0.012, 0.012, 8), hk(0, 0, 0), { col: C("#E9B949") });
+    acc("hat:cap", ell(0.032, 0.07, 0.032, 0.4), hk(0.35, 0.38, 0.29), { col: C("#E9B949") });
+    // bow in the collar colour
+    acc("hat:bow", ear(0.13, 0.15, 0.07), hk(0.15, 0.45, 0.2, M.mul(M.rz(-0.35), M.rz(-Math.PI / 2))), { col: () => L.collar, gloss: 0.3 });
+    acc("hat:bow", ear(0.13, 0.15, 0.07), hk(0.43, 0.35, 0.2, M.mul(M.rz(-0.35), M.rz(Math.PI / 2))), { col: () => L.collar, gloss: 0.3 });
+    acc("hat:bow", ell(0.055, 0.055, 0.05, 0.4), hk(0.29, 0.4, 0.22), { col: () => L.collar.map(c => c * 0.85), gloss: 0.3 });
+    // sakura flower
+    for (let k = 0; k < 5; k++) acc("hat:sakura", ell(0.05, 0.08, 0.014, 0.4), hk(-0.27, 0.43, 0.27, chain(M.ry(-0.45), M.rx(-0.55), M.rz(k / 5 * Math.PI * 2), M.tr(0, 0.07, 0))), { col: C("#F5B9C6") });
+    acc("hat:sakura", ell(0.032, 0.032, 0.02, 0.4), hk(-0.27, 0.43, 0.27, M.mul(M.ry(-0.45), M.rx(-0.55))), { col: C("#E9B949") });
+    // leaf on the head
+    acc("hat:leaf", ell(0.22, 0.018, 0.1, 0.5), hk(0.1, 0.57, 0.02, chain(M.ry(0.6), M.rz(-0.3))), { col: C("#7FB069") });
+    acc("hat:leaf", tube([[-0.14, 0.52, -0.04], [-0.12, 0.56, -0.03], [-0.08, 0.58, -0.02]], 0.014, 0.011, 6), hk(0, 0, 0), { col: C("#5E8A4C") });
+    // doctor's head mirror
+    acc("hat:mirror", ring(0.585, 0.555, 0.025), hk(0, 0.2, 0), { col: C("#5A504A") });
+    acc("hat:mirror", ell(0.12, 0.12, 0.022, 0.5), hk(0, 0.31, 0.53, M.rx(-0.35)), { col: C("#DDE7EE"), gloss: 1.1 });
+    acc("hat:mirror", ring(0.12, 0.12, 0.016), hk(0, 0.31, 0.53, M.mul(M.rx(-0.35), UP)), { col: C("#5A504A"), gloss: 0.4 });
+    acc("hat:mirror", ell(0.025, 0.025, 0.01, 0.3), hk(0, 0.31, 0.553, M.rx(-0.35)), { col: C("#5A504A") });
+    // hachimaki headband (必勝)
+    acc("hat:hachi", ring(0.59, 0.56, 0.045), hk(0, 0.16, 0), { col: C("#FFFDF8") });
+    acc("hat:hachi", ell(0.055, 0.055, 0.014, 0.4), hk(0, 0.17, 0.605), { col: C("#C8402F") });
+    [-1, 1].forEach(s => acc("hat:hachi", ell(0.1, 0.03, 0.02, 0.4), hk(s * 0.1, 0.1, -0.6, M.rz(s * 0.7)), { col: C("#C8402F") }));
+    // face items
+    const temples = (tag, col) => [-1, 1].forEach(s => acc(tag, tube([[s * 0.3, 0.06, 0.52], [s * 0.45, 0.08, 0.38], [s * 0.53, 0.1, 0.12]], 0.012, 0.012, 6), hk(0, 0, 0), { col }));
+    [-1, 1].forEach(s => acc("face:glasses", ring(0.1, 0.1, 0.014, 36, 8), hk(s * 0.2, 0.04, 0.555, M.mul(M.ry(s * 0.3), UP)), { col: C("#7A5230"), gloss: 0.3 }));
+    acc("face:glasses", tube([[-0.11, 0.07, 0.6], [0, 0.095, 0.625], [0.11, 0.07, 0.6]], 0.012, 0.012, 6), hk(0, 0, 0), { col: C("#7A5230") });
+    temples("face:glasses", C("#7A5230"));
+    [-1, 1].forEach(s => acc("face:sun", box(0.11, 0.075, 0.018), hk(s * 0.2, 0.04, 0.565, M.ry(s * 0.3)), { col: C("#1E1916"), gloss: 1.1 }));
+    acc("face:sun", tube([[-0.1, 0.07, 0.6], [0, 0.085, 0.62], [0.1, 0.07, 0.6]], 0.014, 0.014, 6), hk(0, 0, 0), { col: C("#2B2622") });
+    temples("face:sun", C("#2B2622"));
+    acc("face:mask", box(0.25, 0.13, 0.1), hk(0, -0.16, 0.42), { col: C("#DDEFF1") });
+    [0.02, -0.04].forEach(y => acc("face:mask", tube([[-0.2, -0.16 + y, 0.515], [0, -0.165 + y, 0.535], [0.2, -0.16 + y, 0.515]], 0.007, 0.007, 6), hk(0, 0, 0), { col: C("#9FC9CF") }));
+    [-1, 1].forEach(s => acc("face:mask", tube([[s * 0.27, -0.12, 0.42], [s * 0.45, -0.02, 0.3], [s * 0.52, 0.12, 0.08]], 0.01, 0.01, 6), hk(0, 0, 0), { col: C("#9FC9CF") }));
+    [0.5, -0.5].forEach(r => acc("face:plaster", box(0.12, 0.035, 0.012), hk(-0.27, -0.06, 0.475, chain(M.ry(-0.5), M.rz(r))), { col: C("#F2C9A0") }));
+    // stethoscope hanging around the neck
+    [-1, 1].forEach(s => part("acc", tube(bezier([s * 0.46, 0.96, 0.1], [s * 0.58, 0.74, 0.52], [s * 0.3, 0.58, 0.72], [s * 0.05, 0.48, 0.71], 16), 0.03, 0.03, 10), { acc: "scope", col: () => L.scope ? L.scope[0] : [0, 0, 0], gloss: 0.35 }));
+    part("acc", ell(0.085, 0.085, 0.035, 0.5), { rest: M.mul(M.tr(0, 0.46, 0.73), M.rx(-0.25)), acc: "scope", col: () => L.scope ? L.scope[1] : [0, 0, 0], gloss: 0.6 });
+    part("acc", ring(0.085, 0.085, 0.018, 30, 8), { rest: chain(M.tr(0, 0.46, 0.73), M.rx(-0.25), UP), acc: "scope", col: C("#C9CDD3"), gloss: 1 });
+    const accOn = t => { const [k, v] = t.split(":"); return k === "scope" ? !!L.scope : L[k] === v; };
+
     // collar + bell
     part("collar", torus(0.47, 0.055), { rest: M.mul(M.tr(0, 0.9, 0.0), M.rx(-0.16)), col: () => L.collar, gloss: 0.25 });
     part("bell", ell(0.075, 0.075, 0.075, 0.5), { rest: M.tr(0, 0.86, 0.42), col: () => L.bell, gloss: 1.2, swing: true });
@@ -469,7 +541,7 @@ void main() {
       gl.disable(gl.BLEND); gl.depthMask(true); gl.uniform1f(U.uMode, 0); gl.uniform3fv(U.uSquash, [S.sqx, S.sq, S.sqx]);
       const mats = new Map();
       for (const P of parts) {
-        if (P.shadow) continue;
+        if (P.shadow || (P.acc && !accOn(P.acc))) continue;
         let m = matOf(P, T0);
         if (P.eye) { m = faceMat(P, m); if (!m) continue; }
         if (P.name === "omouth") { if (S.mouth < 0.05) continue; m = M.mul(m, M.sc(S.mouth, S.mouth, 1)); }
@@ -484,7 +556,7 @@ void main() {
         bind(P);
         gl.uniformMatrix4fv(U.uModel, false, m);
         gl.uniform3fv(U.uColor, P.col()); gl.uniform1f(U.uGloss, P.gloss); gl.uniform1f(U.uPatOn, P.pat && L.coat ? 1 : 0); gl.uniform1f(U.uFur, P.fur ? 1 : 0);
-        gl.uniform1f(U.uDentK, P.swing ? 0 : 1); gl.uniform1f(U.uLayer, 0); gl.uniform1f(U.uShell, 0); gl.uniform1f(U.uFaceK, 0); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_SHORT, 0);
+        gl.uniform1f(U.uDentK, P.swing || P.acc ? 0 : 1); gl.uniform1f(U.uLayer, 0); gl.uniform1f(U.uShell, 0); gl.uniform1f(U.uFaceK, 0); gl.drawElements(gl.TRIANGLES, P.n, gl.UNSIGNED_SHORT, 0);
       }
       // fur shells (alpha-tested strands, outer layers thinner); the tail puffs up when grumpy
       gl.uniform1f(U.uDentK, 1);
