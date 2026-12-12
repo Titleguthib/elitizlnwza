@@ -77,6 +77,9 @@
 .cthw.last{border-color:#E9B949;background:light-dark(#FFF8E6,#3A3220)}.cthw-c{display:flex;gap:6px}.cthw-cat{position:relative;display:flex;flex-direction:column;align-items:center}.cthw-cat b{font-size:.8rem}
 .cthw-cat .ctme{top:auto;bottom:20px;right:-12px}.ctcrown{position:absolute;top:2px;right:8px;font-style:normal;font-size:1.1rem}.ctcat.own .ctcrown{right:auto;left:8px;top:28px}
 .pvnote.invnote{flex-wrap:nowrap;gap:10px;margin-top:14px;font-size:13px;color:var(--band-ink)}.invnote>span:last-child{flex:1;min-width:0}.inv-cat{position:relative;flex:0 0 auto}.inv-cat svg{display:block}.inv-cat i{position:absolute;top:-2px;right:-6px;font-style:normal;color:#F28AA0;font-size:15px;animation:invhb 1.6s ease-in-out infinite}@keyframes invhb{50%{transform:scale(1.3)}}@media (prefers-reduced-motion:reduce){.inv-cat i{animation:none}}
+.c3host{position:relative;height:min(62vh,520px);min-height:340px;margin-top:10px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#FFFDF8 0%,#F3EEE2 60%,#E9E2D2 100%)}
+.c3wrap,.cat3d-cv{position:absolute;inset:0;width:100%;height:100%}.cat3d-cv{display:block;touch-action:none;cursor:grab;outline:none}.cat3d-cv:active{cursor:grabbing}.cat3d-cv:focus-visible{box-shadow:inset 0 0 0 3px #2C6E7A}
+.c3fb{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px}.c3host .msg{position:absolute;inset:0;display:grid;place-items:center;margin:0}
 .ctnm{display:flex;flex-direction:column;gap:4px;margin-top:8px}.ctnm .row{gap:8px;flex-wrap:nowrap}.ctnm input{flex:1;min-width:0;font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .cterr{color:light-dark(#B0304E,#F7A3B5)}.ctcat small{font-size:.72rem;margin-top:-2px}
 .ctme{right:6px;background:var(--ai);color:var(--ai-ink)}
@@ -1257,7 +1260,7 @@ function route() {
   if (ui.S && h !== "quiz" && !ui.S.done) { /* leaving a session keeps it until finished */ }
   if (h.startsWith("lec-") && B.lectures.some(l => l.lecture_id === h.slice(4))) { ui.route = "lec"; if (ui.lec !== h.slice(4)) { ui.lec = h.slice(4); ui.sel = new Set(); } }
   else if (h === "quiz" && ui.S) ui.route = "quiz";
-  else if (["review", "stats", "tools", "settings", "dress", "titles", "rival"].includes(h) || (h === "idea" && LOCAL) || (h === "contest" && (LOCAL || ctDemoOn())) || ((h === "map" || h === "oe") && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
+  else if (["review", "stats", "tools", "settings", "dress", "titles", "rival", "play"].includes(h) || (h === "idea" && LOCAL) || (h === "contest" && (LOCAL || ctDemoOn())) || ((h === "map" || h === "oe") && (OWNER || PUB)) || ((h === "web" || h === "cards") && GW)) ui.route = h;
   else ui.route = "home";
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.r === (["lec", "quiz"].includes(ui.route) ? "home" : ui.route === "cards" ? "web" : ui.route === "oe" ? "map" : ui.route)));
   render(); window.scrollTo(0, 0);
@@ -1266,11 +1269,12 @@ function render() {
   if (!U.catalog) return;
   viewTick(); checkTitles(); omiCheck(); applyRw();
   const app = $("#app");
-  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "tools" ? vTools() : ui.route === "map" ? vMap() : ui.route === "oe" ? vOE() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "idea" ? vIdea() : ui.route === "contest" ? vContest() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
+  app.innerHTML = ui.route === "lec" ? vLecture() : ui.route === "quiz" ? vQuiz() : ui.route === "review" ? vReview() : ui.route === "stats" ? vStats() : ui.route === "tools" ? vTools() : ui.route === "map" ? vMap() : ui.route === "oe" ? vOE() : ui.route === "web" ? vWeb() : ui.route === "cards" ? vCards() : ui.route === "settings" ? vSettings() : ui.route === "dress" ? vDress() : ui.route === "rival" ? vRival() : ui.route === "idea" ? vIdea() : ui.route === "contest" ? vContest() : ui.route === "play" ? vPlay() : ui.route === "titles" ? `<div class="sec-h"><button class="btn sm ghost back" data-go="home">${ic("back")} วันนี้</button></div>` + vTitles(true) : vHome();
   document.body.dataset.route = ui.route;
   if (ui.route === "home" && ui.edit) wireDnD();
   if (ui.route === "web") wireWeb();
   if (ui.route === "tools") mountTool();
+  if (ui.route === "play") mountCat3d(); else if (C3) { C3.ctl && C3.ctl.destroy(); C3 = null; }
   fxReveal();
 }
 
@@ -1995,7 +1999,8 @@ function vDress() {
    <section class="card dress"><div class="dstage"><div class="dstage-in">${stage}</div><div class="dname">${DNAME[ch]}</div>
       ${ch === "neko" ? `<div class="seg dmood" role="group" aria-label="ลองสีหน้า">${[["happy", "ยิ้ม"], ["wow", "ว้าว"], ["sad", "เศร้า"]].map(([k, l]) => `<button data-dmood="${k}" class="${mood === k ? "on" : ""}" aria-pressed="${mood === k}">${l}</button>`).join("")}</div>` : ""}
       <div class="row dact"><button class="btn sm" data-a="avrand">สุ่มชุด</button><button class="btn sm ghost" data-a="avreset">ชุดเริ่มต้น</button></div>
-      ${ch === "neko" && ctOn() && (LOCAL || ctDemoOn()) ? `<div class="row dact"><button class="btn sm" data-go="contest">${ctHeart(14)} ประกวดแมว</button></div>` : ""}</div>
+      ${ch === "neko" && ctOn() && (LOCAL || ctDemoOn()) ? `<div class="row dact"><button class="btn sm" data-go="contest">${ctHeart(14)} ประกวดแมว</button></div>` : ""}
+      ${ch === "neko" ? `<div class="row dact"><button class="btn sm c3go" data-go="play">เล่นกับน้องแบบ 3 มิติ</button></div>` : ""}</div>
     <div class="dpanel"><div class="seg dch" role="group" aria-label="เลือกตัวละคร">${Object.keys(DSL).map(k => `<button data-dch="${k}" class="${ch === k ? "on" : ""}" aria-pressed="${ch === k}">${DNAME[k].split(" ")[0]}</button>`).join("")}</div>
       ${DSL[ch].map(slot).join("")}</div></section>
    <p class="mut small about">ชุดที่แต่งใช้กับตัวละครทุกที่ในเว็บ เก็บไว้ในเบราว์เซอร์นี้ ย้ายไปเครื่องอื่นได้ด้วยรหัสสำรองในหน้าตั้งค่า</p>`;
@@ -2075,6 +2080,28 @@ async function ctSend(kind, id, look) {
   try { await fetch(CT.form + "formResponse", { method: "POST", mode: "no-cors", body: q }); return true; } catch (e) { return false; }
 }
 const ctHeart = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-9.4-8.9A5.3 5.3 0 0 1 12 6.3a5.3 5.3 0 0 1 9.4 5.3c-2.2 4.5-9.4 8.9-9.4 8.9Z" fill="currentColor"/></svg>`;
+/* 3D plush neko: tools/cat3d.js (plain WebGL), dressed from the dressing-room look */
+let C3 = null;
+function c3Look() { const A = av(); return { fur: A.fur[2], coat: [A.coat[0], A.coat[2], A.coat[3]], collar: A.collar[2], bell: A.bell[2], dark: A.fur[0] === "black" }; }
+function vPlay() {
+  return `<div class="sec-h"><button class="btn sm ghost back" data-go="dress">${ic("back")} ห้องแต่งตัว</button></div>
+    <section class="card c3card"><div class="row"><h1 style="font-size:24px">เล่นกับเนโกะเซนเซ</h1><span class="sp"></span><span class="tag">3 มิติ · ทดลอง</span></div>
+    <p class="mut small">แตะหัวเพื่อลูบ แตะตัวหรือแตะเท้าแล้วดูน้องตอบ กดค้างเพื่อบีบ ลากเพื่อหมุนดูรอบตัว (จิ้มรัวๆ ระวังน้องงอนนะ)</p>
+    <div id="c3host" class="c3host"><p class="msg">กำลังปั้นน้อง…</p></div></section>`;
+}
+function mountCat3d() {
+  const host = $("#c3host"); if (!host) return;
+  if (C3 && C3.el) { host.replaceChildren(C3.el); return; }
+  if (C3) return; C3 = {};
+  toolLoad("cat3d").then(() => {
+    if (!C3) return;
+    const el = document.createElement("div"); el.className = "c3wrap";
+    let ctl = null; try { ctl = window.CAT3D.mount(el, c3Look(), { sound: () => (lsGetJ("prefs") || {}).sound !== false }); } catch (e) { console.error(e); ctl = null; }
+    if (!ctl) el.innerHTML = `<div class="c3fb">${neko("wow", 150)}<p class="mut small">เครื่องนี้แสดงภาพ 3 มิติไม่ได้ เลยขอโชว์แบบ 2 มิติแทนนะ</p></div>`;
+    C3.ctl = ctl; C3.el = el;
+    const h = $("#c3host"); if (h && ui.route === "play") h.replaceChildren(el);
+  }).catch(() => { C3 = null; delete TL.cat3d; const h = $("#c3host"); if (h) h.innerHTML = `<p class="msg">โหลดไม่สำเร็จ ลองเปิดใหม่อีกครั้ง</p>`; });
+}
 function vContest() {
   const head = `<div class="sec-h"><button class="btn sm ghost back" data-go="dress">${ic("back")} ห้องแต่งตัว</button><h1 class="pg">ประกวดแมว</h1></div>`;
   if (ctOn() && !lsGetJ("ctnote")) lsPut("ctnote", 1);
@@ -2526,7 +2553,7 @@ function vReview() {
 }
 
 /* ---------- study tools: each lives in tools/<id>.js and is loaded only when opened ---------- */
-const TOOLV = "2";
+const TOOLV = "4";
 const TOOLS = [
   ["calc", "โจทย์คำนวณไม่จำกัด", "Hardy-Weinberg · Bayes · ความเสี่ยงในครอบครัว สุ่มตัวเลขใหม่ทุกข้อ พร้อมวิธีทำ", "L05 · L07"],
   ["pedigree", "ฝึกอ่านผังเครือญาติ", "สุ่มผังใหม่ทุกครั้ง หาแบบการถ่ายทอดและความน่าจะเป็น", "L05 · L07"],
