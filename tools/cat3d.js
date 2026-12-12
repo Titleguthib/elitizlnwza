@@ -153,7 +153,24 @@ void main() {
     host.appendChild(cv);
     const gl = cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: false });
     if (!gl) { cv.remove(); return null; }
-    const mob = Math.min(window.innerWidth, window.innerHeight) < 700, SHELLS = mob ? 14 : 22;
+    const mob = Math.min(window.innerWidth, window.innerHeight) < 700;
+    /* quality steps: if the device can't keep ~45 fps, step down (fewer fur layers, fewer pixels) and remember it */
+    const QL = mob ? [[14, 1.75], [10, 1.5], [7, 1.25], [5, 1]] : [[22, 2], [15, 1.5], [10, 1.25], [6, 1]];
+    let qi = 0; try { qi = Math.min(QL.length - 1, Math.max(0, +localStorage.getItem("gen388:c3q") || 0)); } catch (e) {}
+    let SHELLS = QL[qi][0];
+    const perf = { n: 0, sum: 0, skip: 30 };
+    function perfTick(ms) {
+      if (ms > 250) { perf.skip = 10; return; } // tab switch or a pause, not a slow device
+      if (perf.skip > 0) { perf.skip--; return; }
+      perf.n++; perf.sum += ms;
+      if (perf.n < 60) return;
+      const avg = perf.sum / perf.n; perf.n = 0; perf.sum = 0;
+      if (avg > 22 && qi < QL.length - 1) {
+        qi++; SHELLS = QL[qi][0]; perf.skip = 30;
+        try { localStorage.setItem("gen388:c3q", String(qi)); } catch (e) {}
+        host.dispatchEvent(new CustomEvent("catquality", { detail: { level: qi, avg: Math.round(avg) } }));
+      }
+    }
     const A2C = !!(gl.getContextAttributes().antialias && gl.getParameter(gl.SAMPLES) > 1);
     const FURLEN = 0.06, furK = { body: 1, head: 0.85, haunch: 0.85, paw: 0.6, ear: 0.35, tail: 1.1, tailtip: 1.15 };
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -303,6 +320,7 @@ void main() {
       e.textContent = text;
       e.style.cssText = `position:absolute;left:${Math.min(cv.clientWidth - 60, Math.max(60, x + (o.dx || 0)))}px;top:${Math.max(heart ? 84 : 100, y + (o.dy || 0))}px;transform:translate(-50%,-100%);white-space:nowrap;font-weight:800;line-height:1;
         font-size:${heart ? 26 : o.small ? 15 : 18}px;color:${heart ? "#F28AA0" : o.mad ? "#C8402F" : "#2B2622"};${heart ? "" : "background:#FFFDF8;padding:6px 11px;border-radius:14px;box-shadow:0 3px 10px rgba(43,38,34,.14);border:1.5px solid #EADFCB"}`;
+      while (fx.children.length >= 3) fx.firstChild.remove(); // never more than 3 bubbles at once
       fx.appendChild(e);
       const rise = reduce ? 18 : 46;
       const an = e.animate([{ opacity: 0, transform: "translate(-50%,-80%) scale(.7)" }, { opacity: 1, transform: "translate(-50%,-100%) scale(1.05)", offset: 0.18 }, { opacity: 1, transform: `translate(-50%,calc(-100% - ${rise * 0.6}px)) scale(1)`, offset: 0.7 }, { opacity: 0, transform: `translate(-50%,calc(-100% - ${rise}px)) scale(.95)` }], { duration: o.ms || 1300, easing: "ease-out" });
@@ -384,7 +402,7 @@ void main() {
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
 
     function resize() {
-      const d = Math.min(window.devicePixelRatio || 1, mob ? 1.75 : 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+      const d = Math.min(window.devicePixelRatio || 1, QL[qi][1]), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     }
     // the face: eyes, pupils and shines change shape with the expression
@@ -406,7 +424,7 @@ void main() {
     function frame(now) {
       if (!alive) return;
       if (!cv.isConnected) { raf = requestAnimationFrame(frame); return; }
-      const dt = Math.min(0.05, (now - last) / 1000); last = now; S.t += dt;
+      perfTick(now - last); const dt = Math.min(0.05, (now - last) / 1000); last = now; S.t += dt;
       // springs
       dents.forEach(d => { const k = 170, c = 10, tgt = d.hold ? 1.4 : 0; d.v += (k * (tgt - d.s) - c * d.v) * dt; d.s += d.v * dt; });
       const sqT = S.hold ? (reduce ? 0.93 : 0.82) : 1; S.sqV += (140 * (sqT - S.sq) - 9 * S.sqV) * dt; S.sq += S.sqV * dt; S.sqx = 1 / Math.sqrt(Math.max(0.5, S.sq));
@@ -489,7 +507,7 @@ void main() {
     document.addEventListener("visibilitychange", vis);
     raf = requestAnimationFrame(frame);
     return {
-      el: cv, setLook, pick, poke: (part, hold) => (hold && (S.hold = { part }), poke({ part, side: 1, p: M.pt(ROOT, part === "head" ? [0, 1.5, 0.5] : part === "paw" ? [0.22, 0.12, 0.6] : [0, 0.6, 0.5]) }, !!hold)), release,
+      el: cv, setLook, pick, quality: () => ({ level: qi, shells: SHELLS, dpr: QL[qi][1] }), perfTick, poke: (part, hold) => (hold && (S.hold = { part }), poke({ part, side: 1, p: M.pt(ROOT, part === "head" ? [0, 1.5, 0.5] : part === "paw" ? [0.22, 0.12, 0.6] : [0, 0.6, 0.5]) }, !!hold)), release,
       destroy() { alive = false; cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", vis); const x = gl.getExtension("WEBGL_lose_context"); x && x.loseContext(); cv.remove(); fx.remove(); try { AC && AC.close(); } catch (e) {} }
     };
   }
