@@ -1,0 +1,564 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L17",
+  "display_name": "17 Genetic Illness Script",
+  "folder_id": "fld-gen388",
+  "sort_order": 17,
+  "source_file_ref": "Genome/Lectures/17 Genetic Illness Script/_notes.md",
+  "blueprint_tags": [
+   "Genetic Illness Script"
+  ],
+  "subtopics": [
+   "Chromosomal syndrome recognition & testing",
+   "Autosomal dominant disorders",
+   "X-linked disorders",
+   "Inborn errors of metabolism",
+   "Pedigree analysis & recurrence risk"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L17-M01",
+   "lecture_id": "gen388-L17",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Chromosomal syndrome recognition & testing",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetic Illness Script",
+    "Chromosomal syndrome recognition & testing"
+   ],
+   "stem": "ทารกแรกเกิดน้ำหนักตัวน้อย เลี้ยงไม่โต ตัวเกร็ง (hypertonia) มือกำแน่นโดยนิ้วซ้อนทับกัน ฝ่าเท้าโค้งนูนแบบ rocker-bottom ศีรษะเล็กท้ายทอยนูน และตรวจพบหัวใจพิการรุนแรง ผลโครโมโซมที่คาดว่าจะพบมากที่สุดคือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "47,XX,+21 (trisomy 21)"
+    },
+    {
+     "id": "b",
+     "text": "47,XY,+13 (trisomy 13)"
+    },
+    {
+     "id": "c",
+     "text": "47,XX,+18 (trisomy 18)"
+    },
+    {
+     "id": "d",
+     "text": "47,XXY (Klinefelter)"
+    },
+    {
+     "id": "e",
+     "text": "45,X (monosomy X)"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "รูปแบบ hypertonia + มือกำนิ้วซ้อนทับ + rocker-bottom feet + ท้ายทอยนูน + หัวใจพิการรุนแรง + LBW คือ illness script ของ Edwards syndrome (trisomy 18) ซึ่งมี karyotype ตัวอย่าง 47,XX,+18",
+    "distractor_rationales": {
+     "a": "Down syndrome (trisomy 21) เด่นที่ hypotonia หน้าแบน หางตาเฉียงขึ้น เส้นลายมือตัดขวาง ไม่ใช่ hypertonia/rocker-bottom",
+     "b": "Patau (trisomy 13) เด่นที่ holoprosencephaly, cleft lip/palate, polydactyly, microphthalmia, omphalocele ซึ่งไม่มีในโจทย์",
+     "e": "Turner (45,X) เด่นที่ webbed neck, ตัวเตี้ย, ไม่มีลักษณะเพศทุติยภูมิ; ทารกไม่มี clenched hand + rocker-bottom",
+     "d": "Klinefelter (47,XXY) มักไม่ได้วินิจฉัยตั้งแต่แรกเกิด และไม่มีความพิการหลายระบบแบบนี้"
+    },
+    "citation": "[P1] (objective 1); L08 notes [P61]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L17-M02",
+   "lecture_id": "gen388-L17",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Chromosomal syndrome recognition & testing",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Illness Script",
+    "Chromosomal syndrome recognition & testing"
+   ],
+   "stem": "เด็กหญิงอายุ 6 ปี พัฒนาการล่าช้า นอนหลับไม่เป็นเวลา ตื่นกลางดึกบ่อย และมีพฤติกรรมทำร้ายตนเอง ผลตรวจ G-banding karyotype ที่ระดับ 550 band รายงานว่าปกติ ข้อใดเป็นการตรวจเพื่อหาสาเหตุที่เหมาะสมที่สุดในขั้นต่อไป",
+   "options": [
+    {
+     "id": "a",
+     "text": "ตรวจ karyotype ซ้ำที่ความละเอียด 800 band"
+    },
+    {
+     "id": "b",
+     "text": "ตรวจ Southern blot หา CGG repeat ของยีน FMR1"
+    },
+    {
+     "id": "c",
+     "text": "ตรวจ interphase FISH หาโครโมโซม 13, 18, 21, X, Y"
+    },
+    {
+     "id": "d",
+     "text": "ตรวจ methylation test บริเวณ 15q11–q13"
+    },
+    {
+     "id": "e",
+     "text": "ตรวจ chromosomal microarray ทั่วทั้ง genome"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "กลุ่มอาการ sleep disturbance + self-injurious behavior + developmental delay คือ Smith-Magenis syndrome (17p11.2 deletion) ซึ่งเป็น microdeletion ขนาดเล็ก (มัก < 5 Mb) karyotype มองไม่เห็นแม้ผลปกติ จึงต้องใช้ CMA (วัด copy number ทั้ง genome) หรือ FISH เฉพาะ probe",
+    "distractor_rationales": {
+     "a": "ความละเอียดที่สูงขึ้นของ karyotype ก็ยังมองไม่เห็นความผิดปกติที่เล็กกว่า ~5–10 Mb ส่วนใหญ่ และมีข้อจำกัดเดิม",
+     "d": "Methylation test ใช้ในสงสัย Prader-Willi/Angelman (hypotonia-hyperphagia หรือ ataxia-seizures-happy demeanor) ซึ่งไม่ตรงกับอาการ",
+     "c": "Interphase FISH 13, 18, 21, X, Y เป็นการคัดกรอง aneuploidy ที่พบบ่อยก่อนคลอด ไม่ครอบคลุม 17p11.2",
+     "b": "FMR1 CGG repeat ใช้สงสัย fragile X; อาการเด่นของโจทย์ (นอนผิดปกติ + ทำร้ายตนเอง) ชี้ microdeletion 17p11.2 มากกว่า และการตรวจนี้ตรวจได้เฉพาะยีนเดียว"
+    },
+    "citation": "[P1] (objectives 1); L08 notes [P75, P71, P50, P52–P54]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "ตารางโรคใน L08 P75 ระบุ Smith-Magenis = 17p11.2 deletion + sleep disturbance/self-injurious; ส่วนการเลือก CMA เป็น first-tier สำหรับ DD/ID เป็นแนวทางสากลนอกสไลด์ (L08 notes ส่วนเสริมระบุไว้)"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L17-M03",
+   "lecture_id": "gen388-L17",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Autosomal dominant disorders",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Illness Script",
+    "Autosomal dominant disorders"
+   ],
+   "stem": "ทารกอายุ 5 เดือน ชักแบบ infantile spasms ตรวจผิวหนังพบปานขาวรูปใบไม้ (hypopigmented macules) หลายจุดที่ลำตัว และ echocardiogram พบก้อนในกล้ามเนื้อหัวใจ (cardiac rhabdomyoma) ข้อใดคือการวินิจฉัยและรูปแบบการถ่ายทอดที่เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rett syndrome (MECP2) — X-linked dominant"
+    },
+    {
+     "id": "b",
+     "text": "Neurofibromatosis type 1 (NF1) — autosomal dominant"
+    },
+    {
+     "id": "c",
+     "text": "Tuberous sclerosis (TSC1/TSC2) — autosomal recessive"
+    },
+    {
+     "id": "d",
+     "text": "Angelman syndrome (15q11–q13) — imprinting disorder"
+    },
+    {
+     "id": "e",
+     "text": "Tuberous sclerosis (TSC1/TSC2) — autosomal dominant"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "ชัก + ปานขาว + เนื้องอกหลายอวัยวะ (หัวใจ rhabdomyoma) เป็น script ของ tuberous sclerosis จากยีน TSC1/TSC2 ถ่ายทอดแบบ autosomal dominant",
+    "distractor_rationales": {
+     "b": "NF1 เด่นที่ café-au-lait ≥6 จุด, freckling รักแร้, Lisch nodules และ neurofibroma ไม่ใช่ปานขาวรูปใบไม้ + rhabdomyoma",
+     "c": "TSC ถ่ายทอดแบบ AD ไม่ใช่ AR (และพบ de novo ได้บ่อย)",
+     "a": "Rett พบในเด็กหญิง พัฒนาการปกติแล้วถดถอย มือบิดซ้ำ ๆ ไม่มีปานขาว/ก้อนหัวใจ",
+     "d": "Angelman มี severe DD, ataxia, ชัก, happy demeanor จาก 15q11–q13 ไม่มีปานขาวหรือเนื้องอกหัวใจ"
+    },
+    "citation": "[P1] (objective 2); L05 notes [P24, P20, P50]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "L05 P24 ระบุเพียง TSC1/TSC2, AD, ชัก ปานขาว เนื้องอกหลายอวัยวะ; รายละเอียด infantile spasms, รูปใบไม้ และ cardiac rhabdomyoma เป็นความรู้ตำรามาตรฐาน (Smith's Recognizable Patterns / T&T) นอกสไลด์"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L17-M04",
+   "lecture_id": "gen388-L17",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Autosomal dominant disorders",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Illness Script",
+    "Autosomal dominant disorders"
+   ],
+   "stem": "ทารกอายุ 8 เดือน มีกระดูกต้นขาและซี่โครงหักซ้ำ 3 ครั้งใน 5 เดือนจากแรงกระทบเล็กน้อย ตรวจพบ sclera สีเทาอมน้ำเงิน และฟันน้ำนมสีน้ำตาลโปร่งแสงสึกง่าย บิดามารดาและพี่ชายสุขภาพดี ไม่มีประวัติกระดูกหักในครอบครัว ข้อใดเป็นการประเมินที่เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "สงสัย osteogenesis imperfecta แบบ de novo ส่งตรวจ COL1A1/COL1A2 พร้อมประเมินแยกการทารุณกรรม"
+    },
+    {
+     "id": "b",
+     "text": "สงสัย osteogenesis imperfecta ที่ไม่ใช่กรรมพันธุ์ เพราะบิดามารดาปกติ จึงไม่มีโอกาสเกิดซ้ำเลย"
+    },
+    {
+     "id": "c",
+     "text": "สรุปว่าเกิดจากการทารุณกรรมเด็ก เพราะไม่มีประวัติครอบครัว จึงไม่จำเป็นต้องส่งตรวจพันธุกรรม"
+    },
+    {
+     "id": "d",
+     "text": "สงสัย hereditary spherocytosis จาก ANK1 ซึ่งทำให้กระดูกเปราะและ sclera สีน้ำเงินจึงส่งตรวจ ANK1"
+    },
+    {
+     "id": "e",
+     "text": "สงสัย achondroplasia จาก FGFR3 ซึ่งทำให้กระดูกเปราะหักง่ายและฟันผิดปกติ จึงควรส่งตรวจยีน FGFR3"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "กระดูกหักง่ายซ้ำ + blue sclera + dentinogenesis imperfecta = osteogenesis imperfecta (COL1A1/COL1A2, ส่วนใหญ่ AD) ชนิดรุนแรงมักเป็น de novo ผู้ปกครองจึงปกติ ได้ และต้องแยกจาก child abuse ในทุกราย จึงทำควบคู่กัน",
+    "distractor_rationales": {
+     "c": "การไม่มีประวัติครอบครัวไม่ตัด OI เพราะส่วนใหญ่เป็น de novo; ต้องไม่ด่วนสรุปเป็นการทารุณกรรมโดยไม่ตรวจหา OI",
+     "b": "OI เป็นโรคจากยีน COL1A1/COL1A2 ไม่ใช่ไม่เป็นกรรมพันธุ์; ผู้ป่วยแรกในครอบครัวอาจเกิดจาก de novo แต่ germline mosaicism ในพ่อแม่ทำให้มีโอกาสเกิดซ้ำเล็กน้อย ไม่ใช่ศูนย์",
+     "e": "Achondroplasia (FGFR3 GOF) ทำให้ตัวเตี้ย แขนขาสั้นแบบ rhizomelic ไม่ใช่กระดูกเปราะ/blue sclera",
+     "d": "Hereditary spherocytosis (ANK1) แสดงด้วยซีด ตัวเหลือง ม้ามโต นิ่วถุงน้ำดี ไม่ทำให้กระดูกหักซ้ำ"
+    },
+    "citation": "[P1] (objective 2); L05 notes [P23, P53, P18, P24]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L17-M05",
+   "lecture_id": "gen388-L17",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "X-linked disorders",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetic Illness Script",
+    "X-linked disorders"
+   ],
+   "stem": "เด็กชายอายุ 10 เดือน เริ่มคลานแล้วมีข้อเข่าบวมปวดซ้ำ (hemarthrosis) และมีจ้ำเลือดง่าย มารดาเล่าว่าพี่ชายของมารดามีอาการเลือดออกง่ายเช่นเดียวกัน ผลการตรวจการแข็งตัวของเลือดข้อใดสอดคล้องกับโรคนี้มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "PTT ยาว, PT ปกติ, ระดับ factor VIII ต่ำ"
+    },
+    {
+     "id": "b",
+     "text": "PT ยาว, PTT ปกติ, ระดับ factor VII ต่ำ"
+    },
+    {
+     "id": "c",
+     "text": "PT และ PTT ปกติ, จำนวนเกล็ดเลือดต่ำ"
+    },
+    {
+     "id": "d",
+     "text": "PT และ PTT ยาว, จำนวนเกล็ดเลือดต่ำ"
+    },
+    {
+     "id": "e",
+     "text": "PT และ PTT ปกติ, bleeding time ยาว"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Hemarthrosis ซ้ำในเด็กชาย + ญาติชายฝั่งแม่ป่วย = hemophilia A (XLR, ยีน F8) พบรูปแบบ PTT ยาว PT ปกติ และ factor VIII ต่ำ",
+    "distractor_rationales": {
+     "b": "PT ยาวจาก factor VII (extrinsic pathway) ไม่ใช่ hemophilia และไม่ทำให้เกิด hemarthrosis ซ้ำในรูปแบบนี้",
+     "d": "PT และ PTT ยาวร่วมกับเกล็ดเลือดต่ำ ชี้ DIC/โรคตับ/ขาดวิตามิน K ไม่ใช่โรค X-linked ที่ถ่ายทอดทางแม่",
+     "c": "เกล็ดเลือดต่ำโดยที่ clotting time ปกติ เป็นความผิดปกติของเกล็ดเลือด เลือดออกที่ผิวหนัง/เยื่อบุมากกว่าเข้าข้อ",
+     "e": "bleeding time ยาวโดย PT/PTT ปกติ ชี้ความผิดปกติของ platelet function ไม่ใช่ factor VIII deficiency"
+    },
+    "citation": "[P1] (objective 2); L05 notes [P45, P42–P43]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L17-M06",
+   "lecture_id": "gen388-L17",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Inborn errors of metabolism",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetic Illness Script",
+    "Inborn errors of metabolism"
+   ],
+   "stem": "เด็กชายอายุ 14 เดือน พัฒนาการปกติ ไม่ได้กินอาหารประมาณ 14 ชั่วโมงขณะมีไข้และท้องเสีย พบซึมลงแล้วชัก ตรวจ glucose 28 mg/dL ปัสสาวะไม่พบ ketone ตับโตเล็กน้อย ammonia สูงเล็กน้อย lactate, uric acid และ triglyceride ปกติ ไม่มีประวัติผิดปกติหลังดื่มนม โรคใดน่าจะเป็นมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Phenylketonuria (PKU) จากการขาด PAH"
+    },
+    {
+     "id": "b",
+     "text": "Classic galactosemia (GALT deficiency)"
+    },
+    {
+     "id": "c",
+     "text": "Ornithine transcarbamylase (OTC) deficiency (urea cycle defect)"
+    },
+    {
+     "id": "d",
+     "text": "MCAD deficiency (fatty acid β-oxidation defect)"
+    },
+    {
+     "id": "e",
+     "text": "Glycogen storage disease type I (von Gierke disease)"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "อดอาหารนาน/ป่วย แล้วเกิด hypoglycemia ร่วมกับ ketone ในปัสสาวะต่ำมาก (hypoketotic hypoglycemia) โดย lactate, uric acid, triglyceride ปกติ ตับโตเล็กน้อย ชี้ fatty acid β-oxidation defect เช่น MCAD deficiency (AR) ซึ่งร่างกายใช้ไขมันสร้าง ketone ไม่ได้",
+    "distractor_rationales": {
+     "e": "GSD type I มี hypoglycemia แต่ตับโตมาก ร่วมกับ lactic acidosis, hyperuricemia, hyperlipidemia ซึ่งโจทย์ระบุว่าปกติ",
+     "b": "Classic galactosemia ต้องมีอาการหลังได้รับนม (ตัวเหลือง อาเจียน ต้อกระจก sepsis จาก E. coli) ไม่ใช่เริ่มหลังอดอาหาร",
+     "a": "PKU ไม่ทำให้ hypoglycemia เฉียบพลันจากการอดอาหาร อาการหลักคือพัฒนาการช้า ชัก ผิวผมสีจาง กลิ่นอับ",
+     "c": "OTC deficiency เด่นที่ hyperammonemia รุนแรง respiratory alkalosis; ในโจทย์ ammonia สูงเพียงเล็กน้อยและ glucose ต่ำมาก"
+    },
+    "citation": "[P1] (objective 3); Inborn Metabolic Diseases (plan ref. 3); L05 notes [P33, P48] (เฉพาะชื่อโรค)",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "ข้อเท็จจริงเรื่อง MCAD/fatty acid β-oxidation, hypoketotic hypoglycemia, GSD I (lactic acidosis/hyperuricemia/hyperlipidemia) เป็นความรู้ตำรา IEM นอกสไลด์ (โน้ต Lecture 14 ยังไม่มี); L05 notes ครอบคลุมเพียงชื่อโรค IEM และรูปแบบถ่ายทอด"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L17-M07",
+   "lecture_id": "gen388-L17",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Pedigree analysis & recurrence risk",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Illness Script",
+    "Pedigree analysis & recurrence risk"
+   ],
+   "stem": "เด็กชายอายุ 6 ปีเป็นโรค X-linked recessive ที่หายาก บิดามารดาสุขภาพดี พี่ชายของมารดา (ลุง) ป่วยเป็นโรคเดียวกัน ไม่มีผู้หญิงในครอบครัวป่วย น้องสาวของเด็กอายุ 20 ปีสุขภาพดี กำลังแต่งงานกับชายปกติที่ไม่เกี่ยวข้องกัน โอกาสที่บุตร 1 คนของน้องสาวคนนี้ (ยังไม่ทราบเพศ) จะเป็นโรคเท่ากับข้อใด (ไม่คิด de novo mutation)",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/16 (6.25%)"
+    },
+    {
+     "id": "b",
+     "text": "1/2 (50%)"
+    },
+    {
+     "id": "c",
+     "text": "1/4 (25%)"
+    },
+    {
+     "id": "d",
+     "text": "1/8 (12.5%)"
+    },
+    {
+     "id": "e",
+     "text": "1/3 (33%)"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "มารดามีทั้งลูกชายและพี่ชายป่วย จึงเป็น obligate carrier → น้องสาวเป็นพาหะ 1/2 · บุตรของพาหะ: เป็นชาย 1/2 และได้รับ X ที่กลายพันธุ์ 1/2 → ความเสี่ยงบุตรป่วย = 1/2 × 1/2 × 1/2 = 1/8",
+    "distractor_rationales": {
+     "b": "1/2 คือโอกาสที่น้องสาวเป็นพาหะ (หรือโอกาสที่ลูกชายของพาหะป่วยเมื่อรู้ว่าเป็นพาหะแน่) ยังไม่คูณโอกาสเป็นชายและโอกาสพาหะ",
+     "c": "1/4 คือความเสี่ยงของ 'ลูกชาย' ของน้องสาว (พาหะ 1/2 × ลูกชายป่วย 1/2) ถ้าไม่ทราบเพศต้องคูณ 1/2 ของการเป็นชายอีกครั้ง",
+     "a": "1/16 คูณครึ่งเกินจริงหนึ่งครั้ง เพราะบิดาปกติไม่มีผลต่อโอกาสที่ X ของมารดาจะถ่ายทอด",
+     "e": "1/3 ไม่เกิดจากการคำนวณ Mendelian ใด ๆ ในโจทย์ ไม่มีข้อมูลสำหรับ Bayesian ที่ให้ผลนี้"
+    },
+    "citation": "[P1] (objective 4); L05 notes [P42–P43, P66]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L17-M08",
+   "lecture_id": "gen388-L17",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Pedigree analysis & recurrence risk",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetic Illness Script",
+    "Pedigree analysis & recurrence risk"
+   ],
+   "stem": "ชายสุขภาพดีอายุ 28 ปี มีพี่สาวเป็น phenylketonuria (PKU, autosomal recessive) ตัวเขาและบิดามารดาไม่เป็นโรค ความถี่ของผู้ป่วย PKU ในประชากรคือ 1/4,500 (พาหะในประชากร ≈ 1/34) เขาจะแต่งงานกับหญิงที่ไม่เกี่ยวข้องและไม่มีประวัติครอบครัว โอกาสที่บุตรคนแรกของคู่นี้จะเป็น PKU ประมาณเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/6 (≈17%)"
+    },
+    {
+     "id": "b",
+     "text": "1/204 (≈0.5%)"
+    },
+    {
+     "id": "c",
+     "text": "1/68 (≈1.5%)"
+    },
+    {
+     "id": "d",
+     "text": "1/51 (≈2.0%)"
+    },
+    {
+     "id": "e",
+     "text": "1/136 (≈0.7%)"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "พี่น้องปกติของผู้ป่วย AR เป็นพาหะ 2/3 · คู่สมรสจากประชากรเป็นพาหะ 1/34 · พาหะ × พาหะ ลูกป่วย 1/4 → 2/3 × 1/34 × 1/4 = 2/408 = 1/204 (≈0.5%)",
+    "distractor_rationales": {
+     "e": "1/136 = 1/34 × 1/4 ลืมปัจจัย 2/3 (ไปถือว่าเขาเป็นพาหะแน่นอน)",
+     "c": "1/68 = 1/34 × 1/2 ไม่ได้คิดความน่าจะเป็นที่เขาเป็นพาหะ และใช้ 1/2 แทน 1/4",
+     "d": "1/51 = 2/3 × 1/34 ยังขาดการคูณ 1/4 ที่ทั้งคู่ต้องส่งอัลลีลที่กลายพันธุ์ให้ลูก",
+     "a": "1/6 = 2/3 × 1/4 เป็นความเสี่ยงเมื่อคู่สมรสเป็นพาหะแน่นอน ยังไม่รวมความน่าจะเป็นที่คู่สมรสเป็นพาหะ 1/34"
+    },
+    "citation": "[P1] (objective 4); L05 notes [P27, P35, P68]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L17-K01",
+   "lecture_id": "gen388-L17",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Autosomal dominant disorders",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Illness Script",
+    "Autosomal dominant disorders"
+   ],
+   "stem": "ชายอายุ 42 ปี เพิ่งมี acute myocardial infarction ตรวจร่างกายพบก้อนแข็งที่เอ็นร้อยหวายทั้งสองข้างและ arcus cornealis ทั้งสองตา ผลเลือด LDL-C 360 mg/dL บิดาเสียชีวิตจากโรคหัวใจขาดเลือดตอนอายุ 48 ปี พี่สาวมี LDL-C สูงมากเช่นกัน ภรรยาสุขภาพดี ไม่มีประวัติครอบครัวที่เกี่ยวข้อง และมีบุตรสาวอายุ 8 ปีสุขภาพดี",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "การวินิจฉัยและรูปแบบการถ่ายทอดทางพันธุกรรมที่เป็นไปได้มากที่สุดคือข้อใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Hypercholesterolemia จากอาหารเพียงอย่างเดียว — multifactorial"
+      },
+      {
+       "id": "b",
+       "text": "Familial hypercholesterolemia (LDLR) — autosomal recessive"
+      },
+      {
+       "id": "c",
+       "text": "Wilson disease — autosomal recessive"
+      },
+      {
+       "id": "d",
+       "text": "Familial hypercholesterolemia (LDLR) — autosomal dominant"
+      },
+      {
+       "id": "e",
+       "text": "Myotonic dystrophy type 1 (DMPK) — autosomal dominant"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "LDL สูงมาก + tendon xanthoma + arcus cornealis ก่อนวัย + IHD ก่อน 55 ปีในชาย + ประวัติครอบครัวหลายรุ่น (บิดา พี่สาว) = familial hypercholesterolemia ยีน LDLR ถ่ายทอดแบบ AD",
+      "distractor_rationales": {
+       "b": "FH ทั่วไปเป็น AD (heterozygous); ครอบครัวมีผู้ป่วยต่อเนื่องหลายรุ่นแบบ vertical transmission ไม่ใช่ AR",
+       "c": "Wilson disease เป็น AR แต่เป็นโรคทองแดง (ตับ/ประสาท/Kayser-Fleischer ring) ไม่ทำให้ LDL สูง",
+       "a": "ผลเลือดและ xanthoma ระดับนี้พร้อมประวัติครอบครัวหลายรุ่นไม่อธิบายด้วยอาหารเพียงอย่างเดียว",
+       "e": "DM1 เป็น AD เช่นกัน แต่อาการเด่นคือกำมือแล้วคลายช้า ต้อกระจก ไม่เกี่ยวกับ LDL สูง"
+      },
+      "citation": "[P1] (objective 2); L05 notes [P22, P9, P24, P33]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "โอกาสที่บุตรสาวอายุ 8 ปีคนนี้จะได้รับ LDLR variant เดียวกับบิดา (บิดาเป็น heterozygote) เท่ากับข้อใด",
+     "options": [
+      {
+       "id": "a",
+       "text": "ประมาณ 1% เท่าประชากรทั่วไป"
+      },
+      {
+       "id": "b",
+       "text": "25% เหมือนกรณีโรค AR ทั่วไป"
+      },
+      {
+       "id": "c",
+       "text": "0% เพราะบุตรสาวไม่ได้รับจากบิดา"
+      },
+      {
+       "id": "d",
+       "text": "50% ไม่ว่าจะเป็นบุตรเพศใด"
+      },
+      {
+       "id": "e",
+       "text": "100% เพราะบิดาเป็นผู้ป่วย"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "โรค AD: ผู้ป่วย (heterozygote) × คู่สมรสปกติ ลูกแต่ละคนมีโอกาสได้รับอัลลีลกลายพันธุ์ 50% ไม่ขึ้นกับเพศหรือลำดับการเกิด",
+      "distractor_rationales": {
+       "b": "25% คือโอกาสป่วยของลูกจากพาหะ × พาหะในโรค AR ไม่ใช่โรค AD (บิดาเป็นผู้ป่วยอยู่แล้ว)",
+       "e": "100% จะเกิดเมื่อบิดาเป็น homozygote เท่านั้น ซึ่งไม่ตรงกับ heterozygous FH ทั่วไป",
+       "a": "ตัวเลขนี้ไม่มีฐานจากการถ่ายทอด AD; บุตรของผู้ป่วยมีความเสี่ยงสูงกว่าประชากรทั่วไปมาก",
+       "c": "โรค AD ไม่ผูกกับเพศ บุตรสาวมีโอกาสรับ variant ได้เท่ากับบุตรชาย"
+      },
+      "citation": "[P1] (objective 2, 4); L05 notes [P16–P17, P22]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "การดูแลบุตรสาวอายุ 8 ปีข้อใดเหมาะสมที่สุดในขั้นนี้",
+     "options": [
+      {
+       "id": "a",
+       "text": "ตรวจ lipid profile หรือ familial variant เพื่อเริ่มดูแลแต่เนิ่น ๆ"
+      },
+      {
+       "id": "b",
+       "text": "ตรวจ karyotype ของบุตรสาวเพื่อหาความผิดปกติของโครโมโซม"
+      },
+      {
+       "id": "c",
+       "text": "รอจนอายุ 35 ปีค่อยตรวจไขมัน เพราะโรคไม่แสดงในเด็ก"
+      },
+      {
+       "id": "d",
+       "text": "ตรวจเฉพาะภรรยาของผู้ป่วยก่อน เพราะเป็นผู้ถ่ายทอดสายเลือดอีกฝ่าย"
+      },
+      {
+       "id": "e",
+       "text": "ไม่ต้องตรวจ เพราะ penetrance ไม่สมบูรณ์จึงไม่มีผลต่อการดูแล"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "FH ทำให้ LDL สูงตั้งแต่เด็กและเป็นโรคที่ตรวจง่าย รักษาได้ ต้องตามตรวจญาติสายตรง (cascade screening) — ตรวจ lipid และ/หรือ variant เฉพาะของครอบครัวเพื่อเริ่มการดูแลตั้งแต่วัยเด็ก",
+      "distractor_rationales": {
+       "c": "LDL ในผู้ป่วย FH สูงตั้งแต่วัยเด็ก การรอจนผู้ใหญ่ทำให้เสียโอกาสป้องกัน IHD ก่อนวัย",
+       "e": "FH เป็นโรคที่ตรวจพบได้ตั้งแต่เด็ก และการวินิจฉัยเร็วเปลี่ยนการดูแล จึงควรตรวจ ไม่ใช่งดตรวจ",
+       "d": "ภรรยาไม่มีประวัติเกี่ยวข้อง และ variant ที่สงสัยมาจากฝั่งบิดา การตรวจภรรยาไม่ช่วยประเมินบุตร",
+       "b": "FH เป็นความผิดปกติของยีนเดี่ยว karyotype ไม่เห็น variant ระดับยีน"
+      },
+      "citation": "[P1] (objective 2); L05 notes [P22, P2]",
+      "relies_on_outside_knowledge": true,
+      "outside_knowledge_note": "L05 P22/P2 ระบุว่า FH ต้องตามตรวจญาติและตรวจง่าย รักษาได้; การระบุให้ตรวจ lipid/familial variant และเริ่มดูแลตั้งแต่วัยเด็ก (cascade screening ในเด็ก) เป็นแนวปฏิบัติสากลนอกสไลด์"
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}

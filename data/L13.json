@@ -1,0 +1,922 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L13",
+  "display_name": "13 Genetic Screening",
+  "folder_id": "fld-gen388",
+  "sort_order": 13,
+  "source_file_ref": "Genome/Lectures/13 Genetic Screening/_notes.md",
+  "blueprint_tags": [
+   "Genetic Screening"
+  ],
+  "subtopics": [
+   "Screening principles & test statistics",
+   "Newborn screening",
+   "Carrier screening & thalassemia",
+   "Prenatal screening (ultrasound, serum, NIPT)",
+   "Prenatal diagnosis, lab pitfalls & PGT",
+   "Presymptomatic/susceptibility testing & ethics"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L13-M01",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Screening principles & test statistics",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Screening principles & test statistics"
+   ],
+   "stem": "หญิงตั้งครรภ์ 12 สัปดาห์ ทำ first trimester combined test (NT + PAPP-A + free β-hCG) ได้ใบรายงานระบุ 'ความเสี่ยง trisomy 21 = 1 ใน 100' เธอถามว่า 'ลูกเป็นดาวน์ซินโดรมแล้วใช่ไหมคะ' ข้อใดตอบได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ใช่ เพราะค่าความเสี่ยงสูงกว่าประชากรทั่วไปจึงถือว่าวินิจฉัยได้แล้ว"
+    },
+    {
+     "id": "b",
+     "text": "ยังไม่ใช่ ผลนี้เป็นตัวเลขความเสี่ยงจากการคัดกรอง ต้องตรวจวินิจฉัยยืนยันก่อนสรุป"
+    },
+    {
+     "id": "c",
+     "text": "ยังไม่ใช่ แต่ถ้าตรวจซ้ำด้วย first trimester combined test อีกครั้งก็ยืนยันได้"
+    },
+    {
+     "id": "d",
+     "text": "ไม่ต้องกังวลอะไร เพราะการตรวจคัดกรองในไตรมาสแรกไม่เคยให้ผลบวกลวงเลย"
+    },
+    {
+     "id": "e",
+     "text": "ใช่ เพราะค่า NT ที่ใช้ร่วมคำนวณเป็นการวัดโครโมโซมของทารกโดยตรง"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "การตรวจคัดกรอง (screening) ตอบคำถามว่า 'เสี่ยงสูงหรือไม่' และให้ผลเป็นความเสี่ยง (เช่น 1 ใน 100) ซึ่งไม่ใช่คำวินิจฉัย ผลที่ถือว่าบวกต้องตรวจวินิจฉัยยืนยัน (CVS/amniocentesis) ทุกครั้ง — 'ผลคัดกรองผิดปกติ ไม่ได้แปลว่าเป็นโรค'",
+    "distractor_rationales": {
+     "a": "ความเสี่ยงสูงขึ้นไม่เท่ากับการวินิจฉัย การวินิจฉัยต้องใช้การตรวจโครโมโซมจากเซลล์ทารก",
+     "c": "การทำ screening ซ้ำไม่เปลี่ยนสถานะจากความเสี่ยงเป็นการวินิจฉัย; ต้องใช้ diagnostic test",
+     "d": "สไลด์ระบุข้อจำกัดว่าผลบวกลวงพบได้บ่อยในการตรวจคัดกรองดังกล่าว",
+     "e": "NT วัดจากอัลตราซาวนด์ (ลักษณะที่สัมพันธ์กับ Down) ไม่ได้วัดโครโมโซมโดยตรง"
+    },
+    "citation": "[P7] [P26] [P28]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M02",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Screening principles & test statistics",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Screening principles & test statistics"
+   ],
+   "stem": "โปรแกรมคัดกรองหนึ่งตรวจประชากร 1,000 คน แบ่งเป็นผู้ที่เป็นโรคจริง 200 คน และไม่เป็นโรค 800 คน ผลตรวจ: ในผู้เป็นโรคให้ผลบวก 180 คน; ในผู้ไม่เป็นโรคให้ผลบวก 40 คน ผู้ที่ได้ผลบวก 1 ราย มีโอกาสเป็นโรคจริงประมาณเท่าใด (positive predictive value)",
+   "options": [
+    {
+     "id": "a",
+     "text": "ประมาณ 90%"
+    },
+    {
+     "id": "b",
+     "text": "ประมาณ 95%"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณ 82%"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณ 97%"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณ 18%"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "TP = 180, FN = 200−180 = 20, FP = 40, TN = 800−40 = 760 · PPV = TP/(TP+FP) = 180/(180+40) = 180/220 ≈ 82% (ผลบวก 220 คน เป็นโรคจริง 180 คน)",
+    "distractor_rationales": {
+     "a": "180/200 = 90% คือ sensitivity (มองจากผู้เป็นโรค) ไม่ใช่ PPV",
+     "b": "760/800 = 95% คือ specificity (มองจากผู้ไม่เป็นโรค)",
+     "d": "760/(760+20) ≈ 97% คือ NPV (ผลลบแล้วไม่เป็นโรคจริง)",
+     "e": "40/220 ≈ 18% คือสัดส่วนผลบวกที่เป็นบวกลวง (1 − PPV)"
+    },
+    "citation": "[P9]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M03",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Screening principles & test statistics",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Screening principles & test statistics"
+   ],
+   "stem": "การตรวจคัดกรองโรคทางพันธุกรรมชนิดหนึ่งมี sensitivity 95% และ specificity 98% นำไปตรวจประชากร 100,000 คนที่โรคนี้พบ 1 ใน 1,000 คน ผู้ที่ได้ผลบวก 1 ราย มีโอกาสเป็นโรคจริงประมาณเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "≈ 95%"
+    },
+    {
+     "id": "b",
+     "text": "≈ 98%"
+    },
+    {
+     "id": "c",
+     "text": "≈ 45%"
+    },
+    {
+     "id": "d",
+     "text": "≈ 4.5%"
+    },
+    {
+     "id": "e",
+     "text": "≈ 0.1%"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "เป็นโรค = 100,000 × 1/1,000 = 100 คน → TP = 95% × 100 = 95 · ไม่เป็นโรค = 99,900 คน → FP = 2% × 99,900 ≈ 1,998 · PPV = 95/(95+1,998) ≈ 95/2,093 ≈ 4.5% — โรคพบน้อย ผลบวกส่วนใหญ่จึงเป็นบวกลวง ต้องตรวจยืนยันเสมอ",
+    "distractor_rationales": {
+     "a": "95% คือ sensitivity ไม่ใช่โอกาสที่ผลบวกเป็นโรคจริง",
+     "b": "98% คือ specificity; การคิด sens/(sens + FPR) ≈ 98% ทำให้ละเลยความชุกของโรค",
+     "c": "คลาดเคลื่อน 10 เท่า มักเกิดจากคำนวณ FP ผิด (เช่น ใช้ 0.2% แทน 2%)",
+     "e": "0.1% คือความชุกของโรคในประชากร (ก่อนตรวจ) ไม่ใช่โอกาสหลังได้ผลบวก"
+    },
+    "citation": "[P9] [P11] [P59]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M04",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Screening principles & test statistics",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Screening principles & test statistics"
+   ],
+   "stem": "กระทรวงสาธารณสุขพิจารณาเพิ่มโรคใหม่เข้าโปรแกรมคัดกรองทั้งประเทศตามเกณฑ์ Wilson & Jungner (WHO 1968) ข้อใดเป็นโรคที่เหมาะสมที่สุดต่อการเป็นโปรแกรมคัดกรองประชากร",
+   "options": [
+    {
+     "id": "a",
+     "text": "โรคที่มีระยะไม่แสดงอาการ และรักษาเร็วแล้วได้ผลดีกว่ารักษาเมื่อมีอาการ"
+    },
+    {
+     "id": "b",
+     "text": "โรคที่เริ่มแสดงอาการวัยผู้ใหญ่ และยังไม่มีวิธีรักษาที่ป้องกันความพิการ"
+    },
+    {
+     "id": "c",
+     "text": "โรคที่พบน้อยมากและยังไม่เข้าใจธรรมชาติของโรคอย่างชัดเจน"
+    },
+    {
+     "id": "d",
+     "text": "โรคที่การตรวจต้องใช้หัตถการรุกล้ำและค่าใช้จ่ายสูงต่อราย"
+    },
+    {
+     "id": "e",
+     "text": "โรคที่มีผลตรวจยืนยันได้ แต่ไม่มีระบบตามผู้ป่วยมารักษาต่อ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "เกณฑ์ Wilson & Jungner: โรคต้องเป็นปัญหาสาธารณสุข เข้าใจธรรมชาติโรคและมีระยะที่ยังไม่มีอาการ และมีวิธีรักษาที่ให้ผลดีกว่าถ้ารักษาเร็ว (เช่น congenital hypothyroidism); ตัวการทดสอบต้องง่ายปลอดภัยราคาเหมาะสม และต้องมีระบบตามผู้ผิดปกติมายืนยันและรักษา",
+    "distractor_rationales": {
+     "b": "ไม่มีการรักษาที่เปลี่ยนผลลัพธ์ จึงขัดเกณฑ์ 'รักษาเร็วแล้วได้ผลดีกว่า'",
+     "c": "เกณฑ์ต้องการให้เข้าใจธรรมชาติของโรคและเป็นปัญหาสาธารณสุข",
+     "d": "ตัวการทดสอบต้องง่าย ปลอดภัย ราคาเหมาะสม และประชาชนยอมรับได้",
+     "e": "เกณฑ์ข้อระบบต้องมีการติดตามผู้ผิดปกติมายืนยันและรักษาต่อ — ขาดระบบนี้โปรแกรมล้มเหลว"
+    },
+    "citation": "[P12] [P14]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L13-M05",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Newborn screening",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Newborn screening"
+   ],
+   "stem": "ข้อใดอธิบายโปรแกรมคัดกรองทารกแรกเกิดแบบขยาย (expanded newborn screening) ของประเทศไทยที่เริ่มทั่วประเทศเมื่อ ตุลาคม 2565 ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "ตรวจ karyotype จากเลือดสายสะดือเพื่อหา aneuploidy ทุกชนิดในทารกทุกคน"
+    },
+    {
+     "id": "b",
+     "text": "ตรวจ cell-free DNA จากเลือดแม่เพื่อหาโรคทางโครโมโซมของทารกในครรภ์"
+    },
+    {
+     "id": "c",
+     "text": "ตรวจ deep whole-genome sequencing 30× ของทารกทุกคนเพื่อหาโรคยีนทุกชนิดตั้งแต่เกิด"
+    },
+    {
+     "id": "d",
+     "text": "ตรวจยีน HLA-B ทุกชนิดตั้งแต่แรกเกิดเพื่อป้องกันการแพ้ยารุนแรงในอนาคต"
+    },
+    {
+     "id": "e",
+     "text": "ตรวจ IEM ราว 40 โรคด้วย tandem mass spectrometry จากเลือดส้นเท้าหยดเดียว"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "Expanded NBS ของไทยเพิ่มกลุ่มโรคเมตาบอลิกพันธุกรรม (IEM) ราว 40 โรค (amino acid disorders, organic acidemias, fatty acid oxidation disorders ฯลฯ) นอกเหนือจาก CHT และ PKU โดยใช้ tandem mass spectrometry วัดสารหลายสิบชนิดจากหยดเลือดแห้ง (dried blood spot) เพียงหยดเดียว เก็บราว 48–72 ชั่วโมงหลังคลอด",
+    "distractor_rationales": {
+     "a": "ไม่ใช่ — NBS ไม่ใช่การตรวจโครโมโซม แต่ตรวจสารเมตาบอไลต์/ฮอร์โมนจากเลือดแห้ง",
+     "b": "นั่นคือ NIPT (prenatal screening) ไม่ใช่การคัดกรองทารกแรกเกิด",
+     "c": "สไลด์ไม่ได้ระบุว่าใช้ WGS 30× ในโปรแกรมไทย; genomic newborn screening ยังเป็นงานวิจัยและถกเถียงด้านจริยธรรม",
+     "d": "การตรวจยีนแพ้ยา (HLA-B) ตรวจเมื่อมีข้อบ่งชี้ก่อนเริ่มยา ไม่ใช่ใน NBS"
+    },
+    "citation": "[P14] [P15] [P17] [P56]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M06",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Newborn screening",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Newborn screening"
+   ],
+   "stem": "ทารกอายุ 5 วัน ซึม อาเจียน มีกลิ่นปัสสาวะคล้ายน้ำเชื่อม ผล expanded newborn screening ผิดปกติ และได้รับการวินิจฉัยยืนยันเป็น maple syrup urine disease (MSUD) บิดามารดาสุขภาพดี ไม่เป็นญาติกัน และไม่มีบุตรคนอื่น มารดาถามถึงโอกาสที่บุตรคนต่อไปจะเป็นโรคนี้ ข้อใดตอบได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "0% เพราะโรคนี้เกิดจากการกลายพันธุ์ใหม่ในทารก ไม่ถ่ายทอดจากพ่อแม่"
+    },
+    {
+     "id": "b",
+     "text": "25% ในทุกครรภ์ เพราะ IEM เกือบทั้งหมดถ่ายทอดแบบ autosomal recessive"
+    },
+    {
+     "id": "c",
+     "text": "50% ในทุกครรภ์ เพราะพ่อแม่แต่ละคนมียีนผิดปกติหนึ่งชุดที่ส่งต่อให้ลูก"
+    },
+    {
+     "id": "d",
+     "text": "100% ในลูกชาย เพราะโรคเมตาบอลิกถ่ายทอดแบบ X-linked recessive"
+    },
+    {
+     "id": "e",
+     "text": "ไม่เกิน 1% เพราะโรคนี้ถ่ายทอดตามปัจจัยสิ่งแวดล้อมเป็นหลัก"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "IEM เกือบทั้งหมดเป็น autosomal recessive (สไลด์ P15) ทารกที่ป่วยเป็น homozygous/compound heterozygous พ่อแม่สุขภาพดีจึงเป็นพาหะทั้งคู่ → โอกาสเป็นโรค 25% ทุกครรภ์ (เป็นพาหะ 50% ปกติ 25%) — เป็นข้อมูลสำคัญให้ counselling และเสนอ prenatal diagnosis/PGT-M ในครรภ์ถัดไป",
+    "distractor_rationales": {
+     "a": "โรคส่วนใหญ่ในกลุ่ม IEM ถ่ายทอดจากพ่อแม่ที่เป็นพาหะ ไม่ใช่ de novo (ต่างจาก CHT ที่ส่วนใหญ่ไม่ถ่ายทอด)",
+     "c": "50% เป็นโอกาสเป็นพาหะของลูก ไม่ใช่โอกาสเป็นโรค",
+     "d": "IEM ไม่ใช่ X-linked เป็นหลัก (สไลด์ระบุเกือบทั้งหมดเป็น AR) และไม่ได้เป็น 100% ในลูกชาย",
+     "e": "เป็นโรคพันธุกรรมที่มีสาเหตุจากยีนทั้งคู่ ไม่ใช่โรคจากสิ่งแวดล้อมเป็นหลัก"
+    },
+    "citation": "[P15] [P16] [P60]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M07",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Newborn screening",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Newborn screening"
+   ],
+   "stem": "ทารกแรกเกิดครบกำหนดคนหนึ่ง ผลคัดกรองพบ G6PD deficiency ขณะนี้ทารกกินนมดีและสบายดี บิดาถามว่า 'ลูกจะป่วยตลอดไปหรือไม่' ข้อใดอธิบายได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ป่วยตลอดเวลา จึงต้องให้ฮอร์โมนไทรอยด์ทดแทนตั้งแต่แรกเกิดเช่นเดียวกับ CHT"
+    },
+    {
+     "id": "b",
+     "text": "ผลบวกนี้เป็นเพียงการคัดกรอง จึงไม่ต้องดูแลหรือแนะนำอะไรเพิ่มจนกว่าจะตรวจยืนยัน"
+    },
+    {
+     "id": "c",
+     "text": "ไม่ป่วยตลอด แต่เสี่ยงซีดเฉียบพลันเมื่อได้ยาบางชนิด จึงเลี่ยงสิ่งกระตุ้นและเฝ้าระวังตัวเหลือง"
+    },
+    {
+     "id": "d",
+     "text": "เสี่ยงเสียชีวิตในสัปดาห์แรกทุกราย จึงต้องจำกัด phenylalanine ในอาหารตั้งแต่วันแรกของชีวิตทันที"
+    },
+    {
+     "id": "e",
+     "text": "เป็นพาหะที่ไม่มีผลทางคลินิกใด ๆ จึงไม่จำเป็นต้องแจ้งให้ครอบครัวทราบผลนี้"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "G6PD deficiency เป็นตัวอย่างของ susceptibility screening: ไม่ได้ป่วยตลอดเวลา แต่เสี่ยงตัวเหลืองรุนแรงในทารกและซีดเฉียบพลันเมื่อได้ยา/สารกระตุ้นบางชนิด การดูแลคือหลีกเลี่ยงสิ่งกระตุ้นและเฝ้าระวังตัวเหลือง",
+    "distractor_rationales": {
+     "a": "การให้ thyroid hormone เป็นการรักษา CHT ไม่เกี่ยวกับ G6PD",
+     "b": "ผลที่เจอเป็นความเสี่ยงที่มีผลต่อการดูแลทันที (เลี่ยงสิ่งกระตุ้น) ไม่ควรรอ",
+     "d": "การจำกัด phenylalanine คือการรักษา PKU ไม่ใช่ G6PD",
+     "e": "ผลมีผลต่อการสั่งยาและการเฝ้าระวัง จึงต้องแจ้งครอบครัว"
+    },
+    "citation": "[P16] [P55]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M08",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Carrier screening & thalassemia",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Carrier screening & thalassemia"
+   ],
+   "stem": "หญิงตั้งครรภ์ G1 อายุครรภ์ 10 สัปดาห์ มาฝากครรภ์ครั้งแรก CBC พบ MCV 68 fL และ MCH 21 pg Hb typing พบ Hb E ร่วมกับ Hb A สามียังไม่ได้ตรวจ ขั้นตอนต่อไปที่เหมาะสมที่สุดตามโปรแกรมคัดกรองธาลัสซีเมียของไทยคือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ส่งเจาะน้ำคร่ำเพื่อวินิจฉัยโรคในทารกทันทีโดยไม่ต้องรอผลสามี"
+    },
+    {
+     "id": "b",
+     "text": "แจ้งว่าเป็นพาหะที่ไม่มีอาการ จึงไม่ต้องตรวจหรือทำอะไรเพิ่มเติม"
+    },
+    {
+     "id": "c",
+     "text": "ตรวจ NIPT เพื่อดูว่าทารกในครรภ์เป็นธาลัสซีเมียหรือไม่"
+    },
+    {
+     "id": "d",
+     "text": "ตรวจสามีด้วย CBC และ Hb typing เพื่อหาคู่เสี่ยง"
+    },
+    {
+     "id": "e",
+     "text": "แนะนำยุติการตั้งครรภ์เพราะมารดาเป็นพาหะ Hb E"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "แผนภาพคัดกรอง: MCV <80 หรือ MCH <27 → Hb typing → พบพาหะ (β-thal trait/Hb E) → ตรวจคู่สมรส ถ้าสามีไม่เป็นพาหะ = ความเสี่ยงต่ำ ถ้าเป็นพาหะ = คู่เสี่ยง จึงตรวจวินิจฉัยก่อนคลอด (CVS/amniocentesis) หลักคิด: ใช้การตรวจถูกและง่ายก่อน ใช้วิธีแพงกับเฉพาะคู่ที่เสี่ยง",
+    "distractor_rationales": {
+     "a": "ยังไม่ทราบว่าสามีเป็นพาหะหรือไม่ จึงไม่ควรทำหัตถการรุกล้ำก่อน (จะทำเมื่อเป็นคู่เสี่ยงโรครุนแรง)",
+     "b": "พาหะไม่มีอาการ แต่เป้าหมายโปรแกรมคือหาคู่เสี่ยง จึงต้องตรวจสามี",
+     "c": "NIPT ตรวจ aneuploidy ไม่ครอบคลุมโรคยีนเดี่ยว จึงไม่ใช่ขั้นตอนของโปรแกรมนี้",
+     "e": "การเป็นพาหะอย่างเดียวไม่ใช่ข้อบ่งชี้ยุติการตั้งครรภ์ และการตัดสินใจเป็นของคู่สมรสหลังได้รับข้อมูลครบ"
+    },
+    "citation": "[P19] [P21] [P22] [P63]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M09",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Carrier screening & thalassemia",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Carrier screening & thalassemia"
+   ],
+   "stem": "ชายคู่หนึ่งมีจีโนไทป์ α-thalassemia แบบ --/αα (α-thal trait) ภรรยามีจีโนไทป์ -α/αα (silent carrier) ข้อใดทำนายโอกาสในบุตรแต่ละครรภ์ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hb H disease 25% และไม่มีความเสี่ยง Hb Bart's hydrops fetalis"
+    },
+    {
+     "id": "b",
+     "text": "Hb Bart's hydrops fetalis 25% และ Hb H disease 25%"
+    },
+    {
+     "id": "c",
+     "text": "Hb H disease 50% และ Hb Bart's hydrops fetalis 0%"
+    },
+    {
+     "id": "d",
+     "text": "Hb Bart's hydrops fetalis 25% และไม่มีความเสี่ยง Hb H disease"
+    },
+    {
+     "id": "e",
+     "text": "ทุกคนเป็นเพียงพาหะหรือปกติ ไม่มีโอกาสเป็นโรคที่ต้องรักษา"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "สามีให้ gamete: -- หรือ αα (อย่างละ 1/2); ภรรยาให้ -α หรือ αα (อย่างละ 1/2) → ลูก: --/-α (Hb H disease) 1/4, --/αα (α-thal trait) 1/4, -α/αα (silent carrier) 1/4, αα/αα (ปกติ) 1/4 · Hb Bart's (--/--) เกิดไม่ได้เพราะมารดาไม่มี allele -- ให้ส่งต่อ",
+    "distractor_rationales": {
+     "b": "Hb Bart's ต้องได้ -- จากทั้งพ่อและแม่ แต่แม่เป็น -α/αα จึงไม่มี -- ให้",
+     "c": "Hb H disease = 1/4 (--/-α) ไม่ใช่ 1/2",
+     "d": "สลับ: Hb Bart's เป็น 0% และ Hb H disease เป็น 25%",
+     "e": "มีโอกาส 25% ที่ลูกได้ --/-α ซึ่งเป็น Hb H disease (ซีด ตัวเหลือง ม้ามโต)"
+    },
+    "citation": "[P20] [P21]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M10",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Prenatal screening (ultrasound, serum, NIPT)",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Prenatal screening (ultrasound, serum, NIPT)"
+   ],
+   "stem": "หญิงตั้งครรภ์ 17 สัปดาห์ ผล quad test: AFP ต่ำ, hCG ต่ำ, uE3 ต่ำ และ inhibin A ไม่เปลี่ยนแปลง ข้อใดสอดคล้องกับรูปแบบผลนี้มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Down syndrome (trisomy 21)"
+    },
+    {
+     "id": "b",
+     "text": "Open neural tube defect"
+    },
+    {
+     "id": "c",
+     "text": "Trisomy 18 (Edwards syndrome)"
+    },
+    {
+     "id": "d",
+     "text": "ครรภ์ปกติ เพราะ hCG ไม่สูงขึ้นเลย"
+    },
+    {
+     "id": "e",
+     "text": "ภาวะที่รกผิดปกติแต่ทารกปกติ"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "รูปแบบของ trisomy 18 ใน quad test คือ AFP↓ hCG↓ uE3↓ และ inhibin A ไม่เปลี่ยน (Down: AFP↓ uE3↓ hCG↑ inhibin A↑; open NTD: AFP↑ ตัวอื่นไม่เปลี่ยน) — ผลนี้ยังเป็นการคัดกรอง ต้องตรวจวินิจฉัยยืนยัน",
+    "distractor_rationales": {
+     "a": "Down ต้องมี hCG สูงและ inhibin A สูง (สองตัวจากรกสูงขึ้น)",
+     "b": "Open NTD ทำให้ AFP สูง ไม่ใช่ต่ำ",
+     "d": "ค่า AFP, hCG และ uE3 ต่ำพร้อมกันเป็นรูปแบบที่ผิดปกติ ไม่ควรสรุปว่าปกติ",
+     "e": "รูปแบบ AFP/hCG/uE3 ต่ำและ inhibin A ปกติเป็นรูปแบบของ trisomy 18 ตามสไลด์ ไม่ใช่ข้อสรุปเรื่อง CPM"
+    },
+    "citation": "[P28] [P29]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L13-M11",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Prenatal screening (ultrasound, serum, NIPT)",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Prenatal screening (ultrasound, serum, NIPT)"
+   ],
+   "stem": "หญิง 31 ปี ครรภ์ 12 สัปดาห์ ผล NIPT 'high risk trisomy 21' ผล CVS (trophoblast) พบ 47,XX,+21 ทุกเซลล์ที่นับ ต่อมาเจาะน้ำคร่ำที่ 16 สัปดาห์พบ 46,XX ในทุกเซลล์ และอัลตราซาวนด์ละเอียดปกติ ข้อใดอธิบายผลที่ขัดแย้งกันนี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Generalized mosaicism ที่เกิดตั้งแต่ระยะต้นของตัวอ่อน"
+    },
+    {
+     "id": "b",
+     "text": "Confined placental mosaicism (รกมี trisomy 21 แต่ทารกปกติ)"
+    },
+    {
+     "id": "c",
+     "text": "True fetal mosaicism ที่รกปกติแต่ตัวทารกเป็น mosaic ของ trisomy 21"
+    },
+    {
+     "id": "d",
+     "text": "Maternal cell contamination ในตัวอย่าง CVS"
+    },
+    {
+     "id": "e",
+     "text": "โครโมโซมผิดปกติของมารดาเองที่ถูกตรวจพบใน CVS"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "NIPT และ CVS ตรวจเซลล์ที่มาจากรก (trophoblast) ถ้ารกมี trisomy 21 (CPM ชนิดรกผิดปกติทั้งหมด) จะให้ผลบวกทั้งสองวิธี แต่ amniocyte มาจากทารก (ปกติ) จึงพบ 46,XX และ US ปกติ — เป็นเหตุผลที่ NIPT เป็นเพียงการคัดกรองและต้องยืนยันด้วย amniocentesis",
+    "distractor_rationales": {
+     "a": "ถ้าเป็น generalized mosaicism เซลล์ผิดปกติควรพบในตัวทารก (น้ำคร่ำ) ด้วย",
+     "c": "True fetal mosaicism = รกปกติ แต่ทารกเป็น mosaic ซึ่งตรงข้ามกับผลนี้ (CVS ผิดปกติ amnio ปกติ)",
+     "d": "Maternal cell contamination ทำให้ผล 'ปกติลวง' (เป็น 46,XX ของแม่) ไม่ทำให้ได้ 47,+21",
+     "e": "ความผิดปกติของมารดาอาจทำให้ NIPT บวกลวง แต่ CVS เพาะเลี้ยงเซลล์รกของทารก ไม่ใช่เลือดแม่ จึงไม่อธิบายผล 47,+21 ใน CVS"
+    },
+    "citation": "[P30] [P34] [P44] [P46]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M12",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Prenatal diagnosis, lab pitfalls & PGT",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Prenatal diagnosis, lab pitfalls & PGT"
+   ],
+   "stem": "หญิง 36 ปี ครรภ์ 16 สัปดาห์ ผลคัดกรองเลือดแม่เสี่ยงสูง trisomy 21 เธอลังเลที่จะเจาะน้ำคร่ำ เพราะเพื่อนบอกว่า 'โอกาสแท้งประมาณ 1%' แพทย์ควรให้ข้อมูลข้อใดมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ความเสี่ยงแท้งประมาณ 1% ถูกต้อง จึงควรเลือก cordocentesis แทนการเจาะน้ำคร่ำ"
+    },
+    {
+     "id": "b",
+     "text": "เจาะน้ำคร่ำไม่เพิ่มความเสี่ยงแท้งเลย เพราะใช้เข็มขนาดเล็กภายใต้อัลตราซาวนด์"
+    },
+    {
+     "id": "c",
+     "text": "ความเสี่ยงแท้งจาก amniocentesis ราว 0.2% และ CVS ราว 0.3% จึงควรเลือก CVS"
+    },
+    {
+     "id": "d",
+     "text": "ควรตรวจ NIPT ซ้ำแทน เพราะวินิจฉัยโรคได้เช่นเดียวกับการเจาะน้ำคร่ำ"
+    },
+    {
+     "id": "e",
+     "text": "amniocentesis เสี่ยงแท้งราว 0.3% (CVS ราว 0.2%) ตัวเลข 1% เดิมสูงเกินจริง"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "Meta-analysis ปี 2019: ความเสี่ยงแท้งจากหัตถการ amniocentesis ≈ 0.3% และ CVS ≈ 0.2%; ตัวเลข 1% ที่เคยบอกกันสูงเกินจริง ควรบอกผู้ป่วยด้วยตัวเลขปัจจุบัน; amniocentesis ทำได้ตั้งแต่ 15–16 สัปดาห์ จึงเหมาะที่ 16 สัปดาห์",
+    "distractor_rationales": {
+     "a": "1% สูงเกินจริงในปัจจุบัน และ cordocentesis (≥19 สัปดาห์) มีความเสี่ยงสูงกว่าสองวิธีแรก ใช้เฉพาะบางข้อบ่งชี้",
+     "b": "ยังมีความเสี่ยงแท้งเล็กน้อย (≈0.3%) ไม่ใช่ศูนย์",
+     "c": "สลับตัวเลข: amniocentesis ≈ 0.3% ส่วน CVS ≈ 0.2% และ CVS ทำที่ 10–13 สัปดาห์ จึงไม่เหมาะที่ 16 สัปดาห์",
+     "d": "NIPT เป็นการคัดกรอง ไม่ใช่การวินิจฉัย จึงไม่ทดแทนการเจาะน้ำคร่ำ"
+    },
+    "citation": "[P26] [P35] [P64]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L13-M13",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Prenatal diagnosis, lab pitfalls & PGT",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Prenatal diagnosis, lab pitfalls & PGT"
+   ],
+   "stem": "ทารกในครรภ์ 20 สัปดาห์ อัลตราซาวนด์พบหัวใจพิการร่วมกับความผิดปกติของไต ผล QF-PCR chromosome 13, 18, 21, X, Y ปกติ แพทย์ส่ง chromosomal microarray (CMA) จากน้ำคร่ำ ความผิดปกติชนิดใดที่ CMA มีโอกาสตรวจไม่พบมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Microdeletion ที่ 22q11.2 ขนาดประมาณ 3 Mb"
+    },
+    {
+     "id": "b",
+     "text": "Trisomy 21 ที่พบในเซลล์ทุกเซลล์ของทารก"
+    },
+    {
+     "id": "c",
+     "text": "Duplication ขนาดเล็กหลายร้อยกิโลเบสบนแขนยาว"
+    },
+    {
+     "id": "d",
+     "text": "Balanced translocation ระหว่างโครโมโซม 4 กับ 11"
+    },
+    {
+     "id": "e",
+     "text": "Monosomy X (45,X) ที่พบในเซลล์ทุกเซลล์ของทารกในครรภ์รายนี้"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "CMA ตรวจ copy number variants (การสูญเสีย/เพิ่มของสารพันธุกรรม) ทั่วจีโนม จึงตรวจ unbalanced abnormality ได้ (deletion, duplication, trisomy, monosomy) แต่ตรวจ balanced rearrangements (balanced translocation, inversion) ไม่พบ เพราะไม่มีการสูญเสียหรือเพิ่มของสารพันธุกรรม",
+    "distractor_rationales": {
+     "a": "22q11.2 microdeletion เป็น unbalanced (copy number loss) ซึ่ง CMA ตรวจพบได้",
+     "b": "Trisomy เป็นการเพิ่มของสารพันธุกรรมทั้งโครโมโซม CMA ตรวจพบได้",
+     "c": "CMA มีความละเอียดสูงกว่า karyotype จึงเหมาะกับ duplication ขนาดเล็ก",
+     "e": "Monosomy เป็นการสูญเสียสารพันธุกรรม CMA ตรวจพบได้"
+    },
+    "citation": "[P37] [P39]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L13-M14",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Prenatal diagnosis, lab pitfalls & PGT",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Prenatal diagnosis, lab pitfalls & PGT"
+   ],
+   "stem": "คู่สมรสที่เป็นพาหะ β-thalassemia ทั้งคู่ ทราบชนิด mutation ของทั้งสองฝ่ายแล้ว ต้องการทำเด็กหลอดแก้ว และเลือกตัวอ่อนที่ไม่เป็นโรค ข้อใดเหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ทำ PGT-M ด้วย blastocyst biopsy แล้วตรวจก่อนคลอดยืนยันเมื่อตั้งครรภ์"
+    },
+    {
+     "id": "b",
+     "text": "ทำ PGT-A เพียงอย่างเดียว เพราะตรวจนับโครโมโซมแล้วตัดโรคยีนเดี่ยวออกได้ทั้งหมด"
+    },
+    {
+     "id": "c",
+     "text": "ทำ PGT-SR เพราะเป็นการตรวจความผิดปกติโครงสร้างของโครโมโซม"
+    },
+    {
+     "id": "d",
+     "text": "ทำ polar body biopsy เพราะตรวจ allele ฝั่งบิดาและมารดาได้ครบ"
+    },
+    {
+     "id": "e",
+     "text": "ทำ PGT-M แล้วไม่ต้องตรวจก่อนคลอด เพราะ PGT วินิจฉัยแม่นยำ 100%"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "โรคยีนเดี่ยวที่ทราบ mutation ของพ่อแม่ใช้ PGT-M; blastocyst (trophectoderm) biopsy วัน 5–6 ดึง TE 5–10 เซลล์ เป็นวิธีที่นิยมปัจจุบัน; PGT ไม่ใช่การวินิจฉัยและไม่แม่นยำ 100% จึงยังแนะนำตรวจก่อนคลอดเมื่อตั้งครรภ์",
+    "distractor_rationales": {
+     "b": "PGT-A คัดกรองจำนวนโครโมโซม ไม่ใช่โรคยีนเดี่ยว",
+     "c": "PGT-SR ใช้เมื่อพ่อหรือแม่เป็นพาหะ balanced translocation/inversion",
+     "d": "Polar body biopsy ตรวจได้เฉพาะฝั่งมารดา จึงไม่ครอบคลุมยีนฝั่งบิดา",
+     "e": "PGT ไม่ใช่การวินิจฉัย อาจมี false +/− และ mosaicism จึงยังต้องตรวจก่อนคลอด"
+    },
+    "citation": "[P19] [P49] [P50] [P53]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-M15",
+   "lecture_id": "gen388-L13",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Presymptomatic/susceptibility testing & ethics",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Presymptomatic/susceptibility testing & ethics"
+   ],
+   "stem": "หญิง 40 ปี ไม่มีประวัติครอบครัวชัดเจน ตรวจ BRCA1/2 เพื่อประเมินความไวต่อมะเร็งเต้านมและรังไข่ ผลไม่พบ pathogenic variant เธอถามว่า 'แปลว่าไม่มีทางเป็นมะเร็งเต้านมใช่ไหมคะ' ข้อใดให้คำปรึกษาได้เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ใช่ เพราะผลลบแปลว่าไม่มีความเสี่ยงเลย จึงหยุดการตรวจคัดกรองมะเร็งทั้งหมดได้"
+    },
+    {
+     "id": "b",
+     "text": "ไม่ใช่ เพราะผลลบทำให้ความเสี่ยงสูงกว่าประชากรทั่วไป เนื่องจากตรวจเพียงสองยีน"
+    },
+    {
+     "id": "c",
+     "text": "ไม่แน่ใจ เพราะ susceptibility test ไม่สามารถให้ผลลบได้ จึงต้องตรวจซ้ำทุกปี"
+    },
+    {
+     "id": "d",
+     "text": "ใช่ เพราะผล BRCA1/2 เป็นการวินิจฉัยโรคที่จำเพาะและแม่นยำ 100% เสมอ ไม่ต้องติดตามต่อ"
+    },
+    {
+     "id": "e",
+     "text": "ไม่ใช่ ผลลบไม่ลบความเสี่ยงพื้นฐานของประชากรทั่วไป และตรวจยีนเดียวไม่ครอบคลุมทุกปัจจัย"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "Susceptibility testing บอกความเสี่ยงที่สูงขึ้น ไม่ใช่การเป็นโรคแน่นอน; ผลลบไม่ได้ลบความเสี่ยงพื้นฐานของประชากรทั่วไป และการตรวจยีนหนึ่งชุดไม่ครอบคลุมปัจจัยเสี่ยงทั้งหมด จึงยังต้องเข้าสู่การดูแล/คัดกรองตามปกติ",
+    "distractor_rationales": {
+     "a": "ความเสี่ยงพื้นฐานในประชากรทั่วไปยังอยู่ จึงไม่ควรหยุดการคัดกรองตามปกติ",
+     "b": "ผลลบไม่ได้ทำให้ความเสี่ยงสูงกว่าประชากรทั่วไป แต่ก็ไม่ได้เป็นศูนย์",
+     "c": "ผลลบเกิดขึ้นได้และมีความหมาย (ไม่พบ variant ที่ตรวจ) ไม่จำเป็นต้องตรวจซ้ำทุกปี",
+     "d": "เป็นการประเมินความไวต่อโรค ไม่ใช่การวินิจฉัย และไม่มีการตรวจใดแม่นยำ 100%"
+    },
+    "citation": "[P55]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L13-K01",
+   "lecture_id": "gen388-L13",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Prenatal screening (ultrasound, serum, NIPT)",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetic Screening",
+    "Prenatal screening (ultrasound, serum, NIPT)"
+   ],
+   "stem": "หญิง 38 ปี G2P1 อายุครรภ์ 12 สัปดาห์ สุขภาพแข็งแรง บุตรคนแรกปกติ ไม่มีประวัติโรคพันธุกรรมในครอบครัว อัลตราซาวนด์พบ nuchal translucency เพิ่มขึ้น เธอตรวจ NIPT ได้ผลรายงานว่า 'high risk สำหรับ trisomy 21' ซึ่งใบรายงานเขียนว่า 'ความแม่นยำมากกว่า 99%' เธอกังวลมากและถามว่า 'ลูกเป็นดาวน์แน่ ๆ ใช่ไหมคะ'",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ข้อใดอธิบายความหมายของ 'ความแม่นยำ >99%' และผล NIPT ครั้งนี้ได้ถูกต้องที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "99% คือโอกาสที่ทารกคนนี้เป็น Down syndrome จึงเกือบแน่นอนแล้ว"
+      },
+      {
+       "id": "b",
+       "text": "99% คือ PPV ของ NIPT จึงถือว่าผลนี้วินิจฉัยได้แล้วโดยไม่ต้องตรวจยืนยันเพิ่มอีก"
+      },
+      {
+       "id": "c",
+       "text": "ผลบวกต้องเป็นโรคจริงเสมอ เพราะ NIPT ตรวจ DNA ของทารกโดยตรงทุกครั้ง"
+      },
+      {
+       "id": "d",
+       "text": "99% คือ sens/spec ไม่ใช่โอกาสเป็นโรค นี่เป็นการคัดกรองที่ต้องยืนยัน"
+      },
+      {
+       "id": "e",
+       "text": "ผลนี้ไม่น่าเชื่อถือเลย เพราะ NIPT ไม่สามารถตรวจ trisomy 21 ได้"
+      }
+     ],
+     "correct_answer": "d",
+     "explanation": {
+      "correct_rationale": "'ความแม่นยำ 99%' มักหมายถึง sensitivity และ specificity ของการตรวจ สิ่งที่ผู้ป่วยอยากรู้คือ PPV ซึ่งขึ้นกับความชุกในกลุ่มที่ตรวจ (หญิงอายุมากมีความชุกสูงกว่า จึงมี PPV สูงกว่าหญิงอายุน้อยที่ผลเท่ากัน) และ NIPT เป็นการคัดกรอง ผลบวกต้องยืนยันด้วยการตรวจวินิจฉัย",
+      "distractor_rationales": {
+       "a": "99% ไม่ใช่โอกาสที่ทารกเป็นโรค — ผู้ป่วยต้องการทราบ PPV ซึ่งต่ำกว่า",
+       "b": "99% ไม่ใช่ PPV และ NIPT ไม่ใช่การวินิจฉัย",
+       "c": "NIPT ตรวจ cfDNA ที่ส่วนใหญ่มาจากรก ไม่ใช่จากตัวทารกโดยตรง จึงมี false positive จาก CPM, vanishing twin ฯลฯ",
+       "e": "NIPT ตรวจ trisomy 21 ได้ดีที่สุดในบรรดาความผิดปกติที่ตรวจ"
+      },
+      "citation": "[P5] [P11] [P31] [P34] [P64]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "เธอต้องการข้อมูลเพื่อยืนยันการวินิจฉัยโดยเร็วที่สุด ข้อใดเหมาะสมที่สุดในอายุครรภ์ 12 สัปดาห์",
+     "options": [
+      {
+       "id": "a",
+       "text": "CVS ส่ง QF-PCR/FISH ให้ผลเร็ว ร่วมกับ karyotype"
+      },
+      {
+       "id": "b",
+       "text": "Amniocentesis ทันที แล้วส่ง karyotype เพียงอย่างเดียว"
+      },
+      {
+       "id": "c",
+       "text": "Cordocentesis เพื่อตรวจ lymphocyte ของทารก"
+      },
+      {
+       "id": "d",
+       "text": "ตรวจ quad test เพื่อเปรียบเทียบผล NIPT ในครั้งนี้"
+      },
+      {
+       "id": "e",
+       "text": "ตรวจ NIPT ซ้ำอีกครั้งในอีก 4 สัปดาห์ถัดไป"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "ที่ 12 สัปดาห์ทางเลือกการวินิจฉัยคือ CVS (10–13 สัปดาห์; trophoblast; เสี่ยงแท้ง ≈0.2%) QF-PCR/FISH รู้ผล aneuploidy (13, 18, 21, X, Y) ใน 24–48 ชั่วโมง เป็น targeted test ที่ไม่แทน karyotype จึงควรส่งควบคู่กัน",
+      "distractor_rationales": {
+       "b": "Amniocentesis ทำได้ตั้งแต่ 15–16 สัปดาห์ และ karyotype ต้องเพาะเลี้ยงเซลล์ ใช้เวลานาน",
+       "c": "Cordocentesis ทำที่ ≥19 สัปดาห์ และเสี่ยงสูงกว่า ใช้เฉพาะบางข้อบ่งชี้",
+       "d": "Quad test ใช้ 15–22 สัปดาห์ (แม่นสุด 16–18) และเป็นการคัดกรอง ไม่ใช่การยืนยัน",
+       "e": "การตรวจ NIPT ซ้ำยังเป็นการคัดกรอง ไม่ให้การวินิจฉัย และทำให้ล่าช้า"
+      },
+      "citation": "[P28] [P35] [P37] [P38]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ผล CVS ยืนยัน 47,XX,+21 ในทุกเซลล์ เธอร้องไห้และถามว่า 'ถ้าเป็นคุณหมอ จะทำอย่างไรคะ' ข้อใดเหมาะสมที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "แนะนำให้ยุติการตั้งครรภ์ทันที เพราะผลยืนยันแล้วว่าเป็นโรค"
+      },
+      {
+       "id": "b",
+       "text": "แจ้งว่าตัดสินใจแทนไม่ได้ จึงไม่ให้ข้อมูลเพิ่มเติมใด ๆ แก่เธอ"
+      },
+      {
+       "id": "c",
+       "text": "ให้ข้อมูลเป็นกลางทุกทางเลือก เสนอ counselling และเคารพการตัดสินใจ"
+      },
+      {
+       "id": "d",
+       "text": "แจ้งสามีก่อนโดยไม่ต้องบอกผู้ป่วย เพื่อให้ครอบครัวช่วยตัดสินใจร่วมกันก่อน"
+      },
+      {
+       "id": "e",
+       "text": "แนะนำให้รอเจาะน้ำคร่ำซ้ำ เพราะผล CVS มักเป็นเพียงรกเท่านั้นเสมอ"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "เมื่อวินิจฉัยได้ก่อนคลอด ต้องให้ข้อมูลเป็นกลาง ไม่ชี้นำ ครบทุกทางเลือก (ตั้งครรภ์ต่อและเตรียมการดูแล หรือยุติการตั้งครรภ์ตามกรอบกฎหมาย) เสนอ genetic counselling และเคารพ autonomy/informed consent ของผู้ป่วย การวินิจฉัยก่อนคลอดไม่ได้มีทางเลือกแค่ยุติหรือรอคลอด",
+      "distractor_rationales": {
+       "a": "การชี้นำให้ยุติเป็นการตัดสินใจแทนผู้ป่วย ขัดหลักข้อมูลเป็นกลาง",
+       "b": "การปฏิเสธให้ข้อมูลละเลยหน้าที่ของผู้ให้คำปรึกษา ผู้ป่วยต้องมีข้อมูลเพื่อตัดสินใจ",
+       "d": "ผลเป็นข้อมูลส่วนบุคคลของผู้ป่วย ต้องแจ้งผู้ป่วยก่อนและให้เธอเป็นผู้ตัดสินใจร่วมกับครอบครัวตามที่เธอต้องการ",
+       "e": "CPM เป็นไปได้ แต่ CVS 47,+21 ทุกเซลล์ไม่ได้แปลว่าทารกปกติเสมอ และการหน่วงข้อมูลไม่ใช่การให้คำปรึกษาที่เหมาะสม"
+      },
+      "citation": "[P19] [P25] [P47] [P58] [P64]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  }
+ ]
+}

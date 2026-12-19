@@ -1,0 +1,768 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L14",
+  "display_name": "14 Biochemical Genetics",
+  "folder_id": "fld-gen388",
+  "sort_order": 14,
+  "source_file_ref": "Genome/Lectures/14 Biochemical Genetics/_notes.md",
+  "blueprint_tags": [
+   "Biochemical Genetics"
+  ],
+  "subtopics": [
+   "Principles of IBEM & inheritance",
+   "Newborn screening (NBS) & tandem MS",
+   "Amino acid & urea cycle disorders",
+   "Carbohydrate, fatty acid & purine disorders",
+   "Mineral, lipid & lysosomal disorders"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L14-M01",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Newborn screening (NBS) & tandem MS",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Newborn screening (NBS) & tandem MS"
+   ],
+   "stem": "ทารกอายุ 2 วัน สุขภาพแข็งแรงดี ถูกเจาะเลือดที่ส้นเท้าส่งตรวจคัดกรองทารกแรกเกิดด้วย tandem mass spectrometry (TMS) เหตุผลหลักที่ประเทศไทยตรวจคัดกรองกลุ่มโรคเมตาบอลิกในทารกที่ยังไม่มีอาการคือข้อใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "เพื่อให้ผลคัดกรองเป็นผลวินิจฉัยขั้นสุดท้าย โดยไม่ต้องตรวจยืนยันเพิ่มเติมอีก"
+    },
+    {
+     "id": "b",
+     "text": "เพื่อค้นหาพ่อแม่ที่เป็นพาหะ แล้วแนะนำให้ยุติการตั้งครรภ์ครั้งถัดไปทุกราย"
+    },
+    {
+     "id": "c",
+     "text": "เพื่อรักษาก่อนมีอาการ ลดสติปัญญาบกพร่อง พิการ และการเสียชีวิตในวัยเด็ก"
+    },
+    {
+     "id": "d",
+     "text": "เพื่อแทนการตรวจวินิจฉัยก่อนคลอด เพราะตรวจได้ทุกโรคพันธุกรรมในครั้งเดียว"
+    },
+    {
+     "id": "e",
+     "text": "เพื่อใช้ตรวจเฉพาะทารกที่เริ่มแสดงอาการซึม อาเจียน หรือชัก ในช่วงสัปดาห์แรก"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ข้อมูลในสไลด์ระบุว่าการวินิจฉัยเพื่อรักษาก่อนมีอาการทางคลินิกคุ้มค่ากว่ารักษาเมื่อมีอาการแล้ว เพื่อป้องกันและควบคุมสติปัญญาบกพร่อง ความพิการ และการเสียชีวิตตั้งแต่แรกเกิดหรือวัยเด็ก",
+    "distractor_rationales": {
+     "a": "ผลคัดกรองผิดปกติเป็นเพียง screening positive ต้องตรวจยืนยัน (เช่น serum, plasma amino acid, urine organic acid, ยีน) ก่อนวินิจฉัย",
+     "b": "NBS ตรวจหาทารกที่เป็นโรคหรือเสี่ยง ไม่ใช่การตรวจพาหะของพ่อแม่ และไม่ได้บังคับให้ยุติการตั้งครรภ์",
+     "d": "NBS ตรวจได้เฉพาะโรคในแผง (4 กลุ่มโรคเมตาบอลิก + CHT) ไม่ใช่ทุกโรคพันธุกรรม และไม่ใช่การตรวจก่อนคลอด",
+     "e": "จุดประสงค์ของ NBS คือตรวจทารกทุกราย ก่อนมีอาการ ไม่ใช่รอให้มีอาการแล้วจึงตรวจ"
+    },
+    "citation": "[P89] [P90]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "ข้อ b: ความจำเป็นของการตรวจยืนยันหลัง screening positive เป็นหลักทั่วไปของ NBS ไม่ได้เขียนตรงๆ ในสไลด์"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M02",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Newborn screening (NBS) & tandem MS",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Newborn screening (NBS) & tandem MS"
+   ],
+   "stem": "ทารกอายุ 5 วัน ผลคัดกรองด้วย TMS พบ phenylalanine และ Phe/Tyr ratio สูง ซึ่งเป็นสารหลักและอัตราส่วนที่ใช้คัดกรองทั้ง PKU และ BH4 defects การตรวจขั้นต่อไปข้อใดเหมาะสมที่สุดเพื่อแยกสองโรคนี้",
+   "options": [
+    {
+     "id": "a",
+     "text": "เฝ้าติดตามอาการจนทารกอายุ 6 เดือน แล้วจึงพิจารณาตรวจยืนยันเมื่อเริ่มพัฒนาการล่าช้า"
+    },
+    {
+     "id": "b",
+     "text": "ตรวจ homogentisic acid ในปัสสาวะที่ตั้งทิ้งไว้ให้สัมผัสอากาศเพื่อดูการเปลี่ยนสี"
+    },
+    {
+     "id": "c",
+     "text": "ตรวจ HPRT enzyme activity ในเม็ดเลือดขาวเพื่อหาความผิดปกติของ purine salvage"
+    },
+    {
+     "id": "d",
+     "text": "ตรวจ galactose-1-phosphate และ GALT activity ในเม็ดเลือดแดงของทารก"
+    },
+    {
+     "id": "e",
+     "text": "ตรวจระดับ BH4 ร่วมกับตรวจยีน PAH ทั้ง 2 อัลลีลเพื่อยืนยันชนิดโรค"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "ตาราง NBS ให้ Phe และ Phe/Tyr เป็นเครื่องหมายร่วมของ PKU และ BH4 defects ซึ่งแยกกันไม่ได้จากผลคัดกรอง การแยกอาศัย BH4 ปกติและการพบกลายพันธุ์ PAH ทั้ง 2 อัลลีลใน PKU ส่วน BH4 deficiency (~2% ของ hyperphenylalaninemia) มี PAH ปกติและต้องให้ BH4 เสริมร่วมกับอาหาร",
+    "distractor_rationales": {
+     "a": "PKU ที่ไม่ได้รักษาเริ่มแสดงอาการประมาณ 6 เดือน แต่เป้าหมายของ NBS คือยืนยันและรักษาก่อนสมองถูกทำลาย จึงรอไม่ได้",
+     "b": "ปัสสาวะดำเมื่อโดนอากาศเป็นลักษณะของ alkaptonuria (homogentisic acid) ไม่ใช่การแยก PKU จาก BH4 defect",
+     "c": "HPRT เกี่ยวกับ Lesch-Nyhan (purine salvage) ซึ่งไม่ทำให้ Phe สูง",
+     "d": "GALT/galactose-1-phosphate ใช้ยืนยัน classic galactosemia ไม่ได้อธิบาย Phe สูง"
+    },
+    "citation": "[P5] [H4] [H5]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M03",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Newborn screening (NBS) & tandem MS",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Newborn screening (NBS) & tandem MS"
+   ],
+   "stem": "ทารกอายุ 4 วัน อาเจียน ซึม หายใจเร็ว ตรวจพบ metabolic acidosis และ hyperammonemia ผลคัดกรอง TMS พบ C3 และ C3/C2 สูงมาก ตรวจยีนพบการกลายพันธุ์ของ MMUT ทั้ง 2 อัลลีล การดูแลข้อใดเหมาะสมและสอดคล้องกับโรคนี้ที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ให้ biotin ขนาดสูงเพียงอย่างเดียว และเพิ่มปริมาณโปรตีนในนมเพื่อกระตุ้นเอนไซม์"
+    },
+    {
+     "id": "b",
+     "text": "ให้ IV น้ำตาลสูง งดการอดอาหาร จำกัดโปรตีน และทดลองให้ vitamin B12"
+    },
+    {
+     "id": "c",
+     "text": "เปลี่ยนเป็นนมสูตรปลอด lactose และงดผลไม้กับน้ำตาลอ้อยตลอดชีวิตของผู้ป่วย"
+    },
+    {
+     "id": "d",
+     "text": "จำกัด phenylalanine ในอาหาร และเสริม tyrosine เพื่อป้องกันความผิดปกติของสมอง"
+    },
+    {
+     "id": "e",
+     "text": "ให้ allopurinol เพื่อลดกรดยูริก และให้ดื่มน้ำมากๆ เพื่อป้องกันนิ่วในไต"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "C3 สูงในตาราง NBS บ่งชี้กลุ่ม organic acidemia (MMA/PA) และ MMUT คือยีนของ methylmalonyl-CoA mutase (methylmalonic aciduria) ในภาวะวิกฤตให้ IV น้ำตาลสูงแก้กรดและหลีกเลี่ยงการอดอาหาร ระยะยาวจำกัดโปรตีน และ MMA บางรายตอบสนองต่อ vitamin B12",
+    "distractor_rationales": {
+     "a": "biotin ใช้ได้กับ propionic acidemia บางราย ไม่ใช่ MMA และการเพิ่มโปรตีนจะทำให้สารพิษสะสมมากขึ้น",
+     "c": "นมปลอด lactose ใช้ใน galactosemia และการงด fructose ใช้ใน hereditary fructose intolerance",
+     "d": "การจำกัด Phe เป็นการรักษา PKU ไม่เกี่ยวกับ MMA",
+     "e": "Allopurinol ใช้กับ hyperuricemia/Lesch-Nyhan/gout ไม่ใช่การรักษา MMA"
+    },
+    "citation": "[P7] [P44] [P45]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M04",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Newborn screening (NBS) & tandem MS",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Newborn screening (NBS) & tandem MS"
+   ],
+   "stem": "ทารกอายุ 3 วัน สุขภาพดี ผลคัดกรอง TMS พบ C8, C6, C10:1, C10 และ C8/C2 สูง ตรวจยืนยันพบการกลายพันธุ์ของยีน ACADM ทั้ง 2 อัลลีล คำแนะนำระยะยาวข้อใดสำคัญที่สุดสำหรับพ่อแม่",
+   "options": [
+    {
+     "id": "a",
+     "text": "ให้ทารกกินนมห่างๆ เพื่อให้ร่างกายเรียนรู้ที่จะใช้ไขมันเป็นแหล่งพลังงาน"
+    },
+    {
+     "id": "b",
+     "text": "งดนมแม่และใช้นมสูตรปลอด lactose ตลอดชีวิตเพื่อป้องกันตับวาย"
+    },
+    {
+     "id": "c",
+     "text": "จำกัด phenylalanine ในอาหารและติดตามระดับ Phe ในเลือดทุกเดือน"
+    },
+    {
+     "id": "d",
+     "text": "หลีกเลี่ยงการอดอาหาร ให้พลังงานพอ โดยเฉพาะเมื่อลูกป่วยหรือกินได้น้อย"
+    },
+    {
+     "id": "e",
+     "text": "ให้วิตามินซีขนาดสูงทุกวันเพื่อชะลอการสะสมของ homogentisic acid"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "รูปแบบ C8/C6/C10 สูงและ C8/C2 สูงคือ MCAD deficiency (ACADM, AR) ผู้ป่วยสร้าง ketone ไม่พอและน้ำตาลต่ำเมื่ออดอาหาร มักมาด้วยอาเจียน ซึมหลังติดเชื้อ จึงต้องหลีกเลี่ยงการอดอาหารและให้พลังงานเพียงพอ",
+    "distractor_rationales": {
+     "a": "การให้ห่างๆ เท่ากับการอดอาหารนานขึ้น ซึ่งกระตุ้นภาวะน้ำตาลต่ำและ encephalopathy",
+     "b": "นมปลอด lactose เป็นการรักษา galactosemia ไม่เกี่ยวกับ MCAD",
+     "c": "จำกัด Phe เป็นการรักษา PKU ซึ่งใช้สาร Phe/Tyr ไม่ใช่ C8",
+     "e": "วิตามินซีเกี่ยวกับ alkaptonuria และไม่ได้รักษาโรคนี้ในระยะยาว"
+    },
+    "citation": "[P9] [P63] [P64]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M05",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Newborn screening (NBS) & tandem MS",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Newborn screening (NBS) & tandem MS"
+   ],
+   "stem": "ทารกอายุ 3 วัน ไม่มีอาการผิดปกติ ผลคัดกรองทารกแรกเกิดพบ TSH 30 mU/L ข้อใดเป็นการดำเนินการต่อไปที่ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ติดตามมาเจาะซีรั่มตรวจยืนยัน TSH และ T4 หรือ free T4 โดยเร็ว"
+    },
+    {
+     "id": "b",
+     "text": "รอจนทารกอายุ 3 เดือนเพื่อดูว่ามีอาการแล้วจึงตรวจยืนยันอีกครั้ง"
+    },
+    {
+     "id": "c",
+     "text": "แจ้งพ่อแม่ว่าผลปกติ เพราะทารกยังไม่มีอาการและสุขภาพแข็งแรงดี"
+    },
+    {
+     "id": "d",
+     "text": "ส่งตรวจ plasma amino acid เพื่อหาสาเหตุในกลุ่มโรคกรดอะมิโน"
+    },
+    {
+     "id": "e",
+     "text": "ให้ยาลดแอมโมเนียทันที เพราะสงสัยโรคในกลุ่มวงจรยูเรีย"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "เกณฑ์ในสไลด์: TSH ≥ 25 mU/L ต้องติดตามเด็กมาเจาะซีรั่มเพื่อยืนยัน TSH และ T4/free T4 และถ้าผิดปกติจริงต้องรักษาด้วย L-thyroxine ทันที ปัญหาสำคัญคือโรคนี้ไม่มีอาการจนทารกอายุเกิน 1 เดือน",
+    "distractor_rationales": {
+     "b": "การรอจนมีอาการทำให้เสียช่วงเวลาสำคัญของพัฒนาการสมอง เพราะอาการมักไม่ชัดจนเกิน 1 เดือน",
+     "c": "TSH 30 สูงกว่าเกณฑ์ 25 mU/L จึงเป็นผลผิดปกติที่ต้องติดตาม แม้ทารกไม่มีอาการ",
+     "d": "ผล TSH สูงชี้ไปทาง congenital hypothyroidism ไม่ใช่ amino acid disorder",
+     "e": "Hyperammonemia ของ UCD ไม่ได้ตรวจด้วย TSH และไม่มีข้อมูลแอมโมเนียสูงในทารกรายนี้"
+    },
+    "citation": "[P35] [P90]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M06",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Newborn screening (NBS) & tandem MS",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Newborn screening (NBS) & tandem MS"
+   ],
+   "stem": "ข้อมูลในสไลด์ระบุว่าแต่ละปีในประเทศไทยมีทารกประมาณ 500 รายเสี่ยงต่อ congenital hypothyroidism และการสูญเสียทั้งทางตรงและทางอ้อมของรัฐต่อผู้ป่วย 1 รายคิดเป็น 8.3 ล้านบาท หากการคัดกรองและรักษาทันเวลาทำให้ทารก 500 รายนี้ไม่เป็นโรค จะสร้างมูลค่าทางเศรษฐศาสตร์ต่อปีประมาณเท่าใด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ประมาณ 415 ล้านบาท"
+    },
+    {
+     "id": "b",
+     "text": "ประมาณ 1,660 ล้านบาท"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณ 4,150 ล้านบาท"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณ 8,300 ล้านบาท"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณ 41,500 ล้านบาท"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "คำนวณ 500 ราย × 8.3 ล้านบาท = 4,150 ล้านบาทต่อปี สอดคล้องกับสไลด์ที่ระบุว่ามากกว่า 4,000 ล้านบาทต่อปี",
+    "distractor_rationales": {
+     "a": "415 เกิดจากคิดคลาดเคลื่อน 10 เท่า (ใช้ 50 ราย)",
+     "b": "1,660 = 200 × 8.3 ไม่ตรงกับจำนวนทารก 500 ราย",
+     "d": "8,300 = 1,000 × 8.3 หรือ 500 × 16.6 ซึ่งมากเกินข้อมูล",
+     "e": "41,500 เกิดจากคิดคลาดเคลื่อน 10 เท่าไปทางมาก"
+    },
+    "citation": "[P90]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M07",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Principles of IBEM & inheritance",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Principles of IBEM & inheritance"
+   ],
+   "stem": "ทารกชายอายุ 5 เดือน ได้รับการวินิจฉัย maple syrup urine disease (ถ่ายทอดแบบ autosomal recessive) พ่อแม่สุขภาพปกติและไม่มีญาติเป็นโรคนี้ ความเสี่ยงที่บุตรคนต่อไปจะเป็นโรคนี้ในแต่ละครรภ์เป็นอย่างไร",
+   "options": [
+    {
+     "id": "a",
+     "text": "ร้อยละ 50 เฉพาะทารกเพศชาย เหมือนโรคที่ถ่ายทอดทางโครโมโซม X"
+    },
+    {
+     "id": "b",
+     "text": "ร้อยละ 50 ในทุกครรภ์ เพราะพ่อและแม่ต่างเป็นพาหะของโรค"
+    },
+    {
+     "id": "c",
+     "text": "ร้อยละ 0 เพราะพ่อแม่สุขภาพปกติและไม่มีประวัติครอบครัว"
+    },
+    {
+     "id": "d",
+     "text": "ร้อยละ 100 เพราะพี่ชายเป็นโรคนี้และมียีนผิดปกติอยู่แล้ว"
+    },
+    {
+     "id": "e",
+     "text": "ร้อยละ 25 ในทุกครรภ์ โดยไม่ขึ้นกับเพศของทารก"
+    }
+   ],
+   "correct_answer": "e",
+   "explanation": {
+    "correct_rationale": "โรคเมตาบอลิกส่วนใหญ่ถ่ายทอดแบบ autosomal recessive พ่อแม่เป็นพาหะ (ปกติ) เมื่อมีบุตรที่เป็นโรคแล้ว แต่ละครรภ์มีโอกาสได้ทารกผิดปกติร้อยละ 25 ไม่ขึ้นกับเพศ",
+    "distractor_rationales": {
+     "a": "ความเสี่ยงร้อยละ 50 เฉพาะเพศชายเป็นรูปแบบ X-linked recessive ซึ่ง MSUD ไม่ใช่ (ยีนอยู่บน autosome)",
+     "b": "พ่อแม่เป็นพาหะทั้งคู่ ความเสี่ยงต่อครรภ์คือ 1/4 ไม่ใช่ 1/2 (1/2 คือโอกาสเป็นพาหะ)",
+     "c": "พ่อแม่ที่เป็นพาหะ recessive สุขภาพปกติได้ แต่ยังมีความเสี่ยงต่อลูกทุกครรภ์",
+     "d": "การมีบุตรเป็นโรคไม่ได้ทำให้ครรภ์ต่อไปเป็นโรคแน่นอน แต่ละครรภ์เป็นเหตุการณ์อิสระ"
+    },
+    "citation": "[P19] [P42] [H1]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "ข้อ e: ความเป็นอิสระของแต่ละครรภ์และความเสี่ยง 1/2 ของการเป็นพาหะเป็นหลักพันธุศาสตร์ทั่วไป"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M08",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Amino acid & urea cycle disorders",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Amino acid & urea cycle disorders"
+   ],
+   "stem": "ชายอายุ 45 ปี ปวดหลังและข้อใหญ่ ข้อเสื่อมเร็ว ตรวจพบจุดสีเทาดำที่ตาขาวและใบหูหนาสีเข้ม ปัสสาวะที่ตั้งทิ้งไว้เปลี่ยนเป็นสีน้ำตาลเข้มถึงดำ เอนไซม์ใดบกพร่องในผู้ป่วยรายนี้",
+   "options": [
+    {
+     "id": "a",
+     "text": "Phenylalanine hydroxylase (ยีน PAH) ที่เปลี่ยน Phe เป็น Tyr"
+    },
+    {
+     "id": "b",
+     "text": "Tyrosinase (ยีน TYR) ที่สร้างเม็ดสีเมลานินจาก tyrosine"
+    },
+    {
+     "id": "c",
+     "text": "Cystathionine beta-synthase (ยีน CBS) ในเมตาบอลิซึมของ Met"
+    },
+    {
+     "id": "d",
+     "text": "Homogentisate 1,2-dioxygenase (ยีน HGD) ในวิถีสลาย tyrosine"
+    },
+    {
+     "id": "e",
+     "text": "BCKD complex (ยีน BCKDHA) ในวิถีสลายกรดอะมิโนสายแขนง"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "ปัสสาวะดำเมื่อโดนอากาศ ochronosis (ตาขาว กระดูกอ่อนหู) และข้ออักเสบที่กระดูกสันหลัง/ข้อใหญ่ คือ alkaptonuria จากขาด homogentisate 1,2-dioxygenase ทำให้ homogentisic acid สะสม",
+    "distractor_rationales": {
+     "a": "ขาด PAH คือ PKU: ผมผิวจาง กลิ่นหนู ชัก ID ไม่มี ochronosis",
+     "b": "ขาด tyrosinase คือ oculocutaneous albinism: ผิวและผมสีจาง ตาสั่น",
+     "c": "ขาด CBS คือ homocystinuria: lens dislocation, thrombosis",
+     "e": "ขาด BCKDC คือ MSUD: ปัสสาวะกลิ่น maple syrup ในทารก"
+    },
+    "citation": "[P28] [P29] [H5]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M09",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Amino acid & urea cycle disorders",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Amino acid & urea cycle disorders"
+   ],
+   "stem": "เด็กชายอายุ 12 ปี ตัวสูง แขนขายาว สายตาสั้นมาก เลนส์ตาเลื่อนหลุด กระดูกสันหลังคด และเคยมีหลอดเลือดสมองอุดตัน ตรวจร่างกายไม่พบข้อหลวมผิดปกติ ผลตรวจเลือดข้อใดสอดคล้องกับโรคของผู้ป่วยมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "phenylalanine และ Phe/Tyr ratio สูง จากการขาด phenylalanine hydroxylase"
+    },
+    {
+     "id": "b",
+     "text": "homocysteine และ methionine สูง จากการขาด cystathionine beta-synthase"
+    },
+    {
+     "id": "c",
+     "text": "ammonia สูงมากและ citrulline ต่ำ จากการขาด ornithine transcarbamylase"
+    },
+    {
+     "id": "d",
+     "text": "ceruloplasmin ต่ำและ Cu ในปัสสาวะสูง จากการขาดโปรตีน ATP7B"
+    },
+    {
+     "id": "e",
+     "text": "very long chain fatty acids สูง จากความผิดปกติของยีน ABCD1"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ตัวสูง แขนขายาว lens dislocation สายตาสั้น scoliosis และ thromboembolism เป็นอาการของ homocystinuria (marfanoid แต่ไม่มี joint hypermobility) เกิดจากขาด CBS ทำให้ homocysteine และ methionine คั่งในเลือด",
+    "distractor_rationales": {
+     "a": "PKU ไม่มี lens dislocation หรือ thrombosis แต่มี Phe สูง กลิ่นหนู ผิวผมจาง",
+     "c": "OTC deficiency เป็น UCD ที่มี hyperammonemia ในทารก ไม่มี lens dislocation",
+     "d": "Wilson disease ให้ตับ/สมองผิดปกติและ KF ring ไม่ใช่รูปร่างแบบ marfanoid",
+     "e": "X-ALD เป็น peroxisomal disease มี demyelination และ adrenal failure"
+    },
+    "citation": "[P38] [P40] [H7]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M10",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Carbohydrate, fatty acid & purine disorders",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Carbohydrate, fatty acid & purine disorders"
+   ],
+   "stem": "ทารกหญิงอายุ 7 เดือน กินนมแม่ตั้งแต่เกิดและปกติดี หลังเริ่มอาหารเสริมเป็นผลไม้บดและน้ำตาลทรายจึงอาเจียน ซึม ชัก ตรวจพบน้ำตาลในเลือดต่ำและตับโต โรคใดอธิบายอาการได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hereditary fructose intolerance จากการขาด aldolase B (ยีน ALDOB)"
+    },
+    {
+     "id": "b",
+     "text": "Classic galactosemia จากการขาดเอนไซม์ GALT (ยีน GALT) ในตับ"
+    },
+    {
+     "id": "c",
+     "text": "MCAD deficiency จากการขาด acyl-CoA dehydrogenase สายปานกลาง"
+    },
+    {
+     "id": "d",
+     "text": "G6PD deficiency จากการขาดเอนไซม์ในวิถี pentose phosphate"
+    },
+    {
+     "id": "e",
+     "text": "OTC deficiency จากการขาด ornithine transcarbamylase ในตับ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "อาการเริ่มหลังได้ fructose (ผลไม้ น้ำตาลอ้อย) ทั้งน้ำตาลต่ำ ชัก ตับโต เข้าได้กับ hereditary fructose intolerance (ขาด aldolase B) ซึ่งอาการขึ้นกับเวลาที่ได้รับฟรุกโตส การงด fructose ให้พยากรณ์ดี",
+    "distractor_rationales": {
+     "b": "Classic galactosemia มีอาการ 2-3 วันแรกหลังได้นม (lactose); ทารกรายนี้กินนมแม่ได้ปกติมา 7 เดือน",
+     "c": "MCAD มีน้ำตาลต่ำเมื่ออดอาหารหรือหลังติดเชื้อ ไม่ได้กระตุ้นโดยผลไม้/น้ำตาล",
+     "d": "G6PD deficiency ทำให้เม็ดเลือดแดงแตก ไม่ใช่น้ำตาลต่ำและตับโต",
+     "e": "OTC ทำให้ hyperammonemia จากโปรตีน ไม่เกี่ยวกับการได้น้ำตาลผลไม้"
+    },
+    "citation": "[P52] [P53] [P54]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M11",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Mineral, lipid & lysosomal disorders",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Mineral, lipid & lysosomal disorders"
+   ],
+   "stem": "ทารกชายอายุ 4 เดือน ชัก พัฒนาการถดถอย ตัวอ่อนปวกเปียก เลี้ยงไม่โต ผมสีจางเปราะและบิดเป็นเกลียว (pili torti) ตรวจพบ Cu และ ceruloplasmin ในเลือดต่ำ มารดาสุขภาพดีและเป็นพาหะของโรคนี้ ข้อใดถูกต้องที่สุดเกี่ยวกับยีนและความเสี่ยงของครรภ์ถัดไป",
+   "options": [
+    {
+     "id": "a",
+     "text": "ยีน ATP7B บนโครโมโซม 13: ทุกครรภ์เป็นโรคร้อยละ 25 โดยไม่ขึ้นกับเพศของทารก"
+    },
+    {
+     "id": "b",
+     "text": "ยีน ATP7A บนโครโมโซม X: บุตรสาวทุกคนเป็นโรค และบุตรชายทุกคนเป็นพาหะ"
+    },
+    {
+     "id": "c",
+     "text": "ยีน ATP7A บนโครโมโซม X: บุตรชายเป็นโรคร้อยละ 50 และบุตรสาวเป็นพาหะร้อยละ 50"
+    },
+    {
+     "id": "d",
+     "text": "ยีน ATP7B บนโครโมโซม 13: เฉพาะบุตรชายเท่านั้นที่มีโอกาสเป็นโรคร้อยละ 50"
+    },
+    {
+     "id": "e",
+     "text": "ยีน HFE บนโครโมโซม 6: ทุกครรภ์เป็นโรคร้อยละ 25 ยกเว้นบุตรสาวที่เป็นพาหะ"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "ทารกชายผมบิดเป็นเกลียว (pili torti) Cu และ ceruloplasmin ต่ำ คือ Menkes disease จาก ATP7A (Xq21.1, X-linked recessive) มารดาพาหะ (X^A X^a) บุตรชายได้ X ผิดปกติร้อยละ 50 เป็นโรค บุตรสาวร้อยละ 50 เป็นพาหะ",
+    "distractor_rationales": {
+     "a": "ATP7B และ AR คือ Wilson disease (Cu สะสมตับ/สมอง ceruloplasmin ต่ำ แต่ไม่มีผมบิดเกลียว)",
+     "b": "ในโรค X-linked recessive จากมารดาพาหะ ลูกสาวไม่เป็นโรค และลูกชายไม่ใช่พาหะแต่มีโอกาสเป็นโรค",
+     "d": "ATP7B เป็น autosomal recessive ไม่จำกัดเฉพาะเพศชาย และไม่ใช่ยีนของโรคนี้",
+     "e": "HFE เกี่ยวกับ hemochromatosis (เหล็กเกิน) ไม่เกี่ยวกับ Cu และไม่ใช่โครโมโซม 6 ในโรคนี้"
+    },
+    "citation": "[P79] [P80] [H28] [H29]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "ความเสี่ยงร้อยละ 50 มาจากหลักการถ่ายทอด X-linked recessive ทั่วไป (มารดาพาหะ) ไม่ได้ระบุเป็นตัวเลขในสไลด์"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-M12",
+   "lecture_id": "gen388-L14",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Mineral, lipid & lysosomal disorders",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Mineral, lipid & lysosomal disorders"
+   ],
+   "stem": "เด็กชายอายุ 4 ปี หน้าตาหยาบ ลิ้นโต ตับม้ามโต มือเป็น claw hand และหยุดหายใจขณะหลับ ตรวจตาไม่พบกระจกตาขุ่น ตรวจปัสสาวะพบ glycosaminoglycans สูง น้าชายฝั่งมารดามีอาการคล้ายกัน โรคและรูปแบบการถ่ายทอดข้อใดเหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hurler syndrome (MPS I) จากการขาด iduronidase แบบ autosomal recessive"
+    },
+    {
+     "id": "b",
+     "text": "Gaucher disease จากการขาด glucocerebrosidase แบบ autosomal recessive"
+    },
+    {
+     "id": "c",
+     "text": "Morquio syndrome (MPS IV) จากการขาด GALNS แบบ X-linked recessive"
+    },
+    {
+     "id": "d",
+     "text": "Hunter syndrome (MPS II) จากการขาด iduronate sulfatase แบบ X-linked recessive"
+    },
+    {
+     "id": "e",
+     "text": "Hunter syndrome (MPS II) จากการขาด iduronate sulfatase แบบ autosomal recessive"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "หน้าหยาบ ตับม้ามโต claw hand sleep apnea และ GAG ในปัสสาวะคือ MPS โดยไม่มี corneal clouding และมีญาติฝั่งมารดาชายเป็นเหมือนกัน ชี้ไปที่ Hunter (MPS II) ยีน IDS ที่เป็น X-linked recessive ส่วน Hurler มีกระจกตาขุ่นและเป็น AR",
+    "distractor_rationales": {
+     "a": "Hurler มี corneal clouding และเป็น AR ตามข้อมูล MPS ส่วนใหญ่จึงไม่มีประวัติเฉพาะญาติชายฝั่งมารดา",
+     "b": "Gaucher มีตับม้ามโตและซีด แต่ไม่มีหน้าหยาบ claw hand หรือ GAG ในปัสสาวะ",
+     "c": "Morquio (MPS IV) เป็น AR และมีตัวเตี้ย kyphoscoliosis สติปัญญาปกติ ไม่ใช่ XLR",
+     "e": "ชื่อโรคถูกแต่รูปแบบการถ่ายทอดผิด: Hunter เป็น MPS เพียงชนิดเดียวที่เป็น X-linked recessive"
+    },
+    "citation": "[P85] [P87] [H32] [H36] [H37]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L14-K01",
+   "lecture_id": "gen388-L14",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Amino acid & urea cycle disorders",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Biochemical Genetics",
+    "Amino acid & urea cycle disorders"
+   ],
+   "stem": "ทารกชายคลอดครบกำหนด 39 สัปดาห์ น้ำหนักปกติ APGAR ปกติ ดูดนมแม่ได้ดี 2 วันแรก วันที่ 3 เริ่มซึมลง ไม่ยอมดูดนม อาเจียน หายใจเร็ว และเริ่มชัก ตรวจร่างกายพบตับโต ไม่มีไข้ ปัสสาวะไม่มีกลิ่นผิดปกติ แพทย์สงสัยโรคเมตาบอลิกแต่กำเนิด",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ผลตรวจพบ ammonia ในเลือด 850 µg/dL (ปกติ 35-60), glucose ปกติ, ไม่มี metabolic acidosis และมี respiratory alkalosis กลุ่มโรคใดเป็นไปได้มากที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Organic acidemia เช่น MMA หรือ PA"
+      },
+      {
+       "id": "b",
+       "text": "Urea cycle disorder (วงจรยูเรีย)"
+      },
+      {
+       "id": "c",
+       "text": "Classic galactosemia (ขาด GALT)"
+      },
+      {
+       "id": "d",
+       "text": "Maple syrup urine disease (MSUD)"
+      },
+      {
+       "id": "e",
+       "text": "MCAD deficiency (กรดไขมัน)"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "ammonia สูงมากร่วมกับน้ำตาลปกติ ไม่มี metabolic acidosis และสมองบวมจนหายใจเร็ว (respiratory alkalosis) หลังได้รับนม 2-3 วัน คือรูปแบบของ urea cycle defect",
+      "distractor_rationales": {
+       "a": "Organic acidemia มี metabolic acidosis ชัดเจน ซึ่งผู้ป่วยรายนี้ไม่มี",
+       "c": "Classic galactosemia ให้ตัวเหลือง ตับวาย sepsis มากกว่า hyperammonemia สูงเด่น",
+       "d": "MSUD มีกลิ่น maple syrup และ encephalopathy แต่ไม่ใช่ ammonia สูงมาก",
+       "e": "MCAD ทำให้น้ำตาลต่ำเมื่ออดอาหาร ในขณะที่ผู้ป่วยรายนี้ glucose ปกติ"
+      },
+      "citation": "[P49] [P45] [P63]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "ตรวจ plasma amino acid พบ citrulline และ arginine ต่ำ และตรวจปัสสาวะพบ orotic acid สูง เอนไซม์ใดบกพร่อง",
+     "options": [
+      {
+       "id": "a",
+       "text": "Carbamoyl phosphate synthetase I หรือ NAGS deficiency"
+      },
+      {
+       "id": "b",
+       "text": "Ornithine transcarbamylase (OTC) deficiency"
+      },
+      {
+       "id": "c",
+       "text": "Argininosuccinate synthetase (ASS) deficiency"
+      },
+      {
+       "id": "d",
+       "text": "Argininosuccinate lyase (ASL) deficiency"
+      },
+      {
+       "id": "e",
+       "text": "Arginase (ARG1) deficiency"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "ตามอัลกอริทึมของ urea cycle: citrulline และ arginine ต่ำ ต้องแยกด้วย urine orotic acid; สูง = OTC (carbamoyl phosphate ล้นเข้าสู่วิถี pyrimidine) ผู้ป่วยชายตรงกับ OTC ซึ่งเป็น X-linked recessive",
+      "distractor_rationales": {
+       "a": "CPS1/NAGS มี citrulline ต่ำเช่นกัน แต่ urine orotic acid ต่ำหรือปกติ",
+       "c": "ASS deficiency ทำให้ citrulline สูง ไม่ต่ำ",
+       "d": "ASL deficiency ทำให้ citrulline สูงและพบ argininosuccinate",
+       "e": "Arginase deficiency ทำให้ arginine สูงมาก ไม่ต่ำ"
+      },
+      "citation": "[P48] [H13] [H14]",
+      "relies_on_outside_knowledge": true,
+      "outside_knowledge_note": "กลไก orotic acid สูงจาก carbamoyl phosphate ล้นเข้า pyrimidine synthesis เป็นความรู้ชีวเคมีนอกสไลด์ (สไลด์ให้แต่อัลกอริทึม)"
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ข้อใดเป็นการรักษาเร่งด่วนที่เหมาะสมที่สุดในขณะนี้",
+     "options": [
+      {
+       "id": "a",
+       "text": "ให้นมแม่ต่อเพื่อเพิ่มโปรตีน และให้ biotin ขนาดสูงทางหลอดเลือดดำ"
+      },
+      {
+       "id": "b",
+       "text": "หยุดโปรตีนชั่วคราว ให้พลังงานพอ ให้ sodium benzoate และเตรียมฟอกเลือด"
+      },
+      {
+       "id": "c",
+       "text": "เปลี่ยนเป็นนมสูตรปลอด lactose แล้วสังเกตอาการที่บ้านต่อไป 1 สัปดาห์"
+      },
+      {
+       "id": "d",
+       "text": "ให้อาหารจำกัด phenylalanine และเสริม tyrosine เป็นหลัก"
+      },
+      {
+       "id": "e",
+       "text": "ให้ L-thyroxine ทันทีและติดตามระดับ TSH หลัง 1 เดือน"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "ภาวะ hyperammonemia ใน UCD ต้องรักษาเร่งด่วนเพื่อกำจัด ammonia: ให้แคลอรีเพียงพอและ essential amino acids เพื่อหยุดการสลายโปรตีนในร่างกาย ให้ sodium benzoate ช่วยขับ ammonia และ hemodialysis ในรายรุนแรง",
+      "distractor_rationales": {
+       "a": "การให้โปรตีนต่อทำให้ ammonia เพิ่ม และ biotin เป็นของ propionic acidemia ไม่ใช่ UCD",
+       "c": "นมปลอด lactose รักษา galactosemia และการรอที่บ้านอันตรายเมื่อ ammonia สูงมาก",
+       "d": "การจำกัด Phe เป็นการรักษา PKU",
+       "e": "L-thyroxine รักษา congenital hypothyroidism ซึ่งไม่ใช่โรคของทารกรายนี้"
+      },
+      "citation": "[P49] [H14]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}

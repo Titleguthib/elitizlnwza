@@ -1,0 +1,768 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L11",
+  "display_name": "11 Pharmacogenetics",
+  "folder_id": "fld-gen388",
+  "sort_order": 11,
+  "source_file_ref": "Genome/Lectures/11 Pharmacogenetics/_notes.md",
+  "blueprint_tags": [
+   "Pharmacogenetics"
+  ],
+  "subtopics": [
+   "Basic concepts & PGx implementation",
+   "ADR classification & hypersensitivity mechanisms",
+   "HLA & severe cutaneous adverse reactions",
+   "CYP450, warfarin, clopidogrel & thiopurine",
+   "Targeted therapy in cancer"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L11-M01",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Basic concepts & PGx implementation",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "Basic concepts & PGx implementation"
+   ],
+   "stem": "เภสัชกรอธิบายนักศึกษาแพทย์ถึงแนวคิด \"Test before Treatment\" โดยยกตัวอย่างการตรวจพันธุกรรมก่อนสั่งยา 3 ตัวอย่าง ข้อใดจับคู่ \"การตรวจ – วัตถุประสงค์ของ PGx\" ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "HLA-B*15:02 ก่อนให้ carbamazepine — เพื่อทำนายขนาดยาเริ่มต้นที่เหมาะสม"
+    },
+    {
+     "id": "b",
+     "text": "CYP2C9 และ VKORC1 ก่อนให้ warfarin — เพื่อทำนายขนาดยาเริ่มต้นที่เหมาะสม"
+    },
+    {
+     "id": "c",
+     "text": "HER2 ก่อนให้ trastuzumab — เพื่อป้องกันผื่นแพ้ยารุนแรงชนิด SJS/TEN"
+    },
+    {
+     "id": "d",
+     "text": "G6PD ก่อนให้ sulfonamide — เพื่อทำนายการตอบสนองของมะเร็งเต้านมต่อยา"
+    },
+    {
+     "id": "e",
+     "text": "TPMT และ NUDT15 ก่อนให้ azathioprine — เพื่อป้องกันอาการแพ้ยาที่เกิดจาก HLA"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "วัตถุประสงค์ 3 ข้อของ PGx [P8]: (1) predict optimal dosage — warfarin ใช้ CYP2C9 + VKORC1, (2) predict drug responsiveness — trastuzumab ใช้ HER2/ER, (3) prevent ADR — G6PD (เม็ดเลือดแดงแตก) และ HLA-B (ผื่นแพ้ยารุนแรง) และสรุปในตาราง [P10] ว่า VKORC1/CYP2C9 ใช้ \"ปรับขนาดยาเริ่มต้น\"",
+    "distractor_rationales": {
+     "a": "HLA-B*15:02 ใช้ทำนายและป้องกัน SCARs/SJS-TEN จาก carbamazepine (ตัดสินใจใช้หรือไม่ใช้ยา) ไม่ใช่ปรับขนาดยา [P10]",
+     "c": "HER2 ใช้ทำนายการตอบสนอง (responsiveness) ต่อ trastuzumab ไม่ใช่ป้องกัน SJS/TEN [P8]",
+     "d": "G6PD ใช้ป้องกันเม็ดเลือดแดงแตก (ADR) ไม่ใช่ทำนายการตอบสนองของมะเร็งเต้านม [P8, P15]",
+     "e": "TPMT/NUDT15 ใช้ป้องกัน overdosage ของ thiopurine (myelosuppression) ไม่ใช่การแพ้ยาจาก HLA [P10, P53]"
+    },
+    "citation": "[P6] [P8] [P10]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M02",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "ADR classification & hypersensitivity mechanisms",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "ADR classification & hypersensitivity mechanisms"
+   ],
+   "stem": "ชายไทยอายุ 22 ปี ได้ dapsone รักษาโรคผิวหนัง 3 วันต่อมาซีดเหลือง ปัสสาวะสีน้ำตาลเข้ม Hb ลดลงจาก 14 เป็น 8 g/dL ตรวจพบ G6PD activity ต่ำ ผู้ป่วยได้ยาขนาดปกติตามคำแนะนำ ADR นี้จัดอยู่ในประเภทใดมากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Type A (augmented) เพราะเป็นผลจากฤทธิ์ทางเภสัชวิทยาของยาโดยตรง"
+    },
+    {
+     "id": "b",
+     "text": "Type B (idiosyncratic) แบบ non-immune จากการเกิด oxidative stress"
+    },
+    {
+     "id": "c",
+     "text": "Type B (idiosyncratic) แบบ immune จาก IgE และ histamine ของ mast cell"
+    },
+    {
+     "id": "d",
+     "text": "Type B (idiosyncratic) แบบ immune จาก delayed-type T-cell response"
+    },
+    {
+     "id": "e",
+     "text": "Type B (idiosyncratic) แบบ non-immune จาก RYR1 ที่ปล่อย Ca²⁺ ผิดปกติ"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "G6PD deficiency ที่เกิด hemolytic crisis จาก oxidative stress (ยา sulfonamide, dapsone, quinine, aspirin, fava beans, การติดเชื้อ) เป็น Type B ADR แบบ non-immune idiosyncratic [P14, P15] ซึ่งเกิดที่ขนาดยาปกติและคาดเดายาก",
+    "distractor_rationales": {
+     "a": "Type A คาดการณ์ได้จากฤทธิ์ยาและมัก dose-dependent เช่น overdosage; เหตุการณ์นี้เกิดที่ขนาดปกติเพราะความแปรปรวนทางพันธุกรรมของผู้ป่วย [P13]",
+     "c": "กลไก IgE → mast cell/basophil → histamine คือ Type I hypersensitivity (urticaria, anaphylaxis) ซึ่ง onset ทันที ไม่ใช่การแตกของเม็ดเลือดแดง [P18]",
+     "d": "Delayed-type (Type IV) onset 9–14 วัน นำไปสู่ SCARs เช่น SJS/TEN/DRESS ไม่ใช่ hemolysis จาก oxidative stress [P19]",
+     "e": "Mutation ของ RYR1/CACNA1S ทำให้เกิด malignant hyperthermia (non-immune ด้วยกัน แต่ต้นเหตุเป็น halogenated anesthetics/succinylcholine) ไม่เกี่ยวกับ G6PD [P16]"
+    },
+    "citation": "[P13] [P14] [P15]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M03",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "ADR classification & hypersensitivity mechanisms",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "ADR classification & hypersensitivity mechanisms"
+   ],
+   "stem": "ชายไทยอายุ 62 ปี เริ่มรับประทาน allopurinol รักษา gout ผ่านไป 10 วันมีไข้ ผื่นแดงลุกลามทั้งตัวพร้อมตุ่มน้ำพองและเยื่อบุปากกับตาอักเสบ ผิวหนังเริ่มลอกเป็นแผ่น กลไกใดอธิบายอาการนี้ได้เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "IgE บนผิว mast cell จับยา แล้วหลั่ง histamine ทำให้เกิดผื่นและบวมภายในไม่กี่นาที"
+    },
+    {
+     "id": "b",
+     "text": "T-cell ถูกกระตุ้นผ่านคอมเพล็กซ์ HLA/peptide/TCR/ยา แล้วหลั่ง granulysin"
+    },
+    {
+     "id": "c",
+     "text": "ฤทธิ์ทางเภสัชวิทยาของยาเกินขนาดตามปกติ ทำให้เซลล์ผิวหนังตายแบบขึ้นกับขนาดยา"
+    },
+    {
+     "id": "d",
+     "text": "Oxidative stress ทำลายเม็ดเลือดแดงที่ขาด G6PD ทำให้เกิดภาวะซีดและตัวเหลืองเฉียบพลัน"
+    },
+    {
+     "id": "e",
+     "text": "ยากระตุ้นให้ RYR1 ปล่อย Ca²⁺ ออกมาเกินควบคุม ทำให้เกิดไข้สูงและกรดเกินในเลือด"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "ผื่นรุนแรงที่ onset ~9–14 วัน มีตุ่มน้ำ เยื่อบุอักเสบ และผิวลอก คือ SJS/TEN ซึ่งเป็น SCARs ของ Type IV (delayed-type) hypersensitivity [P19] เกิดจาก T-cell ที่ถูกกระตุ้นด้วยคอมเพล็กซ์ HLA/peptide/TCR/drug และหลั่ง granulysin, granzyme B, perforin, Fas ligand [P24] (allopurinol เป็นหนึ่งในสาเหตุหลักของ SJS/TEN [P20])",
+    "distractor_rationales": {
+     "a": "เป็นกลไก Type I (immediate): IgE, basophil/mast cell, histamine ให้ urticaria/angioedema/anaphylaxis onset ทันที [P18]",
+     "c": "Type A เป็น dose-dependent และคาดการณ์ได้จากฤทธิ์ยา ส่วน SJS/TEN เป็น Type B ที่คาดเดายาก [P13]",
+     "d": "นี่คือกลไกของ hemolytic crisis ใน G6PD deficiency (non-immune) ไม่ใช่ผื่นรุนแรง [P15]",
+     "e": "เป็นกลไกของ malignant hyperthermia (halogenated anesthetics/succinylcholine, RYR1) [P16]"
+    },
+    "citation": "[P19] [P20] [P24]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M04",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "HLA & severe cutaneous adverse reactions",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "HLA & severe cutaneous adverse reactions"
+   ],
+   "stem": "ชายไทยอายุ 55 ปี เป็น gout ต้องเริ่ม allopurinol แพทย์ส่งตรวจ HLA-B*58:01 ก่อนสั่งยา (pre-prescription screening) ผลเป็น negative ข้อใดเป็นการดูแลต่อที่เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ให้ allopurinol ตาม guideline มาตรฐานและติดตาม ADR ตามปกติ เพราะ SJS ยังเกิดได้"
+    },
+    {
+     "id": "b",
+     "text": "ให้ allopurinol โดยไม่ต้องติดตาม ADR เพราะผลลบหมายถึงไม่มีความเสี่ยง SJS/TEN"
+    },
+    {
+     "id": "c",
+     "text": "ห้ามใช้ allopurinol เพราะผลลบแสดงว่ามีความเสี่ยงสูงต่อ SJS/TEN จากยานี้"
+    },
+    {
+     "id": "d",
+     "text": "ต้องตรวจ HLA-B*15:02 เพิ่มก่อนจึงจะอนุญาตให้ใช้ allopurinol ได้"
+    },
+    {
+     "id": "e",
+     "text": "เริ่ม allopurinol ขนาดสูงตั้งแต่แรกเพื่อคุมกรดยูริกให้เร็ว เพราะปลอดภัยแล้ว"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ตาม [P25] HLA-B*58:01 negative → ใช้ allopurinol ตาม standard guideline และ monitor ADR ตามปกติ (SJS ยังเกิดได้) และ [P39]: ผลลบ \"ไม่รับประกันความปลอดภัย\" ยังต้องเฝ้าระวัง",
+    "distractor_rationales": {
+     "b": "ผลลบไม่ได้ขจัดความเสี่ยง; สไลด์ย้ำว่ายังต้อง monitor ADR ตามปกติ [P25, P39]",
+     "c": "ผลบวก (positive) ต่างหากที่ห้ามใช้ allopurinol [P25]",
+     "d": "HLA-B*15:02 เป็นเครื่องหมายของ carbamazepine ไม่ใช่ allopurinol จึงไม่ต้องตรวจเพื่อให้ allopurinol [P27]",
+     "e": "ขนาดเริ่มต้นสูงเป็นปัจจัยเสี่ยงทางคลินิกของ allopurinol-induced SJS/TEN (ร่วมกับไตเสื่อม อายุมาก เพศหญิง) ไม่ควรทำ [P25]"
+    },
+    "citation": "[P25] [P26] [P39]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M05",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "HLA & severe cutaneous adverse reactions",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "HLA & severe cutaneous adverse reactions"
+   ],
+   "stem": "หญิงไทยอายุ 30 ปี วินิจฉัยลมชักชนิด focal seizure ผลตรวจ HLA-B*15:02 เป็น positive การจัดการข้อใดสอดคล้องกับเนื้อหา lecture มากที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ให้ carbamazepine ต่อได้ แต่ลดขนาดยาลงและเฝ้าระวังผื่นใน 3 เดือนแรก"
+    },
+    {
+     "id": "b",
+     "text": "เลี่ยง carbamazepine/oxcarbazepine และเลี่ยง phenytoin/lamotrigine ถ้าทำได้"
+    },
+    {
+     "id": "c",
+     "text": "เปลี่ยนเป็น oxcarbazepine เพราะโครงสร้างต่างจาก carbamazepine จึงไม่เสี่ยง SJS/TEN"
+    },
+    {
+     "id": "d",
+     "text": "เปลี่ยนเป็น phenytoin เพราะไม่ต้องตรวจ HLA-B*15:02 จึงปลอดภัยแน่นอน"
+    },
+    {
+     "id": "e",
+     "text": "ให้ carbamazepine ได้ถ้าตรวจ HLA-A*31:01 แล้วเป็น negative ด้วย"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "HLA-B*15:02 positive → ห้ามใช้ carbamazepine และ oxcarbazepine และให้หลีกเลี่ยง aromatic anticonvulsants (lamotrigine, phenytoin) [P27]; oxcarbazepine สัมพันธ์ SJS/TEN (high evidence), phenytoin/lamotrigine มี evidence ระดับ moderate — CPIC ห้าม phenytoin ในผู้ที่เป็น carrier และไทยไม่มี recommendation จึงควรหลีกเลี่ยงถ้าเป็นไปได้ [P28]",
+    "distractor_rationales": {
+     "a": "ผลบวกคือห้ามใช้ carbamazepine; การลดขนาดไม่ได้ทำให้ผู้ป่วย HLA-B*15:02 ปลอดภัย (ความเสี่ยงเกิดจากพันธุกรรม ไม่ใช่ขนาดยา) [P27]",
+     "c": "Oxcarbazepine ระบุให้ห้ามใน B*15:02 carrier ด้วย (CPIC) [P27, P28]",
+     "d": "การที่ phenytoin ไม่บังคับตรวจ B*15:02 ไม่ได้แปลว่าปลอดภัย; CPIC ห้าม phenytoin ใน carrier และ [P39] ย้ำว่าผลบวกไม่รับประกันความปลอดภัยของยาทางเลือก [P27, P28, P39]",
+     "e": "ผลบวกของ HLA-B*15:02 หรือ A*31:01 อย่างใดอย่างหนึ่งก็เสี่ยงสูงแล้ว; A*31:01 ลบไม่ลบล้างความเสี่ยงจาก B*15:02 [P27]"
+    },
+    "citation": "[P27] [P28] [P39]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M06",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "HLA & severe cutaneous adverse reactions",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "HLA & severe cutaneous adverse reactions"
+   ],
+   "stem": "เด็กหญิงไทยอายุ 12 ปี ได้ carbamazepine และผลตรวจ HLA-B*15:02 ก่อนสั่งยาเป็น negative สองสัปดาห์ต่อมาเกิด SJS ตรวจ HLA typing พบ HLA-B*15:21 ข้อใดอธิบายเหตุการณ์นี้ได้เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ผลตรวจก่อนหน้าผิดพลาด เพราะ B*15:21 คือ allele เดียวกับ B*15:02 ทุกประการ"
+    },
+    {
+     "id": "b",
+     "text": "B*15:21 อยู่ใน serotype HLA-B75 เหมือน B*15:02 และสัมพันธ์กับ CBZ-SCARs ในเอเชียอาคเนย์"
+    },
+    {
+     "id": "c",
+     "text": "เป็น Type A ADR เพราะผื่นเกิดจากขนาดยาที่สูงเกินไป ไม่เกี่ยวกับพันธุกรรมของผู้ป่วย"
+    },
+    {
+     "id": "d",
+     "text": "B*15:21 เป็น HLA class II จึงกระตุ้น CD4+ T-cell แทนที่จะเป็น CD8+ T-cell"
+    },
+    {
+     "id": "e",
+     "text": "ผลลบแสดงว่าผู้ป่วยไม่มีความเสี่ยงทางพันธุกรรม จึงต้องเกิดจากยาตัวอื่นที่ใช้ร่วมเท่านั้น"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "กรณีผู้ป่วยไทย 14 ปีใน [P34]: B*15:02 negative แต่เป็น CBZ-SJS และพบ B*15:21 ซึ่งอยู่ใน serotype HLA-B75 เช่นเดียวกับ B*15:02 และงานต่อมาในเอเชียตะวันออกเฉียงใต้ยืนยันความสัมพันธ์กับ CBZ-SCARs; [P39] ผลลบไม่รับประกันความปลอดภัย",
+    "distractor_rationales": {
+     "a": "B*15:21 กับ B*15:02 เป็นคนละ allele (แต่อยู่ serotype B75 เดียวกัน); ผลตรวจ B*15:02 ลบจึงถูกต้องตามที่ตรวจ [P34]",
+     "c": "SJS เป็น Type B (idiosyncratic) แบบ immune-mediated ไม่ใช่ Type A dose-dependent [P13, P14]",
+     "d": "HLA-B เป็น HLA class I ซึ่งนำเสนอแอนติเจนให้ CD8+ T-cell (class II คือ DR/DP/DQ → CD4+) [P22]",
+     "e": "ผลลบไม่รับประกันความปลอดภัยและไม่ได้ครอบคลุม allele เสี่ยงอื่นในกลุ่มเดียวกัน [P39, P34]"
+    },
+    "citation": "[P34] [P36] [P39]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M07",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "HLA & severe cutaneous adverse reactions",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "HLA & severe cutaneous adverse reactions"
+   ],
+   "stem": "โรงพยาบาลในประเทศไทยจะตรวจ HLA-B*15:02 ในผู้ป่วยลมชักรายใหม่ 1,000 รายก่อนสั่ง carbamazepine ความถี่ allele B*15:02 ในประชากรไทยประมาณ 0.085 สมมติประชากรอยู่ใน Hardy-Weinberg equilibrium คาดว่าจะมีผู้ป่วยที่เป็น carrier (heterozygous หรือ homozygous) กี่รายโดยประมาณ",
+   "options": [
+    {
+     "id": "a",
+     "text": "ประมาณ 7 ราย"
+    },
+    {
+     "id": "b",
+     "text": "ประมาณ 85 ราย"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณ 163 ราย"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณ 837 ราย"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณ 915 ราย"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "q = 0.085 → ไม่ใช่ carrier = (1−q)² = 0.915² = 0.837 → carrier = 1 − 0.837 = 0.163 (= 2pq + q² = 2×0.915×0.085 + 0.085² = 0.1556 + 0.0072 = 0.163) → 1,000 × 0.163 ≈ 163 ราย ตรงกับ carrier frequency ~16% ใน [P36]; ผู้ป่วยกลุ่มนี้ต้องเปลี่ยนยา",
+    "distractor_rationales": {
+     "a": "0.085² × 1,000 ≈ 7 คือเฉพาะ homozygous (q²) ไม่นับ heterozygous",
+     "b": "0.085 × 1,000 = 85 คือการนำความถี่ allele มาใช้เป็นความถี่ carrier โดยตรง ซึ่งต่ำกว่าจริง",
+     "d": "837 คือจำนวนที่ไม่ใช่ carrier ((1−q)² × 1,000) ไม่ใช่ carrier",
+     "e": "915 คือ (1−q) × 1,000 — สัดส่วน allele ปกติ ไม่ใช่สัดส่วนบุคคล"
+    },
+    "citation": "[P30] [P36]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "สไลด์ให้ allele frequency (P30) และ carrier frequency (P36 ≈16%) แต่การคำนวณ carrier จาก allele frequency ด้วยหลัก Hardy-Weinberg เป็นความรู้จากเนื้อหาพันธุศาสตร์ประชากร (L05)"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M08",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "CYP450, warfarin, clopidogrel & thiopurine",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "CYP450, warfarin, clopidogrel & thiopurine"
+   ],
+   "stem": "ชายไทยอายุ 58 ปี เพิ่งได้รับการใส่ stent หลังกล้ามเนื้อหัวใจขาดเลือดเฉียบพลัน แพทย์จะให้ clopidogrel ผลตรวจ CYP2C19 พบ genotype *1/*2 (*2 = no function) ข้อใดถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Normal metabolizer — ให้ clopidogrel ขนาดมาตรฐานได้เช่นเดียวกับคนทั่วไป"
+    },
+    {
+     "id": "b",
+     "text": "Intermediate metabolizer — เลี่ยงขนาดมาตรฐาน ใช้ prasugrel/ticagrelor ได้"
+    },
+    {
+     "id": "c",
+     "text": "Poor metabolizer — ต้องหยุดยาต้านเกล็ดเลือดทุกชนิดจนกว่าจะตรวจซ้ำอีกครั้ง"
+    },
+    {
+     "id": "d",
+     "text": "Ultra-rapid metabolizer — ให้ clopidogrel ขนาดมาตรฐานเพราะกระตุ้นยาได้ดีมากกว่าปกติ"
+    },
+    {
+     "id": "e",
+     "text": "Extensive metabolizer — ต้องใช้ prasugrel หรือ ticagrelor แทน clopidogrel ทุกราย"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Clopidogrel เป็น prodrug ที่ต้องถูกกระตุ้นด้วย CYP2C19 [P50]; *1/*2 = 1 normal-function allele + 1 allele ที่การทำงานลดลง/สูญเสีย [P44] จึงเป็น Intermediate metabolizer [P51] และ CPIC 2022: IM → หลีกเลี่ยง clopidogrel ขนาดมาตรฐาน; ใช้ prasugrel หรือ ticagrelor ถ้าไม่มีข้อห้าม [P52]",
+    "distractor_rationales": {
+     "a": "Normal metabolizer คือ *1/*1 (มี normal-function allele 2 อัน) [P51]",
+     "c": "Poor metabolizer ต้องมี allele ที่ลดลงสองอัน (เช่น *2/*3) และคำแนะนำคือหลีกเลี่ยง clopidogrel/ใช้ยาทางเลือก ไม่ใช่หยุดยาต้านเกล็ดเลือดทั้งหมด [P51, P52]",
+     "d": "Ultra-rapid เกี่ยวข้องกับ allele ที่ทำงานเพิ่มขึ้น (*17) ไม่ใช่ *2 [P44, P51]",
+     "e": "Extensive/normal metabolizer (*1/*1) ใช้ clopidogrel ขนาดมาตรฐานได้ ไม่ต้องเปลี่ยนยา [P52]"
+    },
+    "citation": "[P44] [P50] [P51] [P52]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M09",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "CYP450, warfarin, clopidogrel & thiopurine",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "CYP450, warfarin, clopidogrel & thiopurine"
+   ],
+   "stem": "ชายไทยอายุ 66 ปี เป็น atrial fibrillation เริ่ม warfarin ขนาดมาตรฐาน 5 mg/วัน วันที่ 5 มี INR 6.2 และจ้ำเลือดตามแขน ตรวจพบ CYP2C9*3/*3 ข้อใดอธิบายเหตุการณ์และแนวทางใช้ PGx ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ยาถูกเมแทบอลิซึมช้า INR สูง ควรใช้ genotype CYP2C9/VKORC1 ร่วมกับปัจจัยอื่นกำหนดขนาดยา"
+    },
+    {
+     "id": "b",
+     "text": "ยาถูกเปลี่ยนเป็นรูปออกฤทธิ์ได้น้อยลง INR จึงควรต่ำ และเหตุการณ์นี้ไม่น่าเกิดจากพันธุกรรม"
+    },
+    {
+     "id": "c",
+     "text": "VKORC1 ทำงานเพิ่มขึ้นจึงสร้าง clotting factor เกินไป ควรเปลี่ยนไปใช้ prasugrel แทน"
+    },
+    {
+     "id": "d",
+     "text": "เป็น Type I hypersensitivity จาก IgE ต่อ warfarin จึงควรตรวจ HLA-B*58:01 ก่อนให้ยา"
+    },
+    {
+     "id": "e",
+     "text": "ผล genotype อย่างเดียวก็พอ ไม่ต้องดูอายุ น้ำหนัก ยาอื่น และไม่ต้องติดตาม INR อีก"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Warfarin ยับยั้ง VKORC1 [P48] และถูกเมแทบอลิซึมโดย CYP2C9 [P48]; CYP2C9*3 เป็น allele ที่สูญเสีย/ลดการทำงาน [P44, P46] → clearance ช้า → ระดับยาและ INR สูง เสี่ยงเลือดออก (warfarin มี narrow therapeutic window: สูงเกิน → bleeding [P47]) PGx ด้วย VKORC1+CYP2C9 ช่วยทำนายขนาดเริ่มต้นและลดเวลาปรับยา โดยต้องพิจารณาร่วมกับปัจจัยที่ไม่ใช่พันธุกรรม [P49]",
+    "distractor_rationales": {
+     "b": "Warfarin ไม่ใช่ prodrug ที่ต้องกระตุ้นด้วย CYP2C9 — CYP2C9 ทำหน้าที่ metabolize ยา; การเสียหน้าที่ทำให้ระดับยาสูงขึ้น ไม่ใช่ต่ำลง [P48] (clopidogrel คือ prodrug ที่ต้องกระตุ้นด้วย CYP2C19 [P50])",
+     "c": "Warfarin ออกฤทธิ์โดยยับยั้ง VKORC1 ไม่ใช่เพิ่มการทำงาน และ prasugrel เป็นยาต้านเกล็ดเลือดที่ใช้ทดแทน clopidogrel ไม่เกี่ยวกับ warfarin [P48, P52]",
+     "d": "ภาวะเลือดออกจากระดับ INR สูงไม่ใช่ immune-mediated hypersensitivity และ HLA-B*58:01 เกี่ยวกับ allopurinol [P25]",
+     "e": "สไลด์ระบุให้ใช้ genotype ร่วมกับ non-genetic factors (อายุ เพศ น้ำหนัก เชื้อชาติ ยาร่วม) และยังต้อง monitor INR [P47, P49]"
+    },
+    "citation": "[P44] [P46] [P47] [P48] [P49]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "การสรุปว่า CYP2C9*3/*3 ทำให้ INR สูงเมื่อให้ขนาดมาตรฐานเป็นการอนุมานจากหน้าที่ของ CYP2C9 ใน P48 (สไลด์ไม่ได้กล่าวผลต่อ INR โดยตรง)"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M10",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "CYP450, warfarin, clopidogrel & thiopurine",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "CYP450, warfarin, clopidogrel & thiopurine"
+   ],
+   "stem": "หญิงไทยอายุ 28 ปี เป็น SLE เริ่ม azathioprine ขนาดมาตรฐาน หลัง 3 สัปดาห์มีไข้ ติดเชื้อที่ปาก WBC 1,200 /µL ตรวจพบ TPMT activity ต่ำมาก ข้อใดอธิบายและให้แนวทางได้เหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ยาถูกกำจัดช้า (overdosage) เกิด myelosuppression ควรปรับขนาดยาตามผลตรวจ TPMT/NUDT15"
+    },
+    {
+     "id": "b",
+     "text": "ยาเป็น prodrug ที่ต้องกระตุ้นด้วย CYP2C19 จึงควรเปลี่ยนเป็น ticagrelor ทดแทน"
+    },
+    {
+     "id": "c",
+     "text": "เป็น SCARs แบบ Type IV จากการจับ HLA-B*58:01 จึงต้องหยุดยาและตรวจ HLA"
+    },
+    {
+     "id": "d",
+     "text": "เป็น hemolytic crisis จาก oxidative stress ในผู้ขาด G6PD จึงควรให้ยาต่อและเฝ้าระวัง"
+    },
+    {
+     "id": "e",
+     "text": "เป็น malignant hyperthermia จากการกลายพันธุ์ RYR1 ควรเฝ้าระวังกรดเกินในเลือด"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Azathioprine/mercaptopurine ถูก metabolize ด้วย TPMT (phase II) และ NUDT15 [P42, P53]; กิจกรรมเอนไซม์ต่ำ → ระดับยาสูงเกิน (overdosage) → acute myelosuppression ซึ่งเป็นเหตุผลที่ตรวจ TPMT/NUDT15 เพื่อป้องกัน overdosage และปรับขนาดยา [P10, P53]",
+    "distractor_rationales": {
+     "b": "Prodrug ที่ต้องกระตุ้นด้วย CYP2C19 คือ clopidogrel ไม่ใช่ azathioprine [P50]",
+     "c": "HLA-B*58:01 เกี่ยวกับ allopurinol SJS/TEN และภาวะนี้ไม่ใช่ผื่นรุนแรง; ปัญหาคือ bone marrow suppression จากระดับยาสูง [P25, P53]",
+     "d": "G6PD deficiency ทำให้เม็ดเลือดแดงแตกเมื่อเจอ oxidant (sulfonamide, dapsone, quinine, fava) ไม่ใช่ leukopenia จาก thiopurine [P15]",
+     "e": "Malignant hyperthermia สัมพันธ์กับ halogenated anesthetics/succinylcholine ไม่ใช่ azathioprine [P16]"
+    },
+    "citation": "[P10] [P42] [P53]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M11",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Targeted therapy in cancer",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "Targeted therapy in cancer"
+   ],
+   "stem": "หญิงไทยอายุ 54 ปี ไม่เคยสูบบุหรี่ วินิจฉัยมะเร็งปอดชนิด adenocarcinoma ผลตรวจพบ EGFR mutation แพทย์วางแผนใช้ยาในกลุ่ม EGFR-TKI ซึ่งเป็นยา small-molecule ที่ยับยั้ง tyrosine kinase ข้อใดคือยาที่เหมาะสม",
+   "options": [
+    {
+     "id": "a",
+     "text": "Gefitinib"
+    },
+    {
+     "id": "b",
+     "text": "Cetuximab"
+    },
+    {
+     "id": "c",
+     "text": "Imatinib"
+    },
+    {
+     "id": "d",
+     "text": "Trastuzumab"
+    },
+    {
+     "id": "e",
+     "text": "Bevacizumab"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "EGFR-TKI ที่ใช้ในมะเร็งปอด ได้แก่ erlotinib และ gefitinib (small molecule, EGFR tyrosine kinase) [P57]; ผู้หญิงเอเชียที่ไม่สูบบุหรี่มี EGFR mutation ได้ถึง ~60% และส่วนใหญ่ตอบสนองดีต่อ EGFR-TKI [P59]",
+    "distractor_rationales": {
+     "b": "Cetuximab เป็น monoclonal antibody ต่อ EGFR ที่ lecture ยกเป็นตัวอย่างในมะเร็งลำไส้ใหญ่ ไม่ใช่ small-molecule TKI [P57]",
+     "c": "Imatinib เป็น small molecule ต่อ BCR-ABL/c-KIT/PDGFRA ใช้ใน leukemia [P57]",
+     "d": "Trastuzumab เป็น monoclonal antibody ต่อ HER2 ใช้ในมะเร็งเต้านม [P57, P58]",
+     "e": "Bevacizumab เป็น monoclonal antibody ต่อ VEGF-A ไม่ใช่ TKI [P57]"
+    },
+    "citation": "[P57] [P59]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "การจัดว่า cetuximab/trastuzumab/bevacizumab เป็น monoclonal antibody อนุมานจากหมายเหตุใน P57 (imatinib และ erlotinib ไม่ใช่ mAb) ร่วมกับชื่อยา -mab"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-M12",
+   "lecture_id": "gen388-L11",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Targeted therapy in cancer",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "Targeted therapy in cancer"
+   ],
+   "stem": "ชายไทยอายุ 60 ปี มะเร็งลำไส้ใหญ่ที่แพร่กระจายและมี microsatellite instability-high (MSI-H)/dMMR โรคลุกลามหลังเคมีบำบัด แพทย์เลือกยาที่ไปปิดกั้น checkpoint protein บน T-cell ข้อใดจับคู่ \"ยา – กลไก/เป้า\" ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pembrolizumab — monoclonal antibody ต่อ PD-1"
+    },
+    {
+     "id": "b",
+     "text": "Atezolizumab — monoclonal antibody ต่อ PD-1"
+    },
+    {
+     "id": "c",
+     "text": "Ipilimumab — monoclonal antibody ต่อ PD-L1"
+    },
+    {
+     "id": "d",
+     "text": "Imatinib — monoclonal antibody ต่อ BCR-ABL"
+    },
+    {
+     "id": "e",
+     "text": "Erlotinib — monoclonal antibody ต่อ EGFR"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Immune checkpoint inhibitors ยับยั้ง checkpoint protein เพื่อไม่ให้มะเร็งหลบภูมิคุ้มกัน: PD-1 → nivolumab, pembrolizumab; PD-L1 → atezolizumab, avelumab, durvalumab; CTLA-4 → ipilimumab [P61]; pembrolizumab เป็นยาตัวแรกที่ FDA อนุมัติตาม biomarker (MSI-H/dMMR) โดยไม่ขึ้นกับตำแหน่งอวัยวะ [P60]",
+    "distractor_rationales": {
+     "b": "Atezolizumab ต่อ PD-L1 (ligand) ไม่ใช่ PD-1 [P61]",
+     "c": "Ipilimumab ต่อ CTLA-4 ไม่ใช่ PD-L1 [P61]",
+     "d": "Imatinib เป็น small-molecule inhibitor ต่อ BCR-ABL ไม่ใช่ monoclonal antibody และไม่ใช่ checkpoint inhibitor [P57]",
+     "e": "Erlotinib เป็น small-molecule EGFR-TKI ไม่ใช่ monoclonal antibody [P57]"
+    },
+    "citation": "[P57] [P60] [P61]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L11-K01",
+   "lecture_id": "gen388-L11",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "HLA & severe cutaneous adverse reactions",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Pharmacogenetics",
+    "HLA & severe cutaneous adverse reactions"
+   ],
+   "stem": "ชายไทยอายุ 34 ปี มาด้วยอาการชักเกร็งกระตุกเฉพาะที่ 2 ครั้งใน 1 เดือน EEG พบ focal epileptiform discharge ไม่มีประวัติแพ้ยา ไม่มีโรคประจำตัว neurologist วางแผนเริ่ม carbamazepine (CBZ) โรงพยาบาลมีบริการตรวจ HLA ซึ่งทราบผลภายใน 2 วัน",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ก่อนสั่ง CBZ ควรทำอย่างไรเป็นขั้นแรก",
+     "options": [
+      {
+       "id": "a",
+       "text": "ส่งตรวจ HLA-B*15:02 ก่อนสั่งยา และรอผลก่อนเริ่ม CBZ"
+      },
+      {
+       "id": "b",
+       "text": "เริ่ม CBZ ทันที แล้วตรวจ HLA-B*15:02 เมื่อเกิดผื่นจึงตัดสินใจ"
+      },
+      {
+       "id": "c",
+       "text": "ส่งตรวจ HLA-B*58:01 ก่อนสั่งยา เพราะเป็นเครื่องหมายหลักของยากันชัก"
+      },
+      {
+       "id": "d",
+       "text": "ส่งตรวจ CYP2C19 genotype เพื่อดูว่าผู้ป่วยกระตุ้น CBZ prodrug ได้หรือไม่"
+      },
+      {
+       "id": "e",
+       "text": "ส่งตรวจ HLA-B*57:01 ก่อนสั่งยา เพราะผู้ป่วยเป็นคนไทย"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "ไทยใช้ pre-prescription testing อย่างแพร่หลาย (ตรวจก่อนสั่งยาทันที) [P9] และ HLA-B*15:02 เป็นการตรวจที่ implement ในไทยตั้งแต่ปี 2012 เพื่อป้องกัน CBZ-induced SJS/TEN [P21, P27]; workflow: screening → ผลลบจึงสั่งยา/ผลบวกเปลี่ยนยา [P32]",
+      "distractor_rationales": {
+       "b": "นั่นคือ reactive testing (ตรวจเมื่อสงสัยหลังเกิดปัญหา) ซึ่งสายเกินไปสำหรับ SCARs ที่รุนแรงและมี mortality สูง [P9, P19]",
+       "c": "HLA-B*58:01 เป็นเครื่องหมายของ allopurinol [P25]",
+       "d": "CYP2C19 เกี่ยวกับ clopidogrel (prodrug) และ voriconazole ไม่ใช่การป้องกัน CBZ-SJS; CBZ ไม่ใช่ prodrug ที่ต้องกระตุ้นด้วย CYP2C19 ตามสไลด์ [P46, P50]",
+       "e": "HLA-B*57:01 เป็นเครื่องหมายของ abacavir [P37]"
+      },
+      "citation": "[P9] [P21] [P27] [P32]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "ผลตรวจ HLA-B*15:02 เป็น positive การจัดการข้อใดเหมาะสมที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "ไม่สั่ง CBZ/oxcarbazepine เลี่ยง aromatic anticonvulsant และให้พบเภสัชกร"
+      },
+      {
+       "id": "b",
+       "text": "สั่ง CBZ ขนาดต่ำสุดและนัดติดตามผิวหนังทุกสัปดาห์ในช่วง 3 เดือนแรกของการรักษา"
+      },
+      {
+       "id": "c",
+       "text": "เปลี่ยนเป็น oxcarbazepine เพราะเป็นยาคนละชนิด จึงไม่เกี่ยวข้องกับ HLA-B*15:02 เลย"
+      },
+      {
+       "id": "d",
+       "text": "เปลี่ยนเป็น phenytoin เพราะไม่บังคับตรวจ B*15:02 จึงถือว่าปลอดภัยแน่นอนทุกกรณี"
+      },
+      {
+       "id": "e",
+       "text": "สั่ง CBZ ตามปกติ เพราะผลบวกเป็นเพียงการพบ allele ไม่ได้บ่งชี้ความเสี่ยงใดๆ"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "ผลบวก → ห้ามใช้ CBZ และ oxcarbazepine, หลีกเลี่ยง aromatic anticonvulsants [P27, P28]; workflow ใน HIS: เปลี่ยนยา, drug allergy warning, warning card, ผู้ป่วยบวกพบเภสัชกรทุกราย [P32]; ผลบวกไม่รับประกันความปลอดภัยของยาทางเลือก [P39]",
+      "distractor_rationales": {
+       "b": "ความเสี่ยงเกิดจากพันธุกรรม การลดขนาดและติดตามไม่ใช่ทางเลือกเมื่อ B*15:02 positive — ต้องไม่ใช้ยา [P27, P39]",
+       "c": "Oxcarbazepine สัมพันธ์กับ SJS/TEN (high evidence) และ CPIC ห้ามใน B*15:02 carrier [P28]",
+       "d": "CPIC ห้าม phenytoin ใน carrier ด้วย และผลบวกไม่ได้รับประกันความปลอดภัยของยาทางเลือก [P28, P39]",
+       "e": "HLA-B*15:02 positive บ่งชี้ความเสี่ยงสูงต่อ CBZ-SJS (OR ~55 ในคนไทย) [P27, P35]"
+      },
+      "citation": "[P27] [P28] [P32] [P39]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "สองปีต่อมาผู้ป่วยเป็น gout และแพทย์ต้องการเริ่ม allopurinol ควรทำอย่างไร",
+     "options": [
+      {
+       "id": "a",
+       "text": "ใช้ผล HLA-B*15:02 เดิมตัดสินใจ ไม่ต้องตรวจเพิ่มและเริ่มยาได้เลย"
+      },
+      {
+       "id": "b",
+       "text": "ส่งตรวจ HLA-B*58:01 ก่อนสั่งยา ถ้า positive ห้ามใช้ allopurinol"
+      },
+      {
+       "id": "c",
+       "text": "ห้ามใช้ allopurinol ตลอดชีวิต เพราะ HLA-B*15:02 positive ครอบคลุมทุกยา"
+      },
+      {
+       "id": "d",
+       "text": "ส่งตรวจ HLA-B*57:01 ก่อนสั่งยา เพราะเป็นเครื่องหมายของ allopurinol"
+      },
+      {
+       "id": "e",
+       "text": "ส่งตรวจ TPMT เพื่อทำนายความเสี่ยงผื่นรุนแรงจาก allopurinol"
+      }
+     ],
+     "correct_answer": "b",
+     "explanation": {
+      "correct_rationale": "Allopurinol เชื่อมกับ HLA-B*58:01 (positive → ห้ามใช้; ใช้ pre-prescription screening ใน gout) [P25]; ผล HLA ของยาตัวหนึ่งไม่ครอบคลุมยาอีกตัว และผลลบ/บวกของการตรวจหนึ่งไม่รับประกันความปลอดภัยของยาอื่น [P39]; B*58:01 พบบ่อยในไทย carrier ถึง 15% [P26]",
+      "distractor_rationales": {
+       "a": "HLA-B*15:02 เกี่ยวกับ carbamazepine/anticonvulsants ไม่ใช่ allopurinol; ผลเดิมไม่สามารถทำนายความปลอดภัยของยาอื่น [P25, P39]",
+       "c": "HLA-B*15:02 positive ไม่ได้ห้ามทุกยา — allopurinol ต้องตัดสินด้วย HLA-B*58:01 [P25]",
+       "d": "HLA-B*57:01 เป็นเครื่องหมายของ abacavir (และ flucloxacillin DILI) [P37]",
+       "e": "TPMT เกี่ยวกับ thiopurine (azathioprine/mercaptopurine) ไม่ใช่ allopurinol [P53]"
+      },
+      "citation": "[P25] [P26] [P39]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  }
+ ]
+}

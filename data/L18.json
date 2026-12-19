@@ -1,0 +1,769 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L18",
+  "display_name": "18 Recombinant DNA",
+  "folder_id": "fld-gen388",
+  "sort_order": 18,
+  "source_file_ref": "Genome/Lectures/18 Recombinant DNA/_notes.md",
+  "blueprint_tags": [
+   "Recombinant DNA & Gene Therapy"
+  ],
+  "subtopics": [
+   "Cloning steps & enzymes",
+   "Vectors & clone selection",
+   "Gene editing (CRISPR & RNAi)",
+   "Gene therapy: ex vivo vs in vivo",
+   "Gene therapy: delivery, risks & ethics",
+   "Medical applications of rDNA"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L18-M01",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cloning steps & enzymes",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Cloning steps & enzymes"
+   ],
+   "stem": "นักศึกษาตัด plasmid และชิ้น DNA ด้วย EcoRI แล้วผสมกัน ปลาย sticky ของทั้งสองชิ้นจับกันก่อน แต่ยังมีรอยขาด (nick) ที่ sugar-phosphate backbone เมื่อเติม T4 DNA ligase จะเกิดพันธะใดเพื่อปิดรอยขาดนี้?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Phosphodiester bond ระหว่าง 3′-OH และ 5′-phosphate"
+    },
+    {
+     "id": "b",
+     "text": "Hydrogen bond ระหว่างเบส A–T และ G–C ที่ปลายสายทั้งสองชิ้น"
+    },
+    {
+     "id": "c",
+     "text": "Peptide bond ระหว่างกรดอะมิโนที่อยู่ติดกันในสายโปรตีน"
+    },
+    {
+     "id": "d",
+     "text": "N-glycosidic bond ระหว่างน้ำตาลและเบส"
+    },
+    {
+     "id": "e",
+     "text": "Ionic bond ระหว่างหมู่ฟอสเฟตและ Mg²⁺"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "T4 DNA ligase เชื่อมพันธะ phosphodiester (covalent) ระหว่างปลาย 3′-OH กับ 5′-P ทำให้ recombinant DNA ต่อกันถาวร [P14]",
+    "distractor_rationales": {
+     "b": "H-bond คือสิ่งที่ทำให้ sticky end จับกันชั่วคราวก่อน ligation ไม่ใช่พันธะที่ ligase สร้าง",
+     "c": "Peptide bond เกิดในโปรตีน ไม่เกี่ยวกับ DNA",
+     "d": "N-glycosidic bond เชื่อมน้ำตาลกับเบสในนิวคลีโอไทด์เดี่ยว ไม่ใช่ที่ nick",
+     "e": "Mg²⁺ เป็นโคแฟกเตอร์ของ ligase แต่พันธะที่เกิดคือ covalent phosphodiester ไม่ใช่ ionic"
+    },
+    "citation": "[P14]; [H8]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L18-M02",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Vectors & clone selection",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Vectors & clone selection"
+   ],
+   "stem": "ทีมวิจัยต้องการโคลนชิ้น genomic DNA ของมนุษย์ขนาดประมาณ 40 kb เข้าสู่ E. coli vector ชนิดใดเหมาะสมที่สุดตามขนาด insert ที่รับได้?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Plasmid ธรรมดา (วงกลมสายคู่)"
+    },
+    {
+     "id": "b",
+     "text": "Lambda phage (linear DNA ของไวรัส)"
+    },
+    {
+     "id": "c",
+     "text": "Cosmid (plasmid + cos site ของ lambda)"
+    },
+    {
+     "id": "d",
+     "text": "Bacterial artificial chromosome (BAC) ใน E. coli"
+    },
+    {
+     "id": "e",
+     "text": "Yeast artificial chromosome (YAC)"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "Cosmid รับ insert ได้ 35–50 kb จึงเหมาะกับ 40 kb และ transformation efficiency สูง [P8]",
+    "distractor_rationales": {
+     "a": "Plasmid รับ insert เพียง 0.1–10 kb",
+     "b": "Lambda phage รับ 8–20 kb ไม่พอสำหรับ 40 kb",
+     "d": "BAC ใช้กับ insert 75–300 kb ซึ่งใหญ่เกินจำเป็น",
+     "e": "YAC ใช้ insert 100–2,000 kb และต้องใช้ host ยีสต์ efficiency ต่ำ"
+    },
+    "citation": "[P8]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "flagged-revised"
+   }
+  },
+  {
+   "question_id": "L18-M03",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Vectors & clone selection",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Vectors & clone selection"
+   ],
+   "stem": "ในการโคลนยีนเข้า pUC19 (มี ampR และ lacZ โดย MCS อยู่ใน lacZ) นักศึกษา transform แล้วเพาะบนอาหารที่มี ampicillin และ X-gal พบโคโลนีสีน้ำเงินจำนวนมาก สาเหตุของโคโลนีสีน้ำเงินคืออะไร?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Vector ที่ถูกตัดปิดวงกลับเองโดยไม่มี insert"
+    },
+    {
+     "id": "b",
+     "text": "Insert แทรกเข้า lacZ จน β-galactosidase ไม่ทำงาน"
+    },
+    {
+     "id": "c",
+     "text": "แบคทีเรียไม่ได้รับ plasmid เข้าสู่เซลล์เลย"
+    },
+    {
+     "id": "d",
+     "text": "Ampicillin ย่อย X-gal จึงเกิดสีน้ำเงินในอาหาร"
+    },
+    {
+     "id": "e",
+     "text": "T4 ligase ไปกระตุ้นการแสดงออกของ lacZ ใน host"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Vector ที่ self-ligation ไม่มี insert → lacZ สมบูรณ์ สร้าง β-galactosidase ตัด X-gal ได้สีน้ำเงิน และยังมี ampR จึงโตบน ampicillin [P22]",
+    "distractor_rationales": {
+     "b": "กรณี insert แทรกใน lacZ ให้โคโลนีสีขาว (positive clone) ไม่ใช่น้ำเงิน",
+     "c": "เซลล์ที่ไม่ได้รับ plasmid ไม่ต้านแอมพิซิลลิน จึงไม่โตบนอาหารนี้",
+     "d": "Ampicillin เป็นยาปฏิชีวนะ ไม่ได้ย่อย X-gal; สีมาจากเอนไซม์ β-galactosidase",
+     "e": "Ligase เชื่อม DNA เท่านั้น ไม่ควบคุมการแสดงออกของ lacZ"
+    },
+    "citation": "[P22]; [H3]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-M04",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Medical applications of rDNA",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Medical applications of rDNA"
+   ],
+   "stem": "ผู้ป่วยเบาหวานชนิดที่ 1 ถามว่า Humulin (human insulin ตัวแรกที่ FDA อนุมัติจากเทคโนโลยี rDNA ปี 1982) ผลิตอย่างไร ข้อใดอธิบายได้ถูกต้องที่สุด?",
+   "options": [
+    {
+     "id": "a",
+     "text": "ผลิต A chain และ B chain ใน E. coli แยกสองชุดแล้วผสมให้ active"
+    },
+    {
+     "id": "b",
+     "text": "ผลิตอินซูลินครบโมเลกุลใน E. coli ชุดเดียวแล้วหลั่งออกมาเป็นรูป active เอง"
+    },
+    {
+     "id": "c",
+     "text": "สกัดอินซูลินจากตับอ่อนสัตว์แล้วดัดแปลงด้วยเอนไซม์ในหลอดทดลอง"
+    },
+    {
+     "id": "d",
+     "text": "ฉีดยีนอินซูลินเข้าตับผู้ป่วยด้วยไวรัสเพื่อให้ผลิตเองในร่างกาย"
+    },
+    {
+     "id": "e",
+     "text": "ใช้ CRISPR-Cas9 แก้ยีนอินซูลินของ host ให้ผลิตโปรตีนที่ปกติ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Active human insulin ผลิตได้จาก E. coli สองชุด ชุดละ 1 สาย (A, B) แล้วผสมกัน; Humulin (28 ต.ค. 1982) เป็นผลิตภัณฑ์ rDNA ตัวแรกที่ FDA อนุมัติ [P62]",
+    "distractor_rationales": {
+     "b": "สไลด์ระบุว่าผลิตสองสายแยกกันก่อนผสม ไม่ใช่ผลิต active insulin ชุดเดียวหลั่งออกมา",
+     "c": "นี่คืออินซูลินจากสัตว์ซึ่ง rDNA เข้ามาแทนที่ ไม่ใช่กระบวนการผลิต Humulin",
+     "d": "การฉีดยีนด้วยไวรัสคือ in vivo gene therapy ไม่ใช่การผลิตโปรตีนยาใน bacteria",
+     "e": "CRISPR ใช้แก้จีโนม ไม่ใช่วิธีผลิตอินซูลินรีคอมบิแนนท์ในแบคทีเรีย"
+    },
+    "citation": "[P62]; [H11]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-M05",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cloning steps & enzymes",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Cloning steps & enzymes"
+   ],
+   "stem": "นักวิจัยโคลน cDNA ของโปรตีนมนุษย์เข้า expression plasmid ได้โคโลนีสีขาวบน ampicillin+X-gal; ตัด plasmid ด้วย RE พบ insert ขนาดถูกต้อง และ sequencing ยืนยันลำดับ insert แต่ไม่พบโปรตีนเป้าหมาย ข้อใดควรตรวจเป็นอันดับแรก?",
+   "options": [
+    {
+     "id": "a",
+     "text": "ทิศทางของ insert และ reading frame เทียบกับ promoter/start codon"
+    },
+    {
+     "id": "b",
+     "text": "ว่าแบคทีเรียมียีนต้านแอมพิซิลลินหรือไม่ เพราะอาจไม่ได้รับ plasmid"
+    },
+    {
+     "id": "c",
+     "text": "ว่า lacZ ยังทำงานอยู่หรือไม่ เพราะอาจไม่มี insert ใน MCS"
+    },
+    {
+     "id": "d",
+     "text": "ว่า T4 ligase สร้าง phosphodiester bond ได้จริงหรือไม่"
+    },
+    {
+     "id": "e",
+     "text": "ว่า plasmid มี origin of replication หรือไม่ เพราะอาจจำลองตัวไม่ได้"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "การแสดงออกโปรตีนต้องให้ยีนอยู่ถูกทิศต่อจาก promoter มี start codon (AUG) และอ่าน codon ถูก frame; clone ที่มี insert จริงแต่ไม่มีโปรตีนจึงสงสัยทิศ/frame ก่อน [H10]",
+    "distractor_rationales": {
+     "b": "โคโลนีโตบน ampicillin ได้ แสดงว่ามี ampR/plasmid อยู่แล้ว",
+     "c": "โคโลนีขาว แสดงว่า lacZ ถูก insert ทำให้เสีย และ sequencing เห็น insert",
+     "d": "ยืนยัน insert ใน plasmid ได้แล้ว แปลว่า ligation สำเร็จ",
+     "e": "สกัด plasmid ได้และโคโลนีโต แสดงว่า plasmid จำลองตัวได้ (มี ori)"
+    },
+    "citation": "[H10]; [P10]; [P22]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-M06",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene editing (CRISPR & RNAi)",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Gene editing (CRISPR & RNAi)"
+   ],
+   "stem": "นักวิจัยใช้ CRISPR-Cas9 ตัด exon 2 ของยีนเป้าหมายในเซลล์เพาะเลี้ยงโดยไม่ใส่ repair template ใดๆ เซลล์จะซ่อมรอยตัดอย่างไรและผลเป็นอย่างไร?",
+   "options": [
+    {
+     "id": "a",
+     "text": "NHEJ แบบ error-prone ทำให้ยีนเสียหน้าที่ (knock-out)"
+    },
+    {
+     "id": "b",
+     "text": "HDR ที่แก้ลำดับให้ตรงกับแม่แบบที่กำหนดไว้ใน template"
+    },
+    {
+     "id": "c",
+     "text": "NHEJ ที่ซ่อมแม่นยำจนลำดับกลับเป็นเดิมโดยไม่กลายพันธุ์"
+    },
+    {
+     "id": "d",
+     "text": "Dicer ตัด dsRNA เป็น siRNA เพื่อลดระดับ mRNA ของยีน"
+    },
+    {
+     "id": "e",
+     "text": "RISC ที่มี AGO2 ตัดสาย mRNA ของยีนเป้าหมายโดยตรง"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ถ้าไม่มี repair template เซลล์ซ่อม double-strand break ด้วย error-prone NHEJ เกิดการเสียหน้าที่ของยีน/โปรตีน (knock-out) ส่วน HDR ต้องใช้ template [P25]",
+    "distractor_rationales": {
+     "b": "HDR ต้องมี repair template ซึ่งโจทย์ไม่ได้ให้",
+     "c": "NHEJ ของสไลด์คือ error-prone ทำให้เกิดการเสียหน้าที่ของยีน",
+     "d": "Dicer/siRNA เป็นกลไก RNAi ที่ทำงานที่ระดับ mRNA ไม่ใช่การซ่อม DNA break",
+     "e": "RISC/AGO2 ตัด mRNA ใน RNAi ไม่เกี่ยวกับการซ่อมรอยตัดที่ DNA"
+    },
+    "citation": "[P25]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-M07",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene editing (CRISPR & RNAi)",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Gene editing (CRISPR & RNAi)"
+   ],
+   "stem": "เมื่อใส่ dsRNA จำเพาะต่อ mRNA ของยีน X เข้าเซลล์ ระดับโปรตีน X ลดลงแต่ลำดับ DNA ของยีน X ไม่เปลี่ยน ข้อใดเรียงลำดับกลไกได้ถูกต้อง?",
+   "options": [
+    {
+     "id": "a",
+     "text": "dsRNA → Dicer → siRNA → guide strand ใน RISC/AGO2 → ตัด mRNA"
+    },
+    {
+     "id": "b",
+     "text": "dsRNA → Cas9 → ตัด DNA ของยีน X → NHEJ ทำให้ยีนเสีย"
+    },
+    {
+     "id": "c",
+     "text": "dsRNA → RISC/AGO2 → Dicer → siRNA → ตัด mRNA"
+    },
+    {
+     "id": "d",
+     "text": "dsRNA → reverse transcriptase → cDNA → แทรกเข้าจีโนมของยีน X"
+    },
+    {
+     "id": "e",
+     "text": "dsRNA → จับ promoter ของยีน X → ยับยั้งการ transcription"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "RNAi: dsRNA ถูก Dicer ตัดเป็น siRNA; guide strand เข้า RISC (AGO2) จับ mRNA ที่เสริมกันและตัด ทำให้ไม่เกิด translation โดย DNA ไม่เปลี่ยน [P26–P27]",
+    "distractor_rationales": {
+     "b": "Cas9 ตัด DNA และทำให้ลำดับ DNA เปลี่ยน ซึ่งขัดกับโจทย์",
+     "c": "Dicer ต้องทำงานก่อน RISC เพราะต้องได้ siRNA ก่อนจึงโหลดเข้า RISC",
+     "d": "ไม่ใช่กลไก RNAi และจะเปลี่ยนจีโนม",
+     "e": "RNAi เป็น post-transcriptional silencing (ตัด mRNA) ไม่ใช่ปิด promoter"
+    },
+    "citation": "[P26]; [P27]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-M08",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene therapy: ex vivo vs in vivo",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Gene therapy: ex vivo vs in vivo"
+   ],
+   "stem": "ผู้ป่วย B-cell leukemia ถูกเก็บ T cell จากเลือด นำไปใส่ยีน CAR ด้วย lentiviral vector ในห้องปฏิบัติการ เพิ่มจำนวนแล้วให้กลับเข้าหลอดเลือดดำ จัดเป็น gene therapy ชนิดใด?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Somatic cell gene therapy แบบ ex vivo"
+    },
+    {
+     "id": "b",
+     "text": "Somatic cell gene therapy แบบ in vivo"
+    },
+    {
+     "id": "c",
+     "text": "Germline gene therapy แบบ ex vivo"
+    },
+    {
+     "id": "d",
+     "text": "Germline gene therapy แบบ in vivo"
+    },
+    {
+     "id": "e",
+     "text": "Somatic cell gene therapy แบบ naked DNA"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "เซลล์ถูกนำออก ดัดแปลงยีนนอกร่างกาย แล้วใส่กลับ = ex vivo; แก้เฉพาะเซลล์ร่างกายผู้ป่วย (somatic) ไม่ถ่ายทอดสู่ลูก [P33, P35, P39]",
+    "distractor_rationales": {
+     "b": "In vivo คือส่งยีน/vector เข้าร่างกายโดยตรง ไม่ได้นำเซลล์ออกมาแก้",
+     "c": "Germline แก้ sperm/egg/zygote ไม่ใช่ T cell ของผู้ป่วย",
+     "d": "ไม่ใช่ทั้ง germline และ in vivo",
+     "e": "ใช้ lentivirus เป็น viral vector ไม่ใช่การฉีด naked DNA"
+    },
+    "citation": "[P33]; [P35]; [P39]; [P41]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-M09",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene therapy: ex vivo vs in vivo",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Gene therapy: ex vivo vs in vivo"
+   ],
+   "stem": "เด็กชายเป็น β-thalassemia ที่ต้องรับเลือดสม่ำเสมอ ได้รับ gene therapy: เก็บ HSC มาใส่ globin gene ด้วย lentivirus แล้วให้ chemotherapy ก่อนใส่ HSC กลับ เหตุผลของการให้ chemotherapy ในขั้นนี้คืออะไร?",
+   "options": [
+    {
+     "id": "a",
+     "text": "ทำลาย HSC เดิมที่ผิดปกติให้ HSC ที่แก้ไขแล้วเข้าแทนที่"
+    },
+    {
+     "id": "b",
+     "text": "กำจัด lentivirus ที่ยังตกค้างในเซลล์ที่ถูกดัดแปลง"
+    },
+    {
+     "id": "c",
+     "text": "กระตุ้นให้ lentiviral vector แทรกเข้าสู่ genome ของ HSC"
+    },
+    {
+     "id": "d",
+     "text": "ลดแอนติบอดีต่อ AAV ที่ผู้ป่วยมีอยู่ก่อนรับการรักษา"
+    },
+    {
+     "id": "e",
+     "text": "เพิ่มการแสดงออกของ globin gene ที่ถูกใส่เข้าไป"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "สไลด์: ปลูกถ่าย therapeutic HSC หลังให้ chemotherapy เพื่อทำลาย HSC ที่ป่วยเดิม; ผู้ป่วยไม่ต้องรับเลือดนาน 2 ปี [P38]",
+    "distractor_rationales": {
+     "b": "Chemotherapy ไม่ได้ทำหน้าที่กำจัดไวรัสตกค้างในเซลล์ที่แก้ไขแล้ว",
+     "c": "การ integrate เกิดตามกลไกของ lentivirus ไม่ได้ขึ้นกับ chemotherapy ของผู้ป่วย",
+     "d": "กรณีนี้ใช้ lentivirus ไม่ใช่ AAV (AAV ใช้ในกรณี DMD)",
+     "e": "Chemo ไม่ได้ควบคุมการแสดงออกของยีน; จุดประสงค์คือเปิดที่ให้ HSC ใหม่"
+    },
+    "citation": "[P38]; [P39]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "เหตุผลเรื่อง 'เปิดที่/ทำให้ HSC ใหม่ engraft' ขยายจากสไลด์ที่บอกเพียงว่าทำลาย HSC เดิม"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-M10",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene therapy: ex vivo vs in vivo",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Gene therapy: ex vivo vs in vivo"
+   ],
+   "stem": "แพทย์วางแผนรักษาโรคทางพันธุกรรมของตับด้วยการให้ viral vector ทางหลอดเลือดดำโดยตรง (in vivo) แทนการเอาเซลล์ออกมาแก้ไข ข้อใดเป็นข้อเสียของ in vivo gene therapy ตามที่เรียน?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Vector อาจติดเซลล์ไม่จำเพาะ ก่อนพิษและกระตุ้นภูมิคุ้มกัน"
+    },
+    {
+     "id": "b",
+     "text": "ต้องเตรียมและเพาะเลี้ยงเซลล์นอกร่างกาย ซึ่งซับซ้อนและใช้เวลา"
+    },
+    {
+     "id": "c",
+     "text": "ต้องเก็บเซลล์ของผู้ป่วยออกมาแก้ไขก่อนใส่กลับในทุกครั้ง"
+    },
+    {
+     "id": "d",
+     "text": "ไม่สามารถใช้ viral vector เป็นพาหะนำยีนเข้าสู่ร่างกายได้"
+    },
+    {
+     "id": "e",
+     "text": "ยีนที่ใส่จะส่งต่อสู่ลูกหลานได้เพราะแก้ทุกเซลล์ของร่างกาย"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ข้อเสียของ in vivo: ติดเซลล์เป้าหมายไม่จำเพาะ, toxicity และ immune response; ข้อดีคือไม่ต้องนำเซลล์ออก/ดัดแปลง/ใส่กลับ [P53]",
+    "distractor_rationales": {
+     "b": "นี่คือข้อเสียของ ex vivo (กระบวนการเตรียมเซลล์นอกร่างกายซับซ้อน ใช้เวลา)",
+     "c": "การนำเซลล์ออกมาแก้คือขั้นตอนของ ex vivo ซึ่ง in vivo ไม่ต้องทำ",
+     "d": "In vivo ใช้ viral vector ได้ (เช่น AAV) และเป็นรูปแบบหลักของ in vivo",
+     "e": "Somatic gene therapy ไม่ถ่ายทอดสู่ลูก ต่างจาก germline"
+    },
+    "citation": "[P53]; [P42]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-M11",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene therapy: delivery, risks & ethics",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Gene therapy: delivery, risks & ethics"
+   ],
+   "stem": "คลินิกแห่งหนึ่งเสนอแก้ยีนก่อโรคใน fertilised egg ของคู่สมรสที่เป็นพาหะ เพื่อให้ทารกไม่ป่วย ข้อใดอธิบายการรักษานี้ได้ถูกต้อง?",
+   "options": [
+    {
+     "id": "a",
+     "text": "ทุกเซลล์ของทารกมียีนที่แก้ ถ่ายทอดได้ จึงถูกห้ามในหลายประเทศ"
+    },
+    {
+     "id": "b",
+     "text": "ผลจำกัดอยู่ที่ตัวทารกเท่านั้น ไม่ถ่ายทอดสู่รุ่นลูกหลานของทารก"
+    },
+    {
+     "id": "c",
+     "text": "เป็น ex vivo somatic gene therapy เพราะแก้เซลล์นอกร่างกายก่อน"
+    },
+    {
+     "id": "d",
+     "text": "เป็นการรักษาที่แพร่หลายแล้ว เพราะความเสี่ยงต่ำกว่า somatic therapy"
+    },
+    {
+     "id": "e",
+     "text": "ต้องใช้ AAV เท่านั้น จึงเป็นการส่งยีนแบบ in vivo เข้าตับ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "การแก้ germ cell (sperm, egg, fertilised egg) ทำให้ทุกเซลล์ของสิ่งมีชีวิตมียีนที่แก้ ถ่ายทอดสู่รุ่นหลัง; หลายประเทศห้ามใช้ในมนุษย์เพราะเหตุผลทางเทคนิค/จริยธรรมและความรู้เรื่องความเสี่ยงต่อรุ่นถัดไปยังไม่พอ [P47]",
+    "distractor_rationales": {
+     "b": "ลักษณะ 'ไม่ถ่ายทอด' เป็นของ somatic gene therapy [P35]",
+     "c": "แม้แก้นอกร่างกาย แต่ fertilised egg เป็น germ cell จึงเป็น germline ไม่ใช่ somatic",
+     "d": "สไลด์ระบุว่า GGT มีความเสี่ยงสูงกว่า SCGT และถูกห้ามในหลายประเทศ",
+     "e": "ไม่มีหลักการว่าต้องใช้ AAV และ germline ไม่ใช่การให้ vector เข้าตับ"
+    },
+    "citation": "[P47]; [P35]; [P33]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-M12",
+   "lecture_id": "gen388-L18",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene therapy: delivery, risks & ethics",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Gene therapy: delivery, risks & ethics"
+   ],
+   "stem": "ผู้ป่วยโรคกล้ามเนื้อเฉพาะที่เคยมีปฏิกิริยาภูมิคุ้มกันรุนแรงต่อ viral vector ทีมรักษาจึงเลือกฉีด naked plasmid DNA เข้ากล้ามเนื้อร่วมกับ electroporation ข้อใดประเมินข้อดีและข้อจำกัดของแผนนี้ได้ถูกต้อง?",
+   "options": [
+    {
+     "id": "a",
+     "text": "ลดความเสี่ยงต่อภูมิคุ้มกันของ vector แต่ส่งยีนได้ประสิทธิภาพต่ำกว่า"
+    },
+    {
+     "id": "b",
+     "text": "ประสิทธิภาพส่งยีนสูงกว่า viral vector ทุกชนิดและมีความจำเพาะต่อเซลล์สูงกว่า"
+    },
+    {
+     "id": "c",
+     "text": "ปลอดภัยน้อยกว่า viral vector เพราะ naked DNA กระตุ้น immune response รุนแรงกว่า"
+    },
+    {
+     "id": "d",
+     "text": "ใช้ได้เฉพาะ ex vivo เพราะ electroporation ทำได้เฉพาะเซลล์ที่เพาะเลี้ยงในจาน"
+    },
+    {
+     "id": "e",
+     "text": "เป็นวิธี viral system ชนิด non-integrating จึงให้ผลคงอยู่ระยะยาวเสมอ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Non-viral vector ปลอดภัยกว่า (immunogenicity ต่ำ) แต่ปัจจุบันยังส่งยีนได้ไม่ค่อยมีประสิทธิภาพ; electroporation ช่วยเพิ่มการรับ plasmid DNA เข้ากล้ามเนื้อ [P48, P50]",
+    "distractor_rationales": {
+     "b": "สไลด์ระบุ viral vector มีประสิทธิภาพสูง ส่วน non-viral ต่ำกว่า และไม่ได้อ้างความจำเพาะที่สูงกว่า",
+     "c": "สไลด์ระบุ non-viral ปลอดภัยกว่า viral vector",
+     "d": "Electroporation/naked DNA ใช้ in vivo เพิ่ม uptake ในกล้ามเนื้อ ผิว เนื้องอก ได้ [P50]",
+     "e": "Naked DNA + electroporation เป็น non-viral system ไม่ใช่ viral"
+    },
+    "citation": "[P48]; [P50]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L18-K01",
+   "lecture_id": "gen388-L18",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Gene therapy: ex vivo vs in vivo",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Recombinant DNA & Gene Therapy",
+    "Gene therapy: ex vivo vs in vivo"
+   ],
+   "stem": "เด็กชายอายุ 6 ปี วินิจฉัย Duchenne muscular dystrophy ด้วยการตรวจพบ mutation ในยีน DMD ยังเดินได้เอง (ambulatory) มารดาสอบถามเรื่องยีนบำบัด Elevidys (delandistrogene moxeparvovec) ที่ได้ยินมา",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ข้อใดอธิบายหลักการและเป้าหมายของยีนบำบัดนี้แก่ครอบครัวได้ถูกต้องที่สุด?",
+     "options": [
+      {
+       "id": "a",
+       "text": "ใช้ AAV ส่ง micro-dystrophin เพื่อให้คล้าย BMD ไม่ใช่การรักษาหายขาด"
+      },
+      {
+       "id": "b",
+       "text": "ใช้ AAV ส่ง dystrophin ขนาดเต็มเข้าเซลล์ เพื่อให้ยีนกลับเป็นปกติและหายขาด"
+      },
+      {
+       "id": "c",
+       "text": "เก็บ HSC มาใส่ dystrophin ด้วย lentivirus นอกร่างกาย แล้วปลูกถ่ายกลับ"
+      },
+      {
+       "id": "d",
+       "text": "ใช้ RNAi ลดระดับ mRNA ที่กลายพันธุ์ เพื่อชะลอการเสื่อมของกล้ามเนื้อ"
+      },
+      {
+       "id": "e",
+       "text": "ใช้ CRISPR-Cas9 แก้ยีนของ zygote เพื่อให้ลูกหลานไม่เป็นโรค"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "Elevidys เป็น single-dose AAV-based in vivo gene replacement ส่ง micro-dystrophin (dystrophin สั้น) ที่ฟื้นหน้าที่บางส่วน เป้าหมายคือเปลี่ยน DMD ให้เป็น BMD และสไลด์ย้ำว่า 'It is not a cure' [P44]",
+      "distractor_rationales": {
+       "b": "ส่ง micro-dystrophin ไม่ใช่ขนาดเต็ม และสไลด์ระบุว่าไม่ใช่การรักษาให้หายขาด",
+       "c": "Ex vivo HSC + lentivirus เป็นแนวทางของ thalassemia ไม่ใช่ Elevidys",
+       "d": "RNAi เป็น knock-down ลด mRNA ไม่ใช่การเพิ่มโปรตีน dystrophin",
+       "e": "Germline editing ถูกห้ามในหลายประเทศและไม่ใช่ที่มาของยานี้"
+      },
+      "citation": "[P44]; [P43]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "ข้อมูลใดต่อไปนี้ทำให้เด็กรายนี้ไม่เหมาะกับยีนบำบัดชนิดนี้?",
+     "options": [
+      {
+       "id": "a",
+       "text": "ตรวจเลือดพบแอนติบอดีต่อ adeno-associated virus"
+      },
+      {
+       "id": "b",
+       "text": "ตรวจพบ CK สูงมากในเลือดตามที่พบใน DMD"
+      },
+      {
+       "id": "c",
+       "text": "ยืนยัน mutation ในยีน DMD ด้วยการตรวจพันธุกรรม"
+      },
+      {
+       "id": "d",
+       "text": "อายุ 6 ปี ซึ่งมากกว่าเกณฑ์ขั้นต่ำ 4 ปี"
+      },
+      {
+       "id": "e",
+       "text": "ยังเดินได้เองตามปกติตามเกณฑ์การรักษา"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "ผู้ที่มี antibody ต่อ AAV (หรือ deletion exon 8/9) ไม่เหมาะรับ Elevidys; สิ่งที่ต้องตรวจก่อนให้ยาคือ antibody และ mutation [P44, P45]",
+      "distractor_rationales": {
+       "b": "CK สูงเป็นลักษณะปกติของ DMD (นอกสไลด์) ไม่ใช่เกณฑ์ตัดออก",
+       "c": "การยืนยัน DMD mutation เป็นเงื่อนไขที่ต้องมีเพื่อรับยา",
+       "d": "สไลด์ระบุอายุ ≥ 4 ปี เด็กอายุ 6 ปีจึงผ่านเกณฑ์",
+       "e": "สไลด์ระบุให้ใน ambulatory patients จึงเป็นเกณฑ์ที่ตรงตามที่กำหนด"
+      },
+      "citation": "[P44]; [P45]",
+      "relies_on_outside_knowledge": true,
+      "outside_knowledge_note": "CK สูงใน DMD เป็นความรู้ทั่วไปจากบทเรียนอื่น"
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "หลังให้ยีนบำบัดนี้ ควรเฝ้าติดตามความเสี่ยงสำคัญใดเป็นพิเศษ?",
+     "options": [
+      {
+       "id": "a",
+       "text": "การทำงานของตับ และระดับ troponin-I"
+      },
+      {
+       "id": "b",
+       "text": "ระดับ HbA1c และ fasting glucose"
+      },
+      {
+       "id": "c",
+       "text": "ระดับ TSH และ free T4 ในเลือดผู้ป่วย"
+      },
+      {
+       "id": "d",
+       "text": "ค่า serum ferritin และ TIBC"
+      },
+      {
+       "id": "e",
+       "text": "ระดับ serum uric acid และ calcium"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "ความเสี่ยงสำคัญของยา: acute liver injury/liver failure, myocarditis, immune-mediated myositis, thrombocytopenia; จึงต้อง monitor liver function และ troponin-I พร้อมให้ corticosteroid ขนาดสูง [P45]",
+      "distractor_rationales": {
+       "b": "เบาหวานไม่ใช่ความเสี่ยงที่สไลด์ระบุ",
+       "c": "ไทรอยด์ไม่ใช่ความเสี่ยงที่ระบุไว้",
+       "d": "ธาตุเหล็กไม่ใช่ความเสี่ยงที่ระบุไว้",
+       "e": "กรดยูริกและแคลเซียมไม่ใช่ความเสี่ยงที่ระบุไว้"
+      },
+      "citation": "[P45]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}

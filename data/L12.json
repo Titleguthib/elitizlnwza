@@ -1,0 +1,769 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L12",
+  "display_name": "12 Developmental Genetics",
+  "folder_id": "fld-gen388",
+  "sort_order": 12,
+  "source_file_ref": "Genome/Lectures/12 Developmental Genetics/_notes.md",
+  "blueprint_tags": [
+   "Developmental Genetics"
+  ],
+  "subtopics": [
+   "Birth defects: terminology, mechanisms & critical periods",
+   "Developmental concepts & cellular processes",
+   "Developmental genes (SHH, HOX, PAX & others)",
+   "Sex determination & disorders of sex development",
+   "Parental genomes, imprinting & hydatidiform mole",
+   "Gene–environment interaction, teratogens & prevention"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L12-M01",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Birth defects: terminology, mechanisms & critical periods",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Birth defects: terminology, mechanisms & critical periods"
+   ],
+   "stem": "ทารกแรกเกิดครบกำหนด ตรวจพบแถบเนื้อเยื่อบาง ๆ (amniotic band) รัดรอบนิ้วมือขวา 3 นิ้ว ปลายนิ้วขาดหายไป ส่วนนิ้วอื่นและอวัยวะอื่นปกติทั้งหมด ข้อใดจัดกลไกของความพิการนี้ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Malformation — โปรแกรมสร้างอวัยวะผิดตั้งแต่ต้น"
+    },
+    {
+     "id": "b",
+     "text": "Deformation — ถูกแรงภายนอกบีบจนรูปร่างเสีย"
+    },
+    {
+     "id": "c",
+     "text": "Disruption — เนื้อเยื่อปกติถูกทำลายภายหลัง"
+    },
+    {
+     "id": "d",
+     "text": "Syndrome — หลายความผิดปกติจากสาเหตุเดียวแบบจำเพาะ"
+    },
+    {
+     "id": "e",
+     "text": "Association — พบร่วมกันบ่อยกว่าบังเอิญ ไม่ทราบสาเหตุ"
+    }
+   ],
+   "correct_answer": "c",
+   "explanation": {
+    "correct_rationale": "นิ้วมือถูกสร้างขึ้นปกติ แต่ถูก amniotic band รัดจนเนื้อเยื่อขาดเลือด/หลุดไปภายหลัง = disruption (เนื้อเยื่อปกติถูกทำลาย) ซึ่งเกิดได้ทุกช่วงและรักษายากที่สุดเพราะเนื้อเยื่อหายไปแล้ว",
+    "distractor_rationales": {
+     "a": "Malformation คือการสร้างผิดตั้งแต่ต้นจากโปรแกรมภายในตัวอ่อน ในเคสนี้นิ้วสร้างปกติและมีสาเหตุภายนอกชัดเจน",
+     "b": "Deformation คือตัวอ่อนปกติแต่ถูกแรงภายนอกบีบให้เสียรูป (เช่น oligohydramnios) โดยไม่มีเนื้อเยื่อถูกทำลาย ส่วนในเคสนี้ปลายนิ้วขาดหายไป",
+     "d": "Syndrome คือหลายความผิดปกติที่เกิดพร้อมกันเป็นรูปแบบจำเพาะจากสาเหตุเดียว เคสนี้มีความผิดปกติเฉพาะที่ที่นิ้วเท่านั้น",
+     "e": "Association คือกลุ่มความผิดปกติที่พบร่วมกันบ่อย (เช่น VACTERL) ซึ่งต้องมีหลายระบบ ไม่ใช่ความผิดปกติเฉพาะที่"
+    },
+    "citation": "[P10] [P11]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M02",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Birth defects: terminology, mechanisms & critical periods",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Birth defects: terminology, mechanisms & critical periods"
+   ],
+   "stem": "ทารกแรกเกิดมีใบหน้าแบน หูต่ำ ปอดเล็ก (pulmonary hypoplasia) และข้อมือข้อเท้าผิดรูป มารดามีประวัติน้ำคร่ำน้อยตลอดการตั้งครรภ์ ultrasound หลังคลอดไม่พบไตทั้งสองข้าง ข้อใดอธิบายความสัมพันธ์ของความผิดปกติเหล่านี้ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sequence — เหตุแรกเหตุเดียวนำไปสู่ผลต่อเนื่องเป็นลูกโซ่"
+    },
+    {
+     "id": "b",
+     "text": "Syndrome — หลายความผิดปกติเกิดพร้อมกัน ไม่ได้เรียงเป็นลูกโซ่"
+    },
+    {
+     "id": "c",
+     "text": "Association — กลุ่มที่พบร่วมกันบ่อย แต่ยังไม่ทราบกลไกหรือสาเหตุ"
+    },
+    {
+     "id": "d",
+     "text": "Disruption — เนื้อเยื่อปกติถูกทำลายด้วยแถบเยื่อหุ้มถุงน้ำคร่ำ"
+    },
+    {
+     "id": "e",
+     "text": "Minor anomaly — ลักษณะแปลกจากคนทั่วไป ไม่เสียหน้าที่"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ไตไม่เจริญ → น้ำคร่ำน้อย → หน้าแบน ปอดเล็ก และข้อผิดรูป เป็นความผิดปกติที่เกิดตามกันเป็นลูกโซ่จากเหตุเริ่มต้นเดียว (renal agenesis) = Potter sequence",
+    "distractor_rationales": {
+     "b": "Syndrome คือหลายความผิดปกติเกิดพร้อมกันเป็นรูปแบบจำเพาะจากสาเหตุพื้นฐานเดียว (เช่น Down) ไม่ได้เน้นการเกิดต่อเนื่องเป็นลูกโซ่เหมือนในเคสนี้",
+     "c": "Association พบร่วมกันบ่อยกว่าบังเอิญแต่ยังไม่ทราบกลไก (เช่น VACTERL) ส่วนเคสนี้ทราบกลไกชัดเจนว่าเริ่มจากไตไม่เจริญ",
+     "d": "Disruption ต้องมีเนื้อเยื่อปกติถูกทำลาย เช่น amniotic band ซึ่งไม่มีในเคสนี้",
+     "e": "Minor anomaly เป็นลักษณะที่ไม่เสียหน้าที่ แต่ปอดเล็กและไม่มีไตเป็น major anomaly ที่เป็นอันตรายต่อชีวิต"
+    },
+    "citation": "[P9]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M03",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Birth defects: terminology, mechanisms & critical periods",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Birth defects: terminology, mechanisms & critical periods"
+   ],
+   "stem": "หญิงอายุ 27 ปี ประจำเดือนมาปกติทุก 28 วัน ได้รับยาที่สงสัยว่าเป็น teratogen เพียงครั้งเดียวในวันที่ 24 นับจากวันแรกของประจำเดือนครั้งสุดท้าย (LMP) ก่อนที่จะทราบว่าตั้งครรภ์ (ปฏิสนธิเกิดประมาณวันที่ 14 นับจาก LMP) ข้อใดคาดผลต่อทารกจากการได้รับยาครั้งนี้ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "แท้ง หรือรอดโดยปกติ (all-or-none) เพราะอยู่ก่อนระยะสร้างอวัยวะ"
+    },
+    {
+     "id": "b",
+     "text": "ความพิการรุนแรงหลายอวัยวะ เพราะอยู่ในช่วงสร้างอวัยวะพอดี"
+    },
+    {
+     "id": "c",
+     "text": "ความพิการเล็กน้อยและการเจริญเติบโตช้า เพราะอยู่ในระยะ fetal"
+    },
+    {
+     "id": "d",
+     "text": "ความพิการเฉพาะแขนขา เพราะอยู่ในช่วงวันที่ 20–36 หลังปฏิสนธิ"
+    },
+    {
+     "id": "e",
+     "text": "ความผิดปกติของสมองเท่านั้น เพราะ teratogen ออกฤทธิ์ในระยะนี้"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ได้ยาวันที่ 24 นับจาก LMP − ปฏิสนธิวันที่ 14 = 10 วันหลังปฏิสนธิ (สัปดาห์ที่ 2 ของตัวอ่อน) ซึ่งเป็นช่วง all-or-none คือแท้ง หรือรอดโดยปกติ ส่วนการสร้างอวัยวะและความเสี่ยง major anomaly สูงสุดคือสัปดาห์ที่ 3–8 หลังปฏิสนธิ",
+    "distractor_rationales": {
+     "b": "ช่วงสร้างอวัยวะคือสัปดาห์ 3–8 หลังปฏิสนธิ (ประมาณวันที่ 36–70 นับจาก LMP) ส่วนเคสนี้ได้ยาที่ 10 วันหลังปฏิสนธิ จึงยังไม่ถึงช่วงนั้น",
+     "c": "ระยะ fetal เริ่มสัปดาห์ที่ 9 หลังปฏิสนธิ ซึ่งยังห่างจากเวลาที่ได้ยาอีกมาก",
+     "d": "ช่วงวันที่ 20–36 หลังปฏิสนธิเป็นช่วงเสี่ยงของ thalidomide ต่อแขนขา ในขณะที่ยาถูกให้ที่วันที่ 10",
+     "e": "ไม่มีหลักฐานว่า teratogen ทำลายสมองเท่านั้น และผลต่ออวัยวะต้องดูตามช่วงเวลาของการสร้างอวัยวะนั้น ๆ"
+    },
+    "citation": "[P13] [P24] [P92]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M04",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Developmental concepts & cellular processes",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Developmental concepts & cellular processes"
+   ],
+   "stem": "ในการทดลองเกี่ยวกับตัวอ่อน นักวิจัยนำ inducer ชนิดที่ถูกต้องเดิมไปสัมผัสกับเนื้อเยื่อ responder แต่ทำหลังพ้นช่วงเวลาหนึ่งของพัฒนาการแล้ว ผลคือเนื้อเยื่อไม่เปลี่ยนการแสดงออกของยีนและไม่เปลี่ยน cell fate ข้อใดอธิบายผลนี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ไม่มี morphogen gradient จึงไม่เกิด positional information"
+    },
+    {
+     "id": "b",
+     "text": "responder พ้นช่วง competence ที่ตอบสนองต่อสัญญาณนั้นได้แล้ว"
+    },
+    {
+     "id": "c",
+     "text": "inducer ถูกเปลี่ยนเป็น organizer จึงหยุดหลั่งสัญญาณ"
+    },
+    {
+     "id": "d",
+     "text": "ตัวอ่อนกลับเป็น regulative development จึงชดเชยสัญญาณได้เอง"
+    },
+    {
+     "id": "e",
+     "text": "เซลล์ responder เข้าสู่ apoptosis ก่อนรับสัญญาณทุกกรณี"
+    }
+   ],
+   "correct_answer": "b",
+   "explanation": {
+    "correct_rationale": "Competence คือความสามารถของเซลล์ในการรับและตอบสนองต่อสัญญาณ ซึ่งมีช่วงเวลา (temporal window) จำกัด เมื่อพ้นช่วงนั้นแล้วสัญญาณเดิมไม่ได้ผล แม้ inducer จะถูกต้อง",
+    "distractor_rationales": {
+     "a": "โจทย์ใช้ inducer ที่ถูกต้องเดิม ปัญหาอยู่ที่ฝั่งผู้รับ ไม่ใช่การไม่มี gradient",
+     "c": "Organizer คือกลุ่มเซลล์ที่สร้าง morphogen อยู่แล้ว การเป็น organizer ไม่ได้ทำให้หยุดหลั่งสัญญาณ และโจทย์ไม่ได้บอกว่า inducer เปลี่ยนไป",
+     "d": "Regulative development พบในระยะต้นและทำให้เซลล์ยืดหยุ่นได้มากขึ้น ไม่ใช่เหตุให้ตอบสนองต่อสัญญาณไม่ได้",
+     "e": "ไม่มีข้อมูลว่าเกิด apoptosis และการอ้างว่าเกิดทุกกรณีเป็นข้อสรุปที่เกินกว่าสิ่งที่โจทย์กล่าว"
+    },
+    "citation": "[P15]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M05",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Developmental concepts & cellular processes",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Developmental concepts & cellular processes"
+   ],
+   "stem": "ทารกแรกเกิดมีนิ้วที่ 3 และ 4 ของมือซ้ายติดกัน (syndactyly) และตรวจพบรูทวารหนักไม่เปิด (imperforate anus) ระบบอื่นปกติ กระบวนการระดับเซลล์ใดที่ผิดปกติและอธิบายทั้งสองอย่างได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Proliferation — แบ่งตัวมากเกินไป"
+    },
+    {
+     "id": "b",
+     "text": "Differentiation — ได้เซลล์ผิดชนิด"
+    },
+    {
+     "id": "c",
+     "text": "Migration — เซลล์ไปไม่ถึงตำแหน่งที่ถูกต้อง"
+    },
+    {
+     "id": "d",
+     "text": "Apoptosis — เซลล์ที่ควรตายตามโปรแกรมไม่ตาย"
+    },
+    {
+     "id": "e",
+     "text": "Induction — ไม่ได้รับสัญญาณจาก organizer"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "Apoptosis ทำหน้าที่ \"แกะ\" รูปร่างอวัยวะ โดยกำจัดเซลล์ส่วนเกิน เช่น พังผืดระหว่างนิ้ว และเปิด lumen/ช่องทวาร หากไม่เกิดจะได้นิ้วติดกันและรูทวาร/เยื่อพรหมจารีไม่มีรู",
+    "distractor_rationales": {
+     "a": "Proliferation ผิด ทำให้โตเกินหรือไม่สมมาตร (เช่น Proteus syndrome) ไม่ใช่นิ้วติดกันและรูทวารไม่เปิด",
+     "b": "Differentiation ผิด ทำให้อวัยวะมีรูปร่างแต่ทำงานไม่ได้ ไม่ใช่การขาดการกำจัดเนื้อเยื่อส่วนเกิน",
+     "c": "Migration ผิด พบใน lissencephaly และ Hirschsprung ไม่ใช่ความผิดปกติของการแยกนิ้วหรือการเปิดช่องทวาร",
+     "e": "Induction เป็นการส่งสัญญาณเปลี่ยน cell fate ไม่ใช่กระบวนการที่กำจัดเซลล์ส่วนเกินระหว่างสร้างรูปร่าง"
+    },
+    "citation": "[P30] [P33] [P83]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M06",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Developmental concepts & cellular processes",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Developmental concepts & cellular processes"
+   ],
+   "stem": "ในการศึกษาตัวอ่อนหนูกลายพันธุ์ตัวหนึ่ง พบว่ายีน LEFTY ไม่ทำงาน ขณะที่ motile cilia ที่ embryonic node โบกพัดและเกิดการไหลของของเหลวไปทางซ้าย (leftward nodal flow) ตามปกติ ผลต่อการกำหนดแกนซ้าย–ขวาข้อใดคาดได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "สัญญาณ NODAL ข้ามไปด้านขวา ยีนด้านซ้ายจึงแสดงออกทั้งสองข้าง"
+    },
+    {
+     "id": "b",
+     "text": "NODAL ไม่ถูกสร้างเลย จึงไม่มียีนด้านซ้ายแสดงออกเลยแม้แต่ข้างเดียว"
+    },
+    {
+     "id": "c",
+     "text": "PITX2 ถูกเปิดเฉพาะด้านขวา เพราะ LEFTY เป็นตัวกระตุ้นยีนฝั่งซ้าย"
+    },
+    {
+     "id": "d",
+     "text": "Leftward flow กลับทิศ เพราะ LEFTY ควบคุมการโบกของ cilia ที่ node"
+    },
+    {
+     "id": "e",
+     "text": "SHH gradient ใน neural tube เสีย จึงเกิด holoprosencephaly เป็นหลัก"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "LEFTY ทำหน้าที่จำกัดสัญญาณ NODAL ไม่ให้ข้ามไปด้านขวา เมื่อ LEFTY เสีย NODAL (และ PITX2 ซึ่งเป็น master TF ของอวัยวะด้านซ้าย) จึงอาจแสดงออกทั้งสองข้าง ความไม่สมมาตรซ้าย–ขวาเสีย เสี่ยง heterotaxy และหัวใจพิการแต่กำเนิด แม้ cilia และ flow ปกติ",
+    "distractor_rationales": {
+     "b": "ความบกพร่องของ LEFTY ไม่ได้ทำให้ NODAL หยุดถูกสร้าง และ flow ที่ปกติยังกระตุ้นยีนฝั่งซ้ายได้ ปัญหาคือการขาดตัวจำกัดสัญญาณ",
+     "c": "LEFTY เป็นตัวจำกัด NODAL ไม่ใช่ตัวกระตุ้นยีนฝั่งซ้าย และ PITX2 ถูกกระตุ้นโดยสัญญาณด้านซ้าย",
+     "d": "ทิศการไหลถูกกำหนดโดย motile cilia ที่ node ซึ่งโจทย์ระบุว่าปกติ ไม่ได้ถูกควบคุมโดย LEFTY",
+     "e": "SHH มีส่วนเกี่ยวข้องกับ L-R axis เพียงทางอ้อมและไม่ใช่ตัวกำหนดหลัก ส่วน HPE เป็นผลของ SHH ต่อแกน dorsal-ventral"
+    },
+    "citation": "[P22] [P25]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M07",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Developmental genes (SHH, HOX, PAX & others)",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Developmental genes (SHH, HOX, PAX & others)"
+   ],
+   "stem": "ในการทดลองกับตัวอ่อนสัตว์ นักวิจัยนำ notochord ออกก่อนที่ neural tube จะรับสัญญาณจากเนื้อเยื่อใต้ท่อประสาท ผลต่อการเจริญของ neural tube ข้อใดคาดได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ไม่เกิด floor plate และเซลล์ประสาทด้านท้อง เช่น motor neurons"
+    },
+    {
+     "id": "b",
+     "text": "เกิด floor plate มากผิดปกติ เพราะสัญญาณ BMP ครอบงำทั้งท่อ"
+    },
+    {
+     "id": "c",
+     "text": "ไม่เกิด roof plate และเซลล์ประสาทด้านหลัง เพราะขาด BMP/WNT"
+    },
+    {
+     "id": "d",
+     "text": "ไม่มีผลต่อ neural tube เพราะ SHH ไม่ใช่ morphogen ของระบบประสาท"
+    },
+    {
+     "id": "e",
+     "text": "neural tube ปิดไม่สนิท แต่ชนิดเซลล์ประสาทเกิดครบตามปกติ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Notochord หลั่ง SHH เหนี่ยวนำให้ด้านล่างของ neural tube เป็น floor plate ซึ่งหลั่ง SHH เพิ่มและเกิด gradient สูงสุดที่ด้านท้อง หากไม่มี notochord จะไม่เกิด SHH gradient จึงไม่เกิด floor plate และเซลล์ประสาทด้านท้อง (V3, motor neurons ฯลฯ)",
+    "distractor_rationales": {
+     "b": "การไม่มี SHH ทำให้ ventral identity หายไป ไม่ใช่ floor plate เกินแม้ BMP จะครอบงำมากขึ้นก็ตาม",
+     "c": "Roof plate และ ectoderm ด้านบนยังหลั่ง BMP/WNT ได้ตามปกติ จึงไม่ใช่ส่วนที่หายไป การเอา notochord ออกกระทบด้านท้อง",
+     "d": "SHH จาก notochord และ floor plate เป็น morphogen หลักที่ทำให้เกิดชนิดย่อยของเซลล์ประสาทตามแนว ventral → dorsal",
+     "e": "ชนิดของเซลล์ประสาทขึ้นกับความเข้มข้นของ SHH ซึ่งหายไป ดังนั้นเซลล์ด้านท้องจะไม่เกิดครบตามปกติ"
+    },
+    "citation": "[P43]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M08",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Developmental genes (SHH, HOX, PAX & others)",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Developmental genes (SHH, HOX, PAX & others)"
+   ],
+   "stem": "ทารกแรกเกิดไม่สามารถหมุนปลายแขนได้ เอกซเรย์พบกระดูก radius และ ulna เชื่อมติดกัน (radioulnar synostosis) CBC พบเกล็ดเลือดต่ำ ไขกระดูกพบ megakaryocyte ลดลง การกลายพันธุ์ของยีนใดอธิบายภาพนี้ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "HOXA11"
+    },
+    {
+     "id": "b",
+     "text": "HOXA13"
+    },
+    {
+     "id": "c",
+     "text": "HOXD13"
+    },
+    {
+     "id": "d",
+     "text": "HOXA2"
+    },
+    {
+     "id": "e",
+     "text": "PAX3"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "HOXA11 มีบทบาทต่อการสร้าง radius–ulna และการสร้าง megakaryocyte (เนื้อเยื่อที่มีต้นกำเนิดจาก mesoderm สองระบบ) การกลายพันธุ์ทำให้เกิด radioulnar synostosis with amegakaryocytic thrombocytopenia (ATRUS) เป็นตัวอย่างของยีนเดียวที่ส่งผลหลายระบบ",
+    "distractor_rationales": {
+     "b": "HOXA13 ทำให้เกิด hand-foot-genital syndrome (นิ้วโป้งสั้น เท้าเล็ก ความผิดปกติทางเดินปัสสาวะ/สืบพันธุ์) ไม่ใช่ radioulnar synostosis ร่วมกับเกล็ดเลือดต่ำ",
+     "c": "HOXD13 เกี่ยวกับ synpolydactyly (นิ้วเกิน + นิ้วติดกัน)",
+     "d": "HOXA2 เกี่ยวกับ microtia (หูเล็กผิดรูป)",
+     "e": "PAX3 เกี่ยวกับ Waardenburg syndrome type 1 (neural crest/เม็ดสี หูหนวก)"
+    },
+    "citation": "[P51] [P52] [P58]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M09",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Sex determination & disorders of sex development",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Sex determination & disorders of sex development"
+   ],
+   "stem": "หญิงอายุ 16 ปี ยังไม่มีประจำเดือนและไม่มีพัฒนาการของเต้านม อวัยวะเพศภายนอกเป็นหญิง ultrasound พบมดลูก แต่ไม่พบรังไข่ พบเพียงเนื้อเยื่อ streak gonad ตรวจโครโมโซม 46,XY การดูแลข้อใดเหมาะสมที่สุดเพื่อป้องกันภาวะแทรกซ้อนที่รุนแรงที่สุดของโรคนี้",
+   "options": [
+    {
+     "id": "a",
+     "text": "ผ่าตัดเอา gonad ออกทั้งสองข้าง (prophylactic gonadectomy)"
+    },
+    {
+     "id": "b",
+     "text": "ให้ testosterone เสริมเพื่อให้ได้ลักษณะเพศชายครบถ้วน"
+    },
+    {
+     "id": "c",
+     "text": "ติดตามอาการโดยไม่ผ่าตัด เพราะ gonad ไม่ทำงานจึงไม่เป็นอันตราย"
+    },
+    {
+     "id": "d",
+     "text": "ให้ hydrocortisone ทดแทนตลอดชีวิตเพราะต่อมหมวกไตผิดปกติ"
+    },
+    {
+     "id": "e",
+     "text": "ผ่าตัดนำ gonad ลงถุงอัณฑะ (orchiopexy) เพื่อรักษาภาวะมีบุตรยาก"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ภาพนี้คือ Swyer syndrome (46,XY complete gonadal dysgenesis: หญิงทั้งภายนอกและภายในมีมดลูก ไม่มีรังไข่ ไม่เข้าวัยรุ่น) ซึ่ง gonad ที่ผิดปกติเสี่ยง gonadoblastoma (สารตั้งต้นของ germ cell tumor เช่น dysgerminoma) จึงต้องผ่าตัดเอา gonad ออก",
+    "distractor_rationales": {
+     "b": "Gonad ในโรคนี้เป็น streak ไม่ใช่อัณฑะที่ทำงาน การเสริม testosterone ไม่ใช่การรักษา และผู้ป่วยเป็นหญิงทั้งภายนอกและภายใน",
+     "c": "Dysgenetic gonad ที่มี Y chromosome เสี่ยง gonadoblastoma ต้องผ่าตัดป้องกันมะเร็ง ไม่ใช่เพียงเฝ้าติดตาม",
+     "d": "ไม่ใช่ CAH และไม่มีข้อมูลที่บ่งชี้ว่าต่อมหมวกไตขาดฮอร์โมน",
+     "e": "Streak gonad ไม่ใช่อัณฑะที่ควรเก็บ และการย้ายลงถุงอัณฑะไม่เหมาะกับผู้ป่วยที่มีลักษณะหญิง"
+    },
+    "citation": "[P67] [P68]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M10",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Sex determination & disorders of sex development",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Sex determination & disorders of sex development"
+   ],
+   "stem": "ชายอายุ 27 ปี มาตรวจเพราะมีบุตรยาก รูปร่างและอวัยวะเพศภายนอกเป็นชายปกติ อัณฑะเล็ก เต้านมโต ตรวจน้ำอสุจิไม่พบตัวอสุจิ testosterone ต่ำ ตรวจ karyotype พบ 46,XX และ FISH ด้วย probe SRY พบสัญญาณบนโครโมโซม X กลไกใดอธิบายได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ครอสโอเวอร์ผิดตำแหน่งระหว่าง X–Y ในพ่อ ทำให้ SRY ย้ายมาอยู่บน X"
+    },
+    {
+     "id": "b",
+     "text": "nondisjunction ในแม่ ทำให้เป็น 47,XXY แล้วสูญเสีย Y ในภายหลัง"
+    },
+    {
+     "id": "c",
+     "text": "SRY บน Y กลายพันธุ์แบบ loss-of-function ทำให้ gonad เป็น streak"
+    },
+    {
+     "id": "d",
+     "text": "AR กลายพันธุ์ ทำให้ร่างกายไม่ตอบสนองต่อ testosterone จึงอัณฑะเล็ก"
+    },
+    {
+     "id": "e",
+     "text": "21-hydroxylase ขาด ทำให้ได้รับ androgen เกินจากต่อมหมวกไตขณะเป็นตัวอ่อน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "46,XX male เกิดจาก crossing over ผิดที่ระหว่าง X กับ Y ในพ่อ ทำให้ SRY ติดไปกับ X ตัวอ่อน XX ที่ได้รับ SRY จึงสร้างอัณฑะ (SRY → SOX9) เป็นชายตั้งแต่เกิด แต่อัณฑะเล็ก ไม่มีอสุจิ มีบุตรยาก และมักวินิจฉัยหลังวัยรุ่น",
+    "distractor_rationales": {
+     "b": "กลไกนี้ไม่อธิบาย FISH ที่พบ SRY บน X และ karyotype เป็น 46,XX ไม่ใช่ 47,XXY",
+     "c": "SRY เสียทำให้เป็น 46,XY female (Swyer) ผู้ป่วยรายนี้เป็นชายและ SRY ยังทำงาน (อยู่บน X)",
+     "d": "AIS เป็น 46,XY ที่ไม่ตอบสนองต่อ androgen (ลักษณะภายนอกหญิงหรือกำกวม) ไม่ใช่ 46,XX ที่เป็นชาย",
+     "e": "CAH เป็น 46,XX ที่ทำให้อวัยวะเพศภายนอกกำกวมในทารกหญิง ไม่ทำให้เกิดอัณฑะและไม่ใช่ SRY บน X"
+    },
+    "citation": "[P60] [P66] [P69]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M11",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Parental genomes, imprinting & hydatidiform mole",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Parental genomes, imprinting & hydatidiform mole"
+   ],
+   "stem": "พยาธิแพทย์ได้รับสองตัวอย่างเพื่อวิเคราะห์ ก. เนื้อเยื่อจากการขูดมดลูกของหญิงตั้งครรภ์ 10 สัปดาห์ พบ hydropic villi จำนวนมากและไม่พบเนื้อเยื่อตัวอ่อน การตรวจ karyotype เป็น 46,XX และ marker ทางพันธุกรรมพบเฉพาะอัลลีลของบิดา ข. ก้อนที่รังไข่ของหญิงอีกรายซึ่งมีเนื้อเยื่อผม ฟัน และต่อมไขมัน (ovarian teratoma) ข้อใดอธิบายต้นกำเนิดของจีโนมและเหตุที่ผลต่างกันได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ก. จีโนมบิดาล้วน รกเด่นแต่ไม่มีตัวอ่อน; ข. จีโนมมารดาล้วน มีเนื้อเยื่อตัวอ่อนแต่รกไม่เจริญ"
+    },
+    {
+     "id": "b",
+     "text": "ก. จีโนมมารดาล้วน รกเด่นแต่ไม่มีตัวอ่อน; ข. จีโนมบิดาล้วน มีเนื้อเยื่อตัวอ่อนแต่รกไม่เจริญ"
+    },
+    {
+     "id": "c",
+     "text": "ก. จีโนมบิดา 2 ชุดกับมารดา 1 ชุด (69,XXY) มีรกบางส่วน; ข. จีโนมมารดาล้วนเช่นกัน"
+    },
+    {
+     "id": "d",
+     "text": "ทั้ง ก. และ ข. มาจากจีโนมบิดาล้วน เพราะ imprinting ไม่มีผลต่อการพัฒนาของรกและตัวอ่อน"
+    },
+    {
+     "id": "e",
+     "text": "ทั้ง ก. และ ข. มีจีโนมบิดาและมารดาครบตามปกติ แต่มี trisomy ของโครโมโซมที่ควบคุมรก"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Genomic imprinting ทำให้ยีนจากบิดามักผลักดันรกและการเติบโต ส่วนยีนจากมารดามักสร้างตัวอ่อนและจำกัดการเติบโต จีโนมบิดาล้วน (androgenetic) → complete mole (46,XX/46,XY, รกถุงน้ำมาก ไม่มีตัวอ่อน) จีโนมมารดาล้วน → มีเนื้อเยื่อตัวอ่อนแต่รกไม่เจริญ = ovarian teratoma; ตัวอ่อนต้องการจีโนมจากทั้งพ่อและแม่",
+    "distractor_rationales": {
+     "b": "สลับขั้ว: จีโนมมารดาล้วนให้เนื้อเยื่อตัวอ่อนแต่ไม่มีรก (teratoma) ส่วนจีโนมบิดาล้วนให้รกผิดปกติ (mole)",
+     "c": "69,XXY เป็น partial mole (บิดา 2 ชุด + มารดา 1 ชุด) ซึ่งมีทารกแต่มักแท้ง ส่วนตัวอย่าง ก. เป็น 46,XX ไม่มีตัวอ่อน",
+     "d": "Imprinting มีผลสำคัญต่อการพัฒนา จีโนมบิดาล้วนหรือมารดาล้วนไม่สามารถสร้างตัวอ่อนที่สมบูรณ์ได้ และ teratoma เป็นจีโนมมารดา",
+     "e": "ตัวอย่าง ก. พบเฉพาะอัลลีลบิดาและ karyotype 46 ซึ่งไม่ใช่ trisomy และ teratoma ไม่ได้มีจีโนมจากทั้งสองฝ่าย"
+    },
+    "citation": "[P35] [P36] [P37]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-M12",
+   "lecture_id": "gen388-L12",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Gene–environment interaction, teratogens & prevention",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Gene–environment interaction, teratogens & prevention"
+   ],
+   "stem": "หญิงอายุ 26 ปี ประจำเดือนมาทุก 28 วัน (ปฏิสนธิเกิดประมาณวันที่ 14 นับจาก LMP) ผลตรวจครรภ์เป็นบวกครั้งแรกเมื่ออายุครรภ์ 6 สัปดาห์นับจาก LMP เธอไม่เคยกินกรดโฟลิกมาก่อน เพื่อนบอกว่า \"เริ่มกินวันนี้ก็ทันป้องกันความพิการของระบบประสาทแล้ว\" ข้อใดประเมินได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "neural tube ปิดตอนนี้พอดี (วันที่ 26–28 หลังปฏิสนธิ) จึงควรเริ่มก่อนตั้งครรภ์"
+    },
+    {
+     "id": "b",
+     "text": "ยังทันเต็มที่ เพราะ neural tube ปิดตอนอายุครรภ์ 12 สัปดาห์นับจาก LMP"
+    },
+    {
+     "id": "c",
+     "text": "ยังทันเต็มที่ เพราะช่วงเสี่ยงของ neural tube เริ่มหลังสัปดาห์ที่ 9 ของตัวอ่อน"
+    },
+    {
+     "id": "d",
+     "text": "ไม่จำเป็น เพราะกรดโฟลิกมีผลเฉพาะหญิงที่มี MTHFR variant เท่านั้น"
+    },
+    {
+     "id": "e",
+     "text": "ไม่ทันแล้ว เพราะ neural tube ปิดไปตั้งแต่ 1–2 สัปดาห์หลังปฏิสนธิ"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Neural tube ปิดสมบูรณ์ประมาณวันที่ 26–28 หลังปฏิสนธิ = วันที่ 40–42 นับจาก LMP (14 + 26–28) ≈ อายุครรภ์ 6 สัปดาห์ ซึ่งตรงกับเวลาที่เธอเพิ่งทราบว่าตั้งครรภ์ จึงต้องเริ่มกรดโฟลิกก่อนตั้งครรภ์ (neural tube ปิดก่อนที่หลายคนจะรู้ตัว)",
+    "distractor_rationales": {
+     "b": "อายุครรภ์ 12 สัปดาห์เป็นเวลาที่เกี่ยวกับการปิดเพดานปาก ไม่ใช่ neural tube ซึ่งปิดประมาณ 6 สัปดาห์นับจาก LMP",
+     "c": "สัปดาห์ที่ 9 ขึ้นไปเป็นระยะ fetal ส่วนการปิด neural tube เกิดช่วงสัปดาห์ 3–4 หลังปฏิสนธิในระยะ embryonic",
+     "d": "MTHFR variant ทำให้เสี่ยง NTD สูงขึ้นเมื่อได้โฟเลตไม่พอ แต่เป็นเหตุผลให้ให้โฟเลตก่อนตั้งครรภ์ทุกราย ไม่ใช่เฉพาะผู้มี variant",
+     "e": "สัปดาห์ 1–2 หลังปฏิสนธิเป็นช่วง all-or-none ส่วน neural tube ปิดช่วงปลายสัปดาห์ที่ 4"
+    },
+    "citation": "[P41] [P83] [P96]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L12-K01",
+   "lecture_id": "gen388-L12",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Sex determination & disorders of sex development",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Developmental Genetics",
+    "Sex determination & disorders of sex development"
+   ],
+   "stem": "ทารกคลอดครบกำหนด น้ำหนักปกติ ตรวจร่างกายแรกเกิดพบ phallus-like structure ยาว 2.5 ซม. มีรูเปิดท่อปัสสาวะที่ด้านล่าง labia/scrotum ติดกันบางส่วนและมีรอยย่น คลำไม่พบ gonad ในถุงหรือบริเวณขาหนีบทั้งสองข้าง ผิวบริเวณรักแร้และอวัยวะเพศคล้ำ บิดามารดาเป็นญาติห่าง ๆ และไม่มีประวัติครอบครัวผิดปกติ ญาติถามว่า \"ลูกเป็นผู้ชายหรือผู้หญิง\"",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "ข้อใดเป็นการจัดการเริ่มต้นที่เหมาะสมที่สุดในวันแรกหลังคลอด",
+     "options": [
+      {
+       "id": "a",
+       "text": "ระบุเป็นเพศชายทันทีเพราะ phallus ยาวชัดเจน แล้วนัดผ่าตัด"
+      },
+      {
+       "id": "b",
+       "text": "ระบุเป็นเพศหญิงทันทีเพราะคลำไม่พบอัณฑะ แล้วนัดผ่าตัด"
+      },
+      {
+       "id": "c",
+       "text": "งดระบุเพศก่อน ส่งตรวจโครโมโซมและติดตามเกลือแร่ในเลือด"
+      },
+      {
+       "id": "d",
+       "text": "รอจนถึงวัยรุ่นจึงค่อยตรวจโครโมโซมและฮอร์โมนเพศ"
+      },
+      {
+       "id": "e",
+       "text": "ให้ testosterone ทันที เพื่อดูว่า phallus ตอบสนองหรือไม่"
+      }
+     ],
+     "correct_answer": "c",
+     "explanation": {
+      "correct_rationale": "ทารกอวัยวะเพศกำกวมเป็นภาวะเร่งด่วน ควรงดระบุเพศ ส่งตรวจโครโมโซม ระวังภาวะเสียเกลือแร่ (นึกถึง CAH) และให้ทีมสหสาขาประเมิน",
+      "distractor_rationales": {
+       "a": "การระบุเพศจากลักษณะภายนอกเพียงอย่างเดียวอาจผิด เพราะ 46,XX ที่ได้รับ androgen มากก็มี phallus โตได้",
+       "b": "การไม่พบอัณฑะไม่ได้ยืนยันเพศหญิง และยังไม่ทราบโครโมโซม/สาเหตุ",
+       "d": "ภาวะนี้เร่งด่วน เพราะบางสาเหตุทำให้เสียเกลือแร่และช็อกได้ในสัปดาห์แรก ๆ",
+       "e": "ไม่ใช่ขั้นตอนมาตรฐานของการประเมินเบื้องต้น และอาจรบกวนการวินิจฉัย"
+      },
+      "citation": "[P63] [P74] [P76]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "วันที่ 7 ทารกซึม อาเจียน ไม่ดูดนม ความดันต่ำ ตรวจเลือดพบโซเดียมต่ำ ผลโครโมโซมออกเป็น 46,XX การวินิจฉัยใดเป็นไปได้มากที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Complete androgen insensitivity syndrome (AR gene mutation)"
+      },
+      {
+       "id": "b",
+       "text": "Swyer syndrome (46,XY complete gonadal dysgenesis, SRY)"
+      },
+      {
+       "id": "c",
+       "text": "46,XX male (SRY translocation ไปอยู่บนโครโมโซม X)"
+      },
+      {
+       "id": "d",
+       "text": "Campomelic dysplasia (SOX9 gene mutation)"
+      },
+      {
+       "id": "e",
+       "text": "CAH จาก 21-hydroxylase deficiency (CYP21A2)"
+      }
+     ],
+     "correct_answer": "e",
+     "explanation": {
+      "correct_rationale": "46,XX ที่มีอวัยวะเพศกำกวม ผิวคล้ำ และขาดเกลือแร่ในสัปดาห์แรก ๆ = CAH (CYP21A2): เอนไซม์ขาดทำให้สร้าง cortisol ไม่ได้ ต่อมหมวกไตสร้างฮอร์โมนเพศชายแทน ทารกหญิงจึงอวัยวะเพศกำกวม และเสียเกลือแร่",
+      "distractor_rationales": {
+       "a": "CAIS เป็น 46,XY และมีลักษณะภายนอกเป็นหญิงปกติ ไม่ได้ทำให้เสียเกลือแร่",
+       "b": "Swyer เป็น 46,XY ลักษณะหญิงทั้งภายนอกและภายใน ไม่มี phallus ที่โตและไม่เสียเกลือแร่",
+       "c": "46,XX male มีอวัยวะเพศภายนอกเป็นชายปกติตั้งแต่เกิดและมักวินิจฉัยหลังวัยรุ่น ไม่เสียเกลือแร่",
+       "d": "Campomelic dysplasia เป็น 46,XY ที่มีกระดูกยาวโค้งและเพดานโหว่ร่วมด้วย"
+      },
+      "citation": "[P63] [P64] [P69]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "บิดามารดาถามถึงโอกาสที่ลูกคนถัดไปจะเป็นโรคเดียวกัน ข้อใดให้คำปรึกษาได้ถูกต้องที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "25% ทุกครรภ์ทั้งสองเพศ ทารกชายอาจดูปกติ จึงต้องเฝ้าระวังเกลือแร่"
+      },
+      {
+       "id": "b",
+       "text": "50% เฉพาะทารกหญิงเท่านั้น เพราะโรคนี้เป็น X-linked dominant"
+      },
+      {
+       "id": "c",
+       "text": "แทบไม่เกิดซ้ำ เพราะส่วนใหญ่เป็น de novo ในลูกคนแรกของครอบครัว"
+      },
+      {
+       "id": "d",
+       "text": "50% ทุกครรภ์ เพราะเป็นการถ่ายทอดแบบ autosomal dominant ปกติ"
+      },
+      {
+       "id": "e",
+       "text": "25% เฉพาะทารกชายเท่านั้น เพราะโรคนี้เป็น X-linked recessive"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "CAH เป็น autosomal recessive บิดามารดาเป็นพาหะทั้งคู่ โอกาสเกิดซ้ำ 25% ในทุกครรภ์ทั้งสองเพศ ทารกชายที่เป็นโรคอวัยวะเพศภายนอกปกติ อาจพบเมื่อป่วยหนักแล้ว จึงควรคัดกรองและเฝ้าระวังเกลือแร่ตั้งแต่แรกเกิด",
+      "distractor_rationales": {
+       "b": "CAH ไม่ใช่ X-linked dominant และมีโอกาสเกิดทั้งสองเพศ",
+       "c": "CAH ไม่ได้ส่วนใหญ่เป็น de novo (ต่างจาก achondroplasia) โดยบิดามารดาที่เป็นญาติมีแนวโน้มเป็นพาหะร่วม",
+       "d": "ผู้ป่วย CAH ไม่ได้ถ่ายทอดแบบ autosomal dominant 50%",
+       "e": "X-linked recessive คือรูปแบบของ AIS (ยีน AR) ไม่ใช่ CAH (CYP21A2 อยู่บน autosome)"
+      },
+      "citation": "[P64] [P69]",
+      "relies_on_outside_knowledge": true,
+      "outside_knowledge_note": "ตัวเลข 25% ของ autosomal recessive เป็นหลักการจาก lecture pedigree/Mendelian inheritance ก่อนหน้า (ไม่ได้ระบุตัวเลขในสไลด์นี้)"
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}
