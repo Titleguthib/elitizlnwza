@@ -1451,6 +1451,22 @@ TT.push(
   { id: "c-ouja", g: "cute", c: "le", k: "猫の王者", r: "เนโกะ โนะ โอจะ", m: "แชมป์แมวประจำสัปดาห์", how: "แมวของเราได้อันดับ 1 ในประกวดแมวประจำสัปดาห์", fact: "แมวกวัก (招き猫) ที่ยกมือขวา ว่ากันว่าเรียกเงินทอง ส่วนตัวที่ยกมือซ้ายเรียกผู้คนและลูกค้า แมวที่เพื่อนๆ ให้หัวใจมากที่สุดของสัปดาห์ ก็คือแมวที่เรียกคนได้เก่งที่สุดในสำนัก", q: f => [f.ctWin, 1] },
   { id: "c-nakama", g: "cute", c: "pk", k: "仲間", r: "นาคามะ", m: "เพื่อนร่วมสำนัก", how: "เพิ่มเพื่อนในตารางประลองครบ 3 คน", fact: "仲間 มาจาก 仲 (ความสนิท) กับ 間 (ระหว่าง) หมายถึงพวกพ้องที่ไปทางเดียวกัน การติวกับเพื่อนแล้วผลัดกันอธิบายช่วยให้จำได้ดีขึ้น เพราะต้องเรียบเรียงความรู้ให้คนอื่นเข้าใจ", q: f => [f.rivals, 3] }
 );
+/* lectures 11–19: appended after every older title so rival-code title numbers stay the same */
+[
+  ["L11", "薬師", "ยาคุชิ", "ผู้รู้ยาตามยีน", "薬理", "ยาคุริ", "เภสัชพันธุศาสตร์"],
+  ["L12", "発生の匠", "ฮัสเซ โนะ ทาคุมิ", "ช่างฝีมือแห่งการเจริญ", "発生", "ฮัสเซ", "การเจริญของตัวอ่อน"],
+  ["L13", "見張り番", "มิฮาริบัง", "ผู้เฝ้าระวังคัดกรอง", "選別", "เซ็นเบทสึ", "การคัดกรอง"],
+  ["L14", "代謝の錬金術師", "ไทชะ โนะ เร็นคินจุทสึชิ", "นักเล่นแร่แปรธาตุเมแทบอลิซึม", "代謝", "ไทชะ", "เมแทบอลิซึม"],
+  ["L15", "腫瘍狩り", "ชูโยการิ", "นักล่าเนื้องอก", "腫瘍", "ชูโย", "มะเร็ง"],
+  ["L16", "倫理の守り人", "รินริ โนะ โมริบิโตะ", "ผู้พิทักษ์จริยธรรม", "倫理", "รินริ", "จริยธรรม"],
+  ["L17", "診断師", "ชินดันชิ", "นักวินิจฉัย", "病像", "เบียวโซ", "ภาพของโรค"],
+  ["L18", "遺伝子職人", "อิเด็นชิ โชคุนิน", "ช่างตัดต่อยีน", "組換え", "คุมิคาเอะ", "ดีเอ็นเอลูกผสม"],
+  ["L19", "相談役", "โซดังยาคุ", "ที่ปรึกษาพันธุกรรม", "相談", "โซดัง", "การให้คำปรึกษา"]
+].forEach(([lec, k, r, m, tk, tr, tm]) => {
+  TT.push({ id: "x-" + lec, g: "ex", tier: 4, lec, k, r, m });
+  TTOP[lec] = [tk, tr, tm];
+  TRANK.forEach(([n, rk, rr, rm, c]) => TT.push({ id: `r${n}-${lec}`, g: "rk", c, tier: n, lec, k: `${tk}の${rk}`, r: `${tr} โนะ ${rr}`, m: rm + tm }));
+});
 function cuteFacts() {
   const all = attOnce(attValid()), hr = a => new Date(a.at).getHours();
   const days = [...new Set([...all.map(a => dKey(new Date(a.at))), ...Object.keys(lsGetJ("firefix") || {})])].map(k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); });
@@ -1533,6 +1549,15 @@ const TTI = {
   "x-L08": '<path d="M32 8 49 14v15c0 12-8 20-17 25-9-5-17-13-17-25V14Z"/><path d="M25 19q7 10 0 21M39 19q-7 10 0 21" stroke-width="4.4"/><circle cx="32" cy="29.5" r="2.4" fill="currentColor"/>',
   "x-L09": '<rect x="14" y="10" width="36" height="44" rx="4"/><path d="M19 16h7M29 16h7M39 16h6" stroke-width="2"/><path d="M19 26h7M19 38h7M29 31h7M29 44h7M39 24h6M39 34h6M39 41h6" stroke-width="3.4"/>',
   "x-L10": '<path d="M10 16h22M17 23h24M12 30h19M22 37h18" stroke-width="2.6"/><circle cx="43" cy="46" r="6.5"/><path d="M49.5 46H58M54 46v5M57.5 46v3.5"/><path d="M36 16h6M45 23h8M35 30h11" stroke-width="2.6" opacity=".55"/>',
+  "x-L11": '<rect x="13" y="24" width="38" height="16" rx="8"/><path d="M32 24v16"/><path d="M32 24h11a8 8 0 0 1 0 16H32Z" fill="currentColor" opacity=".55"/><path d="M18 50q4-4 8 0t8 0 8 0 8 0M20 14q4-4 8 0t8 0 8 0" stroke-width="2"/>',
+  "x-L12": '<circle cx="32" cy="34" r="18"/><circle cx="26" cy="29" r="6"/><circle cx="38" cy="29" r="6"/><circle cx="26" cy="40" r="6"/><circle cx="38" cy="40" r="6"/><path d="M32 8v6M14 12l4 4M50 12l-4 4" stroke-width="2"/>',
+  "x-L13": '<path d="M12 14h40L37 33v15l-10 5V33Z"/><circle cx="24" cy="21" r="2.4" fill="currentColor"/><circle cx="33" cy="20" r="2.4" fill="currentColor"/><circle cx="41" cy="22" r="2.4" fill="#F0606B" stroke="none"/>',
+  "x-L14": '<circle cx="32" cy="14" r="5"/><circle cx="50" cy="40" r="5"/><circle cx="14" cy="40" r="5"/><path d="M36 18l10 17M45 42H19M18 35l10-17"/><path d="M41 26l4 9-9-2" stroke-width="2"/><path d="M27 46l-8-4 7-5" stroke-width="2"/>',
+  "x-L15": '<circle cx="32" cy="32" r="11"/><path d="M32 12v9M32 43v9M12 32h9M43 32h9M18 18l6 6M40 40l6 6M46 18l-6 6M24 40l-6 6"/><circle cx="32" cy="32" r="3.4" fill="#F0606B" stroke="none"/>',
+  "x-L16": '<path d="M32 10v42M18 52h28M14 20h36"/><path d="M14 20 8 34h12ZM50 20l-6 14h12Z"/><circle cx="32" cy="10" r="2.6" fill="currentColor"/>',
+  "x-L17": '<rect x="14" y="10" width="36" height="44" rx="4"/><path d="M26 10v-2h12v2M20 22h24M20 30h24M20 38h14" stroke-width="2.4"/><path d="M36 44l4 4 8-9" stroke-width="3"/>',
+  "x-L18": '<path d="M20 10c16 8 16 14 4 22M44 10c-16 8-16 14-4 22" stroke-width="2.6"/><path d="M14 52 30 36M50 52 34 36" stroke-width="3.4"/><circle cx="14" cy="52" r="4"/><circle cx="50" cy="52" r="4"/>',
+  "x-L19": '<path d="M10 16h26v16H22l-7 6v-6h-5Z"/><path d="M30 36h24v14h-5v6l-7-6H30Z" fill="currentColor" opacity=".55"/><path d="M16 24h14" stroke-width="2.4"/>',
   "meijin": '<path d="M15 44 17 20l9 11 6-14 6 14 9-11 2 24Z"/><path d="M15 49h34" stroke-width="3.4"/><circle cx="17" cy="19" r="2.4" fill="currentColor"/><circle cx="32" cy="16" r="2.8" fill="currentColor"/><circle cx="47" cy="19" r="2.4" fill="currentColor"/><circle cx="32" cy="36" r="3.4" fill="#F0606B" stroke="none"/>',
   "s-muso": '<path d="M15 49 47 17M49 49 17 17" stroke-width="3"/><path d="M19 39l6 6M45 39l-6 6" stroke-width="3.4"/><path d="M12 52l5-5M52 52l-5-5" stroke-width="4.4"/>',
   "s-shinsoku": '<path d="M37 7 18 35h12l-5 22 22-31H35l6-19Z" fill="currentColor"/><path d="M9 22h7M7 30h8M10 38h6" stroke-width="2" opacity=".7"/>',
@@ -3245,10 +3270,10 @@ function wireWeb() {
 }
 
 /* ---------- views: concept frequency map from old exams ---------- */
-const TOPIC_LEC = { T01: "gen388-L01", T02: "gen388-L02", T03: "gen388-L03", T04: "gen388-L04", T05: "gen388-L05", T06: "gen388-L05", T07: "gen388-L06" };
+const TOPIC_LEC = { T01: "gen388-L01", T02: "gen388-L02", T03: "gen388-L03", T04: "gen388-L04", T05: "gen388-L05", T06: "gen388-L07", T07: "gen388-L06", T08: "gen388-L08", T10: "gen388-L09", T11: "gen388-L10", T12: "gen388-L12", T13: "gen388-L15", T14: "gen388-L13", T15: "gen388-L14", T16: "gen388-L18", T17: "gen388-L11", T18: "gen388-L17", T19: "gen388-L19", T20: "gen388-L16" };
 /* ---------- old-exam practice: seniors' recalled exams, kept apart from the main bank (own attempts in gen388:oe-att, no titles or stats) ---------- */
 const OE = { data: null, loading: false, err: null, S: null, f: { coh: new Set(), lec: new Set(), type: "mcq", keyed: true, mode: "tutor", only: "all" } };
-const OELEC = { L01: "โครงสร้างจีโนม", L02: "Transcription", L03: "Translation", L04: "Gene variations", L05: "Single gene", L06: "Complex/Non-Mendelian", L07: "Pedigree", L08: "Chromosome", L09: "Conventional testing", L10: "NGS", other: "หัวข้ออื่น" };
+const OELEC = { L01: "โครงสร้างจีโนม", L02: "Transcription", L03: "Translation", L04: "Gene variations", L05: "Single gene", L06: "Complex/Non-Mendelian", L07: "Pedigree", L08: "Chromosome", L09: "Conventional testing", L10: "NGS", L11: "Pharmacogenetics", L12: "Developmental", L13: "Genetic screening", L14: "Biochemical/NBS", L15: "Cancer genetics", L16: "Ethics", L17: "Illness script", L18: "Recombinant DNA/Gene therapy", L19: "Genetic counseling", other: "หัวข้ออื่น" };
 const oeAtt = () => (lsGetJ("oe-att") || {}).items || [];
 function oeLast(id) { const a = oeAtt().filter(x => x.id === id); return a[a.length - 1] || null; }
 async function oeLoad() {
