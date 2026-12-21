@@ -2559,11 +2559,12 @@ function vWrite(qid, p) {
 /* ---------- views: review (mistake log) ---------- */
 function vReview() {
   const now = Date.now(), ms = Object.entries(U.mistakes).filter(([id]) => B.q[id]);
-  if (!ms.length) return `<section class="card msg">${pal(daruma(true, 90), "ยังไม่มีข้อผิด")}<h2>ยังไม่มีข้อที่ต้องทวน</h2><p>ข้อที่ตอบผิด กดดูเฉลย หรือติดธงไว้ จะมาอยู่ที่นี่ และวนกลับมาให้ทำซ้ำตามรอบทบทวน</p><button class="btn pri" data-go="home">ไปทำข้อสอบ</button></section>`;
+  if (!ms.length) return `<section class="card msg">${pal(daruma(true, 90), "ยังไม่มีข้อผิด")}<h2>ยังไม่มีข้อที่ต้องทวน</h2><p>ข้อที่ตอบผิด กดดูเฉลย หรือติดธงไว้ จะมาอยู่ที่นี่ และวนกลับมาให้ทำซ้ำตามรอบทบทวน</p><button class="btn pri" data-go="home">ไปทำข้อสอบ</button></section>${vOEReview()}`;
   const due = ms.filter(([, m]) => m.next_due_at <= now);
   const reasonTH = { incorrect: "ตอบผิด", revealed: "ดูเฉลย", flagged: "ติดธง", guessed: "เดาถูก" };
   let h = `<section class="card row">${pal(daruma(!due.length, 78), due.length ? `ทวนอีก ${due.length} ข้อ<br>ตาข้างที่สองรออยู่` : "ทวนครบแล้ว!<br>ระบายตาครบสองข้าง", "dar")}<div><h1 style="font-size:30px">ทวนข้อผิด</h1><div class="mut small">ทั้งหมด ${ms.length} ข้อ · ถึงกำหนดทวนวันนี้ ${due.length} ข้อ</div></div><span class="sp"></span>
     <div class="seg">${modeSeg()}</div><button class="btn pri" data-a="due" ${due.length ? "" : "disabled"}>ทวนที่ถึงกำหนด (${due.length})</button><button class="btn" data-a="allmist">ทวนทั้งหมด (${ms.length})</button></section>`;
+  h += vOEReview();
   const byL = {};
   ms.forEach(([id, m]) => (byL[qLec(id)] = byL[qLec(id)] || []).push([id, m]));
   for (const L of B.lectures) {
@@ -3279,7 +3280,20 @@ function oeLast(id) { const a = oeAtt().filter(x => x.id === id); return a[a.len
 async function oeLoad() {
   if (OE.data || OE.loading) return; OE.loading = true;
   try { const r = await fetch("data/oldexam.json"); if (!r.ok) throw r.status; OE.data = await r.json(); } catch (e) { OE.err = "โหลดข้อสอบเก่าไม่สำเร็จ ลองรีเฟรช"; }
-  OE.loading = false; if (ui.route === "oe") render();
+  OE.loading = false; if (ui.route === "oe" || ui.route === "review") render();
+}
+/* old-exam items whose latest attempt was wrong (only items with a key: KF and keyless ones can't be wrong) */
+function oeBadIds() {
+  if (!OE.data) return null;
+  const last = {}; oeAtt().forEach(a => { last[a.id] = a; });
+  return OE.data.items.filter(q => q.type !== "kf" && q.key != null && last[q.id] && !last[q.id].ok).map(q => q.id);
+}
+function vOEReview() {
+  if (!(OWNER || PUB)) return "";
+  if (!OE.data && !OE.err) oeLoad();
+  const ids = oeBadIds(), n = ids ? ids.length : null;
+  return `<section class="card row"><div><h2 style="font-size:19px">ข้อสอบเก่าที่ผิด</h2><div class="mut small">${n === null ? (OE.err ? esc(OE.err) : "กำลังนับ…") : n ? `ครั้งล่าสุดตอบผิด ${n} ข้อ (MCQ และควิซท้ายคาบ) · แยกจากรอบทวนของคลังหลัก` : "ยังไม่มีข้อสอบเก่าที่ตอบผิด"}</div></div><span class="sp"></span>
+    <button class="btn" data-go="oe">ไปหน้าข้อสอบเก่า</button><button class="btn red" data-a="oebad" ${n ? "" : "disabled"}>ทวนข้อสอบเก่าที่ผิด${n ? ` (${n})` : ""}</button></section>`;
 }
 const oeCohLabel = c => /q:/.test(c) ? "ควิซท้ายคาบ " + c.split(":")[1] : c.endsWith("f") ? "Formative " + c.slice(0, -1) : "รุ่น " + c;
 function oePool() {
@@ -3330,7 +3344,7 @@ function vOEQ() {
     <div class="small mut" style="margin-bottom:6px">ข้อที่รุ่นพี่จำมา อาจไม่ครบหรือไม่ตรงต้นฉบับ</div>`;
   if (q.fig_desc) h += `<div class="basis"><b>รูปประกอบในต้นฉบับ:</b> ${esc(q.fig_desc)}</div>`;
   if (q.type === "kf") {
-    h += `<div class="case">${esc(q.stem)}</div>` + q.parts.map((p, i) => { const sh = S.kf[q.id + "|" + i];
+    h += `<div class="case">${esc(q.stem)}</div>` + (q.kfnote && q.kfnote.length && Object.keys(S.kf).some(k => k.startsWith(q.id + "|")) ? `<div class="basis"><b>หมายเหตุจากพี่ (ตรวจเทียบสไลด์ปีนี้):</b>${q.kfnote.map(t => `<div>• ${esc(t)}</div>`).join("")}</div>` : "") + q.parts.map((p, i) => { const sh = S.kf[q.id + "|" + i];
       return `<div class="part"><div class="stem">${/^\s*\d/.test(p.q) ? "" : `<b>${i + 1}.</b> `}${esc(p.q)}</div>${sh ? `<div class="ex">${p.src === "slides" ? `<b style="color:var(--pine)">คำตอบ:</b> ${esc(p.answer)} <span class="chip on" style="font-size:12px">พี่เฉลยเอง (อิงสไลด์) ไม่ใช่เฉลยทางการ</span>${p.why ? `<div class="mut small">${esc(p.why)}</div>` : ""}` : p.answer ? `<b style="color:var(--pine)">คำตอบจากเฉลยรุ่นพี่:</b> ${esc(p.answer)}` : `<span class="warn">ไม่มีเฉลยส่วนนี้</span>`}${p.doubt ? `<div class="basis"><b>หมายเหตุจากพี่:</b> ${esc(p.doubt.answer)} · ${esc(p.doubt.why)}</div>` : ""}</div>` : `<div class="row"><span class="sp"></span><button class="btn sm" data-oekf="${i}">ดูคำตอบ</button></div>`}</div>`; }).join("");
   } else {
     const a = S.ans[q.id];
@@ -3523,6 +3537,7 @@ document.addEventListener("click", e => {
     case "cshuf": { if (CS.ord) CS.ord = null; else { const ids = GW.nodes.map(n => n.id); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } CS.ord = ids; } CS.i = 0; CS.flip = false; return render(); }
     case "wrshow": { const q = ui.S.items[ui.S.idx], w = ui.S.wr[q] = ui.S.wr[q] || {}; (w[t.dataset.part] = w[t.dataset.part] || {}).shown = true; return render(); }
     case "selfok": case "selfbad": { const q = ui.S.items[ui.S.idx], p = parts(B.q[q]).find(x => x.part_id === t.dataset.part); return choose(q, p.part_id, a === "selfok" ? p.correct_answer : "__w"); }
+    case "oebad": { const ids = oeBadIds(); if (!ids || !ids.length) return; OE.S = { ids, idx: 0, mode: "tutor", ans: {}, kf: {}, chk: {}, done: false }; window.scrollTo(0, 0); return ui.route === "oe" ? render() : go("oe"); }
     case "due": return startSession(allIds().filter(q => U.mistakes[q] && U.mistakes[q].next_due_at <= Date.now()), null);
     case "allmist": return startSession(allIds().filter(q => U.mistakes[q]), null);
     case "lecmist": return startSession(B.lectures.find(l => l.lecture_id === id).qids.filter(q => U.mistakes[q]), id);
