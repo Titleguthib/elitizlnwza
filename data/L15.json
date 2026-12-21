@@ -539,7 +539,7 @@
     "Genetics of Cancer",
     "Hereditary cancer syndromes & red flags"
    ],
-   "stem": "ชายอายุ 38 ปี สุขภาพดี มีพี่สาวเป็นมะเร็งลำไส้ใหญ่เมื่ออายุ 41 ปี และตรวจพบ germline pathogenic variant ของ MSH2 (Lynch syndrome) ข้อใดเหมาะสมที่สุดสำหรับชายคนนี้",
+   "stem": "ชายอายุ 38 ปี สุขภาพดี มีพี่สาวเป็นมะเร็งลำไส้ใหญ่เมื่ออายุ 41 ปี ตรวจพบว่าพี่สาวมี germline pathogenic variant ของ MSH2 (Lynch syndrome) ส่วนชายคนนี้ยังไม่เคยตรวจยีน ข้อใดเหมาะสมที่สุดสำหรับชายคนนี้",
    "options": [
     {
      "id": "a",
