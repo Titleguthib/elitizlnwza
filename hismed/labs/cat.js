@@ -34,13 +34,13 @@ function rig(svg) {
   idle(1); return { pose, idle };
 }
 
-let data = null; const ver = () => (document.querySelector('script[src*="labs/cat.js"]') || { src: "?v=1" }).src.split("?")[1];
-const lines = () => data || (data = fetch("data/voice.json?" + ver()).then(r => { if (!r.ok) throw Error("voice"); return r.json(); }).catch(e => { data = null; throw e; }));
+const base = ((document.currentScript && document.currentScript.getAttribute("src")) || "").split("labs/")[0]; let data = null; const ver = () => (document.querySelector('script[src*="labs/cat.js"]') || { src: "?v=1" }).src.split("?")[1];
+const lines = () => data || (data = fetch(base + "data/voice.json?" + ver()).then(r => { if (!r.ok) throw Error("voice"); return r.json(); }).catch(e => { data = null; throw e; }));
 /* loudness 0..1 at time t: one digit per 1/25 s, smoothed */
 const level = (l, t) => { if (!l || t < 0 || t > l.d) return 0; const x = t * 25, i = Math.floor(x), a = +(l.e[i] || 0), b = +(l.e[i + 1] || 0); return (a + (b - a) * (x - i)) / 9; };
 function say(id) {
-  const a = new Audio(`voice/${id}.mp3?${ver()}`); let l = null, dead = false; a.preload = "auto"; lines().then(v => { l = v[id]; }).catch(() => {});
+  const a = new Audio(`${base}voice/${id}.mp3?${ver()}`); let l = null, dead = false; a.preload = "auto"; lines().then(v => { l = v[id]; }).catch(() => {});
   const started = a.play(); return { audio: a, started, level: () => dead || a.paused ? 0 : level(l, a.currentTime), stop() { dead = true; a.pause(); a.removeAttribute("src"); } };
 }
-window.NeoCat = { rig, lines, level, say, url: id => `voice/${id}.mp3?${ver()}` };
+window.NeoCat = { rig, lines, level, say, url: id => `${base}voice/${id}.mp3?${ver()}` };
 })();

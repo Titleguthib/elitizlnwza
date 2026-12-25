@@ -2,7 +2,7 @@
  "name": "HisMed",
  "code": "388-102",
  "exam": "",
- "genome": "../",
+ "genome": "../genome/",
  "v": 9,
  "lectures": [
   {

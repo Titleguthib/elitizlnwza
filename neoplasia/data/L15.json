@@ -1,0 +1,922 @@
+{
+ "lecture": {
+  "lecture_id": "gen388-L15",
+  "display_name": "15 Genetics of Cancer",
+  "folder_id": "fld-gen388",
+  "sort_order": 15,
+  "source_file_ref": "Genome/Lectures/15 Genetics of Cancer/_notes.md",
+  "blueprint_tags": [
+   "Genetics of Cancer"
+  ],
+  "subtopics": [
+   "Cancer basics & multistep carcinogenesis",
+   "Oncogenes & activation mechanisms",
+   "Tumor suppressor genes & two-hit",
+   "Hereditary cancer syndromes & red flags",
+   "Environmental carcinogens & infections",
+   "Cancer genetic testing & precision therapy"
+  ]
+ },
+ "questions": [
+  {
+   "question_id": "L15-M01",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cancer basics & multistep carcinogenesis",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Cancer basics & multistep carcinogenesis"
+   ],
+   "stem": "ผลการทำ sequencing ของเนื้องอกลำไส้ใหญ่ก้อนหนึ่งพบความผิดปกติของ DNA หลายหมื่นตำแหน่ง แต่มีเพียงไม่กี่ตำแหน่งที่พบซ้ำๆ ในมะเร็งลำไส้ใหญ่รายอื่น และเป็นเป้าหมายของยามุ่งเป้า การกลายพันธุ์กลุ่มที่พบซ้ำและเป็นเป้ายานี้เรียกว่าอะไร",
+   "options": [
+    {
+     "id": "a",
+     "text": "Driver mutation"
+    },
+    {
+     "id": "b",
+     "text": "Passenger mutation"
+    },
+    {
+     "id": "c",
+     "text": "Germline mutation"
+    },
+    {
+     "id": "d",
+     "text": "Silent mutation"
+    },
+    {
+     "id": "e",
+     "text": "Mutational signature"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Driver mutation คือการกลายพันธุ์ที่จำเป็นต่อการเจริญเติบโตและการอยู่รอดของเซลล์มะเร็ง พบซ้ำในมะเร็งชนิดเดียวกัน และเป็นเป้าของยามุ่งเป้า [P13]",
+    "distractor_rationales": {
+     "b": "Passenger เกิดแบบสุ่มระหว่างทางและติดมากับ clone โดยไม่ได้ทำให้เป็นมะเร็ง จึงไม่ใช่ตัวที่พบซ้ำและเป็นเป้ายา [P13]",
+     "c": "Germline mutation คือการกลายพันธุ์ที่ติดตัวมาในทุกเซลล์ (hereditary cancer) ไม่ได้บอกว่ามีบทบาทผลักดันมะเร็งหรือเป็นเป้ายา [P16]",
+     "d": "Silent (synonymous) variant ไม่เปลี่ยนกรดอะมิโน ส่วนใหญ่ไม่มีผลต่อการเกิดมะเร็ง",
+     "e": "Mutational signature คือรูปแบบการกลายพันธุ์ที่สารก่อมะเร็ง เช่น บุหรี่หรือ UV ทิ้งไว้ ใช้ย้อนดูการสัมผัส ไม่ใช่ชื่อของกลุ่มที่เป็นเป้ายา [P12]"
+    },
+    "citation": "[P13]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M02",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cancer basics & multistep carcinogenesis",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Cancer basics & multistep carcinogenesis"
+   ],
+   "stem": "ชายอายุ 62 ปี สูบบุหรี่จัด เป็นมะเร็งปอด ตรวจก้อนพบ KRAS mutation แต่ตรวจเลือดไม่พบ mutation นี้ ลูกชายอายุ 30 ปีกังวลว่าจะได้รับยีนผิดปกติจากพ่อ ข้อใดตอบได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ไม่ถ่ายทอด เพราะเป็น somatic mutation ในเซลล์มะเร็ง"
+    },
+    {
+     "id": "b",
+     "text": "ถ่ายทอด 50% เพราะ oncogene เสียข้างเดียวก็ก่อโรคได้"
+    },
+    {
+     "id": "c",
+     "text": "ถ่ายทอด 25% เพราะมะเร็งปอดถ่ายทอดแบบ autosomal recessive"
+    },
+    {
+     "id": "d",
+     "text": "ถ่ายทอด 100% เพราะ mutation อยู่ในเซลล์ของพ่อทุกเซลล์"
+    },
+    {
+     "id": "e",
+     "text": "ไม่ถ่ายทอด เพราะ KRAS อยู่บนโครโมโซม X ของแม่เท่านั้น"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Sporadic cancer (90–95%) เกิดจาก somatic mutation เฉพาะในเซลล์ที่กลายเป็นมะเร็ง ไม่ถ่ายทอดสู่ลูก เพราะไม่พบในเซลล์สืบพันธุ์ ส่วน germline mutation (hereditary 5–10%) จึงถ่ายทอด 50% [P16]",
+    "distractor_rationales": {
+     "b": "50% ใช้กับ germline mutation แบบ autosomal dominant เท่านั้น ในรายนี้ตรวจเลือดไม่พบ mutation จึงไม่ใช่ germline [P16]",
+     "c": "ไม่ใช่ถ่ายทอดแบบ autosomal recessive และมะเร็งกรรมพันธุ์ส่วนใหญ่ถ่ายทอด autosomal dominant [P51]",
+     "d": "mutation พบเฉพาะในก้อน ไม่ได้อยู่ในทุกเซลล์ของพ่อ ดังนั้นไม่ใช่ 100%",
+     "e": "KRAS อยู่บนโครโมโซม 12 (12p) ไม่ใช่โครโมโซม X และเหตุผลที่ไม่ถ่ายทอดคือ somatic ไม่ใช่ตำแหน่งยีน [P60]"
+    },
+    "citation": "[P16]",
+    "relies_on_outside_knowledge": true,
+    "outside_knowledge_note": "ตำแหน่งโครโมโซม 12p ของ KRAS ปรากฏที่ P60 (แผนภาพ); การระบุว่า KRAS ไม่อยู่บน X เป็นความรู้ทั่วไป"
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M03",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cancer basics & multistep carcinogenesis",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Cancer basics & multistep carcinogenesis"
+   ],
+   "stem": "หญิง 52 ปี ส่องกล้องพบ adenoma ขนาดใหญ่ที่ลำไส้ใหญ่ ตัดออกทั้งหมด แพทย์อธิบายว่ามะเร็งลำไส้ใหญ่พัฒนาแบบ multistep จาก adenoma จนเป็น carcinoma เหตุการณ์ทางพันธุกรรมใดอยู่ช่วงท้ายสุด ก่อนที่ late adenoma จะกลายเป็น carcinoma",
+   "options": [
+    {
+     "id": "a",
+     "text": "การสูญเสียหรือกลายพันธุ์ของ APC ที่ 5q"
+    },
+    {
+     "id": "b",
+     "text": "การกระตุ้น KRAS oncogene ที่ 12p"
+    },
+    {
+     "id": "c",
+     "text": "การสูญเสีย tumor suppressor gene บน 18q"
+    },
+    {
+     "id": "d",
+     "text": "การสูญเสียหรือกลายพันธุ์ของ TP53 ที่ 17p"
+    },
+    {
+     "id": "e",
+     "text": "DNA hypomethylation ในเยื่อบุที่แบ่งตัวมากขึ้น"
+    }
+   ],
+   "correct_answer": "d",
+   "explanation": {
+    "correct_rationale": "ตามแผนภาพ adenoma–carcinoma sequence ลำดับคือ APC loss → DNA hypomethylation → KRAS activation → loss ของ TSG บน 18q → loss/mutation ของ TP53 (17p) ซึ่งเกิดใน late adenoma ก่อนเป็น carcinoma [P60]",
+    "distractor_rationales": {
+     "a": "APC loss เป็นเหตุการณ์แรกสุดที่เริ่มต้นกระบวนการ [P60]",
+     "b": "KRAS activation เกิดในช่วง early adenoma [P60]",
+     "c": "การสูญเสีย TSG บน 18q เกิดใน intermediate adenoma ก่อน TP53 [P60]",
+     "e": "Hypomethylation เกิดตั้งแต่ระยะ hyperproliferative epithelium ซึ่งเป็นช่วงต้น [P60]"
+    },
+    "citation": "[P60]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M04",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Oncogenes & activation mechanisms",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Oncogenes & activation mechanisms"
+   ],
+   "stem": "ชายอายุ 58 ปี มีต่อมน้ำเหลืองโตหลายตำแหน่งแบบไม่เจ็บ ตรวจชิ้นเนื้อเป็น follicular lymphoma และพบ t(14;18)(q32;q21) กลไกใดอธิบายการเกิดมะเร็งในรายนี้ได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "ยีน BCL2 อยู่ใต้ enhancer ของ IGH จึงแสดงออกเกินและเซลล์ไม่ตาย"
+    },
+    {
+     "id": "b",
+     "text": "เกิด fusion gene ที่สร้างโปรตีน tyrosine kinase ทำงานตลอดเวลา"
+    },
+    {
+     "id": "c",
+     "text": "ยีน BAX เสียหน้าที่ทั้งสองอัลลีลตามสมมติฐาน two-hit ของ Knudson"
+    },
+    {
+     "id": "d",
+     "text": "ยีน MYC ย้ายไปอยู่ใต้ enhancer ของ IGH จึงเร่งการแบ่งเซลล์"
+    },
+    {
+     "id": "e",
+     "text": "ยีน CCND1 amplification ผลักเซลล์ผ่านด่าน G1 ไปสู่ S phase"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "t(14;18) ย้าย BCL2 (anti-apoptotic) ไปอยู่ใต้ enhancer ของ immunoglobulin heavy chain → BCL2 overexpress → ยับยั้ง intrinsic apoptosis เซลล์ที่ควรตายจึงอยู่รอด [P30]",
+    "distractor_rationales": {
+     "b": "การสร้าง fusion kinase เป็นกลไกของ BCR::ABL1 ใน CML ไม่ใช่ t(14;18) [P34]",
+     "c": "BAX เป็น pro-apoptotic (loss of function ทำตัวเหมือน TSG) แต่ไม่ใช่กลไกของ t(14;18) [P29–P30]",
+     "d": "t(8;14) ย้าย MYC ไปใต้ IGH ใน Burkitt lymphoma ไม่ใช่ follicular lymphoma [P36]",
+     "e": "CCND1 overexpression พบใน mantle cell lymphoma และ breast carcinoma ไม่ใช่กลไกนี้ [P28]"
+    },
+    "citation": "[P30]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M05",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Oncogenes & activation mechanisms",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Oncogenes & activation mechanisms"
+   ],
+   "stem": "เซลล์มะเร็งตับอ่อนรายหนึ่งมี KRAS missense mutation ที่ codon 12 เซลล์นี้ส่งสัญญาณให้แบ่งตัวต่อเนื่อง แม้ไม่มี growth factor มากระตุ้น ข้อใดอธิบายสถานะของโปรตีน RAS ได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "จับ GTP ค้างและปิดสวิตช์ไม่ลง จึงส่งสัญญาณต่อเนื่อง"
+    },
+    {
+     "id": "b",
+     "text": "จับ GDP ค้างอยู่ จึงไม่ตอบสนองต่อ GEF ที่ถูกกระตุ้น"
+    },
+    {
+     "id": "c",
+     "text": "ขาด tyrosine kinase domain จึงจับคู่ receptor ไม่ได้"
+    },
+    {
+     "id": "d",
+     "text": "สูญเสียหน้าที่ทั้งสองอัลลีลตามสมมติฐาน two-hit"
+    },
+    {
+     "id": "e",
+     "text": "ถูกปิดการแสดงออกโดย promoter hypermethylation"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "RAS เป็นสวิตช์: GDP = OFF, GTP = ON; KRAS mutation ที่ codon 12/13/61 ทำให้ RAS-GTP เปิดตลอดเวลาและส่งสัญญาณ proliferation แม้ไม่มี growth factor [P23–P24]",
+    "distractor_rationales": {
+     "b": "RAS-GDP คือสถานะ inactive ซึ่งตรงข้ามกับผลของ mutation นี้ [P23–P24]",
+     "c": "RAS เป็นโปรตีนส่งสัญญาณต่อจาก receptor ไม่ได้มี tyrosine kinase domain และไม่ต้องจับคู่ [P21–P23]",
+     "d": "Oncogene เป็น gain of function เสียข้างเดียวก็พอ ไม่ใช่ two-hit [P19]",
+     "e": "Promoter hypermethylation เป็นกลไกปิด tumor suppressor ไม่ใช่กลไกกระตุ้น oncogene [P47]"
+    },
+    "citation": "[P23–P24]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M06",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Oncogenes & activation mechanisms",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Oncogenes & activation mechanisms"
+   ],
+   "stem": "นักศึกษาเปรียบเทียบผู้ป่วย CML ที่พบ t(9;22) กับผู้ป่วย Burkitt lymphoma ที่พบ t(8;14) ข้อใดอธิบายความแตกต่างของกลไกจาก translocation ทั้งสองได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "t(9;22) ได้ fusion kinase ที่ทำงานตลอด ส่วน t(8;14) ทำให้ MYC ปกติแสดงออกมากเกิน"
+    },
+    {
+     "id": "b",
+     "text": "t(9;22) ทำให้ MYC ปกติแสดงออกมากเกิน ส่วน t(8;14) ได้ fusion kinase ที่ทำงานตลอด"
+    },
+    {
+     "id": "c",
+     "text": "ทั้งสอง translocation สร้างยีนลูกผสมใหม่ โดยต่างกันเพียงยีนคู่ที่มาต่อกัน"
+    },
+    {
+     "id": "d",
+     "text": "ทั้งสอง translocation ทำให้ยีนเป้าหมายสูญเสียหน้าที่ และต้องเสียทั้งสองอัลลีล"
+    },
+    {
+     "id": "e",
+     "text": "ทั้งสอง translocation ทำให้มีจำนวนสำเนายีนเพิ่มหลายเท่า จนโปรตีนมากเกิน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Translocation ก่อมะเร็งได้ 2 แบบ: สร้างยีนลูกผสม (BCR::ABL1 ใน CML ได้ kinase active ตลอด) หรือย้ายยีนไปอยู่ใต้ promoter/enhancer ที่แรง (MYC::IGH ใน Burkitt ทำให้ MYC แสดงออกตลอด) [P33–P36]",
+    "distractor_rationales": {
+     "b": "กลับด้านกัน: MYC::IGH เป็นการย้ายยีนใต้ enhancer ส่วน BCR::ABL1 เป็น fusion gene [P36]",
+     "c": "Burkitt ไม่ได้สร้าง fusion gene แต่ย้าย MYC ไปทำงานภายใต้ IGH [P36]",
+     "d": "Translocation ให้ผล gain of function (activating) ไม่ใช่ loss of function/two-hit [P33]",
+     "e": "Gene amplification เป็นกลไกที่สามซึ่งต่างจาก translocation (เช่น HER2, MYCN) [P33]"
+    },
+    "citation": "[P33–P36]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M07",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Tumor suppressor genes & two-hit",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Tumor suppressor genes & two-hit"
+   ],
+   "stem": "หญิงอายุ 40 ปี เป็นมะเร็งลำไส้ใหญ่ ตรวจเนื้องอกพบการกลายพันธุ์สะสมจำนวนมากกระจายทั่วจีโนม และตรวจเลือดพบ germline pathogenic variant ของ MLH1 ยีนนี้จัดเป็นยีนต้านมะเร็งกลุ่มใดและทำหน้าที่อะไร",
+   "options": [
+    {
+     "id": "a",
+     "text": "Caretaker ซ่อม DNA ที่จับคู่เบสผิด เสียแล้ว mutation สะสมเร็ว"
+    },
+    {
+     "id": "b",
+     "text": "Gatekeeper ควบคุมการแบ่งเซลล์โดยตรงและสั่งเซลล์ผิดปกติให้ตาย"
+    },
+    {
+     "id": "c",
+     "text": "Proto-oncogene ควบคุมการแบ่งเซลล์ปกติและกลายพันธุ์แบบ gain of function"
+    },
+    {
+     "id": "d",
+     "text": "Gatekeeper กระตุ้นการแบ่งเซลล์ผ่านตัวรับ tyrosine kinase บนเยื่อหุ้มเซลล์"
+    },
+    {
+     "id": "e",
+     "text": "Oncogene กลุ่ม anti-apoptotic ที่ยับยั้ง intrinsic apoptosis pathway"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "MMR genes (MLH1, MSH2, MSH6, PMS2) เป็น caretaker tumor suppressor ซ่อม DNA ที่จับคู่เบสผิด เมื่อเสียแล้ว mutation สะสมเร็วขึ้นทั้งจีโนม [P39, P59]",
+    "distractor_rationales": {
+     "b": "คำอธิบายนี้เป็นของ gatekeeper (เช่น RB1, TP53, APC) ไม่ใช่ MMR [P39]",
+     "c": "Proto-oncogene เป็นยีนปกติที่เมื่อกลายพันธุ์แบบ GOF จึงเป็น oncogene — MLH1 เป็น tumor suppressor loss of function [P19, P48]",
+     "d": "การกระตุ้นการแบ่งเซลล์ผ่าน RTK เป็นหน้าที่ของ oncogene กลุ่ม growth factor receptor [P21]",
+     "e": "BCL-2 เป็นตัวอย่าง anti-apoptotic oncogene ซึ่ง MLH1 ไม่เกี่ยวข้อง [P30]"
+    },
+    "citation": "[P39, P59]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M08",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Tumor suppressor genes & two-hit",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Tumor suppressor genes & two-hit"
+   ],
+   "stem": "เด็กหญิงอายุ 2 ปี เป็น retinoblastoma ทั้งสองข้าง ตรวจเลือดพบ RB1 pathogenic variant 1 อัลลีล แต่ในเนื้องอกไม่พบ wild-type allele เหลือเฉพาะอัลลีลที่กลายพันธุ์ ข้อใดอธิบาย second hit ในก้อนนี้ตามสมมติฐานของ Knudson ได้ดีที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Loss of heterozygosity ทำให้เซลล์จอตาเสียอัลลีลปกติ"
+    },
+    {
+     "id": "b",
+     "text": "Gain of function ของอัลลีลปกติจนทำงานเกินปกติ"
+    },
+    {
+     "id": "c",
+     "text": "Gene amplification ของอัลลีลกลายพันธุ์จนได้ผลผลิตเกิน"
+    },
+    {
+     "id": "d",
+     "text": "ได้รับ germline variant ชุดที่สองจากพ่อหรือแม่อีกฝ่าย"
+    },
+    {
+     "id": "e",
+     "text": "ไวรัสปิดการแสดงออกของ RB1 ในทุกเซลล์ของร่างกาย"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "LOH คือการสูญเสีย wild-type allele ที่ยังปกติในเซลล์ที่มี germline mutation ของ TSG อยู่แล้ว 1 ข้าง จึงเป็น second hit (กลไก: nondisjunction, mitotic recombination, gene conversion, deletion, point mutation) ตัวอย่างคลาสสิกคือ RB1 [P40, P43]",
+    "distractor_rationales": {
+     "b": "TSG เป็น loss of function ไม่ใช่ gain of function และ hit ที่สองคือการเสียอัลลีลปกติ [P17, P43]",
+     "c": "Amplification เป็นกลไกกระตุ้น oncogene ไม่ใช่การปิด TSG [P32–P33]",
+     "d": "ถ้าได้ germline ชุดที่สองจะพบ variant 2 อัลลีลในเลือดด้วย แต่ในรายนี้เลือดมีเพียง 1 อัลลีล (hit ที่สองเกิดใน somatic cell จอตา) [P40, P42]",
+     "e": "การเสียอัลลีลปกติเกิดเฉพาะในเซลล์จอตาที่กลายเป็นก้อน ไม่ได้เกิดในทุกเซลล์และไม่ใช่การติดเชื้อ [P42]"
+    },
+    "citation": "[P40, P43]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M09",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Tumor suppressor genes & two-hit",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Tumor suppressor genes & two-hit"
+   ],
+   "stem": "ชายอายุ 70 ปี เป็น myelodysplastic syndrome และได้รับ decitabine ผลตรวจเซลล์ไขกระดูกพบ tumor suppressor gene ถูกปิดการแสดงออกทั้งที่ลำดับเบสปกติ ข้อใดอธิบายกลไกและเหตุผลของการใช้ยาได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "Promoter hypermethylation ปิดยีนซึ่งนับเป็น hit ที่สอง ยาลด methylation เพื่อให้ยีนกลับมาทำงาน"
+    },
+    {
+     "id": "b",
+     "text": "Promoter hypomethylation ปิดยีนซึ่งนับเป็น hit ที่สอง ยาเพิ่ม methylation เพื่อให้ยีนกลับมาทำงาน"
+    },
+    {
+     "id": "c",
+     "text": "Global hypermethylation ทำให้จีโนมไม่เสถียร ยาเพิ่ม methylation ที่ promoter ของ oncogene"
+    },
+    {
+     "id": "d",
+     "text": "Deletion ของ tumor suppressor gene ทั้งสองอัลลีล ยาเข้าไปทดแทนยีนที่หายไปในเซลล์"
+    },
+    {
+     "id": "e",
+     "text": "Point mutation แบบ loss of function ที่ promoter ยาแก้ไขลำดับเบสที่กลายพันธุ์"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "เซลล์มะเร็งมี global hypomethylation (ทำให้ genomic instability) ร่วมกับ promoter hypermethylation ของ TSG ทำให้ยีนถูก silence โดยไม่ต้องกลายพันธุ์ และนับเป็น hit ที่สองได้; hypomethylating agents (azacitidine, decitabine) ใช้ใน MDS/AML [P47]",
+    "distractor_rationales": {
+     "b": "การปิดยีนเกิดจาก hyper-methylation ที่ promoter ไม่ใช่ hypomethylation และยาทำหน้าที่ลด methylation [P47]",
+     "c": "Global เป็น hypomethylation ไม่ใช่ hypermethylation และยาไม่ได้เพิ่ม methylation [P47]",
+     "d": "โจทย์ระบุว่าลำดับเบสปกติ จึงไม่ใช่ deletion และยากลุ่มนี้ไม่ได้ทดแทนยีน [P47]",
+     "e": "โจทย์ระบุว่าลำดับเบสปกติ จึงไม่ใช่ point mutation และยาไม่ได้แก้ลำดับเบส [P47]"
+    },
+    "citation": "[P47]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M10",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Hereditary cancer syndromes & red flags",
+   "difficulty": "easy",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Hereditary cancer syndromes & red flags"
+   ],
+   "stem": "ข้อใดเป็นประวัติครอบครัวที่มี red flag ของมะเร็งกรรมพันธุ์ชัดเจนที่สุดและควรส่งปรึกษาพันธุศาสตร์",
+   "options": [
+    {
+     "id": "a",
+     "text": "หญิง 36 ปี เป็นมะเร็งเต้านมสองข้าง แม่เป็นมะเร็งรังไข่ และป้าเป็นมะเร็งเต้านม"
+    },
+    {
+     "id": "b",
+     "text": "ปู่อายุ 82 ปี เป็นมะเร็งต่อมลูกหมาก และไม่มีญาติคนอื่นเป็นมะเร็ง"
+    },
+    {
+     "id": "c",
+     "text": "ชายอายุ 70 ปี สูบบุหรี่ 40 ปี เป็นมะเร็งปอด และไม่มีญาติคนใดเป็นมะเร็ง"
+    },
+    {
+     "id": "d",
+     "text": "ญาติห่างต่างฝั่ง 3 คน เป็นมะเร็งคนละชนิดเมื่ออายุเกิน 75 ปีทุกคน"
+    },
+    {
+     "id": "e",
+     "text": "หญิง 68 ปี เป็นมะเร็งปากมดลูกจาก HPV และไม่มีญาติเป็นมะเร็งเลย"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Red flags ได้แก่ อายุน้อย, ญาติหลายคนฝั่งเดียวกัน, มะเร็งกลุ่มที่ไปด้วยกัน (เต้านม–รังไข่–ตับอ่อน), เป็นสองข้าง, หลายชนิดในคนเดียว, มะเร็งที่พบได้ยาก — ครอบครัวนี้มีอายุน้อย สองข้าง และเต้านม–รังไข่ฝั่งแม่ [P53]",
+    "distractor_rationales": {
+     "b": "มะเร็งต่อมลูกหมากอายุมากรายเดียว ไม่มี red flag (ต้องเป็นหลายคน/อายุน้อย) [P53]",
+     "c": "มะเร็งปอดในผู้สูบบุหรี่หนักอายุมากเป็น sporadic ที่อธิบายด้วยสิ่งแวดล้อม [P66]",
+     "d": "ญาติห่างต่างฝั่ง ชนิดต่างกัน และอายุมาก เข้าได้กับ sporadic/multifactorial มากกว่า [P52–P53]",
+     "e": "มะเร็งปากมดลูกจากเชื้อ HPV มีสาเหตุจากการติดเชื้อ ไม่มีประวัติครอบครัว [P71]"
+    },
+    "citation": "[P53]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M11",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Hereditary cancer syndromes & red flags",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Hereditary cancer syndromes & red flags"
+   ],
+   "stem": "ชายอายุ 38 ปี สุขภาพดี มีพี่สาวเป็นมะเร็งลำไส้ใหญ่เมื่ออายุ 41 ปี ตรวจพบว่าพี่สาวมี germline pathogenic variant ของ MSH2 (Lynch syndrome) ส่วนชายคนนี้ยังไม่เคยตรวจยีน ข้อใดเหมาะสมที่สุดสำหรับชายคนนี้",
+   "options": [
+    {
+     "id": "a",
+     "text": "ตรวจ variant เดียวกับพี่สาว ถ้าพบให้ส่องกล้องเร็วและบ่อยกว่าปกติ"
+    },
+    {
+     "id": "b",
+     "text": "ไม่ต้องตรวจ เพราะ Lynch syndrome ถ่ายทอดทางสายแม่เท่านั้นเสมอ"
+    },
+    {
+     "id": "c",
+     "text": "ตรวจ karyotype เพื่อหา Philadelphia chromosome ในเม็ดเลือดขาวก่อน"
+    },
+    {
+     "id": "d",
+     "text": "รอจนอายุ 50 ปีแล้วคัดกรองมะเร็งลำไส้ใหญ่ตามเกณฑ์ประชากรทั่วไป"
+    },
+    {
+     "id": "e",
+     "text": "ผ่าตัดลำไส้ใหญ่ป้องกันทันทีโดยยังไม่ต้องตรวจยีนยืนยัน"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "Lynch syndrome เป็น autosomal dominant ญาติสายตรง (พี่น้อง) มีโอกาส 50% จึงควรตรวจเฉพาะตำแหน่ง variant ที่พบในครอบครัว และถ้าพบต้องส่องกล้องเร็วกว่าและบ่อยกว่าคนทั่วไป [P2, P56, P59]",
+    "distractor_rationales": {
+     "b": "Lynch เป็น autosomal dominant ถ่ายทอดได้ทั้งพ่อและแม่ (ผู้ชายก็เป็นพาหะ) [P51, P54]",
+     "c": "Philadelphia chromosome เป็นของ CML ไม่เกี่ยวกับ Lynch [P34]",
+     "d": "ญาติผู้มี variant ต้องเริ่มส่องกล้องเร็วกว่าคนทั่วไป ไม่ใช่รอถึงเกณฑ์ประชากร [P2]",
+     "e": "การผ่าตัดลำไส้ใหญ่ป้องกันเป็นแนวทางของ FAP (polyp หลายพัน) ไม่ใช่ Lynch และต้องยืนยันผลยีนก่อน [P58–P59]"
+    },
+    "citation": "[P2, P56, P59]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M12",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Hereditary cancer syndromes & red flags",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Hereditary cancer syndromes & red flags"
+   ],
+   "stem": "เด็กชายอายุ 3 ปี เป็น soft tissue sarcoma แม่เป็นมะเร็งเต้านมเมื่ออายุ 31 ปี ลุงฝั่งแม่เป็นเนื้องอกสมองเมื่ออายุ 35 ปี และเป็น sarcoma เมื่ออายุ 19 ปี ข้อใดระบุยีนที่น่าสงสัยและข้อควรระวังในการดูแลได้ถูกต้อง",
+   "options": [
+    {
+     "id": "a",
+     "text": "TP53 ควรหลีกเลี่ยงการฉายรังสีที่ไม่จำเป็น"
+    },
+    {
+     "id": "b",
+     "text": "RB1 ควรส่องกล้องลำไส้ใหญ่ตั้งแต่วัยรุ่น"
+    },
+    {
+     "id": "c",
+     "text": "APC ควรผ่าตัดลำไส้ใหญ่ป้องกันเมื่ออายุราว 20 ปี"
+    },
+    {
+     "id": "d",
+     "text": "BRCA1 ควรตรวจ karyotype เพื่อหา Philadelphia chromosome"
+    },
+    {
+     "id": "e",
+     "text": "RET ควรตรวจ HER2 amplification ในเนื้องอก"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "รูปแบบ sarcoma + เต้านมอายุน้อย + สมอง ในหลายคนและหลายรุ่นคือ Li-Fraumeni syndrome (germline TP53, AD, ครึ่งหนึ่งเป็นก่อนอายุ 30) — ควรหลีกเลี่ยงการฉายรังสีโดยไม่จำเป็น [P46]",
+    "distractor_rationales": {
+     "b": "RB1 เกี่ยวกับ retinoblastoma/osteosarcoma และการส่องกล้องลำไส้ไม่ใช่การดูแลที่เกี่ยวข้อง [P41–P42]",
+     "c": "APC เป็น FAP (polyp ในลำไส้) ซึ่งไม่ตรงกับรูปแบบ sarcoma–เต้านม–สมอง [P58]",
+     "d": "BRCA1 ให้เต้านม–รังไข่ และ Philadelphia chromosome เป็นของ CML ไม่ใช่การดูแลผู้ป่วยกลุ่มนี้ [P34, P54]",
+     "e": "RET เป็น oncogene ใน MEN2 (medullary thyroid) และ HER2 ไม่เกี่ยวกับกลุ่มนี้ [P61]"
+    },
+    "citation": "[P46]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M13",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Hereditary cancer syndromes & red flags",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Hereditary cancer syndromes & red flags"
+   ],
+   "stem": "หญิง 30 ปี พี่สาวตรวจพบ BRCA1 pathogenic variant ข้อมูลความเสี่ยงสะสมถึงอายุ 80 ปี: ประชากรทั่วไป เต้านม 12% รังไข่ 2%; BRCA1 carrier เต้านม 72% รังไข่ 44%; BRCA2 carrier เต้านม 69% รังไข่ 17% ถ้าเธอเป็น BRCA1 carrier ความเสี่ยงมะเร็งรังไข่สะสมเป็นกี่เท่าของคนทั่วไป และข้อใดแปลผลถูก",
+   "options": [
+    {
+     "id": "a",
+     "text": "ประมาณ 22 เท่า และความเสี่ยงนี้ยังไม่ถึง 100% ตาม incomplete penetrance"
+    },
+    {
+     "id": "b",
+     "text": "ประมาณ 2 เท่า และความเสี่ยงนี้ยังไม่ถึง 100% ตาม incomplete penetrance"
+    },
+    {
+     "id": "c",
+     "text": "ประมาณ 6 เท่า และความเสี่ยงนี้ยังไม่ถึง 100% ตาม incomplete penetrance"
+    },
+    {
+     "id": "d",
+     "text": "ประมาณ 8 เท่า และความเสี่ยงนี้ยังไม่ถึง 100% ตาม incomplete penetrance"
+    },
+    {
+     "id": "e",
+     "text": "ประมาณ 44 เท่า และความเสี่ยงนี้ยังไม่ถึง 100% ตาม incomplete penetrance"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ความเสี่ยงรังไข่ของ BRCA1 carrier = 44% ÷ 2% = 22 เท่า และเป็น incomplete penetrance (ได้รับยีนแล้วไม่ได้แปลว่าเป็นมะเร็งทุกคน) [P51, P54–P55]",
+    "distractor_rationales": {
+     "b": "≈2 เท่า ไม่ตรงกับการคำนวณ 44 ÷ 2 (อาจสับกับ 2% ของคนทั่วไป) [P55]",
+     "c": "≈6 เท่า คือ 72 ÷ 12 = ความเสี่ยงมะเร็งเต้านม ไม่ใช่รังไข่ [P55]",
+     "d": "≈8 เท่า ใกล้ 17 ÷ 2 = 8.5 ซึ่งเป็นรังไข่ของ BRCA2 ไม่ใช่ BRCA1 [P55]",
+     "e": "≈44 เท่า เกิดจากหารด้วย 1% ซึ่งไม่ใช่ความเสี่ยงพื้นฐานของคนทั่วไป (2%) [P55]"
+    },
+    "citation": "[P51, P54–P55]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M14",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Environmental carcinogens & infections",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Environmental carcinogens & infections"
+   ],
+   "stem": "หญิงอายุ 55 ปี จากจังหวัดขอนแก่น กินปลาส้มที่หมักไม่ได้ที่เป็นประจำมาหลายสิบปี มาด้วยตัวเหลือง ตาเหลือง น้ำหนักลด ตรวจพบ cholangiocarcinoma กลไกใดที่พยาธิ Opisthorchis viverrini ก่อมะเร็งได้ถูกต้องที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "อักเสบเรื้อรังในท่อน้ำดี ทำให้เซลล์แบ่งซ่อมแซมซ้ำและสะสม mutation"
+    },
+    {
+     "id": "b",
+     "text": "สอดจีโนมเข้า DNA ของเซลล์ท่อน้ำดีและสร้างโปรตีนยับยั้ง p53"
+    },
+    {
+     "id": "c",
+     "text": "หลั่ง aflatoxin ที่ทำให้เกิด TP53 mutation ที่ codon 249 ซ้ำๆ"
+    },
+    {
+     "id": "d",
+     "text": "สร้าง reverse transcriptase แทรกตัวข้าง proto-oncogene เปิดค้างไว้"
+    },
+    {
+     "id": "e",
+     "text": "ทำให้เกิด germline mutation ที่ถ่ายทอดไปสู่ลูกหลานได้"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "พยาธิใบไม้ตับอยู่ในท่อน้ำดีทำให้อักเสบเรื้อรังนานหลายสิบปี → เซลล์แบ่งตัวซ่อมแซมบ่อย → สะสมการกลายพันธุ์ → cholangiocarcinoma (อุบัติการณ์สูงสุดในโลกที่ภาคอีสาน) [P73]",
+    "distractor_rationales": {
+     "b": "การสอดจีโนมและโปรตีนยับยั้ง p53/RB เป็นกลไกของ DNA virus เช่น HPV (E6/E7) ไม่ใช่พยาธิ [P72]",
+     "c": "Aflatoxin มาจากเชื้อราบนถั่ว/ธัญพืช ไม่ใช่จากพยาธิ [P86]",
+     "d": "Reverse transcriptase/insertional mutagenesis เป็นกลไกของ retrovirus [P72]",
+     "e": "การติดพยาธิก่อ somatic mutation ในเซลล์ท่อน้ำดี ไม่ได้ก่อ germline mutation ที่ถ่ายทอดได้ [P16]"
+    },
+    "citation": "[P73]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-M15",
+   "lecture_id": "gen388-L15",
+   "format": "mcq",
+   "source": "newly-generated",
+   "subtopic": "Cancer genetic testing & precision therapy",
+   "difficulty": "hard",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Cancer genetic testing & precision therapy"
+   ],
+   "stem": "หญิง 45 ปี เป็นมะเร็งรังไข่ ส่งชิ้นเนื้อตรวจ NGS cancer panel แบบ tumor-only พบ BRCA1 pathogenic variant แพทย์ต้องการทราบว่าควรเสนอตรวจญาติสายตรงหรือไม่ ขั้นตอนใดเหมาะสมที่สุด",
+   "options": [
+    {
+     "id": "a",
+     "text": "ตรวจตัวอย่างเลือด เพื่อยืนยันว่า variant เป็น germline ก่อนเสนอตรวจญาติ"
+    },
+    {
+     "id": "b",
+     "text": "เสนอตรวจญาติทันที เพราะ variant ที่พบในก้อนต้องเป็น germline เสมอ"
+    },
+    {
+     "id": "c",
+     "text": "ไม่ต้องทำเพิ่ม เพราะ variant ที่พบในก้อนถือเป็น somatic จึงไม่เกี่ยวกับญาติ"
+    },
+    {
+     "id": "d",
+     "text": "ตรวจ karyotype ของก้อนซ้ำ เพื่อแยกว่า variant เป็น germline หรือ somatic"
+    },
+    {
+     "id": "e",
+     "text": "ตรวจ chromosomal microarray จากก้อน เพราะแยก germline ได้โดยตรง"
+    }
+   ],
+   "correct_answer": "a",
+   "explanation": {
+    "correct_rationale": "ต้องแยกให้ชัดว่า variant เป็น somatic (เฉพาะก้อน) หรือ germline (ติดตัวและถ่ายทอดได้) การตรวจเฉพาะก้อน (tumor-only) แยกไม่ออก ถ้าสงสัย germline เช่น BRCA1/2 ต้องยืนยันจากเลือด ก่อนตรวจญาติเฉพาะตำแหน่งนั้น [P75, P93]",
+    "distractor_rationales": {
+     "b": "Variant ในก้อนอาจเป็น somatic หรือ germline ก็ได้ จึงเสนอตรวจญาติทันทีไม่ได้ [P93]",
+     "c": "BRCA1/2 ในก้อนอาจเป็น germline ก็ได้ จึงเมินความเกี่ยวข้องกับญาติไม่ได้ [P93]",
+     "d": "Karyotype มองระดับโครโมโซมใหญ่ ไม่ใช่ระดับลำดับเบสและไม่แยก germline/somatic [P15, P75]",
+     "e": "CMA ดู copy number และไม่ได้ระบุ germline/somatic ของ point variant [P75, P92]"
+    },
+    "citation": "[P75, P93]",
+    "relies_on_outside_knowledge": false,
+    "outside_knowledge_note": null
+   },
+   "dup_check": {
+    "result": "kept"
+   }
+  },
+  {
+   "question_id": "L15-K01",
+   "lecture_id": "gen388-L15",
+   "format": "kf",
+   "source": "newly-generated",
+   "subtopic": "Hereditary cancer syndromes & red flags",
+   "difficulty": "medium",
+   "blueprint_tags": [
+    "Genetics of Cancer",
+    "Hereditary cancer syndromes & red flags"
+   ],
+   "stem": "หญิงอายุ 41 ปี ได้รับการวินิจฉัย endometrial cancer เมื่อ 2 เดือนก่อน เมื่ออายุ 38 ปีเคยเป็นมะเร็งลำไส้ใหญ่ ส่องกล้องครั้งนั้นพบติ่งเนื้อเพียง 2 ติ่ง แม่เป็นมะเร็งลำไส้ใหญ่เมื่ออายุ 47 ปี น้าสาวของเธอ (พี่น้องของแม่) เป็นมะเร็งเยื่อบุโพรงมดลูกเมื่ออายุ 50 ปี น้องสาวอายุ 29 ปีสุขภาพดี ผู้ป่วยถามว่าน้องสาวควรทำอย่างไร",
+   "parts": [
+    {
+     "part_id": "1",
+     "prompt": "การวินิจฉัยโรคกรรมพันธุ์ที่น่าจะเป็นมากที่สุดคืออะไร",
+     "options": [
+      {
+       "id": "a",
+       "text": "Lynch syndrome (hereditary nonpolyposis CRC)"
+      },
+      {
+       "id": "b",
+       "text": "Familial adenomatous polyposis (APC)"
+      },
+      {
+       "id": "c",
+       "text": "Li-Fraumeni syndrome (germline TP53)"
+      },
+      {
+       "id": "d",
+       "text": "Hereditary breast and ovarian cancer (HBOC)"
+      },
+      {
+       "id": "e",
+       "text": "Multifactorial sporadic cancer จาก GWAS variant"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "มะเร็งลำไส้ใหญ่ร่วมกับเยื่อบุโพรงมดลูก อายุน้อย หลายคนในครอบครัวฝั่งเดียวกัน และติ่งเนื้อน้อย เข้าได้กับ Lynch syndrome [P53, P59]",
+      "distractor_rationales": {
+       "b": "FAP มีติ่งเนื้อหลายร้อยถึงพันติ่ง แต่รายนี้พบเพียง 2 ติ่ง [P58]",
+       "c": "Li-Fraumeni ให้ sarcoma เต้านม สมอง ต่อมหมวกไต และ leukemia ไม่ใช่ลำไส้–มดลูก [P46]",
+       "d": "HBOC ให้เต้านม รังไข่ ตับอ่อน ลูกหมาก ไม่ใช่ลำไส้–มดลูก [P61]",
+       "e": "GWAS variant เพิ่มความเสี่ยงเพียงเล็กน้อย (OR <2) ไม่อธิบายรูปแบบนี้ได้ [P52]"
+      },
+      "citation": "[P53, P58, P59]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "2",
+     "prompt": "ความผิดปกติทางโมเลกุลใดอธิบายการเกิดมะเร็งหลายแห่งในอายุน้อยของผู้ป่วยรายนี้ได้ดีที่สุด",
+     "options": [
+      {
+       "id": "a",
+       "text": "Germline variant ของยีน MMR ทำให้ซ่อมเบสจับคู่ผิดไม่ได้"
+      },
+      {
+       "id": "b",
+       "text": "Germline variant ของ APC ที่ทำให้เกิด polyp ในลำไส้จำนวนมาก"
+      },
+      {
+       "id": "c",
+       "text": "Germline variant ของ TP53 ทำให้ไม่หยุดเซลล์ที่ DNA เสียหาย"
+      },
+      {
+       "id": "d",
+       "text": "Somatic KRAS mutation ที่ codon 12 เฉพาะในเซลล์ก้อนมะเร็ง"
+      },
+      {
+       "id": "e",
+       "text": "Germline gain of function ของ RET oncogene กระตุ้นการแบ่งเซลล์"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "Lynch เกิดจาก germline variant ของ MMR genes (MLH1, MSH2, MSH6, PMS2) ซึ่งเป็น caretaker เมื่อเสียแล้ว DNA ที่จับคู่ผิดไม่ถูกซ่อม mutation สะสมเร็ว (microsatellite instability) [P39, P59]",
+      "distractor_rationales": {
+       "b": "APC เป็นสาเหตุของ FAP ซึ่งมี polyp หลายพัน [P58]",
+       "c": "TP53 เป็นสาเหตุของ Li-Fraumeni ซึ่งให้มะเร็งต่างชนิด [P46]",
+       "d": "Somatic mutation ไม่ถ่ายทอดและไม่อธิบายประวัติครอบครัว [P16]",
+       "e": "RET เป็น oncogene ใน MEN2 (medullary thyroid) ไม่ใช่ Lynch [P61]"
+      },
+      "citation": "[P39, P59]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    },
+    {
+     "part_id": "3",
+     "prompt": "ข้อใดเป็นคำแนะนำที่เหมาะสมที่สุดสำหรับน้องสาวอายุ 29 ปี",
+     "options": [
+      {
+       "id": "a",
+       "text": "ปรึกษาพันธุศาสตร์ โดยตรวจยีนในพี่สาวที่ป่วยก่อน เมื่อพบ variant จึงตรวจตำแหน่งเดียวกันในน้อง ถ้าพบให้ส่องกล้องเร็วขึ้น"
+      },
+      {
+       "id": "b",
+       "text": "ยังไม่ต้องทำอะไรจนถึงอายุ 50 ปีแล้วคัดกรองตามเกณฑ์ประชากรทั่วไป"
+      },
+      {
+       "id": "c",
+       "text": "ตรวจ BRCA1/BRCA2 เพราะมะเร็งนี้ถ่ายทอดผ่านยีนกลุ่มเดียวกัน"
+      },
+      {
+       "id": "d",
+       "text": "ผ่าตัดลำไส้ใหญ่ป้องกันทันทีทั้งที่ยังไม่ทราบผลตรวจยีนของครอบครัว"
+      },
+      {
+       "id": "e",
+       "text": "ตรวจ karyotype เพื่อหาความผิดปกติของโครโมโซมในเม็ดเลือด"
+      }
+     ],
+     "correct_answer": "a",
+     "explanation": {
+      "correct_rationale": "น้องสาวมีโอกาส 50% ที่จะได้รับยีน (autosomal dominant) ควรปรึกษาพันธุศาสตร์และตรวจเฉพาะตำแหน่ง variant ที่พบในครอบครัว ถ้าพบต้องส่องกล้องลำไส้ใหญ่เร็วกว่าและบ่อยกว่าคนทั่วไป [P2, P56, P59]",
+      "distractor_rationales": {
+       "b": "การรอถึงอายุ 50 ปีล่าช้าเกินไปสำหรับผู้ที่อาจเป็นพาหะ Lynch [P2]",
+       "c": "BRCA1/2 เป็นยีนของ HBOC ไม่ใช่ Lynch [P54, P61]",
+       "d": "การผ่าตัดป้องกันทันทีเป็นแนวทางของ FAP ไม่ใช่ Lynch และต้องมีผลยีนก่อน [P58]",
+       "e": "Karyotype ไม่เกี่ยวกับการวินิจฉัย Lynch ซึ่งเป็น variant ระดับยีน [P75]"
+      },
+      "citation": "[P2, P56, P59]",
+      "relies_on_outside_knowledge": false,
+      "outside_knowledge_note": null
+     }
+    }
+   ],
+   "dup_check": {
+    "result": "kept"
+   }
+  }
+ ]
+}
