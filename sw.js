@@ -1,7 +1,7 @@
 /* เนโกะเซนเซ offline support: network first (so updates arrive at once), cache as fallback when offline */
-const CACHE = "neko-v2";
+const CACHE = "neko-v3";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png",
-  "genome/", "genome/manifest.webmanifest", "hismed/data/index.json", "hismed/data/voice.json", "data/index.json", "data/graph.json", "data/oldstats_public.json"];
+  "genome/", "genome/manifest.webmanifest", "hismed/", "digital/data/index.json", "digital/data/voice.json", "hismed/data/index.json", "hismed/data/voice.json", "data/index.json", "data/graph.json", "data/oldstats_public.json"];
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
@@ -10,8 +10,10 @@ self.addEventListener("install", e => {
     try {
       const idx = await (await fetch("data/index.json", { cache: "reload" })).json();
       await Promise.all((idx.files || []).map(f => c.add(new Request("data/" + f, { cache: "reload" })).catch(() => {})));
-      const his = await (await fetch("hismed/data/index.json", { cache: "reload" })).json();
-      await Promise.all(his.lectures.filter(l => l.file).map(l => c.add(new Request("hismed/data/" + l.file, { cache: "reload" })).catch(() => {})));
+      for (const s of ["digital", "hismed"]) {
+        const ix = await (await fetch(s + "/data/index.json", { cache: "reload" })).json();
+        await Promise.all(ix.lectures.filter(l => l.file).map(l => c.add(new Request(s + "/data/" + l.file, { cache: "reload" })).catch(() => {})));
+      }
     } catch (err) { /* offline at install: pages get cached as they load */ }
     self.skipWaiting();
   })());
@@ -42,7 +44,7 @@ self.addEventListener("fetch", e => {
       if (res.ok) c.put(r, res.clone()).catch(() => {});
       return res;
     } catch (err) {
-      const hit = await c.match(r, { ignoreSearch: true }) || (r.mode === "navigate" && !/\/neoplasia\//.test(u.pathname) ? await c.match(/\/genome\b/.test(u.pathname) ? "genome/" : "index.html") : null);
+      const hit = await c.match(r, { ignoreSearch: true }) || (r.mode === "navigate" ? await c.match((/\b(genome|digital|hismed|neoplasia)\//.exec(u.pathname) || ["index.html"])[0]) : null);
       if (hit) return hit;
       throw err;
     }

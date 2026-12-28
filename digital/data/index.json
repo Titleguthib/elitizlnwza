@@ -1,0 +1,83 @@
+{
+ "name": "Digital",
+ "code": "977-358",
+ "exam": "",
+ "genome": "../genome/",
+ "v": 3,
+ "lectures": [
+  {
+   "id": "D01",
+   "name": "กฎหมายและทักษะดิจิทัล",
+   "src": "สไลด์ L01.1-L01.4 รุ่น 52",
+   "file": "D01.json"
+  },
+  {
+   "id": "D02",
+   "name": "เทคโนโลยีทางการแพทย์",
+   "src": "สไลด์ L02 รุ่น 52",
+   "file": "D02.json"
+  },
+  {
+   "id": "D03",
+   "name": "ความมั่นคงปลอดภัย",
+   "src": "สไลด์ L03 รุ่น 52",
+   "file": "D03.json"
+  },
+  {
+   "id": "D04",
+   "name": "หุ่นยนต์ทางการแพทย์",
+   "src": "สไลด์ L04 รุ่น 52",
+   "file": "D04.json"
+  },
+  {
+   "id": "D05",
+   "name": "Python",
+   "src": "สไลด์ L05 รุ่น 52",
+   "file": "D05.json"
+  },
+  {
+   "id": "D06",
+   "name": "วิเคราะห์และแสดงภาพข้อมูล",
+   "src": "สไลด์ L06 รุ่น 52",
+   "file": "D06.json"
+  },
+  {
+   "id": "D07",
+   "name": "แนะนำ AI",
+   "src": "สไลด์ L07 รุ่น 52",
+   "file": "D07.json"
+  },
+  {
+   "id": "D08",
+   "name": "Machine Learning",
+   "src": "สไลด์ L08 รุ่น 52",
+   "file": "D08.json"
+  },
+  {
+   "id": "D09",
+   "name": "การสืบค้นข้อมูล",
+   "src": "สไลด์ L09 รุ่น 52",
+   "file": "D09.json"
+  },
+  {
+   "id": "D10",
+   "name": "Natural Language Processing",
+   "src": "สไลด์ L10 รุ่น 52",
+   "file": "D10.json"
+  },
+  {
+   "id": "D11",
+   "name": "Deep Learning",
+   "src": "สไลด์ L11 รุ่น 52",
+   "file": "D11.json"
+  },
+  {
+   "id": "D12",
+   "name": "การประมวลผลภาพ",
+   "src": "สไลด์ L12 รุ่น 52",
+   "file": "D12.json"
+  }
+ ],
+ "hismed": "../hismed/",
+ "neoplasia": "../neoplasia/"
+}

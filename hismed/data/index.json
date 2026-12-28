@@ -72,5 +72,6 @@
    "file": "H11.json"
   }
  ],
+ "digital": "../",
  "neoplasia": "../neoplasia/"
 }

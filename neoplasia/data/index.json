@@ -52,5 +52,6 @@
    "file": null
   }
  ],
- "hismed": "../"
+ "digital": "../",
+ "hismed": "../hismed/"
 }
