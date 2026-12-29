@@ -907,7 +907,7 @@ body:has(.catpop) .head2>div+*{visibility:hidden}
 .cshow .fin{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(860px,calc(100vw - 24px));background:#fff;border:4px solid #2B2622;border-radius:26px;padding:16px;display:grid;gap:14px;visibility:hidden}.cshow.end .fin{visibility:visible}.cshow.end .say,.cshow.end .skip{visibility:hidden}.cshow .six{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cshow .six button{display:flex;align-items:center;gap:9px;min-height:46px;border:0;background:#F8EFDC;color:#2B1A12;border-radius:12px;padding:6px 10px;font-size:15px;font-weight:600;text-align:left;line-height:1.25}.cshow .six button:hover{background:#F0DFBB}.cshow .six i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700}.cshow .two{display:flex;gap:10px;justify-content:center}.cshow .fin .btn{min-height:46px;background:#F6EAD0;color:#2B1A12;border-color:transparent}.cshow .fin .btn.pri{background:#0F3B4C;color:#fff}
 @media(max-width:600px){.cshow .say{min-height:150px;padding:12px 16px}.cshow .six{grid-template-columns:1fr 1fr}.cshow .six button{font-size:14px;padding:6px 8px;gap:7px}.cshow .six i{width:26px;height:26px}.cshow .lab{font-size:15px;top:64px}.cshow .fin{padding:12px;gap:10px}}
 .tourband{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:var(--band,#3B2D63);color:var(--band-ink,#fff);border-radius:20px;padding:14px 22px;margin-bottom:18px}.tourband h3{margin:0;font-size:20px}.tourband p{margin:2px 0 0;opacity:.86}@media(max-width:600px){.tourband{grid-template-columns:auto minmax(0,1fr);padding:14px 16px}.tourband .btn{grid-column:1/-1}}
-.gbox .gen{font-weight:600;margin:0 0 4px}.gbox .gen+p{color:var(--mut)}
+.gbox .gen{font-size:13.5px;color:var(--mut);margin:0 0 4px}.gbox .gen+p{color:var(--ink);font-weight:500}
 /* ---- cutscene ---- */
 .cine{position:fixed;inset:0;z-index:999;background:#040C10;color:#EFFBF8;opacity:0;transition:opacity .5s;overflow:hidden}.cine.in{opacity:1}.cine.out{opacity:0;pointer-events:none}.cine canvas{position:absolute;inset:0;width:100%;height:100%}
 .cine .bar{position:absolute;left:0;right:0;height:9vh;background:#000;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}.cine .bar.t{top:0;transform:translateY(-100%)}.cine .bar.b{bottom:0;transform:translateY(100%)}.cine.on .bar{transform:none}
@@ -944,6 +944,13 @@ body:has(.catpop) .head2>div+*{visibility:hidden}
 .petals.sj path,.petals.sj circle,.petals.sj ellipse{opacity:1}.petals.sj{opacity:.8}
 @media(max-width:900px){.funhub{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.omirow.sj .omi{flex:1 0 100%;max-width:none}.funhub{gap:8px}.funhub button{flex-direction:column;align-items:flex-start;padding:12px}.shf{grid-template-columns:1fr 1fr}.today .side .plq{flex:0 1 auto;min-width:0}.today .side .count{white-space:nowrap;flex:none}.head2{flex-wrap:wrap}.head2>div:first-child{flex:1 1 200px}}
+/* design review 2026-12-29: control edges at 3:1, hover not mistaken for chosen, the peeking cat clear of the bottom menu */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root{--ctl:color-mix(in srgb,var(--mut) 72%,var(--paper))}.opt,.pk,.inp,.bots button,.opt .L{border-color:var(--ctl)}
+.opts .opt:not(:disabled):not(.pick):hover{border-color:var(--mut);background:color-mix(in srgb,var(--sub) 60%,var(--paper))}.opts .opt.pick:not(:disabled),.opts .opt.pick:not(:disabled):hover{background:var(--ai-soft);box-shadow:inset 0 0 0 1px var(--ai)}
+.btn.pri:disabled{opacity:1;background:var(--sub);color:var(--mut);border-color:var(--ctl)}
+.picn{margin:6px 0 0;font-size:14px;color:var(--band-mut)}.picn .cinel{font-size:14px}
+@media(max-width:720px){.tab{font-size:12.5px}.peek{bottom:calc(66px + env(safe-area-inset-bottom))}.peek.on,.peek.on:hover{transform:none}.peek svg{width:50px;height:auto}}
 
 </style>
 </head>
@@ -956,6 +963,7 @@ body:has(.catpop) .head2>div+*{visibility:hidden}
 </div></header>
 <main id="app"><p class="mut">กำลังเปิดชั้นตลับ…</p></main>
 <dialog class="sheetd" id="dlg" aria-labelledby="dlgt"></dialog>
+<div class="vh" id="live" role="status" aria-live="polite"></div>
 <script>
 (async () => {
 "use strict";
@@ -1192,7 +1200,7 @@ const seeded = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c
 const shelf = () => `<section class="shelf">${LABS.map(L => `<button data-go="lab/${L[0]}"><span class="im">${art(L[0])}</span><span class="tx"><b>${L[1]}</b><small>${L[2]}</small>${stamped(L) ? "<em>ได้ตราแล้ว</em>" : ""}</span></button>`).join("")}</section>`;
 
 /* ---------- windows ---------- */
-const resume = () => S && S.i < S.ids.length ? `<section class="card row"><b>มีชุดที่พักไว้ ข้อ ${S.i + 1} จาก ${S.ids.length}</b><span class="sp"></span><button class="btn pri" data-go="quiz">ทำต่อ</button></section>` : "";
+const resume = () => S && S.i < S.ids.length ? `<section class="card row"><div style="flex:1 1 180px;min-width:0"><b>ทำค้างไว้: ${esc(setName())}</b><div class="mut small">ข้อ ${S.i + 1} จาก ${S.ids.length}</div></div><button class="btn pri" data-go="quiz">ทำต่อ</button></section>` : "";
 function vHome() {
   const due = dueQ().length, nw = newQ().length, done = allQ.filter(rec).length, ok = allQ.filter(q => rec(q) && rec(q).ok).length, ex = BK.exam ? dayN(new Date(BK.exam + "T00:00")) - TODAY() : null, nx = LEC.find(l => newQ(l).length);
   const T = due ? ["ถึงรอบทวน", `ทวน ${due} ข้อก่อน`, "ข้อที่เคยผิดหรือยังไม่แน่ใจ นัดไว้ให้ขึ้นวันนี้", `<button class="btn pri lg" data-a="start" data-k="due">เริ่มทวน</button>`]
@@ -1210,9 +1218,9 @@ const SRCNOTE = "เนื้อหาทำจากสไลด์รุ่น
 function vLec(id) {
   const l = LEC.find(x => x.id === id); if (!l) return vHome(); const s = lst(l), subs = [...new Set(l.qs.map(q => q.subtopic))], L = LABS.find(x => x[0] === TOOL[id]); let n = 0;
   return `<div class="sec-h"><button class="btn sm ghost" data-go="home">${ic("back")} ชั้นตลับ</button></div>${head(esc(l.name), s.done ? `ทำแล้ว ${s.done} จาก ${s.n} ข้อ ถูก ${s.ok}` : `${s.n} ข้อ ยังไม่เริ่ม`)}${resume()}
+  <section class="card"><div class="row"><button class="btn pri" data-a="start" data-k="lec" data-id="${l.id}">${s.done && s.done < s.n ? "ทำข้อที่เหลือ" : "ทำทั้งบท"}</button><button class="btn" data-a="start" data-k="exam" data-id="${l.id}">จับเวลาแบบสอบจริง</button>${s.bad ? `<button class="btn" data-a="start" data-k="bad" data-id="${l.id}">เฉพาะข้อที่ผิด ${s.bad}</button>` : ""}</div></section>
   <details class="card fold" ${s.done ? "" : "open"}><summary>สรุปก่อนทำ</summary><ul class="notes">${l.notes.map(t => `<li>${cite(t)}</li>`).join("")}</ul><p class="mut small" style="margin:12px 0 0">จาก${esc(l.src)}</p></details>
-  <section class="card"><div class="row"><button class="btn pri" data-a="start" data-k="lec" data-id="${l.id}">${s.done && s.done < s.n ? "ทำข้อที่เหลือ" : "ทำทั้งบท"}</button><button class="btn" data-a="start" data-k="exam" data-id="${l.id}">จับเวลาแบบสอบจริง</button>${s.bad ? `<button class="btn" data-a="start" data-k="bad" data-id="${l.id}">เฉพาะข้อที่ผิด ${s.bad}</button>` : ""}</div>
-  ${subs.map(t => { const q = l.qs.filter(x => x.subtopic === t); return `<div class="subt"><h3>${esc(t)}</h3><span class="mut small">${q.length} ข้อ</span></div><div class="sheet">${q.map(x => { const r = rec(x); return `<button class="bub ${r ? r.ok ? "ok" : "bad" : ""}" data-a="one" data-id="${x.question_id}" aria-label="ข้อ ${++n}${r ? r.ok ? " ถูก" : " ผิด" : " ยังไม่ทำ"}">${n}</button>`; }).join("")}</div>`; }).join("")}</section>
+  <section class="card">${subs.map(t => { const q = l.qs.filter(x => x.subtopic === t); return `<div class="subt"><h3>${esc(t)}</h3><span class="mut small">${q.length} ข้อ</span></div><div class="sheet">${q.map(x => { const r = rec(x); return `<button class="bub ${r ? r.ok ? "ok" : "bad" : ""}" data-a="one" data-id="${x.question_id}" aria-label="ข้อ ${++n}${r ? r.ok ? " ถูก" : " ผิด" : " ยังไม่ทำ"}">${n}</button>`; }).join("")}</div>`; }).join("")}</section>
   <section class="list"><button class="lrow set" data-go="lab/${L[0]}"><span class="sq">${ic("drawer")}</span><span class="lt"><b>${L[1]}</b><small>${L[2]}</small></span><span class="chev">${ic("chev")}</span></button></section>`;
 }
 
@@ -1221,9 +1229,15 @@ let S = load("ses");
 if (S && !S.ids.every(i => Q[i])) S = null;
 const parts = q => q.format === "kf" ? q.parts.map(p => ({ ...p, multi: false })) : [{ part_id: "1", prompt: "", options: q.options, correct_answer: q.correct_answer, explanation: q.explanation }];
 const keep = () => save("ses", S);
-function start(k, id) {
+const setName = () => { if (S.name) return S.name; const n = [...new Set(S.ids.map(i => Q[i].L.name))]; return n.length === 1 ? n[0] : "ข้อจากหลายบท"; };
+let pend = null;
+function askSwap(k, id) {
+  pend = [k, id]; $("#dlg").innerHTML = `<div class="dh"><h2 id="dlgt">มีชุดที่ทำค้างไว้</h2><button class="btn sm ghost" data-a="shut" aria-label="ปิด">${ic("x")}</button></div><div class="db" style="padding-inline:20px"><p style="margin:0"><b>${esc(setName())}</b> ข้อ ${S.i + 1} จาก ${S.ids.length}</p><p class="mut" style="margin:0 0 10px">${S.exam ? "ชุดจับเวลายังไม่ได้ส่ง ถ้าเริ่มชุดใหม่ คำตอบในชุดนี้จะไม่ถูกนับ" : "ถ้าเริ่มชุดใหม่ ชุดนี้จะปิดไป ข้อที่ตอบแล้วยังนับอยู่"}</p><div class="row"><button class="btn pri" data-a="keepold">ทำชุดเดิมต่อ</button><button class="btn" data-a="swapnew">เริ่มชุดใหม่</button></div></div>`; $("#dlg").showModal();
+}
+function start(k, id, sure) {
+  if (!sure && S && S.i < S.ids.length && (S.exam || S.i || S.p || S.shown)) return askSwap(k, id);
   const l = LEC.find(x => x.id === id); let list = k === "due" ? dueQ() : k === "new" ? newQ().slice(0, 5) : k === "bad" ? l.qs.filter(q => rec(q) && !rec(q).ok) : k === "one" ? [Q[id]] : k === "mix" ? shuf(allQ).slice(0, 10) : k === "exam" ? shuf(l.qs) : newQ(l).length ? newQ(l) : l.qs;
-  if (!list.length) return go("home"); S = { ids: list.map(q => q.question_id), i: 0, p: 0, a: {}, pick: null, shown: false, exam: k === "exam", end: k === "exam" ? Date.now() + list.length * 9e4 : 0, back: k === "due" ? "review" : id && l ? "lec/" + id : "home" }; keep(); if (location.hash === "#quiz") render(true); else go("quiz");
+  if (!list.length) return go("home"); S = { name: { due: "ทวนข้อที่ถึงรอบ", new: "ข้อใหม่ 5 ข้อ", mix: "สุ่ม 10 ข้อ", one: "ข้อเดียว", bad: "ข้อที่ผิด · " + (l || {}).name, exam: "จับเวลา · " + (l || {}).name }[k] || l.name, ids: list.map(q => q.question_id), i: 0, p: 0, a: {}, pick: null, shown: false, exam: k === "exam", end: k === "exam" ? Date.now() + list.length * 9e4 : 0, back: k === "due" ? "review" : id && l ? "lec/" + id : "home" }; keep(); if (location.hash === "#quiz") render(true); else go("quiz");
 }
 const order = (q, p) => shuf(p.options, seeded(q.question_id + p.part_id));
 const cite = t => esc(t).replace(/\[([^\]]*P\d[^\]]*)\]/g, '<span class="mut small">[$1]</span>');
@@ -1236,9 +1250,9 @@ function vQuiz() {
   <section class="card"><div class="stem">${esc(q.stem)}</div>${q.code ? `<pre class="codeb"><code>${esc(q.code)}</code></pre>` : ""}${p.prompt ? `<p class="part">${P.length > 1 ? `ส่วนที่ ${S.p + 1} จาก ${P.length}: ` : ""}${esc(p.prompt)}</p>` : ""}<div class="opts" role="group" aria-label="ตัวเลือก">${o.map((x, i) => `<button class="opt ${S.shown ? x.id === p.correct_answer ? "right" : S.pick === x.id ? "wrong" : "" : S.pick === x.id ? "pick" : ""}" data-opt="${x.id}" aria-pressed="${S.pick === x.id}" ${S.shown ? "disabled" : ""}><span class="L">${"ABCDE"[i]}</span><span>${esc(x.text)}${S.shown ? `<small>${cite(x.id === p.correct_answer ? ex.correct_rationale || "" : dr[x.id] || "")}</small>` : ""}</span></button>`).join("")}</div>
   ${S.shown ? `<div class="reveal"><b>${ok ? "ถูกแล้ว" : `ยังไม่ใช่ คำตอบคือ ${"ABCDE"[o.findIndex(x => x.id === p.correct_answer)]}`}</b>${ex.relies_on_outside_knowledge ? `<p class="smp" style="margin-top:4px">มีความรู้นอกสไลด์: ${esc(ex.outside_knowledge_note || "")}</p>` : ""}<p class="mut small" style="margin:4px 0 0">อ้างอิง ${/^P\d/.test(ex.citation || "") ? esc(q.L.src) + " " : ""}${esc(ex.citation || "").replace(/^1\.(?=\d)/, "สไลด์ L01.").replace(/, P/g, ", ").replace(/(^| )P(?=\d)/g, "$1หน้า ")}</p>${!last ? '<div class="row" style="margin-top:12px"><button class="btn pri" style="flex:1" data-a="part">ส่วนต่อไป</button></div>' : whole ? `<p class="mut small" style="margin:4px 0 8px">แน่ใจแค่ไหน จะได้นัดทวนให้พอดี</p><div class="srsrow">${[["1", "เดาถูก"], ["2", "พอได้"], ["3", "แม่นแล้ว"]].map(([k, t]) => `<button class="btn" data-conf="${k}">${t}<span class="mut small">${gap(q, +k)} วัน</span></button>`).join("")}</div>` : '<p class="mut small" style="margin:4px 0 8px">ข้อนี้จะกลับมาพรุ่งนี้</p><button class="btn pri" style="width:100%" data-conf="0">ข้อต่อไป</button>'}</div>` : `<div class="row" style="margin-top:14px">${next}</div>${S.exam ? "" : `<div style="margin-top:10px">${F.hint(q)}</div>`}`}</section>`;
 }
-const gap = (q, k) => { const iv = (rec(q) || {}).iv || 0; return k <= 1 ? 1 : k === 2 ? Math.max(3, Math.round(iv * 1.6)) : Math.max(7, Math.round(iv * 2.4)); };
+const gap = (q, k, r = S && S.was !== undefined ? S.was : rec(q)) => { const iv = (r || {}).iv || 0; return k <= 1 ? 1 : k === 2 ? Math.max(3, Math.round(iv * 1.6)) : Math.max(7, Math.round(iv * 2.4)); };
 function grade(q, ok, k) { F.graded(q, ok, rec(q)); const r = rec(q) || { n: 0, w: 0 }, iv = ok ? gap(q, k) : 1; att[q.question_id] = { n: r.n + 1, w: r.w + (ok ? 0 : 1), ok, iv, due: TODAY() + iv, t: Date.now() }; save("att", att); const d = days[TODAY()] || (days[TODAY()] = [0, 0, 0]); d[0]++; if (ok) d[1]++; save("days", days); }
-function submit() { const q = Q[S.ids[S.i]], P = parts(q), p = P[S.p], ok = S.pick === p.correct_answer; (S.a[q.question_id] = S.a[q.question_id] || []).push(ok); if (!S.exam) { S.shown = true; F.cheer(ok); } else { if (S.p < P.length - 1) S.p++; else { S.i++; S.p = 0; } S.pick = null; if (S.i >= S.ids.length) finish(); } keep(); render(!S.shown); if (S.shown) { const e = $(".reveal"); if (e) e.scrollIntoView({ block: "nearest" }); } }
+function submit() { const q = Q[S.ids[S.i]], P = parts(q), p = P[S.p], ok = S.pick === p.correct_answer; (S.a[q.question_id] = S.a[q.question_id] || []).push(ok); if (!S.exam) { S.shown = true; F.cheer(ok); $("#live").textContent = ok ? "ถูกแล้ว" : `ยังไม่ใช่ คำตอบคือ ${(p.options.find(x => x.id === p.correct_answer) || {}).text || ""}`; if (S.p === P.length - 1) { const was = rec(q) || null; grade(q, S.a[q.question_id].every(Boolean), 1); S.was = was; } } else { if (S.p < P.length - 1) S.p++; else { S.i++; S.p = 0; } S.pick = null; if (S.i >= S.ids.length) finish(); } keep(); render(!S.shown); if (S.shown) { const e = $(".reveal"); if (e) e.scrollIntoView({ block: "nearest" }); } }
 function finish() { if (S.exam && !S.fin) { S.fin = true; S.ids.forEach(i => { const a = S.a[i] || []; grade(Q[i], a.length === parts(Q[i]).length && a.every(Boolean), 2); }); } }
 function vDone() {
   const R = S.ids.map(i => { const a = S.a[i] || []; return [Q[i], a.length === parts(Q[i]).length && a.every(Boolean)]; }), ok = R.filter(r => r[1]).length, bad = R.filter(r => !r[1]);
@@ -1277,8 +1291,8 @@ const api = { load: k => load("lab." + k), save: (k, v) => save("lab." + k, v), 
 let live = null, tick = 0, seq = 0;
 async function openLab(id) {
   const my = seq;
-  const L = EVERY.find(x => x[0] === id); if (!L) return go("labs"); had = stamped(L); app.innerHTML = `<div class="sec-h labtop"><button class="btn sm ghost" data-go="labs">${ic("back")} เครื่องมือฝึก</button><button class="btn sm" data-a="guide">วิธีเล่น</button></div>${head(L[1], L[2], pal(neko("happy", 58), L[6]))}<div id="labhost"><p class="mut">กำลังเปิด…</p></div>`;
-  try { for (const f of L[3]) await js(f); if (my !== seq) return; const h = $("#labhost"); live = window.DigLab[id].mount(h, api); window.__lab = live; if (!(load("guide") || {})[id]) guide(id); }
+  const L = EVERY.find(x => x[0] === id); if (!L) return go("labs"); had = stamped(L); app.innerHTML = `<div class="sec-h labtop"><button class="btn sm ghost" data-go="labs">${ic("back")} เครื่องมือฝึก</button><button class="btn sm ${(load("guide") || {})[id] ? "" : "pri"}" data-a="guide">${(load("guide") || {})[id] ? "วิธีเล่น" : "ให้แมวสอนวิธีเล่น"}</button></div>${head(L[1], L[2], pal(neko("happy", 58), L[6]))}<div id="labhost"><p class="mut">กำลังเปิด…</p></div>`;
+  try { for (const f of L[3]) await js(f); if (my !== seq) return; const h = $("#labhost"); live = window.DigLab[id].mount(h, api); window.__lab = live; }
   catch (e) { if (my !== seq) return; console.error(e); const h = $("#labhost"); if (h) h.innerHTML = `<section class="card"><p style="margin:0 0 12px">เปิดเครื่องมือนี้ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่</p><button class="btn" data-a="relab">ลองใหม่</button></section>`; }
 }
 /* ---------- how to play, the cat's tour, the opening film ---------- */
@@ -1449,9 +1463,13 @@ const F = (() => {
       dress: Object.keys(AVDEF).filter(k => a[k][0] !== AVDEF[k]).length + (s.prop && s.prop !== "none" ? 1 : 0), riv: Object.keys(s.riv).length, win: Object.values(s.ct.won || {}).some(r => r === 1) ? 1 : 0, done: allQ.filter(rec).length, all: allQ.length };
   }
   const worn = () => { const s = st(), t = TT.find(x => x.id === s.title); return t && s.got[t.id] ? t : null; };
+  /* nothing pops up over a question or a lab: rewards wait until the set ends or the page changes */
+  const midway = () => /^#lab\//.test(location.hash) || location.hash === "#quiz" && S && S.i < S.ids.length;
+  let owed = false, page0 = "";
   function checks() {
     const s = st(), o = s.draw[TODAY()]; let won = false;
-    if (o && !o.done && prog(o) >= o.n) { put(x => { x.draw[TODAY()].done = 1; }); won = true; const e = document.querySelector(".omi"); if (e) e.outerHTML = vDraw(); }
+    if (o && !o.done && prog(o) >= o.n) { put(x => { x.draw[TODAY()].done = 1; }); owed = true; const e = document.querySelector(".omi"); if (e) e.outerHTML = vDraw(); }
+    if (midway()) return; won = owed; owed = false;
     const f = facts(), fresh = TT.filter(t => { if (s.got[t.id] || !openT(t)) return false; const [a, b] = t.q(f); return b > 0 && a >= b; });
     if (fresh.length) { put(x => fresh.forEach(t => { x.got[t.id] = now(); })); toast(fresh); } else if (won) { fly(); toast([], `เก็บ${FC.draw.unit}วันนี้เข้า${FC.draw.shelf}แล้ว`); }
   }
@@ -1627,7 +1645,7 @@ const F = (() => {
     render();
   });
   const PAGES = { dress: vDress, play: vPlay, contest: vContest, duel: vDuel, titles: vTitles, rewards: vRewards };
-  return { bar, plaque, hub, setup, hint, click, graded, lab, cheer, fly, pages: PAGES, stamps: vStamps, before() { if (C3) { if (C3.ctl) C3.ctl.destroy(); C3 = null; } pc = null; checkin(); }, after(w) { deco(); if (w === "play") mount3(); checks(); } };
+  return { bar, plaque, hub, setup, hint, click, graded, lab, cheer, fly, pages: PAGES, stamps: vStamps, before() { if (page0 !== location.hash) { page0 = location.hash; document.querySelectorAll(".lanterns,.ttoast,.react").forEach(x => x.remove()); } if (C3) { if (C3.ctl) C3.ctl.destroy(); C3 = null; } pc = null; checkin(); }, after(w) { deco(); if (w === "play") mount3(); checks(); } };
 })();
 
 /* ---------- router ---------- */
@@ -1645,22 +1663,23 @@ const COVER = {
   digital: `<svg viewBox='0 0 52 64'><rect width='52' height='64' fill='#0F3B4C'/><g stroke='#7FD1C7' stroke-opacity='.3'><path d='M0 16H52M0 28H52M0 40H52M13 0V56M26 0V56M39 0V56'/></g><path d='M4 34h9l4-14 6 24 5-16 3 6h6' fill='none' stroke='#7FD1C7' stroke-width='2.600' stroke-linejoin='round' stroke-linecap='round'/><g fill='#F5B84B'><rect x='38' y='30' width='5' height='5'/><rect x='44' y='24' width='5' height='5'/><rect x='38' y='42' width='5' height='5'/></g><rect y='56' width='52' height='3' fill='#C7372F'/></svg>`,
   genome: `<svg viewBox='0 0 52 64'><rect width='52' height='64' fill='#2F4A3A'/><g fill='none' stroke='#F4F2E6' stroke-opacity='.22'><path d='M0 14q13-12 26 0t26 0M0 24q13-12 26 0t26 0'/></g><rect x='15' y='14' width='8' height='14' rx='4' fill='#5CC48A'/><rect x='15' y='27' width='8' height='22' rx='4' fill='#5CC48A'/><rect x='29' y='14' width='8' height='14' rx='4' fill='#F0606B'/><rect x='29' y='27' width='8' height='22' rx='4' fill='#C2CDBC'/><rect y='56' width='52' height='3' fill='#C7372F'/></svg>`,
   hismed: `<svg viewBox='0 0 52 64'><rect width='52' height='64' fill='#4A1710'/><g fill='none' stroke='#E3B04B' stroke-width='1.6' stroke-linejoin='round'><path d='M12 54v-5h3v-4h3v-4h16v4h3v4h3v5zM19 41c1-8 5-9 6-15h2c1 6 5 7 6 15zM24 26l2-14 2 14'/><circle cx='39' cy='17' r='6' fill='#E3B04B' fill-opacity='.3'/></g><rect y='56' width='52' height='3' fill='#C7372F'/></svg>`,
-  neoplasia: `<svg viewBox='0 0 52 64'><rect width='52' height='64' fill='#3A2170'/><g stroke='#F7C3DA' stroke-opacity='.7'><circle cx='18' cy='20' r='8' fill='#F2A9C4' fill-opacity='.45'/><circle cx='35' cy='19' r='8' fill='#F2A9C4' fill-opacity='.45'/><circle cx='17' cy='38' r='8' fill='#F2A9C4' fill-opacity='.45'/><circle cx='34' cy='38' r='11' fill='#C65A9B'/></g><g fill='#3A1D73'><circle cx='18' cy='20' r='3'/><circle cx='35' cy='19' r='3'/><circle cx='17' cy='38' r='3'/><circle cx='35' cy='39' r='6'/></g><rect y='56' width='52' height='3' fill='#C7372F'/></svg>`
+  neoplasia: `<svg viewBox='0 0 52 64'><rect width='52' height='64' fill='#3A2170'/><g stroke='#F7C3DA' stroke-opacity='.7'><circle cx='18' cy='20' r='8' fill='#F2A9C4' fill-opacity='.45'/><circle cx='35' cy='19' r='8' fill='#F2A9C4' fill-opacity='.45'/><circle cx='17' cy='38' r='8' fill='#F2A9C4' fill-opacity='.45'/><circle cx='34' cy='38' r='11' fill='#C65A9B'/></g><g fill='#3A1D73'><circle cx='18' cy='20' r='3'/><circle cx='35' cy='19' r='3'/><circle cx='17' cy='38' r='3'/><circle cx='35' cy='39' r='6'/></g><rect y='56' width='52' height='3' fill='#C7372F'/></svg>`,
+  microbe: `<svg viewBox='0 0 52 64'><rect width='52' height='64' fill='#1E3A8A'/><circle cx='26' cy='28' r='19' fill='#C0455A' stroke='#DCE7FF' stroke-width='2.500'/><path d='M15 21q11-6 22 0M16 25q10-5 20 0M34 24q6 8 1 16M31 40q-8 3-14-2' fill='none' stroke='#fff' stroke-opacity='.45' stroke-width='1.200' stroke-linecap='round'/><g fill='#FFF0C9'><circle cx='20' cy='32' r='2.600'/><circle cx='27' cy='30' r='2'/><circle cx='24' cy='38' r='2.200'/><circle cx='31' cy='35' r='1.600'/></g><rect y='56' width='52' height='3' fill='#C7372F'/></svg>`
 };
 function blocks() {
   const row = (k, n, s, href, on) => { const x = `<span class="cv">${COVER[k]}</span><span><b>${n}</b><small>${s}</small></span>`; return on ? `<button class="bk on" data-a="shut">${x}</button>` : href ? `<a class="bk" href="${esc(href)}">${x}<span>${ic("chev")}</span></a>` : `<div class="bk soon">${x}</div>`; };
-  $("#dlg").innerHTML = `<div class="dh"><h2 id="dlgt">เลือกวิชา</h2><button class="btn sm ghost" data-a="shut" aria-label="ปิด">${ic("x")}</button></div><div class="db">${row("genome", "Genome", "388-131", "digital/" + BK.genome)}${row("digital", esc(BK.name), `${esc(BK.code)} · ${LEC.length} บท ${allQ.length} ข้อ`, "", 1)}${row("hismed", "HisMed", "388-102 · เรียนต่อจาก Digital", "digital/" + BK.hismed)}${row("neoplasia", "Neoplasia", "388-141 · เรียนต่อจาก HisMed", "digital/" + BK.neoplasia)}<p class="smp" style="padding:8px 8px 0">ความคืบหน้าแยกกันแต่ละวิชา</p></div>`; $("#dlg").showModal();
+  $("#dlg").innerHTML = `<div class="dh"><h2 id="dlgt">เลือกวิชา</h2><button class="btn sm ghost" data-a="shut" aria-label="ปิด">${ic("x")}</button></div><div class="db">${row("genome", "Genome", "388-131", "digital/" + BK.genome)}${row("digital", esc(BK.name), `${esc(BK.code)} · ${LEC.length} บท ${allQ.length} ข้อ`, "", 1)}${row("hismed", "HisMed", "388-102 · เรียนต่อจาก Digital", "digital/" + BK.hismed)}${row("neoplasia", "Neoplasia", "388-141 · เรียนต่อจาก HisMed", "digital/" + BK.neoplasia)}${row("microbe", "Microbes", "Microbes and Parasites · เรียนต่อจาก Neoplasia", "digital/" + BK.microbe)}<p class="smp" style="padding:8px 8px 0">ความคืบหน้าแยกกันแต่ละวิชา</p></div>`; $("#dlg").showModal();
 }
 $("#logo").innerHTML = neko("happy", 28); $(".gear").innerHTML = ic("gear"); $("#blk").innerHTML = `<span>${esc(BK.name)}</span>${ic("chev")}`; $("#blk").setAttribute("aria-label", "เปลี่ยนวิชา ตอนนี้ " + BK.name);
 let petT = 0;
 document.addEventListener("click", e => {
   if (e.target === $("#dlg")) return $("#dlg").close(); const b = e.target.closest("button"); if (!b || !b.isConnected || b.closest("#labhost [id]") && !b.dataset.go || b.closest(".cine,.cshow")) return; const d = b.dataset;
   if (d.go) go(d.go); else if (d.opt) { S.pick = d.opt; keep(); const y = scrollY; render(); scrollTo(0, y); const n = document.querySelector(`[data-opt="${d.opt}"]`); if (n) n.focus({ preventScroll: true }); }
-  else if (d.conf) { const q = Q[S.ids[S.i]], a = S.a[q.question_id]; grade(q, a.every(Boolean), +d.conf); S.i++; S.p = 0; S.pick = null; S.shown = false; keep(); render(true); }
+  else if (d.conf) { const q = Q[S.ids[S.i]], a = S.a[q.question_id]; const all = a.every(Boolean), r = rec(q); if (S.was === undefined) grade(q, all, +d.conf); else if (all && r) { r.iv = gap(q, +d.conf); r.due = TODAY() + r.iv; save("att", att); } delete S.was; $("#live").textContent = ""; S.i++; S.p = 0; S.pick = null; S.shown = false; keep(); render(true); }
   else if (d.themeK) { prefs.theme = d.themeK; save("prefs", prefs); applyPrefs(); render(); } else if (d.palK) { prefs.pal = d.palK; save("prefs", prefs); applyPrefs(); render(); } else if (d.talk) { prefs.talk = d.talk; save("prefs", prefs); render(); if (d.talk !== "off") react("good1"); }
   else if (!F.click(b, d)) switch (d.a) {
     case "start": start(d.k, d.id); break; case "one": start("one", d.id); break; case "submit": submit(); break; case "part": S.p++; S.pick = null; S.shown = false; keep(); render(true); break;
-    case "quit": if (S.exam && S.i < S.ids.length) { S.left = Math.max(0, S.end - Date.now()); keep(); } go(S.back); break; case "after": { const h = S.back; S = null; save("ses", null); go(h); break; }
+    case "keepold": $("#dlg").close(); go("quiz"); break; case "swapnew": $("#dlg").close(); start(pend[0], pend[1], 1); break; case "quit": if (S.exam && S.i < S.ids.length) { S.left = Math.max(0, S.end - Date.now()); keep(); } go(S.back); break; case "after": { const h = S.back; S = null; save("ses", null); go(h); break; }
     case "intro": intro(); break; case "catshow": if ($("#dlg").open) $("#dlg").close(); show(); break; case "guide": guide(location.hash.split("/")[1]); break; case "blocks": blocks(); break; case "shut": $("#dlg").close(); break; case "relab": render(); break;
     case "pet": { const m = ["wow", "happy"][petT++ % 2]; $("#pet").innerHTML = pal(neko(m, 170), ["เมี้ยว~", "ชอบ!", "อีกๆ", "ง่วงแล้ว", "สู้ๆ นะ"][petT % 5]); break; }
     case "export": { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(KEY)) o[k] = localStorage.getItem(k); } const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "dig358", data: o })], { type: "application/json" })); a.download = "digital-progress.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); break; }

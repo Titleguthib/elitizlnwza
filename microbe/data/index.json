@@ -1,0 +1,90 @@
+{
+ "name": "Microbes",
+ "code": "ปี 1",
+ "exam": "",
+ "genome": "../genome/",
+ "v": 3,
+ "lectures": [
+  {
+   "id": "M01",
+   "name": "โครงสร้างและพันธุศาสตร์แบคทีเรีย",
+   "src": "Lecture 1_microbe รุ่น 53",
+   "file": "M01.json"
+  },
+  {
+   "id": "M02",
+   "name": "ค็อกไคก่อหนอง",
+   "src": "Lecture 2_microbe (Bacteria II) รุ่น 53",
+   "file": "M02.json"
+  },
+  {
+   "id": "M03",
+   "name": "วัณโรค ลำไส้ และฉี่หนู",
+   "src": "Lecture 2_microbe (Bacteria II) รุ่น 53",
+   "file": "M03.json"
+  },
+  {
+   "id": "M04",
+   "name": "เชื้อในโรงพยาบาล ทางหายใจ และจากสัตว์",
+   "src": "L3 = รุ่น 53 Lecture 3 (Bacteria 2), B3 = รุ่น 52 L.5 Bacteria 3",
+   "file": "M04.json"
+  },
+  {
+   "id": "M05",
+   "name": "พื้นฐานปรสิตและโปรโตซัวลำไส้",
+   "src": "L4 = Lecture 4_microbe รุ่น 53, IP1 = Lab 46 Intestinal parasite, IP2 = Lab 46 Intestinal parasite II",
+   "file": "M05.json"
+  },
+  {
+   "id": "M06",
+   "name": "หนอนพยาธิและแมลงพาหะ",
+   "src": "L1 = L.1 รุ่น 52, B = L.2 รุ่น 52, IP1 = Lab 46 Intestinal parasite, PA1 = Lab 46 05 Parasite I, PA2 = Lab 46 06 Parasite II",
+   "file": "M06.json"
+  },
+  {
+   "id": "M07",
+   "name": "โปรโตซัวในเลือดและเนื้อเยื่อ",
+   "src": "L5 = Lecture 5_microbe รุ่น 53, ML = Lab 52 Malarial Diagnosis, PA1 = Lab 46 05 Parasite I",
+   "file": "M07.json"
+  },
+  {
+   "id": "M08",
+   "name": "ธรรมชาติของไวรัส",
+   "src": "Lecture 6 รุ่น 53 (B = L.6 Nature of Virus รุ่น 52)",
+   "file": "M08.json"
+  },
+  {
+   "id": "M09",
+   "name": "หัด เฮอร์ปีส์ และฝีดาษวานร",
+   "src": "Lecture 7 รุ่น 53 (B = L.7 Measles and Herpesvirus รุ่น 52)",
+   "file": "M09.json"
+  },
+  {
+   "id": "M10",
+   "name": "ไข้เลือดออก ไข้หวัดใหญ่ โควิด พิษสุนัขบ้า",
+   "src": "Lecture 8 รุ่น 53",
+   "file": "M10.json"
+  },
+  {
+   "id": "M11",
+   "name": "โรคจากเชื้อรา",
+   "src": "F = รุ่น 53 Lecture 9, F52 = รุ่น 52 L.9 Fungal diseases",
+   "file": "M11.json"
+  },
+  {
+   "id": "M12",
+   "name": "เก็บและส่งสิ่งส่งตรวจ",
+   "src": "S53 = W2D5 Clinical Microbiology Specimen รุ่น 53, S52 = L.10 รุ่น 52",
+   "file": "M12.json"
+  },
+  {
+   "id": "M13",
+   "name": "ย้อมแกรม ปราศจากเชื้อ ความปลอดภัย",
+   "src": "BS = Biosafety Lecture 10 รุ่น 53, G52 = Lab 2 Gram stain รุ่น 52, G46 = Lab 01 รุ่น 46, ST46 = Lab 02 รุ่น 46",
+   "file": "M13.json"
+  }
+ ],
+ "digital": "../",
+ "hismed": "../hismed/",
+ "neoplasia": "../neoplasia/"
+}

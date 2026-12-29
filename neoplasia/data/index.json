@@ -53,5 +53,6 @@
   }
  ],
  "digital": "../",
- "hismed": "../hismed/"
+ "hismed": "../hismed/",
+ "microbe": "../microbe/"
 }
